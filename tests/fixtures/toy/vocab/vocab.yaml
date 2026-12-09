@@ -1,0 +1,16 @@
+concepts:
+  - {id: undergraduates, label: university undergraduates}
+  - {id: young-adults, label: young adults}
+  - {id: employees, label: employees}
+  - {id: working-age-adults, label: working-age adults}
+mappings:
+  - subject: undergraduates
+    relation: narrower_than
+    object: young-adults
+    confidence: 0.9
+    receipt: {by: test, reason: invented}
+  - subject: employees
+    relation: narrower_than
+    object: working-age-adults
+    confidence: 0.9
+    receipt: {by: test, reason: invented}

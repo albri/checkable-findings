@@ -1,0 +1,139 @@
+# Layer 1 for an analysis rather than a paper: one link that linkfinder found in
+# US county data (round two, with rain as a control), written in the shared
+# format by hand from linkfinder's receipt L0002. The receipt here is the
+# command and fingerprints of what it read, not a quote: an analysis has no
+# text to quote, but it can be run again.
+study: linkfinder-r2-us-county
+kind: analysis
+year: 2026
+title: linkfinder round two, US counties by month, with rain as a control
+extracted:
+  by: linkfinder 0.1 receipt, turned into this format by hand
+  date: 2026-12-09
+  checked_by_person: false
+  note: >-
+    The first export, made by hand to set the format. Later exports should be
+    written by linkfinder itself.
+
+samples:
+  - id: linkfinder-r2-us-county.s1
+    n: 40
+    population:
+      as_written: US counties held out from the search, with enough data in both series
+      concept: us-counties
+    place: US
+    period: 2015-08 to 2026-11
+    receipt: &run
+      by: linkfinder 0.1
+      date: 2026-12-09
+      run:
+        tool: linkfinder
+        version: "0.1"
+        command: >-
+          python3 kit/linkfinder.py run runs/us_county_fips_monthly/data
+          --sources data/sources.csv --out runs/us_county_fips_monthly/r2_ctrl
+          --keep-modelled --control "total precipitation (mm)" --period-from 2015-01 --seed 1
+        code_sha256: 43b72183d67972ec71dcc39bf9e016aaed44861dda945928436d0911f9a1eef6
+        receipt_file: runs/us_county_fips_monthly/r2_ctrl/receipts/L0002.json
+        data:
+          - source: wikipedia-pageviews-us-county
+            file: attention_online/wikipedia_place_pageviews_monthly.csv
+            sha256: 1ca3a5e9eb0c6fd5a737443251f4219be06eebffafe069a11945c01b48309895
+            series: "Wikipedia article pageviews, user agent (views per month)"
+            series_sha256: 3f808fdacb9291f5a88069102f2feb3666d519c4cb0de2c41c15130a7db5b9c8
+            note: The file fingerprint was added at export; the run recorded only the series fingerprint.
+          - source: fema-nfip-claims-us-county
+            file: county_fema/fema_nfip_claims_county_monthly.csv
+            sha256: 37bfed4ad18b3ba38dbaa134c6dafa55b5e8717ee5bf205fe74e87704467e495
+            series: "NFIP flood insurance claims, count (by loss month)"
+            series_sha256: 347e7eb897b50693bbd2fc31885a01443c6d90bd83c115a8193807d19871ef85
+            note: The file fingerprint was added at export; the run recorded only the series fingerprint.
+          - source: noaa-ghcn-daily-us-county
+            file: county_weather_stations/ghcn_daily_county_monthly.csv
+            sha256: d48b4c19e221d2793df4e93db2aa080a31af6a3a2c333dd6e7a9b9f36db369e2
+            series: "total precipitation (mm)"
+            note: The control series. The run recorded no fingerprint for it; the file fingerprint was added at export.
+
+results:
+  - id: linkfinder-r2-us-county.r1
+    label: County pageviews and flood claims rise together in the same month
+    sample: linkfinder-r2-us-county.s1
+    estimand:
+      exposure:
+        as_written: "Wikipedia article pageviews, user agent (views per month)"
+        concept: online-attention-to-place
+      outcome:
+        as_written: "NFIP flood insurance claims, count (by loss month)"
+        concept: flood-insurance-claims
+      population:
+        as_written: US counties
+        concept: us-counties
+    test:
+      kind: t
+      statistic: "5.166521"
+      df: [39]
+      p: "7.39581742673753e-06"
+      of: the 40 held-out counties' own correlations (Fisher z, one-sample t), not the pooled r
+      design: {kind: places}
+    estimate:
+      measure: correlation
+      value: "0.327817"
+      interval: ["0.20", "0.44"]
+      interval_method: >-
+        approximate, from the reported r and t: atanh(r) plus or minus
+        t(0.975, 39) times atanh(r)/t, turned back into r. This treats the pooled r
+        as if it were the average of the 40 counties' own correlations, which it
+        isn't quite; linkfinder should export the interval from those 40
+        correlations instead.
+    design: panel_link
+    preregistered: false
+    panel:
+      scheme: us-county-fips
+      frequency: month
+      period: {from: 2015-08, to: 2026-11}
+      x:
+        source: wikipedia-pageviews-us-county
+        series: "Wikipedia article pageviews, user agent (views per month)"
+        concept: online-attention-to-place
+      y:
+        source: fema-nfip-claims-us-county
+        series: "NFIP flood insurance claims, count (by loss month)"
+        concept: flood-insurance-claims
+      lag: 0
+      transform: >-
+        change from the month before, scaled within each county, with the usual
+        seasonal pattern and the movement shared by all counties taken out
+        (linkfinder recipe 0.1: season 12, clipped at 3)
+      held_out:
+        places: 40
+        place_periods: 1225
+        split: counties split at random (seed 1) into a half to search and a half to test
+        found_on: {r: 0.334196, place_periods: 1351}
+      checks:
+        share_same_direction: 0.8
+        placebo: {r_max: 0.1196, passed: true}
+        halves: {r_early: 0.3253, r_late: 0.3300, same_direction: true}
+        fdr: {q: 1.80e-05, limit: 0.05, pairs_tried: 173}
+        control:
+          series:
+            - source: noaa-ghcn-daily-us-county
+              series: "total precipitation (mm)"
+              concept: precipitation
+          r_after: 0.2360
+    receipt: *run
+
+claims:
+  - id: linkfinder-r2-us-county.c1
+    says: >-
+      In US counties, months when a county's Wikipedia article gets more views
+      than usual tend to be months with more flood insurance claims than usual.
+    scope:
+      exposure: online-attention-to-place
+      outcome: flood-insurance-claims
+      population: us-counties
+    rests_on:
+      - result: linkfinder-r2-us-county.r1
+        role: supports
+    receipt:
+      <<: *run
+      note: linkfinder's own statement for L0002, in plainer words.

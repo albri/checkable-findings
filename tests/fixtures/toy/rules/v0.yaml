@@ -1,0 +1,24 @@
+# Rule set v0 plus the judged step strengths the field guide drew.
+name: v0
+dated: 2026-12-09
+start_by_design:
+  randomised_experiment: 0.80
+  meta_analysis: 0.80
+  quasi_experiment: 0.70
+  observational: 0.60
+  case_report: 0.30
+imprecision:
+  small: {n_below: 100, interval_wider_than: 0.8, step: 0.10}
+  very_small: {n_below: 50, interval_wider_than: 1.2, step: 0.20}
+not_preregistered: 0.10
+decision_error: 0.20
+floor: 0.05
+retracted: 0.02
+step_by_role: {supports: 1.0, assumes: 1.0, extends: 0.8, applies: 0.8}
+steps:
+  studyp2014.c1:
+    main: {strength: 0.70, reason: "applies the theory to a new mechanism, glucose"}
+  studyq2015.c1:
+    main: {strength: 0.90, reason: a short step from a lab finding to a scheduling rule}
+  studyr2017.c1:
+    theory: {strength: 0.80, reason: "fatigue is close to, but not the same as, depletion"}

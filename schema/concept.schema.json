@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://groundwork.invalid/schema/concept.schema.json",
+  "title": "Concept",
+  "description": "A shared idea that results from different papers can be mapped to. The vocabulary grows where questions are asked; it is not designed up front.",
+  "type": "object",
+  "required": ["id", "label"],
+  "properties": {
+    "id": { "$ref": "common.schema.json#/$defs/concept_id" },
+    "label": { "type": "string" },
+    "description": { "type": "string" },
+    "wikidata": { "description": "A Wikidata item id, only when it has been checked.", "type": "string", "pattern": "^Q[0-9]+$" }
+  },
+  "additionalProperties": false
+}

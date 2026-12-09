@@ -1,0 +1,18 @@
+study: h2018
+kind: paper
+year: 2018
+extracted: {by: fixture, date: 2026-12-09, checked_by_person: false}
+samples:
+  - {id: h2018.s1, n: 100, population: {as_written: students, concept: undergraduates}, receipt: {quote: {exact: "students"}}}
+results:
+  - id: h2018.r1
+    label: h2018 result 1
+    sample: h2018.s1
+    estimand:
+      intervention: {as_written: a depleting task, concept: self-control-exertion}
+      outcome: {as_written: persistence, concept: persistence}
+    estimate: {measure: cohens_d, value: "0.20"}
+    design: randomised_experiment
+    preregistered: false
+    receipt: {quote: {exact: "a result"}}
+claims: []

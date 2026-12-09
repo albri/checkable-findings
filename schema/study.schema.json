@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://groundwork.invalid/schema/study.schema.json",
+  "title": "Extracted study (layer 1)",
+  "description": "Everything pulled out of one study: a paper, or an analysis such as a linkfinder run. Its samples, results, figure data, claims and dependencies, each pointing back to where it came from.",
+  "type": "object",
+  "required": [
+    "study",
+    "kind",
+    "year",
+    "extracted",
+    "samples",
+    "results",
+    "claims"
+  ],
+  "properties": {
+    "study": {
+      "$ref": "common.schema.json#/$defs/study_id"
+    },
+    "kind": {
+      "description": "paper: a published paper, with a text source to quote. analysis: results computed from datasets, with run receipts.",
+      "enum": [
+        "paper",
+        "analysis"
+      ]
+    },
+    "year": {
+      "type": "integer"
+    },
+    "title": {
+      "description": "A short name, mainly for analyses (papers take theirs from the source).",
+      "type": "string"
+    },
+    "extracted": {
+      "type": "object",
+      "required": [
+        "by",
+        "date",
+        "checked_by_person"
+      ],
+      "properties": {
+        "by": {
+          "type": "string"
+        },
+        "date": {
+          "type": "string",
+          "format": "date"
+        },
+        "checked_by_person": {
+          "type": "boolean"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "references": {
+      "description": "Studies this one leans on that are not in the corpus yet, as its reference list gives them.",
+      "type": "object",
+      "propertyNames": {
+        "$ref": "common.schema.json#/$defs/study_id"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "cite"
+        ],
+        "properties": {
+          "cite": {
+            "type": "string"
+          },
+          "doi": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "samples": {
+      "type": "array",
+      "items": {
+        "$ref": "sample.schema.json"
+      }
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "$ref": "result.schema.json"
+      }
+    },
+    "figures": {
+      "type": "array",
+      "items": {
+        "$ref": "figure.schema.json"
+      }
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "$ref": "claim.schema.json"
+      }
+    },
+    "dependencies": {
+      "type": "array",
+      "items": {
+        "$ref": "dependency.schema.json"
+      }
+    }
+  },
+  "additionalProperties": false
+}

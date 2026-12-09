@@ -1,0 +1,328 @@
+rules: v0
+as_of: null
+results:
+  lurquin2016.r1:
+    base: 0.8
+    final: 0.8
+    steps:
+    - reason: randomised experiment
+      change: 0.8
+    - reason: '200 people, interval 0.56 wide: precise enough'
+      change: 0.0
+    - reason: preregistered
+      change: 0.0
+    contradicted_by: []
+    flags: []
+  lurquin2016.r2:
+    base: 0.8
+    final: 0.8
+    steps:
+    - reason: randomised experiment
+      change: 0.8
+    - reason: '200 people: precise enough'
+      change: 0.0
+    - reason: preregistered
+      change: 0.0
+    contradicted_by: []
+    flags: []
+  lurquin2016.r3:
+    base: 0.8
+    final: 0.8
+    steps:
+    - reason: randomised experiment
+      change: 0.8
+    - reason: '200 people: precise enough'
+      change: 0.0
+    - reason: preregistered
+      change: 0.0
+    contradicted_by: []
+    flags: []
+  lurquin2016.r4:
+    base: 0.8
+    final: 0.8
+    steps:
+    - reason: randomised experiment
+      change: 0.8
+    - reason: '200 people: precise enough'
+      change: 0.0
+    - reason: preregistered
+      change: 0.0
+    contradicted_by: []
+    flags: []
+  lurquin2016.r5:
+    base: 0.7
+    final: 0.7
+    steps:
+    - reason: randomised experiment
+      change: 0.8
+    - reason: '200 people: precise enough'
+      change: 0.0
+    - reason: unclear if preregistered
+      change: -0.1
+    contradicted_by: []
+    flags:
+    - The paper doesn't say whether this analysis was planned; counted as not preregistered.
+    - 'The authors themselves doubt it: "there was no reason to expect this and so the effect was likely
+      spurious"; one of five set sizes tested.'
+  lurquin2016.r6:
+    base: 0.8
+    final: 0.8
+    steps:
+    - reason: randomised experiment
+      change: 0.8
+    - reason: '200 people: precise enough'
+      change: 0.0
+    - reason: preregistered
+      change: 0.0
+    contradicted_by: []
+    flags: []
+  lurquin2016.r7:
+    base: 0.8
+    final: 0.8
+    steps:
+    - reason: randomised experiment
+      change: 0.8
+    - reason: '200 people: precise enough'
+      change: 0.0
+    - reason: preregistered
+      change: 0.0
+    contradicted_by: []
+    flags: []
+  lurquin2016.r8:
+    base: 0.8
+    final: 0.8
+    steps:
+    - reason: randomised experiment
+      change: 0.8
+    - reason: '200 people: precise enough'
+      change: 0.0
+    - reason: preregistered
+      change: 0.0
+    contradicted_by: []
+    flags: []
+  lurquin2016.r9:
+    base: 0.8
+    final: 0.8
+    steps:
+    - reason: randomised experiment
+      change: 0.8
+    - reason: '200 people, interval 0.55 wide: precise enough'
+      change: 0.0
+    - reason: preregistered
+      change: 0.0
+    contradicted_by: []
+    flags: []
+  lurquin2016.r10:
+    base: 0.8
+    final: 0.8
+    steps:
+    - reason: randomised experiment
+      change: 0.8
+    - reason: '200 people, interval 0.56 wide: precise enough'
+      change: 0.0
+    - reason: preregistered
+      change: 0.0
+    contradicted_by: []
+    flags: []
+  lurquin2016.r11:
+    base: 0.8
+    final: 0.8
+    steps:
+    - reason: randomised experiment
+      change: 0.8
+    - reason: '200 people, interval 0.56 wide: precise enough'
+      change: 0.0
+    - reason: preregistered
+      change: 0.0
+    contradicted_by: []
+    flags: []
+  lurquin2016.r12:
+    base: 0.8
+    final: 0.8
+    steps:
+    - reason: randomised experiment
+      change: 0.8
+    - reason: '200 people, interval 0.55 wide: precise enough'
+      change: 0.0
+    - reason: preregistered
+      change: 0.0
+    contradicted_by: []
+    flags: []
+  lurquin2016.r13:
+    base: 0.8
+    final: 0.8
+    steps:
+    - reason: randomised experiment
+      change: 0.8
+    - reason: '200 people: precise enough'
+      change: 0.0
+    - reason: preregistered
+      change: 0.0
+    contradicted_by: []
+    flags: []
+  lurquin2016.r14:
+    base: 0.8
+    final: 0.8
+    steps:
+    - reason: randomised experiment
+      change: 0.8
+    - reason: '200 people, interval 0.62 wide: precise enough'
+      change: 0.0
+    - reason: preregistered
+      change: 0.0
+    contradicted_by: []
+    flags: []
+  lurquin2016.r15:
+    base: 0.7
+    final: 0.7
+    steps:
+    - reason: randomised experiment
+      change: 0.8
+    - reason: '200 people, interval 0.59 wide: precise enough'
+      change: 0.0
+    - reason: unclear if preregistered
+      change: -0.1
+    contradicted_by: []
+    flags:
+    - The paper doesn't say whether this analysis was planned; counted as not preregistered.
+  lurquin2016.r16:
+    base: 0.7
+    final: 0.7
+    steps:
+    - reason: randomised experiment
+      change: 0.8
+    - reason: '200 people, interval 0.65 wide: precise enough'
+      change: 0.0
+    - reason: unclear if preregistered
+      change: -0.1
+    contradicted_by: []
+    flags:
+    - The paper doesn't say whether this analysis was planned; counted as not preregistered.
+  lurquin2016.r17:
+    base: 0.7
+    final: 0.7
+    steps:
+    - reason: randomised experiment
+      change: 0.8
+    - reason: '200 people: precise enough'
+      change: 0.0
+    - reason: not preregistered
+      change: -0.1
+    contradicted_by: []
+    flags: []
+  lurquin2016.r18:
+    base: 0.7
+    final: 0.7
+    steps:
+    - reason: randomised experiment
+      change: 0.8
+    - reason: '200 people: precise enough'
+      change: 0.0
+    - reason: not preregistered
+      change: -0.1
+    contradicted_by: []
+    flags: []
+  lurquin2016.r19:
+    base: 0.5
+    final: 0.5
+    steps:
+    - reason: observational study
+      change: 0.6
+    - reason: '100 people: precise enough'
+      change: 0.0
+    - reason: unclear if preregistered
+      change: -0.1
+    contradicted_by: []
+    flags:
+    - The paper doesn't say whether this analysis was planned; counted as not preregistered.
+claims:
+  lurquin2016.c1:
+    confidence: 0.8
+    premises_read: 4
+    premises: 5
+    routes:
+    - name: main
+      step: 1.0
+      value: 0.8
+      premises:
+      - lurquin2016.r1
+      - lurquin2016.r4
+      - lurquin2016.r8
+      - lurquin2016.r13
+      - lurquin2016.c4
+    flags:
+    - 1 of 5 premises can't be read yet (papers not in the corpus, or claims with nothing under them);
+      the number uses only what can be read.
+  lurquin2016.c2:
+    confidence: 0.8
+    premises_read: 1
+    premises: 5
+    routes:
+    - name: this-study
+      step: 1.0
+      value: 0.8
+      premises:
+      - lurquin2016.c1
+    - name: carter2013
+      step: 1.0
+      value: null
+      premises:
+      - carter2013
+    - name: xu2014
+      step: 1.0
+      value: null
+      premises:
+      - xu2014
+    - name: carter2014
+      step: 1.0
+      value: null
+      premises:
+      - carter2014
+    - name: carter2015
+      step: 1.0
+      value: null
+      premises:
+      - carter2015
+    flags:
+    - 4 of 5 premises can't be read yet (papers not in the corpus, or claims with nothing under them);
+      the number uses only what can be read.
+  lurquin2016.c3:
+    confidence: 0.5
+    premises_read: 4
+    premises: 4
+    routes:
+    - name: main
+      step: 1.0
+      value: 0.5
+      premises:
+      - lurquin2016.r14
+      - lurquin2016.r15
+      - lurquin2016.r16
+      - lurquin2016.r19
+    flags: []
+  lurquin2016.c4:
+    confidence: null
+    premises_read: 0
+    premises: 3
+    routes:
+    - name: schmeichel2007
+      step: 1.0
+      value: null
+      premises:
+      - schmeichel2007
+    - name: healey2011
+      step: 1.0
+      value: null
+      premises:
+      - healey2011
+    - name: engle2002
+      step: 1.0
+      value: null
+      premises:
+      - engle2002
+    flags:
+    - 3 of 3 premises can't be read yet (papers not in the corpus, or claims with nothing under them);
+      the number uses only what can be read.
+waiting:
+- 'lurquin2016.d1: lurquin2016.r1 contradicts Schmeichel (2007), which isn''t in the corpus yet.'
+- 'lurquin2016.d2: lurquin2016.r1 contradicts Healey et al. (2011), which isn''t in the corpus yet.'

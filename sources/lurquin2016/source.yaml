@@ -1,0 +1,36 @@
+# Layer 0: a pointer to the paper as published, never the paper itself.
+# `groundwork fetch lurquin2016` downloads these files into .cache/ and
+# checks each fingerprint. A different fingerprint means a different version.
+id: lurquin2016
+kind: paper
+doi: 10.1371/journal.pone.0147770
+title: "No Evidence of the Ego-Depletion Effect across Task Characteristics and Individual Differences: A Pre-Registered Study"
+authors:
+  - John H. Lurquin
+  - Laura E. Michaelson
+  - Jane E. Barker
+  - Daniel E. Gustavson
+  - Claudia C. von Bastian
+  - Nicholas P. Carruth
+  - Akira Miyake
+year: 2016
+journal: "PLOS ONE 11(2): e0147770"
+version: published
+licence: CC BY 4.0
+preregistration: https://osf.io/cifn3/
+files:
+  - name: article.xml
+    role: text
+    url: https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0147770&type=manuscript
+    sha256: 19a0f965982851401e802efa8e07665e380c293b21d9cbe4164c583a8ca5855a
+    retrieved: 2026-12-09
+  - name: figure-1.png
+    role: figure
+    url: https://journals.plos.org/plosone/article/figure/image?size=large&id=10.1371/journal.pone.0147770.g001
+    sha256: ba3ae8454de6a1a85090ad45813da4350083672d4a27f81c81904888a5f442ab
+    retrieved: 2026-12-09
+  - name: figure-4.png
+    role: figure
+    url: https://journals.plos.org/plosone/article/figure/image?size=large&id=10.1371/journal.pone.0147770.g004
+    sha256: a090682e3a582c76212eaba90feb5ed4b937fbb428bbee9862749ca4a885e550
+    retrieved: 2026-12-09

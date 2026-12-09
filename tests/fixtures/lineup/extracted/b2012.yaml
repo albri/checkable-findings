@@ -1,0 +1,28 @@
+study: b2012
+kind: paper
+year: 2012
+extracted: {by: fixture, date: 2026-12-09, checked_by_person: false}
+samples:
+  - {id: b2012.s1, n: 120, population: {as_written: students, concept: undergraduates}, receipt: {quote: {exact: "students"}}}
+results:
+  - id: b2012.r1
+    label: b2012 result 1
+    sample: b2012.s1
+    estimand:
+      intervention: {as_written: a depleting task, concept: self-control-exertion}
+      outcome: {as_written: persistence, concept: persistence}
+    estimate: {measure: hedges_g, value: "0.30", interval: ["0.05", "0.55"], direction: intervention_lower}
+    design: randomised_experiment
+    preregistered: false
+    receipt: {quote: {exact: "a result"}}
+  - id: b2012.r2
+    label: b2012 result 2
+    sample: b2012.s1
+    estimand:
+      intervention: {as_written: a depleting task, concept: self-control-exertion}
+      outcome: {as_written: persistence, concept: persistence}
+    estimate: {measure: cohens_d, value: "0.25", direction: intervention_lower}
+    design: randomised_experiment
+    preregistered: false
+    receipt: {quote: {exact: "a result"}}
+claims: []

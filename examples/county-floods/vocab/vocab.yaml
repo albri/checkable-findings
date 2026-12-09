@@ -1,0 +1,11 @@
+concepts:
+  - id: online-attention-to-place
+    label: online attention to a place
+    description: How much people look a place up online, such as views of its Wikipedia article.
+  - id: flood-insurance-claims
+    label: flood insurance claims
+    description: Claims made on flood insurance policies, counted by the month of the loss.
+  - id: precipitation
+    label: rain and other precipitation
+  - id: us-counties
+    label: US counties

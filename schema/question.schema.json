@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://groundwork.invalid/schema/question.schema.json",
+  "title": "Question",
+  "description": "A question the corpus is gathered around. It fixes the estimand, so `groundwork lineup` knows which results estimate the same thing and can be pooled.",
+  "type": "object",
+  "required": [
+    "id",
+    "asks",
+    "estimand",
+    "measure",
+    "hypothesis"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/$defs/concept_id"
+    },
+    "asks": {
+      "description": "The question in one plain sentence.",
+      "type": "string"
+    },
+    "estimand": {
+      "description": "Shared concepts. A result lines up when each of its own concepts is the same as, or narrower than, these.",
+      "type": "object",
+      "required": [
+        "intervention",
+        "outcome"
+      ],
+      "properties": {
+        "intervention": {
+          "$ref": "common.schema.json#/$defs/concept_id"
+        },
+        "comparison": {
+          "$ref": "common.schema.json#/$defs/concept_id"
+        },
+        "outcome": {
+          "$ref": "common.schema.json#/$defs/concept_id"
+        },
+        "population": {
+          "$ref": "common.schema.json#/$defs/concept_id"
+        }
+      },
+      "additionalProperties": false
+    },
+    "measure": {
+      "description": "standardised_mean_difference pools Cohen's d and Hedges' g.",
+      "enum": [
+        "standardised_mean_difference"
+      ]
+    },
+    "hypothesis": {
+      "description": "Which way the intervention is predicted to move the outcome. Lined-up effects are signed so that positive means 'as predicted'.",
+      "enum": [
+        "intervention_lower",
+        "intervention_higher"
+      ]
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

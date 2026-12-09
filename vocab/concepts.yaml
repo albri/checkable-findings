@@ -1,0 +1,44 @@
+# Layer 2: shared concepts. A paper's own words stay in layer 1 (as_written);
+# results point here so that papers using different words line up. The list
+# grows where questions are asked. Wikidata ids are added only once checked.
+concepts:
+  # What people were asked to do first
+  - id: self-control-exertion
+    label: using self-control on a first task
+    description: The general idea behind ego-depletion studies' first task, whatever the task is.
+  - id: video-attention-control-task
+    label: watching a video while ignoring words on screen
+    description: A widely used first task in ego-depletion studies.
+  - id: no-self-control-demand
+    label: a comparison task meant to need little self-control
+  - id: memory-load
+    label: how many items must be held in mind at once
+  - id: time-on-task
+    label: how long someone has been doing a task
+
+  # What was measured afterwards
+  - id: self-control-performance
+    label: how well someone does on a later task that needs self-control
+  - id: persistence
+    label: how long or how many times someone keeps trying at a hard task before giving up
+    description: Time or attempts on unsolvable or hard puzzles, anagrams or tracing tasks, or holding a handgrip.
+  - id: working-memory-span
+    label: how many items someone can hold and recall in order while doing something else
+  - id: recognition-memory
+    label: telling seen items from new ones
+  - id: self-reported-motivation
+    label: how motivated people say they were
+  - id: self-reported-effort
+    label: how much effort people say they put in
+  - id: self-reported-strategy
+    label: what people say they tried to do
+
+  # Who
+  - id: people
+    label: people in general
+  - id: adults
+    label: adults
+  - id: young-adults
+    label: young adults, roughly 18 to 25
+  - id: undergraduates
+    label: university undergraduates

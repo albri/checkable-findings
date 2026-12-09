@@ -1,0 +1,35 @@
+id: noaa-ghcn-daily-us-county
+kind: dataset
+title: Monthly weather at one station per US county (GHCN-Daily)
+publisher: NOAA National Centers for Environmental Information
+licence: US federal government work, public domain
+place_scheme: us-county-fips
+places: 1884
+frequency: month
+periods: {from: 2015-01, to: 2026-11, count: 143}
+made: measured
+made_from: >-
+  Daily station records (GHCN-Daily .dly files), one station per county, summed
+  or averaged to calendar months; a month is kept only with 25 or more valid days.
+series:
+  - name: "total precipitation (mm)"
+    unit: mm
+    concept: precipitation
+  - name: "heavy rain days (daily rain >= 25.4 mm; count)"
+    unit: days
+  - name: "mean max temperature (degC)"
+    unit: degC
+  - name: "total snowfall (mm)"
+    unit: mm
+files:
+  - name: ghcn_daily_county_monthly.csv
+    role: data
+    url: https://www.ncei.noaa.gov/pub/data/ghcn/daily/
+    script: fetch_scripts/county_weather_stations/fetch_parse_dly.py
+    sha256: d48b4c19e221d2793df4e93db2aa080a31af6a3a2c333dd6e7a9b9f36db369e2
+    retrieved: 2026-12-09
+    note: >-
+      One station per county, so places are station readings, not county averages.
+      About 516 chosen stations were not downloaded (the server slowed), so
+      coverage is incomplete. Fingerprint taken 2026-12-09 from the file linkfinder
+      read (last changed 2026-12-09, before the run).

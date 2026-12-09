@@ -1,0 +1,334 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://groundwork.invalid/schema/source.schema.json",
+  "title": "Source (layer 0)",
+  "description": "A pointer to something as published, with fingerprints so anyone can confirm they have the same files: a paper, or a dataset. The files themselves are not stored here; `groundwork fetch` downloads them and checks the fingerprints.",
+  "type": "object",
+  "required": [
+    "id",
+    "kind"
+  ],
+  "properties": {
+    "kind": {
+      "enum": [
+        "paper",
+        "dataset"
+      ]
+    }
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/paper"
+    },
+    {
+      "$ref": "#/$defs/dataset"
+    }
+  ],
+  "$defs": {
+    "file": {
+      "type": "object",
+      "required": [
+        "name",
+        "url",
+        "sha256"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+        },
+        "role": {
+          "enum": [
+            "text",
+            "figure",
+            "supplement",
+            "data"
+          ]
+        },
+        "url": {
+          "description": "Where to get it. For an API, the endpoint; put the query in note.",
+          "type": "string"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "retrieved": {
+          "type": "string",
+          "format": "date",
+          "description": "When the file was downloaded or built."
+        },
+        "note": {
+          "type": "string"
+        },
+        "script": {
+          "description": "For a file built from the url rather than downloaded as is: the script that built it, as a path in the tool's own repository.",
+          "type": "string"
+        },
+        "built_from": {
+          "description": "The raw downloads this file was built from, so the chain from publisher to file survives if they are deleted.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "sha256"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "retrieved": {
+                "type": "string",
+                "format": "date"
+              },
+              "note": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "versions": {
+          "description": "Earlier fingerprints of this file, oldest first, for data that is rebuilt as it grows. A run that read one of these read an earlier version, not a wrong one.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "sha256"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "retrieved": {
+                "type": "string",
+                "format": "date"
+              },
+              "note": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "paper": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "doi",
+        "title",
+        "authors",
+        "year",
+        "journal",
+        "version",
+        "licence",
+        "files"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/study_id"
+        },
+        "kind": {
+          "const": "paper"
+        },
+        "doi": {
+          "type": "string",
+          "pattern": "^10\\.[0-9]{4,9}/\\S+$"
+        },
+        "title": {
+          "type": "string"
+        },
+        "authors": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "year": {
+          "type": "integer"
+        },
+        "journal": {
+          "type": "string"
+        },
+        "version": {
+          "description": "Which version: published, accepted manuscript, preprint, correction.",
+          "type": "string"
+        },
+        "licence": {
+          "type": "string"
+        },
+        "preregistration": {
+          "type": "string"
+        },
+        "files": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/file"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "dataset": {
+      "description": "A dataset of measurements by place and period, such as the panels linkfinder reads. Long format: place, period, series, value.",
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "title",
+        "publisher",
+        "licence",
+        "place_scheme",
+        "frequency",
+        "periods",
+        "made",
+        "series",
+        "files"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/dataset_id"
+        },
+        "kind": {
+          "const": "dataset"
+        },
+        "title": {
+          "type": "string"
+        },
+        "publisher": {
+          "type": "string"
+        },
+        "licence": {
+          "type": "string"
+        },
+        "place_scheme": {
+          "$ref": "common.schema.json#/$defs/place_scheme"
+        },
+        "places": {
+          "description": "How many places the file covers.",
+          "type": "integer",
+          "minimum": 1
+        },
+        "frequency": {
+          "$ref": "common.schema.json#/$defs/frequency"
+        },
+        "periods": {
+          "type": "object",
+          "required": [
+            "from",
+            "to"
+          ],
+          "properties": {
+            "from": {
+              "$ref": "common.schema.json#/$defs/period"
+            },
+            "to": {
+              "$ref": "common.schema.json#/$defs/period"
+            },
+            "count": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "additionalProperties": false
+        },
+        "made": {
+          "description": "measured: someone counted or read it. modelled: an estimate from a model. calculated: worked out from other published figures (say which in made_from).",
+          "enum": [
+            "measured",
+            "modelled",
+            "calculated"
+          ]
+        },
+        "made_from": {
+          "type": "string"
+        },
+        "series": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "name"
+            ],
+            "properties": {
+              "name": {
+                "description": "Exactly as it appears in the file's series column.",
+                "type": "string"
+              },
+              "unit": {
+                "type": "string"
+              },
+              "concept": {
+                "$ref": "common.schema.json#/$defs/concept_id"
+              },
+              "as_published": {
+                "description": "The publisher's own label for the series, if the name above was rewritten.",
+                "type": "string"
+              },
+              "publisher_code": {
+                "description": "The publisher's code for the series, such as a table or indicator id.",
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "files": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/file"
+          }
+        },
+        "notes": {
+          "type": "string"
+        },
+        "place_scheme_detail": {
+          "description": "What the codes are and who issues them. Needed when the scheme is new or 'other'; useful for a vintage ('LAD codes as each publisher used them, 2019 to 2023').",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "place_scheme": {
+                "const": "other"
+              }
+            },
+            "required": [
+              "place_scheme"
+            ]
+          },
+          "then": {
+            "required": [
+              "place_scheme_detail"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

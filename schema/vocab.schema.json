@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://groundwork.invalid/schema/vocab.schema.json",
+  "title": "Vocabulary (layer 2)",
+  "type": "object",
+  "properties": {
+    "concepts": { "type": "array", "items": { "$ref": "concept.schema.json" } },
+    "mappings": { "type": "array", "items": { "$ref": "mapping.schema.json" } }
+  },
+  "additionalProperties": false
+}

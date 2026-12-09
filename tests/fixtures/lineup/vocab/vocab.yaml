@@ -1,0 +1,12 @@
+concepts:
+  - {id: self-control-exertion, label: exerting self-control}
+  - {id: attention-video-task, label: ignoring words in a video}
+  - {id: persistence, label: persistence}
+  - {id: working-memory-span, label: working memory span}
+  - {id: people, label: people}
+  - {id: undergraduates, label: undergraduates}
+mappings:
+  - {subject: attention-video-task, relation: narrower_than, object: self-control-exertion, confidence: 0.7,
+     receipt: {by: fixture, reason: contested}}
+  - {subject: undergraduates, relation: narrower_than, object: people, confidence: 1.0,
+     receipt: {by: fixture, reason: they are people}}

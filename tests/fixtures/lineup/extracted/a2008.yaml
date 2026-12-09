@@ -1,0 +1,19 @@
+study: a2008
+kind: paper
+year: 2008
+extracted: {by: fixture, date: 2026-12-09, checked_by_person: false}
+samples:
+  - {id: a2008.s1, n: 40, population: {as_written: students, concept: undergraduates}, receipt: {quote: {exact: "students"}}}
+results:
+  - id: a2008.r1
+    label: a2008 result 1
+    sample: a2008.s1
+    estimand:
+      intervention: {as_written: a depleting task, concept: self-control-exertion}
+      outcome: {as_written: persistence, concept: persistence}
+    groups: {depletion: {n: 20, mean: "4.1", sd: "1.0"}, control: {n: 20, mean: "4.7", sd: "1.0"}}
+    estimate: {measure: cohens_d, value: "0.60", direction: intervention_lower}
+    design: randomised_experiment
+    preregistered: false
+    receipt: {quote: {exact: "a result"}}
+claims: []

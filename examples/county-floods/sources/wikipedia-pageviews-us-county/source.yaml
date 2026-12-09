@@ -1,0 +1,29 @@
+# Layer 0 for a dataset: a pointer and a fingerprint, never the data itself.
+# The file was built by linkfinder from the Wikimedia pageviews API.
+id: wikipedia-pageviews-us-county
+kind: dataset
+title: Monthly English Wikipedia pageviews of US county articles
+publisher: Wikimedia Foundation (Wikimedia Analytics pageviews API)
+licence: CC0 (pageview counts, per Wikimedia Analytics)
+place_scheme: us-county-fips
+places: 459
+frequency: month
+periods: {from: 2015-07, to: 2026-11, count: 137}
+made: measured
+series:
+  - name: "Wikipedia article pageviews, user agent (views per month)"
+    unit: page views (count)
+    concept: online-attention-to-place
+files:
+  - name: wikipedia_place_pageviews_monthly.csv
+    role: data
+    url: "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/{Title}/monthly/{start}/{end}"
+    sha256: 1ca3a5e9eb0c6fd5a737443251f4219be06eebffafe069a11945c01b48309895
+    retrieved: 2026-12-08
+    note: >-
+      Built by a script in linkfinder's fetch_scripts/attention_online/. Partial:
+      459 of 3,129 counties, because the API started refusing requests (HTTP 429).
+      Article titles are '<County>, <State>' from the Census 2020 county list,
+      checked against the MediaWiki API. Months with no views are absent, not zero.
+      Fingerprint taken 2026-12-09 from the file linkfinder read (last changed
+      2026-12-08, before the run).

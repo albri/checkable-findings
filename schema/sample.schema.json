@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://groundwork.invalid/schema/sample.schema.json",
+  "title": "Sample",
+  "description": "A group of people (or things) measured together. Results that share a sample, or a lab, are not independent support for each other.",
+  "type": "object",
+  "required": [
+    "id",
+    "n",
+    "population",
+    "receipt"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/$defs/item_id"
+    },
+    "n": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "population": {
+      "$ref": "common.schema.json#/$defs/as_written"
+    },
+    "place": {
+      "description": "ISO 3166 code (US-CO), or a list of them. Leave it out for a panel: its place scheme and n say where.",
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        }
+      ]
+    },
+    "period": {
+      "description": "When it was measured, as precisely as the paper says.",
+      "type": "string"
+    },
+    "lab": {
+      "description": "A short label for the lab or team, used to spot routes that are not independent.",
+      "type": "string"
+    },
+    "dataset": {
+      "description": "A shared dataset this sample comes from, if any.",
+      "type": "string"
+    },
+    "excluded": {
+      "type": "string"
+    },
+    "receipt": {
+      "$ref": "receipt.schema.json"
+    }
+  },
+  "additionalProperties": false
+}

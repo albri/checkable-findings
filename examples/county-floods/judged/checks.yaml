@@ -1,0 +1,51 @@
+quotes: {}
+findings:
+- item: linkfinder-r2-us-county.r1
+  check: interval
+  status: note
+  message: 'The interval [0.20, 0.44] wasn''t reported; it was worked out afterwards, so treat it as approximate
+    (how: estimate.interval_method).'
+- item: linkfinder-r2-us-county
+  check: data fingerprint
+  status: ok
+  message: The run's wikipedia_place_pageviews_monthly.csv is the file sources/wikipedia-pageviews-us-county
+    describes.
+- item: linkfinder-r2-us-county
+  check: data fingerprint
+  status: ok
+  message: The run's fema_nfip_claims_county_monthly.csv is the file sources/fema-nfip-claims-us-county
+    describes.
+- item: linkfinder-r2-us-county
+  check: data fingerprint
+  status: ok
+  message: The run's ghcn_daily_county_monthly.csv is the file sources/noaa-ghcn-daily-us-county describes.
+- item: linkfinder-r2-us-county.r1
+  check: p from test
+  status: ok
+  message: t(39) = 5.166521 (a test of the 40 held-out counties' own correlations (Fisher z, one-sample
+    t), not the pooled r) gives p = 7.4e-06; the run reports p = 7.39581742673753e-06.
+- item: linkfinder-r2-us-county.r1
+  check: df from sample
+  status: ok
+  message: df (39) fit 40 places in this design.
+- item: linkfinder-r2-us-county.r1
+  check: held-out places
+  status: ok
+  message: Measured on 40 places it was not found or fitted on.
+- item: linkfinder-r2-us-county.r1
+  check: placebo
+  status: ok
+  message: The link is at least twice the shifted-periods placebo (|r| = 0.328 against twice the placebo,
+    0.239).
+- item: linkfinder-r2-us-county.r1
+  check: early and late halves
+  status: ok
+  message: Same direction in both halves of the period (early half 0.33, late half 0.33).
+- item: linkfinder-r2-us-county.r1
+  check: false discoveries
+  status: ok
+  message: q = 1.8e-05, under the limit of 0.05 across 173 pairs tried.
+- item: linkfinder-r2-us-county.r1
+  check: control
+  status: ok
+  message: Removing total precipitation (mm) takes r from 0.33 to 0.24 (72% of the link left).

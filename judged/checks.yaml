@@ -1,0 +1,284 @@
+quotes:
+  lurquin2016:
+    found: 38
+    total: 38
+    checked: true
+findings:
+- item: lurquin2016.f4
+  check: bar vs text
+  status: inconsistent
+  message: 'depletion remember: the bar reads 3.20, but the text gives 2.19 (+1.01, far more than the
+    ±0.03 a reading can be off by).'
+- item: lurquin2016.f4
+  check: bar vs text
+  status: inconsistent
+  message: 'depletion ignore: the bar reads 8.26, but the text gives 7.26 (+1.00, far more than the ±0.03
+    a reading can be off by).'
+- item: lurquin2016.r1
+  check: d from t
+  status: inconsistent
+  message: t = 1.46 with 100 and 100 people gives d = .206 to .207; the paper prints d = 0.22. A small
+    gap like this usually means d was worked out a different way (for example without pooling the two
+    SDs); the conclusion doesn't change.
+- item: lurquin2016.r17
+  check: p from test
+  status: inconsistent
+  message: F(1, 196) = 0.86 gives p = .353 to .356; the paper prints p = .362. They don't match even allowing
+    for rounding, but both are on the same side of .05.
+- item: lurquin2016.r18
+  check: p from test
+  status: inconsistent
+  message: F(1, 196) = 0.58 gives p = .445 to .449; the paper prints p = .454. They don't match even allowing
+    for rounding, but both are on the same side of .05.
+- item: lurquin2016.c2
+  check: 'scope: intervention'
+  status: flag
+  message: The claim is about using self-control on a first task; its evidence is about watching a video
+    while ignoring words on screen, which is narrower (the link holds with confidence 0.70). Version 0
+    flags this rather than lowering the number.
+- item: lurquin2016.c2
+  check: 'scope: outcome'
+  status: flag
+  message: The claim is about how well someone does on a later task that needs self-control; its evidence
+    is about how many items someone can hold and recall in order while doing something else, which is
+    narrower (the link holds with confidence 0.60). Version 0 flags this rather than lowering the number.
+- item: lurquin2016.c2
+  check: 'scope: population'
+  status: flag
+  message: The claim is about people in general; its evidence is about university undergraduates, which
+    is narrower (the link holds with confidence 0.90). Version 0 flags this rather than lowering the number.
+- item: lurquin2016.f4
+  check: bar vs text
+  status: note
+  message: The mismatched bars (depletion remember, depletion ignore) are all off by the same amount (+1.01).
+    A constant shift suggests the figure, not the text, is off (for example a different scale).
+- item: lurquin2016.r2
+  check: df from sample
+  status: note
+  message: df (4, 796) don't fit the design described (mixed within, 200 people), which gives (4, 792).
+    Usually a reporting slip or a slightly different analysis.
+- item: lurquin2016.r3
+  check: df from sample
+  status: note
+  message: df (1, 199) don't fit the design described (mixed within contrast, 200 people), which gives
+    (1, 198). Usually a reporting slip or a slightly different analysis.
+- item: lurquin2016.f1
+  check: bar vs text
+  status: ok
+  message: 'control: the bar reads 0.36; the text gives 0.36.'
+- item: lurquin2016.f1
+  check: error bar type
+  status: ok
+  message: 'control: the error bar (±0.014) fits a standard error, as the caption says.'
+- item: lurquin2016.f1
+  check: bar vs text
+  status: ok
+  message: 'depletion: the bar reads 0.39; the text gives 0.39.'
+- item: lurquin2016.f1
+  check: error bar type
+  status: ok
+  message: 'depletion: the error bar (±0.016) fits a standard error, as the caption says.'
+- item: lurquin2016.f4
+  check: bar vs text
+  status: ok
+  message: 'control remember: the bar reads 4.68; the text gives 4.69.'
+- item: lurquin2016.f4
+  check: error bar type
+  status: ok
+  message: 'control remember: the error bar (±0.239) fits a standard error, as the caption says.'
+- item: lurquin2016.f4
+  check: error bar type
+  status: ok
+  message: 'depletion remember: the error bar (±0.251) fits a standard error, as the caption says.'
+- item: lurquin2016.f4
+  check: bar vs text
+  status: ok
+  message: 'control ignore: the bar reads 3.04; the text gives 3.06.'
+- item: lurquin2016.f4
+  check: error bar type
+  status: ok
+  message: 'control ignore: the error bar (±0.273) fits a standard error, as the caption says.'
+- item: lurquin2016.f4
+  check: error bar type
+  status: ok
+  message: 'depletion ignore: the error bar (±0.262) fits a standard error, as the caption says.'
+- item: lurquin2016.r1
+  check: p from test
+  status: ok
+  message: t(198) = 1.46 gives p = .145 to .147; the paper prints p = .146.
+- item: lurquin2016.r1
+  check: df from sample
+  status: ok
+  message: df (198) fit 200 people in this design.
+- item: lurquin2016.r1
+  check: d from means
+  status: ok
+  message: means and SDs give d = .14 to .31; the paper prints d = 0.22.
+- item: lurquin2016.r10
+  check: p from test
+  status: ok
+  message: t(198) = 1.97 gives p = .050 to .051; the paper prints p = .050.
+- item: lurquin2016.r10
+  check: df from sample
+  status: ok
+  message: df (198) fit 200 people in this design.
+- item: lurquin2016.r10
+  check: d from means
+  status: ok
+  message: means and SDs give d = .27 to .28; the paper prints d = 0.28.
+- item: lurquin2016.r10
+  check: d from t
+  status: ok
+  message: t = 1.97 with 100 and 100 people gives d = .278 to .279; the paper prints d = 0.28.
+- item: lurquin2016.r11
+  check: p from test
+  status: ok
+  message: t(198) = 1.61 gives p = .108 to .110; the paper prints p = .110.
+- item: lurquin2016.r11
+  check: df from sample
+  status: ok
+  message: df (198) fit 200 people in this design.
+- item: lurquin2016.r11
+  check: d from means
+  status: ok
+  message: means and SDs give d = .22 to .24; the paper prints d = 0.23.
+- item: lurquin2016.r11
+  check: d from t
+  status: ok
+  message: t = 1.61 with 100 and 100 people gives d = .227 to .228; the paper prints d = 0.23.
+- item: lurquin2016.r12
+  check: p from test
+  status: ok
+  message: t(198) = 0.46 gives p = .642 to .650; the paper prints p = .644.
+- item: lurquin2016.r12
+  check: df from sample
+  status: ok
+  message: df (198) fit 200 people in this design.
+- item: lurquin2016.r12
+  check: d from means
+  status: ok
+  message: means and SDs give d = .06 to .08; the paper prints d = 0.07.
+- item: lurquin2016.r12
+  check: d from t
+  status: ok
+  message: t = 0.46 with 100 and 100 people gives d = .064 to .066; the paper prints d = 0.07.
+- item: lurquin2016.r14
+  check: p from test
+  status: ok
+  message: t(198) = 9.96 gives p = 3.2e-19 to 3.5e-19; the paper prints p < .001.
+- item: lurquin2016.r14
+  check: df from sample
+  status: ok
+  message: df (198) fit 200 people in this design.
+- item: lurquin2016.r14
+  check: d from means
+  status: ok
+  message: means and SDs give d = 1.39 to 1.43; the paper prints d = 1.41.
+- item: lurquin2016.r14
+  check: d from t
+  status: ok
+  message: t = 9.96 with 100 and 100 people gives d = 1.408 to 1.409; the paper prints d = 1.41.
+- item: lurquin2016.r15
+  check: p from test
+  status: ok
+  message: t(198) = 6.85 gives p = 8.8e-11 to 9.4e-11; the paper prints p < .001.
+- item: lurquin2016.r15
+  check: df from sample
+  status: ok
+  message: df (198) fit 200 people in this design.
+- item: lurquin2016.r15
+  check: d from means
+  status: ok
+  message: means and SDs give d = .96 to .97; the paper prints d = 0.97.
+- item: lurquin2016.r15
+  check: d from t
+  status: ok
+  message: t = 6.85 with 100 and 100 people gives d = .968 to .969; the paper prints d = 0.97.
+- item: lurquin2016.r16
+  check: p from test
+  status: ok
+  message: t(198) = 11.94 gives p = 4e-25 to 4.3e-25; the paper prints p < .001.
+- item: lurquin2016.r16
+  check: df from sample
+  status: ok
+  message: df (198) fit 200 people in this design.
+- item: lurquin2016.r16
+  check: d from means
+  status: ok
+  message: means and SDs give d = 1.68 to 1.70; the paper prints d = 1.69.
+- item: lurquin2016.r16
+  check: d from t
+  status: ok
+  message: t = 11.94 with 100 and 100 people gives d = 1.688 to 1.689; the paper prints d = 1.69.
+- item: lurquin2016.r17
+  check: df from sample
+  status: ok
+  message: df (1, 196) fit 200 people in this design.
+- item: lurquin2016.r18
+  check: df from sample
+  status: ok
+  message: df (1, 196) fit 200 people in this design.
+- item: lurquin2016.r2
+  check: p from test
+  status: ok
+  message: F(4, 796) = 762.82 gives p = 1.5e-270; the paper prints p < .001.
+- item: lurquin2016.r3
+  check: p from test
+  status: ok
+  message: F(1, 199) = 4439.81 gives p = 4.9e-138; the paper prints p < .001.
+- item: lurquin2016.r4
+  check: p from test
+  status: ok
+  message: F(4, 792) = 2.13 gives p = .075 to .076; the paper prints p = .076.
+- item: lurquin2016.r4
+  check: df from sample
+  status: ok
+  message: df (4, 792) fit 200 people in this design.
+- item: lurquin2016.r5
+  check: p from test
+  status: ok
+  message: t(198) = 2.42 gives p = .016 to .017; the paper prints p = .016.
+- item: lurquin2016.r5
+  check: df from sample
+  status: ok
+  message: df (198) fit 200 people in this design.
+- item: lurquin2016.r6
+  check: p from test
+  status: ok
+  message: F(1, 198) = 0.08 gives p = .771 to .784; the paper prints p = .780.
+- item: lurquin2016.r6
+  check: df from sample
+  status: ok
+  message: df (1, 198) fit 200 people in this design.
+- item: lurquin2016.r7
+  check: p from test
+  status: ok
+  message: t(199) = 1.97 gives p = .050 to .051; the paper prints p = .051.
+- item: lurquin2016.r7
+  check: df from sample
+  status: ok
+  message: df (199) fit 200 people in this design.
+- item: lurquin2016.r8
+  check: p from test
+  status: ok
+  message: F(1, 198) = 0.092 gives p = .761 to .763; the paper prints p = .762.
+- item: lurquin2016.r8
+  check: df from sample
+  status: ok
+  message: df (1, 198) fit 200 people in this design.
+- item: lurquin2016.r9
+  check: p from test
+  status: ok
+  message: t(198) = 0.19 gives p = .846 to .853; the paper prints p = .852.
+- item: lurquin2016.r9
+  check: df from sample
+  status: ok
+  message: df (198) fit 200 people in this design.
+- item: lurquin2016.r9
+  check: d from means
+  status: ok
+  message: means and SDs give d = .02 to .03; the paper prints d = 0.03.
+- item: lurquin2016.r9
+  check: d from t
+  status: ok
+  message: t = 0.19 with 100 and 100 people gives d = .026 to .028; the paper prints d = 0.03.

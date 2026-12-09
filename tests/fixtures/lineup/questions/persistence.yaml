@@ -1,0 +1,5 @@
+id: persistence
+asks: Does exerting self-control lower persistence afterwards?
+estimand: {intervention: self-control-exertion, outcome: persistence, population: people}
+measure: standardised_mean_difference
+hypothesis: intervention_lower

@@ -1,0 +1,654 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://groundwork.invalid/schema/result.schema.json",
+  "title": "Result",
+  "description": "The base unit: an estimate of a relationship, in a population, with its uncertainty. Two studies that never cite each other become comparable whenever their results estimate the same thing. A result comes from a paper, or from an analysis of datasets (design panel_link).",
+  "type": "object",
+  "required": [
+    "id",
+    "label",
+    "sample",
+    "estimand",
+    "design",
+    "preregistered",
+    "receipt"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/$defs/item_id"
+    },
+    "label": {
+      "description": "One plain-English line.",
+      "type": "string"
+    },
+    "sample": {
+      "$ref": "common.schema.json#/$defs/item_id"
+    },
+    "estimand": {
+      "description": "What is being estimated. For an experiment: an intervention against a comparison, on an outcome, in a population (medicine's PICO is the narrow ancestor). For a link found in data: an exposure X and an outcome Y measured in the same places.",
+      "type": "object",
+      "required": [
+        "outcome"
+      ],
+      "properties": {
+        "exposure": {
+          "description": "X, for a link found in data rather than an experiment.",
+          "$ref": "common.schema.json#/$defs/as_written"
+        },
+        "outcome": {
+          "$ref": "common.schema.json#/$defs/as_written"
+        },
+        "intervention": {
+          "$ref": "common.schema.json#/$defs/as_written"
+        },
+        "comparison": {
+          "$ref": "common.schema.json#/$defs/as_written"
+        },
+        "population": {
+          "$ref": "common.schema.json#/$defs/as_written"
+        }
+      },
+      "additionalProperties": false
+    },
+    "groups": {
+      "description": "Group summaries as printed. For a contrast, list the groups in the order the estimate subtracts them (first minus second); when there is an intervention, its group goes first.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "n"
+        ],
+        "properties": {
+          "n": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "mean": {
+            "$ref": "common.schema.json#/$defs/reported"
+          },
+          "sd": {
+            "$ref": "common.schema.json#/$defs/reported"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "test": {
+      "type": "object",
+      "required": [
+        "kind",
+        "p"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "t",
+            "F",
+            "r",
+            "wilcoxon",
+            "none"
+          ]
+        },
+        "statistic": {
+          "$ref": "common.schema.json#/$defs/reported"
+        },
+        "df": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "minItems": 1,
+          "maxItems": 2
+        },
+        "p": {
+          "$ref": "common.schema.json#/$defs/reported"
+        },
+        "design": {
+          "description": "What the degrees of freedom should be, given the design. independent and paired are for t tests; the mixed_* kinds are for ANOVA terms with groups between people and levels within them; regression_term is one coefficient in a regression with this many predictors. places is a test across places (one value per place), as linkfinder runs: df = places - 1.",
+          "type": "object",
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "independent",
+                "paired",
+                "correlation",
+                "mixed_within",
+                "mixed_interaction",
+                "mixed_within_contrast",
+                "mixed_interaction_contrast",
+                "regression_term",
+                "places"
+              ]
+            },
+            "groups": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "levels": {
+              "type": "integer",
+              "minimum": 2
+            },
+            "predictors": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "additionalProperties": false
+        },
+        "of": {
+          "description": "What the test tests, when that isn't the estimate itself. linkfinder: 'the held-out places' own correlations, Fisher z, one-sample t'.",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "estimate": {
+      "type": "object",
+      "required": [
+        "measure",
+        "value"
+      ],
+      "properties": {
+        "measure": {
+          "enum": [
+            "cohens_d",
+            "hedges_g",
+            "mean_difference",
+            "partial_eta_squared",
+            "proportion",
+            "correlation",
+            "odds_ratio",
+            "forecast_gain"
+          ]
+        },
+        "value": {
+          "$ref": "common.schema.json#/$defs/reported"
+        },
+        "interval": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/reported"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "interval_method": {
+          "description": "How the interval was worked out, if the source didn't print it.",
+          "type": "string"
+        },
+        "direction": {
+          "description": "Which way the intervention group differed from the comparison on the outcome. Papers often print d without a sign, so this is needed to line results up. Checked against the group means when they are given.",
+          "enum": [
+            "intervention_higher",
+            "intervention_lower"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "description": "forecast_gain: the typical (median over places) share of forecast error removed when X is added to a forecast of Y, against the baseline in panel.forecast. 0.06 means 6% less error."
+    },
+    "design": {
+      "enum": [
+        "randomised_experiment",
+        "meta_analysis",
+        "quasi_experiment",
+        "observational",
+        "case_report",
+        "panel_link",
+        "panel_forecast"
+      ],
+      "description": "panel_link: X and Y measured in the same places over time, found on some places and tested on others (linkfinder). panel_forecast: the same kind of link used as a forecast, scored on places it wasn't fitted on."
+    },
+    "preregistered": {
+      "description": "unclear counts as no in version 0 and is flagged.",
+      "enum": [
+        true,
+        false,
+        "unclear"
+      ]
+    },
+    "authors_caveat": {
+      "description": "A doubt the authors raise about this result themselves.",
+      "type": "string"
+    },
+    "also_reported": {
+      "type": "string"
+    },
+    "where": {
+      "$ref": "common.schema.json#/$defs/where"
+    },
+    "receipt": {
+      "$ref": "receipt.schema.json"
+    },
+    "panel": {
+      "description": "For panel_link and panel_forecast: the details a reader needs to judge a link found in data.",
+      "type": "object",
+      "required": [
+        "scheme",
+        "frequency",
+        "period",
+        "x",
+        "y",
+        "lag",
+        "held_out"
+      ],
+      "properties": {
+        "scheme": {
+          "$ref": "common.schema.json#/$defs/place_scheme"
+        },
+        "frequency": {
+          "$ref": "common.schema.json#/$defs/frequency"
+        },
+        "period": {
+          "type": "object",
+          "required": [
+            "from",
+            "to"
+          ],
+          "properties": {
+            "from": {
+              "$ref": "common.schema.json#/$defs/period"
+            },
+            "to": {
+              "$ref": "common.schema.json#/$defs/period"
+            }
+          },
+          "additionalProperties": false
+        },
+        "x": {
+          "$ref": "#/$defs/series"
+        },
+        "y": {
+          "$ref": "#/$defs/series"
+        },
+        "lag": {
+          "description": "Y is measured this many periods after X. 0 means the same period.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "transform": {
+          "description": "What was correlated, for example 'change from the previous month, scaled within each place, season and all-place movement removed'.",
+          "type": "string"
+        },
+        "held_out": {
+          "description": "The places the result was measured on, which were not used to find or fit it.",
+          "type": "object",
+          "required": [
+            "places"
+          ],
+          "properties": {
+            "places": {
+              "description": "Held-out places with enough data in both series; the estimate's n.",
+              "type": "integer",
+              "minimum": 1
+            },
+            "place_periods": {
+              "type": "integer"
+            },
+            "split": {
+              "type": "string"
+            },
+            "found_on": {
+              "type": "object",
+              "properties": {
+                "r": {
+                  "type": "number"
+                },
+                "place_periods": {
+                  "type": "integer"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        },
+        "checks": {
+          "type": "object",
+          "required": [
+            "placebo",
+            "halves"
+          ],
+          "properties": {
+            "share_same_direction": {
+              "description": "Share of held-out places where the link points the same way.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "placebo": {
+              "description": "The same pair with one side shifted several periods. The link must be at least twice as strong. If it couldn't be run, say so: {computed: false, why: ...}.",
+              "oneOf": [
+                {
+                  "type": "object",
+                  "required": [
+                    "r_max",
+                    "passed"
+                  ],
+                  "properties": {
+                    "r_max": {
+                      "type": "number"
+                    },
+                    "passed": {
+                      "type": "boolean"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "required": [
+                    "computed",
+                    "why"
+                  ],
+                  "properties": {
+                    "computed": {
+                      "const": false
+                    },
+                    "why": {
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "halves": {
+              "description": "The link must point the same way in the early and late halves of the period. If it couldn't be run, say so: {computed: false, why: ...}.",
+              "oneOf": [
+                {
+                  "type": "object",
+                  "required": [
+                    "r_early",
+                    "r_late",
+                    "same_direction"
+                  ],
+                  "properties": {
+                    "r_early": {
+                      "type": "number"
+                    },
+                    "r_late": {
+                      "type": "number"
+                    },
+                    "same_direction": {
+                      "type": "boolean"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "required": [
+                    "computed",
+                    "why"
+                  ],
+                  "properties": {
+                    "computed": {
+                      "const": false
+                    },
+                    "why": {
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "fdr": {
+              "description": "The false discovery limit across all pairs tried.",
+              "type": "object",
+              "properties": {
+                "q": {
+                  "type": "number"
+                },
+                "limit": {
+                  "type": "number"
+                },
+                "pairs_tried": {
+                  "type": "integer"
+                }
+              },
+              "additionalProperties": false
+            },
+            "control": {
+              "description": "A likely common driver, removed. r_after is the link once it is.",
+              "type": "object",
+              "required": [
+                "series",
+                "r_after"
+              ],
+              "properties": {
+                "series": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "$ref": "#/$defs/series"
+                  }
+                },
+                "r_after": {
+                  "type": "number"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        },
+        "flags": {
+          "description": "Warnings the tool raised about the pair. share_of_whole: one side is a share of a total. smoothed: one side looks smoothed or modelled. not_measured: one side is marked modelled or calculated. same_ruler: both are measured against the same yardstick (for example per head of the same population). made_from_other_side: one side is recorded as made from the other side's source. order_unclear: with a lag, which side moves first is unclear.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "kind"
+            ],
+            "properties": {
+              "kind": {
+                "enum": [
+                  "share_of_whole",
+                  "smoothed",
+                  "not_measured",
+                  "same_ruler",
+                  "made_from_other_side",
+                  "order_unclear"
+                ]
+              },
+              "side": {
+                "enum": [
+                  "x",
+                  "y",
+                  "both"
+                ]
+              },
+              "note": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "forecast": {
+          "description": "For panel_forecast: does knowing X improve a forecast of Y in places the forecast wasn't fitted on?",
+          "type": "object",
+          "required": [
+            "baseline",
+            "error",
+            "scored_on",
+            "gain_median",
+            "places_improved",
+            "places_worse"
+          ],
+          "properties": {
+            "baseline": {
+              "description": "The forecast from Y's own past that X has to beat, for example 'last period plus this place's usual change for the time of year'.",
+              "type": "string"
+            },
+            "error": {
+              "enum": [
+                "squared",
+                "squared_log",
+                "absolute"
+              ]
+            },
+            "scored_on": {
+              "description": "held_out: the places that confirmed the link (a little generous). new: places not in the run that found it.",
+              "enum": [
+                "held_out",
+                "new",
+                "listed"
+              ]
+            },
+            "split_after": {
+              "description": "Fitted on periods up to this one, scored after it.",
+              "$ref": "common.schema.json#/$defs/period"
+            },
+            "fdr_limit": {
+              "type": "number"
+            },
+            "gain_median": {
+              "type": "number"
+            },
+            "gain_pooled": {
+              "type": "number"
+            },
+            "places_improved": {
+              "description": "Share of scored places where the error fell.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "places_worse": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "p": {
+              "description": "One-sided Wilcoxon test on the places' error ratios.",
+              "type": "number"
+            },
+            "q": {
+              "description": "The same, after the false discovery adjustment across the table.",
+              "type": "number"
+            },
+            "beyond_shared": {
+              "type": "object",
+              "required": [
+                "gain_median",
+                "places_improved",
+                "places_worse"
+              ],
+              "properties": {
+                "gain_median": {
+                  "type": "number"
+                },
+                "gain_pooled": {
+                  "type": "number"
+                },
+                "places_improved": {
+                  "description": "Share of scored places where the error fell.",
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "places_worse": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "p": {
+                  "description": "One-sided Wilcoxon test on the places' error ratios.",
+                  "type": "number"
+                },
+                "q": {
+                  "description": "The same, after the false discovery adjustment across the table.",
+                  "type": "number"
+                }
+              },
+              "additionalProperties": false,
+              "description": "What X adds once the forecast already knows how Y moved in the fitting places that period."
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "series": {
+      "description": "One series in a dataset source.",
+      "type": "object",
+      "required": [
+        "source",
+        "series"
+      ],
+      "properties": {
+        "source": {
+          "$ref": "common.schema.json#/$defs/dataset_id"
+        },
+        "series": {
+          "type": "string"
+        },
+        "concept": {
+          "$ref": "common.schema.json#/$defs/concept_id"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "design": {
+            "const": "panel_link"
+          }
+        },
+        "required": [
+          "design"
+        ]
+      },
+      "then": {
+        "required": [
+          "panel"
+        ],
+        "properties": {
+          "panel": {
+            "required": [
+              "checks"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "design": {
+            "const": "panel_forecast"
+          }
+        },
+        "required": [
+          "design"
+        ]
+      },
+      "then": {
+        "required": [
+          "panel"
+        ],
+        "properties": {
+          "panel": {
+            "required": [
+              "forecast"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

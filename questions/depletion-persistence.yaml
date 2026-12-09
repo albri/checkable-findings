@@ -1,0 +1,15 @@
+# The question the corpus is being grown around. `groundwork lineup` pools the
+# results that estimate it and says why it leaves the others out.
+id: depletion-persistence
+asks: Does exerting self-control lower persistence afterwards?
+estimand:
+  intervention: self-control-exertion
+  outcome: persistence
+  population: people
+measure: standardised_mean_difference
+hypothesis: intervention_lower
+notes: >-
+  Persistence means sticking at a task: time or attempts spent on hard or
+  unsolvable puzzles, anagrams or tracing tasks, or holding a handgrip. The
+  strength model of self-control (Baumeister and colleagues) predicts that
+  people persist less after exerting self-control.

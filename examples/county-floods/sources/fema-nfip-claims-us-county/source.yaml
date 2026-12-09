@@ -1,0 +1,33 @@
+id: fema-nfip-claims-us-county
+kind: dataset
+title: Monthly flood insurance claims by US county (NFIP)
+publisher: FEMA (OpenFEMA, NFIP redacted claims)
+licence: US federal government data, public domain; attribution requested
+place_scheme: us-county-fips
+places: 2628
+frequency: month
+periods: {from: 2015-01, to: 2026-11, count: 143}
+made: measured
+series:
+  - name: "NFIP flood insurance claims, count (by loss month)"
+    unit: claims (count)
+    concept: flood-insurance-claims
+  - name: "NFIP claims paid, building + contents + ICC (USD)"
+    unit: USD
+  - name: "NFIP building claims paid (USD)"
+    unit: USD
+  - name: "NFIP contents claims paid (USD)"
+    unit: USD
+files:
+  - name: fema_nfip_claims_county_monthly.csv
+    role: data
+    url: https://www.fema.gov/api/open/v3/NfipClaims
+    script: fetch_scripts/county_fema/fetch_fema.py
+    sha256: 37bfed4ad18b3ba38dbaa134c6dafa55b5e8717ee5bf205fe74e87704467e495
+    retrieved: 2026-12-09
+    note: >-
+      Query: dateOfLoss on or after 2015-01-01, paged by id; latest asOfDate
+      2026-11-16. Counted by month of loss; place from the 5-digit county code.
+      4,005 of 631,961 claims had no valid county and were dropped. County-months
+      with no claims are absent. Fingerprint taken 2026-12-09 from the file
+      linkfinder read (last changed 2026-12-09, before the run).

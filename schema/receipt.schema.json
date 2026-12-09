@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://groundwork.invalid/schema/receipt.schema.json",
+  "title": "Receipt",
+  "description": "Where an item came from, so it can be checked and redone. For a paper: the exact words, in the style of the W3C Web Annotation TextQuoteSelector, so the item points into the original instead of rewriting it. For an analysis: the command that produced it and fingerprints of the data and code it ran on.",
+  "type": "object",
+  "properties": {
+    "by": {
+      "description": "Defaults to the paper file's `extracted.by`.",
+      "type": "string"
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "When the item was extracted, or when the analysis ran."
+    },
+    "quote": {
+      "type": "object",
+      "required": [
+        "exact"
+      ],
+      "properties": {
+        "exact": {
+          "type": "string",
+          "minLength": 3
+        },
+        "prefix": {
+          "type": "string"
+        },
+        "suffix": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "checked_by_person": {
+      "type": "boolean"
+    },
+    "note": {
+      "type": "string"
+    },
+    "run": {
+      "type": "object",
+      "required": [
+        "tool",
+        "command",
+        "data"
+      ],
+      "properties": {
+        "tool": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "command": {
+          "type": "string",
+          "description": "The exact command, run from the tool's own folder."
+        },
+        "code_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "sha256 of the tool's code file at the time of the run."
+        },
+        "receipt_file": {
+          "description": "The tool's own receipt, if it writes one (linkfinder: receipts/L0001.json).",
+          "type": "string"
+        },
+        "data": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "source",
+              "file"
+            ],
+            "properties": {
+              "source": {
+                "$ref": "common.schema.json#/$defs/dataset_id"
+              },
+              "file": {
+                "description": "The file's path as the tool saw it.",
+                "type": "string"
+              },
+              "sha256": {
+                "description": "sha256 of the whole file, byte for byte. Must match the file in the dataset source.",
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "series": {
+                "description": "Which series in the file, exactly as in its series column.",
+                "type": "string"
+              },
+              "series_sha256": {
+                "description": "The tool's own fingerprint of just this series. linkfinder's: rows sorted by place and period, values rounded to 10 places, written as CSV, then sha256. It survives changes elsewhere in the file.",
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "note": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          "description": "One entry per series the run read (both sides of a link, and any control)."
+        }
+      },
+      "additionalProperties": false,
+      "description": "For an analysis: enough to run it again and to tell whether the inputs have changed since."
+    }
+  },
+  "additionalProperties": false,
+  "anyOf": [
+    {
+      "required": [
+        "quote"
+      ]
+    },
+    {
+      "required": [
+        "run"
+      ]
+    }
+  ]
+}

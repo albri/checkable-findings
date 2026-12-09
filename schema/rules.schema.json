@@ -1,0 +1,176 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://groundwork.invalid/schema/rules.schema.json",
+  "title": "Rule set (layer 3)",
+  "description": "The numbers the judgement layer uses. Rule sets are named and dated, and several can sit side by side.",
+  "type": "object",
+  "required": [
+    "name",
+    "dated",
+    "start_by_design",
+    "imprecision",
+    "not_preregistered",
+    "decision_error",
+    "floor",
+    "retracted",
+    "step_by_role"
+  ],
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "dated": {
+      "type": "string",
+      "format": "date"
+    },
+    "start_by_design": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      }
+    },
+    "imprecision": {
+      "type": "object",
+      "required": [
+        "small",
+        "very_small"
+      ],
+      "properties": {
+        "small": {
+          "type": "object",
+          "required": [
+            "n_below",
+            "interval_wider_than",
+            "step"
+          ],
+          "properties": {
+            "n_below": {
+              "type": "integer"
+            },
+            "interval_wider_than": {
+              "type": "number"
+            },
+            "step": {
+              "type": "number"
+            }
+          },
+          "additionalProperties": false
+        },
+        "very_small": {
+          "type": "object",
+          "required": [
+            "n_below",
+            "interval_wider_than",
+            "step"
+          ],
+          "properties": {
+            "n_below": {
+              "type": "integer"
+            },
+            "interval_wider_than": {
+              "type": "number"
+            },
+            "step": {
+              "type": "number"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "not_preregistered": {
+      "type": "number"
+    },
+    "decision_error": {
+      "type": "number"
+    },
+    "floor": {
+      "type": "number"
+    },
+    "retracted": {
+      "type": "number"
+    },
+    "step_by_role": {
+      "type": "object",
+      "required": [
+        "supports",
+        "assumes",
+        "extends",
+        "applies"
+      ],
+      "additionalProperties": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      }
+    },
+    "steps": {
+      "description": "Judged step strengths for particular routes, each with a reason: claim id -> route name -> {strength, reason}.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "object",
+          "required": [
+            "strength",
+            "reason"
+          ],
+          "properties": {
+            "strength": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "reason": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    },
+    "panel_checks": {
+      "description": "Steps down for links found in data that fail a check, or couldn't be checked.",
+      "type": "object",
+      "properties": {
+        "placebo_failed": {
+          "type": "number"
+        },
+        "halves_disagree": {
+          "type": "number"
+        },
+        "placebo_not_run": {
+          "type": "number"
+        },
+        "halves_not_run": {
+          "type": "number"
+        },
+        "forecast_not_better": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false
+    },
+    "panel_flags": {
+      "description": "Steps down for a link's warning flags (see panel.flags in the result schema). Flags not listed are shown but cost nothing.",
+      "type": "object",
+      "propertyNames": {
+        "enum": [
+          "share_of_whole",
+          "smoothed",
+          "not_measured",
+          "same_ruler",
+          "made_from_other_side",
+          "order_unclear"
+        ]
+      },
+      "additionalProperties": {
+        "type": "number"
+      }
+    }
+  },
+  "additionalProperties": false
+}

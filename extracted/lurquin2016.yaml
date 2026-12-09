@@ -1,0 +1,451 @@
+# Layer 1: what was pulled out of Lurquin et al. (2016), PLOS ONE, CC BY 4.0.
+# Every item quotes the words it came from (receipt.quote), so a person can
+# check it and a better model can redo it. Numbers are kept as printed text
+# ("1.46", ".146") because their rounding matters to the checks.
+study: lurquin2016
+kind: paper
+year: 2016
+extracted:
+  by: claude-opus-5-5 (Anthropic), working by hand in a Claude Code session
+  date: 2026-12-09
+  checked_by_person: false
+  note: >-
+    First worked example. Numbers come from the published text and Table 1;
+    figure rows were measured from the images with extract/digitise_bars.py.
+    No person has checked this file yet.
+
+references:
+  hagger2010:
+    cite: "Hagger MS, Wood C, Stiff C, Chatzisarantis NLD. Ego depletion and the strength model of self-control: A meta-analysis. Psychol Bull. 2010;136(4):495–525."
+    doi: 10.1037/a0019486
+  schmeichel2007:
+    cite: "Schmeichel BJ. Attention control, memory updating, and emotion regulation temporarily reduce the capacity for executive control. J Exp Psychol Gen. 2007;136(2):241–55."
+  healey2011:
+    cite: "Healey MK, Hasher L, Danilova E. The stability of working memory: Do previous tasks influence complex span? J Exp Psychol Gen. 2011;140(4):573–85."
+    doi: 10.1037/a0024587
+  engle2002:
+    cite: "Engle RW. Working memory capacity as executive attention. Psychol Sci. 2002;11(1):19–23."
+  carter2013:
+    cite: "Carter EC, McCullough ME. After a pair of self-control-intensive tasks, sucrose swishing improves subsequent working memory performance. BMC Psychol. 2013;1(1):1–22."
+  xu2014:
+    cite: "Xu X, Demos KE, Leahey TM, et al. Failure to replicate depletion of self-control. PLoS One. 2014;9(10)."
+  carter2014:
+    cite: "Carter EC, McCullough ME. Publication bias and the limited strength model of self-control: Has the evidence for ego depletion been overestimated? Front Psychol. 2014;5:1–11."
+  carter2015:
+    cite: "Carter EC, Kofler LM, Forster DE, McCullough ME. A series of meta-analytic tests of the depletion effect: Self-control does not seem to rely on a limited resource. J Exp Psychol Gen. 2015;144(4):796–815."
+
+samples:
+  - id: lurquin2016.s1
+    n: 200
+    population:
+      as_written: participants from the University of Colorado Boulder psychology subject pool, native English speakers
+      concept: undergraduates
+    place: US-CO
+    period: from October 2014 (after the preregistration on 1 October 2014; end date not reported)
+    lab: miyake-cu-boulder
+    excluded: 2 of 202, by the preregistered rules
+    receipt:
+      quote: {exact: "Two hundred participants (78 male, 122 female)"}
+
+results:
+  # --- The main test (Hypothesis 1) ---
+  - id: lurquin2016.r1
+    label: Working memory after ignoring words vs watching normally
+    sample: lurquin2016.s1
+    estimand:
+      outcome: {as_written: "OSPAN: proportion of words recalled in correct serial order", concept: working-memory-span}
+      intervention: {as_written: "video-viewing attention control task, told to ignore the words", concept: video-attention-control-task}
+      comparison: {as_written: "same video, no mention of the words", concept: no-self-control-demand}
+    groups:
+      depletion: {n: 100, mean: ".39", sd: ".14"}
+      control: {n: 100, mean: ".36", sd: ".13"}
+    test: {kind: t, statistic: "1.46", df: [198], p: ".146", design: {kind: independent}}
+    estimate: {measure: cohens_d, value: "0.22"}
+    design: randomised_experiment
+    preregistered: true
+    also_reported: The depletion group did slightly better, the opposite of the prediction. A Bayes factor of 2.40 favoured no difference (not preregistered).
+    where: {section: "Results > Hypothesis 1: Group-Level Ego-Depletion Effect", figure: 1}
+    receipt:
+      quote: {exact: "t(198) = 1.46, p = .146, d = 0.22"}
+
+  # --- Task characteristics (Hypothesis 2a) ---
+  - id: lurquin2016.r2
+    label: Harder trials (more words to hold) lower working memory scores
+    sample: lurquin2016.s1
+    estimand:
+      outcome: {as_written: OSPAN performance, concept: working-memory-span}
+      intervention: {as_written: set size 2 to 6, concept: memory-load}
+    test: {kind: F, statistic: "762.82", df: [4, 796], p: "<.001", design: {kind: mixed_within, groups: 2, levels: 5}}
+    estimate: {measure: partial_eta_squared, value: ".79"}
+    design: randomised_experiment
+    preregistered: true
+    where: {section: "Results > Hypothesis 2a: Moderating Effects of Task Characteristics"}
+    receipt:
+      quote: {exact: "F(4, 796) = 762.82, p < .001"}
+
+  - id: lurquin2016.r3
+    label: Scores fall steadily as trials get harder
+    sample: lurquin2016.s1
+    estimand:
+      outcome: {as_written: OSPAN performance, concept: working-memory-span}
+      intervention: {as_written: linear trend over set size, concept: memory-load}
+    test: {kind: F, statistic: "4439.81", df: [1, 199], p: "<.001", design: {kind: mixed_within_contrast, groups: 2}}
+    estimate: {measure: partial_eta_squared, value: ".96"}
+    design: randomised_experiment
+    preregistered: true
+    where: {section: "Results > Hypothesis 2a: Moderating Effects of Task Characteristics"}
+    receipt:
+      quote: {exact: "F(1, 199) = 4439.81, p < .001"}
+
+  - id: lurquin2016.r4
+    label: Whether the depletion effect depends on trial difficulty
+    sample: lurquin2016.s1
+    estimand:
+      outcome: {as_written: OSPAN performance, concept: working-memory-span}
+      intervention: {as_written: condition by set size, concept: video-attention-control-task}
+    test: {kind: F, statistic: "2.13", df: [4, 792], p: ".076", design: {kind: mixed_interaction, groups: 2, levels: 5}}
+    estimate: {measure: partial_eta_squared, value: ".01"}
+    design: randomised_experiment
+    preregistered: true
+    where: {section: "Results > Hypothesis 2a: Moderating Effects of Task Characteristics", figure: 2}
+    receipt:
+      quote: {exact: "F(4, 792) = 2.13, p = .076"}
+
+  - id: lurquin2016.r5
+    label: Depletion group did better on 3-word trials only
+    sample: lurquin2016.s1
+    estimand:
+      outcome: {as_written: OSPAN performance at set size 3, concept: working-memory-span}
+      intervention: {as_written: video-viewing attention control task, concept: video-attention-control-task}
+    test: {kind: t, statistic: "2.42", df: [198], p: ".016", design: {kind: independent}}
+    design: randomised_experiment
+    preregistered: unclear
+    authors_caveat: '"there was no reason to expect this and so the effect was likely spurious"; one of five set sizes tested.'
+    where: {section: "Results > Hypothesis 2a: Moderating Effects of Task Characteristics"}
+    receipt:
+      quote: {exact: "Depletion participants outperformed Control participants on set size 3, t(198) = 2.42, p = .016"}
+
+  - id: lurquin2016.r6
+    label: Whether difficulty's steady effect differs by condition
+    sample: lurquin2016.s1
+    estimand:
+      outcome: {as_written: OSPAN performance, concept: working-memory-span}
+      intervention: {as_written: condition by linear set-size trend, concept: video-attention-control-task}
+    test: {kind: F, statistic: "0.08", df: [1, 198], p: ".780", design: {kind: mixed_interaction_contrast, groups: 2}}
+    estimate: {measure: partial_eta_squared, value: "<.01"}
+    design: randomised_experiment
+    preregistered: true
+    where: {section: "Results > Hypothesis 2a: Moderating Effects of Task Characteristics"}
+    receipt:
+      quote: {exact: "F(1, 198) = 0.08, p = .780"}
+
+  - id: lurquin2016.r7
+    label: Scores slightly lower in the second half of the task
+    sample: lurquin2016.s1
+    estimand:
+      outcome: {as_written: OSPAN performance, concept: working-memory-span}
+      intervention: {as_written: second half of the task, concept: time-on-task}
+    test: {kind: t, statistic: "1.97", df: [199], p: ".051", design: {kind: paired}}
+    design: randomised_experiment
+    preregistered: true
+    where: {section: "Results > Hypothesis 2a: Moderating Effects of Task Characteristics"}
+    receipt:
+      quote: {exact: "t(199) = 1.97, p = .051"}
+
+  - id: lurquin2016.r8
+    label: Whether the depletion effect differs between task halves
+    sample: lurquin2016.s1
+    estimand:
+      outcome: {as_written: OSPAN performance, concept: working-memory-span}
+      intervention: {as_written: condition by task half, concept: video-attention-control-task}
+    test: {kind: F, statistic: "0.092", df: [1, 198], p: ".762", design: {kind: mixed_interaction, groups: 2, levels: 2}}
+    estimate: {measure: partial_eta_squared, value: "<.01"}
+    design: randomised_experiment
+    preregistered: true
+    where: {section: "Results > Hypothesis 2a: Moderating Effects of Task Characteristics", figure: 3}
+    receipt:
+      quote: {exact: "F(1, 198) = 0.092, p = .762"}
+
+  # --- Motivation and effort (Hypothesis 2b) ---
+  - id: lurquin2016.r9
+    label: Motivation before the video, by condition
+    sample: lurquin2016.s1
+    estimand:
+      outcome: {as_written: "How motivated are you to do well on this task? (video)", concept: self-reported-motivation}
+      intervention: {as_written: video-viewing attention control task, concept: video-attention-control-task}
+    groups:
+      depletion: {n: 100, mean: "7.13", sd: "1.39"}
+      control: {n: 100, mean: "7.17", sd: "1.62"}
+    test: {kind: t, statistic: "0.19", df: [198], p: ".852", design: {kind: independent}}
+    estimate: {measure: cohens_d, value: "0.03"}
+    design: randomised_experiment
+    preregistered: true
+    where: {section: "Results > Hypothesis 2b > Motivation and effort"}
+    receipt:
+      quote: {exact: "t(198) = 0.19, p = .852, d = 0.03"}
+
+  - id: lurquin2016.r10
+    label: Effort put into the video, by condition
+    sample: lurquin2016.s1
+    estimand:
+      outcome: {as_written: "How much effort did you put into this task? (video)", concept: self-reported-effort}
+      intervention: {as_written: video-viewing attention control task, concept: video-attention-control-task}
+    groups:
+      depletion: {n: 100, mean: "6.59", sd: "1.84"}
+      control: {n: 100, mean: "6.07", sd: "1.89"}
+    test: {kind: t, statistic: "1.97", df: [198], p: ".050", design: {kind: independent}}
+    estimate: {measure: cohens_d, value: "0.28"}
+    design: randomised_experiment
+    preregistered: true
+    where: {section: "Results > Hypothesis 2b > Motivation and effort"}
+    receipt:
+      quote: {exact: "t(198) = 1.97, p = .050, d = 0.28"}
+
+  - id: lurquin2016.r11
+    label: Motivation for the memory task, by condition
+    sample: lurquin2016.s1
+    estimand:
+      outcome: {as_written: "How motivated are you to do well on this task? (OSPAN)", concept: self-reported-motivation}
+      intervention: {as_written: video-viewing attention control task, concept: video-attention-control-task}
+    groups:
+      depletion: {n: 100, mean: "6.49", sd: "1.28"}
+      control: {n: 100, mean: "6.77", sd: "1.18"}
+    test: {kind: t, statistic: "1.61", df: [198], p: ".110", design: {kind: independent}}
+    estimate: {measure: cohens_d, value: "0.23"}
+    design: randomised_experiment
+    preregistered: true
+    where: {section: "Results > Hypothesis 2b > Motivation and effort"}
+    receipt:
+      quote: {exact: "t(198) = 1.61, p = .110, d = 0.23"}
+
+  - id: lurquin2016.r12
+    label: Effort put into the memory task, by condition
+    sample: lurquin2016.s1
+    estimand:
+      outcome: {as_written: "How much effort did you put into this task? (OSPAN)", concept: self-reported-effort}
+      intervention: {as_written: video-viewing attention control task, concept: video-attention-control-task}
+    groups:
+      depletion: {n: 100, mean: "7.13", sd: "1.03"}
+      control: {n: 100, mean: "7.06", sd: "1.11"}
+    test: {kind: t, statistic: "0.46", df: [198], p: ".644", design: {kind: independent}}
+    estimate: {measure: cohens_d, value: "0.07"}
+    design: randomised_experiment
+    preregistered: true
+    where: {section: "Results > Hypothesis 2b > Motivation and effort"}
+    receipt:
+      quote: {exact: "t(198) = 0.46, p = .644, d = 0.07"}
+
+  - id: lurquin2016.r13
+    label: No motivation or effort measure changed the depletion effect
+    sample: lurquin2016.s1
+    estimand:
+      outcome: {as_written: OSPAN performance, concept: working-memory-span}
+      intervention: {as_written: condition by each motivation or effort rating, concept: video-attention-control-task}
+    test: {kind: none, p: ">.134"}
+    design: randomised_experiment
+    preregistered: true
+    where: {section: "Results > Hypothesis 2b > Motivation and effort"}
+    receipt:
+      quote: {exact: "none of these variables interacted with condition to predict OSPAN performance (ps > .134)"}
+
+  # --- Did people do what they were told? ---
+  - id: lurquin2016.r14
+    label: Memory for the on-screen words, by condition
+    sample: lurquin2016.s1
+    estimand:
+      outcome: {as_written: "surprise recognition test for the video's words (d')", concept: recognition-memory}
+      intervention: {as_written: video-viewing attention control task, concept: video-attention-control-task}
+    groups:
+      depletion: {n: 100, mean: "0.54", sd: "0.53"}
+      control: {n: 100, mean: "1.59", sd: "0.91"}
+    test: {kind: t, statistic: "9.96", df: [198], p: "<.001", design: {kind: independent}}
+    estimate: {measure: cohens_d, value: "1.41"}
+    design: randomised_experiment
+    preregistered: true
+    where: {section: "Results > Hypothesis 2b > Strategies during the video task", table: 1}
+    receipt:
+      quote: {exact: "t(198) = 9.96, p < .001, d = 1.41"}
+
+  - id: lurquin2016.r15
+    label: How hard people tried to remember the words, by condition
+    sample: lurquin2016.s1
+    estimand:
+      outcome: {as_written: "When you saw the words in the video, how hard did you try to remember them? (0 to 9)", concept: self-reported-strategy}
+      intervention: {as_written: video-viewing attention control task, concept: video-attention-control-task}
+    groups:
+      depletion: {n: 100, mean: "2.19", sd: "2.50"}
+      control: {n: 100, mean: "4.69", sd: "2.67"}
+    test: {kind: t, statistic: "6.85", df: [198], p: "<.001", design: {kind: independent}}
+    estimate: {measure: cohens_d, value: "0.97"}
+    design: randomised_experiment
+    preregistered: unclear
+    where: {section: "Results > Hypothesis 2b > Strategies during the video task", table: 1, figure: 4}
+    receipt:
+      quote: {exact: "t(198) = 6.85, p < .001, d = 0.97"}
+      note: Means and SDs are Table 1, question Q3.
+
+  - id: lurquin2016.r16
+    label: How hard people tried to ignore the words, by condition
+    sample: lurquin2016.s1
+    estimand:
+      outcome: {as_written: "When you saw the words in the video, how hard did you try to ignore the words? (0 to 9)", concept: self-reported-strategy}
+      intervention: {as_written: video-viewing attention control task, concept: video-attention-control-task}
+    groups:
+      depletion: {n: 100, mean: "7.26", sd: "2.48"}
+      control: {n: 100, mean: "3.06", sd: "2.49"}
+    test: {kind: t, statistic: "11.94", df: [198], p: "<.001", design: {kind: independent}}
+    estimate: {measure: cohens_d, value: "1.69"}
+    design: randomised_experiment
+    preregistered: unclear
+    where: {section: "Results > Hypothesis 2b > Strategies during the video task", table: 1, figure: 4}
+    receipt:
+      quote: {exact: "t(198) = 11.94, p < .001, d = 1.69"}
+      note: Means and SDs are Table 1, question Q4.
+
+  - id: lurquin2016.r17
+    label: Effort to ignore the words didn't change the depletion effect
+    sample: lurquin2016.s1
+    estimand:
+      outcome: {as_written: OSPAN performance, concept: working-memory-span}
+      intervention: {as_written: condition by how hard people tried to ignore the words, concept: video-attention-control-task}
+    test: {kind: F, statistic: "0.86", df: [1, 196], p: ".362", design: {kind: regression_term, predictors: 3}}
+    estimate: {measure: partial_eta_squared, value: "<.01"}
+    design: randomised_experiment
+    preregistered: false
+    where: {section: "Results > Hypothesis 2b > Strategies during the video task"}
+    receipt:
+      quote: {exact: "F(1, 196) = 0.86, p = .362"}
+
+  - id: lurquin2016.r18
+    label: Effort to remember the words didn't change the depletion effect
+    sample: lurquin2016.s1
+    estimand:
+      outcome: {as_written: OSPAN performance, concept: working-memory-span}
+      intervention: {as_written: condition by how hard people tried to remember the words, concept: video-attention-control-task}
+    test: {kind: F, statistic: "0.58", df: [1, 196], p: ".454", design: {kind: regression_term, predictors: 3}}
+    estimate: {measure: partial_eta_squared, value: "<.01"}
+    design: randomised_experiment
+    preregistered: false
+    where: {section: "Results > Hypothesis 2b > Strategies during the video task"}
+    receipt:
+      quote: {exact: "F(1, 196) = 0.58, p = .454"}
+
+  - id: lurquin2016.r19
+    label: Most people told to ignore the words still tried a little to remember them
+    sample: lurquin2016.s1
+    estimand:
+      outcome: {as_written: "reported at least 1 out of 9 effort trying to remember the words", concept: self-reported-strategy}
+      population: {as_written: depletion condition only}
+    groups:
+      depletion: {n: 100}
+    estimate: {measure: proportion, value: ".61"}
+    design: observational
+    preregistered: unclear
+    where: {section: "Results > Hypothesis 2b > Strategies during the video task", figure: 5}
+    receipt:
+      quote: {exact: "the majority of Depletion participants (61%) reported exerting some level of effort"}
+
+figures:
+  - id: lurquin2016.f1
+    figure: 1
+    encoding: {x: condition, y: "OSPAN, proportion correct", error_bars: standard_error}
+    rows:
+      - {x: control, mean: 0.359, error_half: 0.014, compare_to: {result: lurquin2016.r1, group: control}}
+      - {x: depletion, mean: 0.388, error_half: 0.016, compare_to: {result: lurquin2016.r1, group: depletion}}
+    measured:
+      image: figure-1.png
+      method: "extract/digitise_bars.py figure-1.png --low 0 415 --high 1 12, then checked by eye against the image"
+      calibration: {value_low: 0, row_low: 415, value_high: 1, row_high: 12}
+      pixel_tolerance: 1.5
+    receipt:
+      quote: {exact: "Error bars represent standard error of the mean (SEM)"}
+
+  - id: lurquin2016.f4
+    figure: 4
+    encoding: {x: question, series: condition, y: "participant response, 0 to 9", error_bars: standard_error}
+    rows:
+      - {x: remember, series: control, mean: 4.682, error_half: 0.239, compare_to: {result: lurquin2016.r15, group: control}}
+      - {x: remember, series: depletion, mean: 3.201, error_half: 0.251, compare_to: {result: lurquin2016.r15, group: depletion}}
+      - {x: ignore, series: control, mean: 3.042, error_half: 0.273, compare_to: {result: lurquin2016.r16, group: control}}
+      - {x: ignore, series: depletion, mean: 8.259, error_half: 0.262, compare_to: {result: lurquin2016.r16, group: depletion}}
+    measured:
+      image: figure-4.png
+      method: "extract/digitise_bars.py figure-4.png --low 0 406 --high 9 11, then checked by eye against the image"
+      calibration: {value_low: 0, row_low: 406, value_high: 9, row_high: 11}
+      pixel_tolerance: 1.5
+    receipt:
+      quote: {exact: "Condition differences in how hard participants reported they tried remembering and ignoring the words during the video task"}
+
+claims:
+  - id: lurquin2016.c1
+    says: People told to ignore on-screen words did no worse on a later working memory task than people who watched normally, even allowing for moderators.
+    scope: {intervention: video-attention-control-task, outcome: working-memory-span, population: undergraduates}
+    rests_on:
+      - {result: lurquin2016.r1, role: supports}
+      - {result: lurquin2016.r4, role: supports}
+      - {result: lurquin2016.r8, role: supports}
+      - {result: lurquin2016.r13, role: supports}
+      - {claim: lurquin2016.c4, role: assumes}
+    where: {section: Abstract}
+    receipt:
+      quote: {exact: "did not perform worse than control participants on the subsequent self-control task"}
+
+  - id: lurquin2016.c2
+    says: Ego depletion may not be a reliable effect.
+    hedged: true
+    scope: {intervention: self-control-exertion, outcome: self-control-performance, population: people}
+    rests_on:
+      - {claim: lurquin2016.c1, role: supports, route: this-study}
+      - {paper: carter2013, role: supports, route: carter2013, quote: "There are also more recent failures to replicate the ego-depletion effect"}
+      - {paper: xu2014, role: supports, route: xu2014, quote: "There are also more recent failures to replicate the ego-depletion effect"}
+      - {paper: carter2014, role: supports, route: carter2014, quote: "suggested that the true effect of ego-depletion was not significantly different from zero"}
+      - {paper: carter2015, role: supports, route: carter2015, quote: "found little evidence for the ego-depletion effect"}
+    where: {section: Abstract}
+    receipt:
+      quote: {exact: "These findings add to a growing body of evidence suggesting ego-depletion is not a reliable phenomenon"}
+
+  - id: lurquin2016.c3
+    says: Many people told to ignore the words didn't fully, and many in the comparison group tried to ignore them anyway, which blurs the line between the two conditions.
+    rests_on:
+      - {result: lurquin2016.r14, role: supports}
+      - {result: lurquin2016.r15, role: supports}
+      - {result: lurquin2016.r16, role: supports}
+      - {result: lurquin2016.r19, role: supports}
+    where: {section: "Discussion > Recommendations for Future Research"}
+    receipt:
+      quote: {exact: "a significant proportion of Depletion participants did not follow instructions to ignore the words on the screen"}
+
+  - id: lurquin2016.c4
+    says: The working memory task (OSPAN) is a fair measure of self-control.
+    rests_on:
+      - {paper: schmeichel2007, role: supports, route: schmeichel2007, quote: "the use of a working memory measure to index self-control in sequential task paradigms"}
+      - {paper: healey2011, role: supports, route: healey2011, quote: "the use of a working memory measure to index self-control in sequential task paradigms"}
+      - {paper: engle2002, role: supports, route: engle2002, quote: "It relies on aspects of goal maintenance supported by the executive function system"}
+    where: {section: "Discussion > Difficulty Detecting Ego-Depletion"}
+    receipt:
+      quote: {exact: "there is good justification for regarding the OSPAN task as a measure of self-control"}
+
+dependencies:
+  - id: lurquin2016.d1
+    from: lurquin2016.r1
+    to: schmeichel2007
+    role: contradicts
+    note: Same pair of tasks (video attention control, then a working memory span task), which earlier gave medium to large effects.
+    receipt:
+      quote: {exact: "this particular combination of tasks has produced medium to large effect sizes in prior studies"}
+
+  - id: lurquin2016.d2
+    from: lurquin2016.r1
+    to: healey2011
+    role: contradicts
+    note: As for d1.
+    receipt:
+      quote: {exact: "this particular combination of tasks has produced medium to large effect sizes in prior studies"}
+
+  - id: lurquin2016.d3
+    from: lurquin2016
+    to: hagger2010
+    role: mentions
+    note: The meta-analytic estimate (d = 0.62) this study set out to test. Background, not a premise.
+    receipt:
+      quote: {exact: "with a large average effect size of 0.62"}

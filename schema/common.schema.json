@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://groundwork.invalid/schema/common.schema.json",
+  "title": "Shared pieces",
+  "$defs": {
+    "item_id": {
+      "description": "A study id, a dot, then r (result), c (claim), f (figure), s (sample) or d (dependency) and a number.",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*\\.[rcfsd][0-9]+$"
+    },
+    "concept_id": {
+      "description": "A concept in vocab/concepts.yaml.",
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "reported": {
+      "description": "A number exactly as it was printed, kept as text so its rounding is known: \"1.46\", \".146\", \"<.001\", \"7.4e-06\".",
+      "type": "string",
+      "pattern": "^(<=|>=|<|>|=)?\\s*-?[0-9]*\\.?[0-9]+([eE]-?[0-9]+)?$"
+    },
+    "as_written": {
+      "description": "The paper's own words, kept beside the shared concept it is mapped to.",
+      "type": "object",
+      "required": [
+        "as_written"
+      ],
+      "properties": {
+        "as_written": {
+          "type": "string",
+          "minLength": 1
+        },
+        "concept": {
+          "$ref": "#/$defs/concept_id"
+        }
+      },
+      "additionalProperties": false
+    },
+    "where": {
+      "description": "Where in the paper an item sits.",
+      "type": "object",
+      "properties": {
+        "section": {
+          "type": "string"
+        },
+        "table": {
+          "type": "integer"
+        },
+        "figure": {
+          "type": "integer"
+        }
+      },
+      "additionalProperties": false
+    },
+    "study_id": {
+      "description": "A study: a paper (first author's surname and year, lower case, with a letter if needed: hagger2010, smith2019b) or an analysis such as a linkfinder run (a short slug: linkfinder-r2-us-county).",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+    },
+    "dataset_id": {
+      "description": "A dataset in sources/ (kind: dataset).",
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "place_scheme": {
+      "description": "How places are coded, so panels from different sources can be joined. A short lower-case name. Use one from the registry in docs/datasets.md when it fits (iso3, us-state, us-county-fips, us-cbsa, uk-lad-2023 and other years, uk-lad when the year is mixed or unknown, uk-region, nuts-2021 and other years, nhs-ods, nhs-icb, uk-police-force, station, ...). A new scheme needs a place_scheme_detail on the dataset.",
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "frequency": {
+      "enum": [
+        "year",
+        "month",
+        "week",
+        "day"
+      ]
+    },
+    "period": {
+      "type": "string",
+      "description": "YYYY, YYYY-MM, YYYY-Www or YYYY-MM-DD.",
+      "pattern": "^[0-9]{4}(-[0-9]{2}(-[0-9]{2})?|-W[0-9]{2})?$"
+    }
+  }
+}
