@@ -24,4 +24,4 @@ SOFTWARE.
 
 This MIT licence covers the code: src/, tests/, extract/ and schema/.
 The records, rules and writing are under CC BY 4.0 instead; see "Licences" in
-README.md.
+docs/proof-of-concept.md.
