@@ -25,6 +25,46 @@ def test_replication_entering_matches_the_field_guide():
     assert "its premise hart2007.c1 went from 0.60 to 0.12" in by_id["okafor2011.c1"].why
 
 
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def test_a_replication_entering_the_real_corpus():
+    """Vadillo et al. (2018) reanalyse the Many Labs 3 replication with the Stroop task that Dang's
+    meta-analysis singled out, and say their result contradicts it. When Vadillo enters, Dang's
+    Stroop-only estimate falls; when Vohs et al. (2021) enters, only the pooled estimate moves,
+    because it cites none of the other corpus papers and none of them can cite it."""
+    moved, conclusions, pooled = links.enters(ROOT, "vadillo2018")
+    assert [(f.id, f.before, f.after) for f in moved] == [("dang2018.f6", 0.50, pytest.approx(0.15))]
+    assert "contradicted by vadillo2018.f1" in moved[0].why[0]
+    assert conclusions == []
+    moved, conclusions, pooled = links.enters(ROOT, "vohs2021")
+    assert moved == conclusions == []
+    assert pooled == [
+        "depletion-persistence: d = +0.07 [-0.18, +0.32] from 4 → d = +0.09 [-0.05, +0.23] from 5",
+        "depletion-persistence (preregistered only): nothing lined up → d = +0.12 [-0.00, +0.24] from 1",
+    ]
+
+
+def test_a_source_that_is_read_but_moves_nothing():
+    """Lurquin's general claim reads Carter 2013, but Carter 2014 (same lab, higher) already counts for it."""
+    corpus = load(ROOT)
+    assert links.readers(corpus, "carter2013") == ["lurquin2016.c2"]
+    moved, conclusions, pooled = links.enters(ROOT, "carter2013")
+    lines = links.describe_enters("carter2013", "v0", moved, conclusions, pooled, links.readers(corpus, "carter2013"))
+    assert lines[2] == "Nothing else changes."
+    assert lines[3].startswith("Read by lurquin2016.c2, but that number doesn't move")
+
+
+def test_a_meta_analysis_entering_the_real_corpus():
+    _, conclusions, _ = links.enters(ROOT, "carter2014")
+    assert {c.id: (c.before, c.after) for c in conclusions} == {
+        "carter2013.c3": (pytest.approx(0.60), pytest.approx(0.70)),
+        "lurquin2016.c2": (pytest.approx(0.96), pytest.approx(0.97)),
+        "vadillo2018.c2": (pytest.approx(0.70), pytest.approx(0.91)),
+        "xu2014.c2": (pytest.approx(0.50), pytest.approx(0.85)),
+    }
+
+
 def test_a_source_nothing_depends_on():
     moved, conclusions, pooled = links.enters(TOY, "studyr2017")
     assert moved == conclusions == pooled == []

@@ -262,7 +262,7 @@ def cmd_enters(args) -> int:
     except ValueError as error:
         print(error, file=sys.stderr)
         return 1
-    lines = links.describe_enters(args.source, args.rules, moved, conclusions, pooled)
+    lines = links.describe_enters(args.source, args.rules, moved, conclusions, pooled, links.readers(corpus, args.source))
     print("\n".join(lines))
     if args.write:
         out = Path(args.root) / "judged" / args.rules / f"enters-{args.source}.md"

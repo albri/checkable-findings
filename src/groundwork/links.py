@@ -154,19 +154,38 @@ def enters(root: Path | str, source: str, rules_name: str = "v0") -> tuple[list[
                 why.append(f"contradicted by {other} (starting confidence {base:.2f})")
         conclusions.append(Change(cid, after_corpus.conclusions[cid]["says"], was.confidence, now.confidence, why))
 
+    def text(found):
+        if not found.pool:
+            return "nothing lined up"
+        lo, hi = found.pool.interval
+        return f"d = {found.pool.estimate:+.2f} [{lo:+.2f}, {hi:+.2f}] from {found.pool.k}"
+
     pooled = []
     for path in sorted((Path(root) / "questions").glob("*.yaml")) if (Path(root) / "questions").exists() else []:
         question = lineup.load_question(root, path.stem)
-        b = lineup.line_up(before_corpus, question)
-        a = lineup.line_up(after_corpus, question)
-        if a.pool and (not b.pool or a.pool.k != b.pool.k):
-            def text(found):
-                if not found.pool:
-                    return "nothing lined up"
-                lo, hi = found.pool.interval
-                return f"d = {found.pool.estimate:+.2f} [{lo:+.2f}, {hi:+.2f}] from {found.pool.k}"
-            pooled.append(f"{question['id']}: {text(b)} → {text(a)}")
+        for only, label in ((False, ""), (True, " (preregistered only)")):
+            b = lineup.line_up(before_corpus, question, preregistered_only=only)
+            a = lineup.line_up(after_corpus, question, preregistered_only=only)
+            if a.pool and (not b.pool or a.pool.k != b.pool.k):
+                pooled.append(f"{question['id']}{label}: {text(b)} → {text(a)}")
     return findings, conclusions, pooled
+
+
+def readers(corpus: Corpus, source: str) -> list[str]:
+    """Items in other sources whose numbers read this one: conclusions resting on it, and findings or
+    conclusions it contradicts. Some of them may not move when it enters (see describe_enters)."""
+    out = set()
+    for link in gather(corpus):
+        if not link.moves:
+            continue
+        if link.kind == "premise":
+            leaning = link.role in ("assumes", "extends", "applies")
+            far, near = (link.target, link.source) if leaning else (link.source, link.target)
+        else:
+            far, near = link.source, link.target
+        if source_of(far) == source and source_of(near) != source:
+            out.add(near)
+    return sorted(out)
 
 
 def _n(value: float | None) -> str:
@@ -174,11 +193,19 @@ def _n(value: float | None) -> str:
 
 
 def describe_enters(source: str, rules_name: str, findings: list[Change], conclusions: list[Change],
-                    pooled: list[str]) -> list[str]:
+                    pooled: list[str], read_by: list[str] = ()) -> list[str]:
     lines = [f"What changes when {source} enters the corpus (rules {rules_name})", ""]
+    moved = {c.id for c in findings + conclusions}
+    unmoved = [item for item in read_by if item not in moved]
     if not findings and not conclusions and not pooled:
-        lines.append("Nothing else changes: no other source's numbers depend on it yet.")
-        return lines
+        if not unmoved:
+            lines.append("Nothing else changes: no other source's numbers depend on it yet.")
+            return lines
+        lines.append("Nothing else changes.")
+    if unmoved:
+        lines.append(f"Read by {', '.join(unmoved)}, but {'that number doesn' if len(unmoved) == 1 else 'those numbers don'}'t "
+                     "move: something at least as strong already holds it up (`groundwork why` shows the chain).")
+        lines.append("")
     for title, changes in (("Findings", findings), ("Conclusions", conclusions)):
         if not changes:
             continue
@@ -192,4 +219,6 @@ def describe_enters(source: str, rules_name: str, findings: list[Change], conclu
     if pooled:
         lines.append("Line-ups")
         lines += [f"  {line}" for line in pooled]
+    while lines[-1] == "":
+        lines.pop()
     return lines
