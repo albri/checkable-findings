@@ -1,8 +1,8 @@
-"""Line up results that estimate the same thing, and pool them.
+"""Line up findings that estimate the same thing, and pool them.
 
 A question (questions/<id>.yaml) fixes the estimand: an intervention, an outcome
 and, optionally, a population, as shared concepts, plus which way the hypothesis
-says the outcome moves. A result lines up when each of its own concepts is the
+says the outcome moves. A finding lines up when each of its own concepts is the
 same as, or narrower than, the question's. Everything else is refused, with the
 reason. Meta-analyses are shown beside the pool, never in it, because they
 contain the same studies.
@@ -17,9 +17,10 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass, field
 from pathlib import Path
+from statistics import NormalDist
 
 from . import stats
-from .corpus import Corpus, _read_yaml, _validate, _validators, study_of
+from .corpus import Corpus, _read_yaml, _validate, _validators, source_of
 from .stats import Reported
 from .vocab import Vocab
 
@@ -159,9 +160,16 @@ def _effect(corpus: Corpus, question: dict, result: dict) -> tuple[float, float,
     magnitude = abs(Reported.parse(est["value"]).value)
     sign = 1 if est["direction"] == question["hypothesis"] else -1
     notes = []
+    test = result.get("test") or {}
+    p = Reported.parse(test["p"]) if test.get("p") else None
+    paired = (test.get("design") or {}).get("kind") == "paired"
     if "interval" in est:
         lo, hi = (Reported.parse(v).value for v in est["interval"])
         se = (hi - lo) / (2 * Z95)
+    elif paired and p and p.relation == "=" and 0 < p.value < 1 and magnitude > 0:
+        # Within-subjects: treating the people as two groups would ignore that each was their own control.
+        se = magnitude / NormalDist().inv_cdf(1 - p.value / 2)
+        notes.append(f"within-subjects; standard error from the paired test (p = {test['p']})")
     else:
         groups = list((result.get("groups") or {}).values())
         if len(groups) == 2:
@@ -180,8 +188,8 @@ def line_up(corpus: Corpus, question: dict, as_of: int | None = None, preregiste
     vocab = Vocab(corpus)
     entries, beside, refused = [], [], []
     used_samples: dict[str, str] = {}
-    for rid, result in corpus.results.items():
-        why, notes = _fits(corpus, vocab, question, result, broader_ok=result["design"] == "meta_analysis")
+    for rid, result in corpus.findings.items():
+        why, notes = _fits(corpus, vocab, question, result, broader_ok=result["design"]["kind"] == "meta_analysis")
         if why:
             refused.append((rid, why))
             continue
@@ -190,18 +198,19 @@ def line_up(corpus: Corpus, question: dict, as_of: int | None = None, preregiste
             refused.append((rid, effect))
             continue
         d, se, more = effect
-        study = corpus.studies[study_of(rid)]
-        entry = Entry(rid, study["year"], _n(corpus, result), d, se, result["preregistered"], result["design"],
+        source = corpus.extracted[source_of(rid)]
+        design = result["design"]
+        entry = Entry(rid, source["year"], _n(corpus, result), d, se, design["preregistered"], design["kind"],
                       notes + more)
-        if result["design"] == "meta_analysis":
+        if design["kind"] == "meta_analysis":
             beside.append(entry)
             continue
-        if preregistered_only and result["preregistered"] is not True:
-            refused.append((rid, "not preregistered (only preregistered results asked for)"))
+        if preregistered_only and design["preregistered"] is not True:
+            refused.append((rid, "not preregistered (only preregistered findings asked for)"))
             continue
         if result["sample"] in used_samples:
             refused.append((rid, (f"same people as {used_samples[result['sample']]}, already lined up; "
-                                 "one result per sample")))
+                                 "one finding per sample")))
             continue
         used_samples[result["sample"]] = rid
         entries.append(entry)
@@ -245,14 +254,14 @@ def describe(corpus: Corpus, lineup: Lineup, by_year: bool = False) -> list[str]
     if lineup.as_of:
         scope.append(f"literature as of {lineup.as_of}")
     if lineup.preregistered_only:
-        scope.append("preregistered results only")
+        scope.append("preregistered findings only")
     if scope:
         lines.append("Showing " + " and ".join(scope) + ".")
     lines.append("")
     if not lineup.entries:
         lines.append("Nothing lines up.")
     else:
-        lines.append(f"{'Result':<24} {'Year':>4} {'n':>6}  {'d':>6}  {'95% interval':<17} {'Prereg':<7} Weight")
+        lines.append(f"{'Finding':<24} {'Year':>4} {'n':>6}  {'d':>6}  {'95% interval':<17} {'Prereg':<7} Weight")
         for e, share in zip(lineup.entries, lineup.pool.weights, strict=True):
             prereg = {True: "yes", False: "no"}.get(e.preregistered, "unclear")
             lines.append(f"{e.id:<24} {e.year:>4} {e.n:>6}  {_d(e.d):>6}  {_ci(*e.interval):<17} {prereg:<7} {share:>5.0%}")
@@ -262,7 +271,7 @@ def describe(corpus: Corpus, lineup: Lineup, by_year: bool = False) -> list[str]
         lines += [
             "",
             (f"Pooled (random effects): d = {_d(p.estimate)}, 95% interval {_ci(*p.interval)}, p = {_p(p.p)}, "
-            f"from {p.k} result{'s' if p.k != 1 else ''}."),
+            f"from {p.k} finding{'s' if p.k != 1 else ''}."),
         ]
         if p.k > 1:
             spread = (f"Spread between studies: tau = {math.sqrt(p.tau2):.2f}, I² = {p.i2:.0%} "
@@ -303,10 +312,10 @@ def as_data(lineup: Lineup) -> dict:
             "method": "random effects, DerSimonian-Laird", "k": p.k, "d": round(p.estimate, 4),
             "interval": [round(x, 4) for x in p.interval], "p": float(f"{p.p:.3g}"), "tau": round(math.sqrt(p.tau2), 4),
             "i2": round(p.i2, 4), "prediction": None if p.prediction is None else [round(x, 4) for x in p.prediction]},
-        "lined_up": [{"result": e.id, "year": e.year, "n": e.n, "d": round(e.d, 4), "se": round(e.se, 4),
+        "lined_up": [{"finding": e.id, "year": e.year, "n": e.n, "d": round(e.d, 4), "se": round(e.se, 4),
                       "weight": round(w, 4), "preregistered": e.preregistered, "notes": e.notes}
                      for e, w in zip(lineup.entries, p.weights if p else [], strict=False)],
-        "beside": [{"result": e.id, "d": round(e.d, 4), "se": round(e.se, 4)} for e in lineup.beside],
-        "not_lined_up": [{"result": rid, "why": why} for rid, why in lineup.refused],
+        "beside": [{"finding": e.id, "d": round(e.d, 4), "se": round(e.se, 4)} for e in lineup.beside],
+        "not_lined_up": [{"finding": rid, "why": why} for rid, why in lineup.refused],
         "left_out": lineup.left_out,
     }

@@ -1,10 +1,16 @@
-"""Links between studies: who builds on whom, and what changes when a study enters.
+"""Links between sources: who builds on whom, and what changes when a source enters.
 
-Two kinds of link cross from one study to another:
-- a premise: a claim's rests_on entry (supports, assumes, extends, applies) that
-  points into another study. It moves confidence once that study is read.
-- a dependency: contradicts (moves confidence), or a citation that builds on or
-  mentions another study without being a premise (shown, never moves a number).
+Every link reads as a sentence, <from> <role> <to>. Links that cross from one
+source to another fall into three kinds:
+- a premise: X supports C, or C assumes, extends or applies X, recorded in C's
+  own source. It moves C's confidence once X is read.
+- a contradiction: a finding that contradicts another finding or conclusion, or
+  a replication whose verdict is that the original didn't hold. It lowers that
+  one's confidence.
+- the rest (retracts, corrects, raises_concern, mentions, replicates that held,
+  and leaning links from things that aren't conclusions): shown, and a
+  retraction sets the retracted findings near zero; the others never move a
+  number in v0.
 """
 
 from __future__ import annotations
@@ -13,69 +19,82 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from . import checks, confidence, lineup
-from .corpus import Corpus, load, load_rules, study_of
-
-MOVES = {"supports", "assumes", "extends", "applies", "contradicts"}
+from .corpus import PREMISE_ROLES, Corpus, load, load_rules, source_of
 
 
 @dataclass
 class Link:
-    source: str
-    target: str
+    id: str
+    source: str  # from
+    target: str  # to
     role: str
-    kind: str  # premise or dependency
-    read: bool  # the target is in the corpus and can be counted
+    kind: str  # premise, contradiction, notice or other
+    read: bool  # the item that has to be read is in the corpus
 
     @property
     def moves(self) -> bool:
-        return self.read and self.role in MOVES and (self.kind == "premise" or self.role == "contradicts")
+        return self.read and self.kind in ("premise", "contradiction", "notice")
+
+
+def _kind(link: dict, premises: set[str]) -> str:
+    if link["role"] in PREMISE_ROLES:
+        return "premise" if link["id"] in premises else "other"
+    if link["role"] == "contradicts" or (link["role"] == "replicates" and link.get("verdict") == "did_not_hold"):
+        return "contradiction"
+    if link["role"] == "retracts":
+        return "notice"
+    return "other"
 
 
 def gather(corpus: Corpus) -> list[Link]:
-    def readable(target: str) -> bool:
-        if "." not in target:
-            return False  # a whole study can't be counted; it needs a claim or result id
-        return target in corpus.results or target in corpus.claims
+    def readable(item: str) -> bool:
+        if "." not in item:
+            return False  # a whole source can't be counted; it needs a conclusion or finding id
+        return item in corpus.findings or item in corpus.conclusions
 
-    links = []
-    for cid, claim in corpus.claims.items():
-        for entry in claim["rests_on"]:
-            target = entry.get("result") or entry.get("claim") or entry.get("paper")
-            if study_of(target) != study_of(cid):
-                links.append(Link(cid, target, entry["role"], "premise", readable(target)))
-    for dep in corpus.dependencies:
-        if study_of(dep["to"]) != study_of(dep["from"]):
-            links.append(Link(dep["from"], dep["to"], dep["role"], "dependency", readable(dep["to"])))
-    return links
+    premises = {p.link for cid in corpus.conclusions for p in corpus.premises(cid)}
+    out = []
+    for link in corpus.links:
+        if source_of(link["to"]) == source_of(link["from"]):
+            continue
+        kind = _kind(link, premises)
+        # A premise is read through the item it leans on; a contradiction and a notice act on their target.
+        leaning = link["role"] in ("assumes", "extends", "applies")
+        far = link["to"] if (kind == "premise" and leaning) or kind != "premise" else link["from"]
+        read = readable(far) if kind != "notice" else (far in corpus.findings or corpus.known_source(far))
+        out.append(Link(link["id"], link["from"], link["to"], link["role"], kind, read))
+    return out
 
 
-def describe_links(corpus: Corpus, links: list[Link], study: str | None = None) -> list[str]:
+def describe_links(corpus: Corpus, links: list[Link], source: str | None = None) -> list[str]:
     def status(link: Link) -> str:
         if link.moves:
             return "counts"
-        if not link.read and not corpus.known_study(study_of(link.target)):
+        far = link.target if link.kind != "premise" or link.role != "supports" else link.source
+        if not link.read and not corpus.known_source(source_of(far)):
             return "not in the corpus yet"
-        if not link.read:
-            return "points at a whole study; needs a claim or result"
+        if not link.read and link.kind in ("premise", "contradiction"):
+            return "points at a whole source; needs a conclusion or finding"
         return "shown only"
 
     lines = []
-    studies = [study] if study else sorted({study_of(link.source) for link in links})
-    for name in studies:
-        out = [link for link in links if study_of(link.source) == name]
-        into = [link for link in links if study_of(link.target) == name]
+    owner = {link["id"]: source_of(link["id"]) for link in corpus.links}
+    names = [source] if source else sorted({owner[link.id] for link in links})
+    for name in names:
+        out = [link for link in links if owner[link.id] == name]
+        into = [link for link in links if owner[link.id] != name and name in (source_of(link.source), source_of(link.target))]
         if not out and not into:
             continue
         lines.append(name)
         for link in out:
             lines.append(f"  {link.source:<20} {link.role:<11} {corpus.label(link.target)} [{link.target}]: {status(link)}")
-        if study:
+        if source:
             for link in into:
                 lines.append(f"  ← {link.source:<18} {link.role:<11} {link.target}: {status(link)}")
         lines.append("")
-    if not study:
+    if not source:
         counted = sum(1 for link in links if link.moves)
-        lines.append(f"{len(links)} links between studies; {counted} count towards confidence now.")
+        lines.append(f"{len(links)} links between sources; {counted} count towards confidence now.")
     return lines
 
 
@@ -95,30 +114,30 @@ def _judge(corpus: Corpus, rules: dict) -> confidence.Judgement:
     return confidence.judge(corpus, rules, checks.run(corpus))
 
 
-def enters(root: Path | str, study: str, rules_name: str = "v0") -> tuple[list[Change], list[Change], list[str]]:
-    """Confidence with and without one study: (results that moved, claims that moved, line-up lines)."""
+def enters(root: Path | str, source: str, rules_name: str = "v0") -> tuple[list[Change], list[Change], list[str]]:
+    """Confidence with and without one source: (findings that moved, conclusions that moved, line-up lines)."""
     after_corpus = load(root)
-    if study not in after_corpus.studies:
-        raise ValueError(f"{study} isn't in the corpus")
-    before_corpus = load(root, leave_out={study})
+    if source not in after_corpus.extracted:
+        raise ValueError(f"{source} isn't in the corpus")
+    before_corpus = load(root, leave_out={source})
     rules = load_rules(root, rules_name)
     before, after = _judge(before_corpus, rules), _judge(after_corpus, rules)
 
-    results = []
-    for rid, now in after.results.items():
-        if study_of(rid) == study or rid not in before.results:
+    findings = []
+    for fid, now in after.findings.items():
+        if source_of(fid) == source or fid not in before.findings:
             continue
-        was = before.results[rid]
+        was = before.findings[fid]
         if abs(was.final - now.final) > 1e-9:
-            why = [f"contradicted by {source} (starting confidence {base:.2f}): × (1 − {base:.2f})"
-                   for source, base in now.contradicted_by if study_of(source) == study]
-            results.append(Change(rid, after_corpus.results[rid]["label"], was.final, now.final, why))
+            why = [f"contradicted by {other} (starting confidence {base:.2f}): × (1 − {base:.2f})"
+                   for other, base in now.contradicted_by if source_of(other) == source]
+            findings.append(Change(fid, after_corpus.findings[fid]["label"], was.final, now.final, why))
 
-    claims = []
-    for cid, now in after.claims.items():
-        if study_of(cid) == study:
+    conclusions = []
+    for cid, now in after.conclusions.items():
+        if source_of(cid) == source:
             continue
-        was = before.claims[cid]
+        was = before.conclusions[cid]
         if was.confidence == now.confidence or (
                 was.confidence is not None and now.confidence is not None and abs(was.confidence - now.confidence) < 1e-9):
             continue
@@ -126,14 +145,14 @@ def enters(root: Path | str, study: str, rules_name: str = "v0") -> tuple[list[C
         old = {p.id: p.value for r in was.routes for p in r.premises}
         for route in now.routes:
             for p in route.premises:
-                if study_of(p.id) == study and p.value is not None:
+                if source_of(p.id) == source and p.value is not None:
                     why.append(f"now reads {p.id} ({p.value:.2f}) through route '{route.name}'")
                 elif p.id in old and old[p.id] is not None and p.value is not None and abs(old[p.id] - p.value) > 1e-9:
                     why.append(f"its premise {p.id} went from {old[p.id]:.2f} to {p.value:.2f}")
-        for source, base in now.contradicted_by:
-            if study_of(source) == study:
-                why.append(f"contradicted by {source} (starting confidence {base:.2f})")
-        claims.append(Change(cid, after_corpus.claims[cid]["says"], was.confidence, now.confidence, why))
+        for other, base in now.contradicted_by:
+            if source_of(other) == source:
+                why.append(f"contradicted by {other} (starting confidence {base:.2f})")
+        conclusions.append(Change(cid, after_corpus.conclusions[cid]["says"], was.confidence, now.confidence, why))
 
     pooled = []
     for path in sorted((Path(root) / "questions").glob("*.yaml")) if (Path(root) / "questions").exists() else []:
@@ -147,19 +166,20 @@ def enters(root: Path | str, study: str, rules_name: str = "v0") -> tuple[list[C
                 lo, hi = found.pool.interval
                 return f"d = {found.pool.estimate:+.2f} [{lo:+.2f}, {hi:+.2f}] from {found.pool.k}"
             pooled.append(f"{question['id']}: {text(b)} → {text(a)}")
-    return results, claims, pooled
+    return findings, conclusions, pooled
 
 
 def _n(value: float | None) -> str:
     return "unknown" if value is None else f"{value:.2f}"
 
 
-def describe_enters(study: str, rules_name: str, results: list[Change], claims: list[Change], pooled: list[str]) -> list[str]:
-    lines = [f"What changes when {study} enters the corpus (rules {rules_name})", ""]
-    if not results and not claims and not pooled:
-        lines.append("Nothing else changes: no other study's numbers depend on it yet.")
+def describe_enters(source: str, rules_name: str, findings: list[Change], conclusions: list[Change],
+                    pooled: list[str]) -> list[str]:
+    lines = [f"What changes when {source} enters the corpus (rules {rules_name})", ""]
+    if not findings and not conclusions and not pooled:
+        lines.append("Nothing else changes: no other source's numbers depend on it yet.")
         return lines
-    for title, changes in (("Results", results), ("Claims", claims)):
+    for title, changes in (("Findings", findings), ("Conclusions", conclusions)):
         if not changes:
             continue
         lines.append(title)

@@ -1,7 +1,13 @@
-"""Layer 0: fetch a paper's files, confirm their fingerprints, and keep a plain-text copy for quote checks.
+"""Layer 0: fetch a source's files, confirm their fingerprints, and keep a plain-text copy for quote checks.
 
-Files go to .cache/sources/<paper>/, which git ignores: the repo holds pointers
-and fingerprints, never the papers themselves.
+Files go to .cache/sources/<source>/, which git ignores: the repo holds pointers
+and fingerprints, never the sources themselves.
+
+A fingerprint is normally the sha256 of the file as downloaded. Some web pages
+(PubMed Central's, for one) carry a fresh session token on every download, so
+their bytes never match twice while the article doesn't change. For those the
+source file says `fingerprint: text`, and the sha256 is of the text made from
+the page instead.
 """
 
 from __future__ import annotations
@@ -25,6 +31,17 @@ def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def to_text(path: Path) -> str:
+    return html_to_text(path) if path.suffix in (".html", ".htm") else jats_to_text(path)
+
+
+def fingerprint(path: Path, item: dict) -> str:
+    """The sha256 the source file records: of the bytes, or (fingerprint: text) of the text made from them."""
+    if item.get("fingerprint") == "text":
+        return hashlib.sha256(to_text(path).encode("utf-8")).hexdigest()
+    return sha256(path)
+
+
 def fetch(root: Path, source: dict, log=print) -> list[str]:
     """Download each file the source lists, unless a copy with the right fingerprint is already there."""
     folder = cache_dir(root, source["id"])
@@ -32,13 +49,13 @@ def fetch(root: Path, source: dict, log=print) -> list[str]:
     problems = []
     for item in source["files"]:
         target = folder / item["name"]
-        if target.exists() and sha256(target) == item["sha256"]:
+        if target.exists() and fingerprint(target, item) == item["sha256"]:
             log(f"  {item['name']}: already here, fingerprint matches")
             continue
         request = urllib.request.Request(item["url"], headers={"User-Agent": USER_AGENT})
         with urllib.request.urlopen(request, timeout=60) as response:  # URLs come from our own source files
             target.write_bytes(response.read())
-        got = sha256(target)
+        got = fingerprint(target, item)
         if got == item["sha256"]:
             log(f"  {item['name']}: downloaded, fingerprint matches")
         else:
@@ -47,8 +64,7 @@ def fetch(root: Path, source: dict, log=print) -> list[str]:
     text_file = next((f for f in source["files"] if f.get("role") == "text"), None)
     if text_file and (folder / text_file["name"]).exists():
         path = folder / text_file["name"]
-        text = html_to_text(path) if path.suffix in (".html", ".htm") else jats_to_text(path)
-        (folder / "text.txt").write_text(text, encoding="utf-8")
+        (folder / "text.txt").write_text(to_text(path), encoding="utf-8")
         log("  text.txt: written for quote checks")
     return problems
 

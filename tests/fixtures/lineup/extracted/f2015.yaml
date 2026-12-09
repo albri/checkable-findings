@@ -1,18 +1,18 @@
-study: f2015
+source: f2015
 kind: paper
 year: 2015
 extracted: {by: fixture, date: 2026-12-09, checked_by_person: false}
 samples:
   - {id: f2015.s1, n: 100, population: {as_written: students, concept: undergraduates}, receipt: {quote: {exact: "students"}}}
-results:
-  - id: f2015.r1
+findings:
+  - id: f2015.f1
     label: f2015 result 1
     sample: f2015.s1
     estimand:
       intervention: {as_written: a depleting task, concept: self-control-exertion}
       outcome: {as_written: working memory span, concept: working-memory-span}
     estimate: {measure: cohens_d, value: "0.20", direction: intervention_lower}
-    design: randomised_experiment
-    preregistered: false
+    design: {kind: randomised_experiment, preregistered: false}
+    where: [{form: text}]
     receipt: {quote: {exact: "a result"}}
-claims: []
+conclusions: []

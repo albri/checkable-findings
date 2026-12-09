@@ -5,9 +5,9 @@ The order matters, and this module enforces it:
 1. **Freeze.** Record fingerprints of the rule file, the code that applies it
    and the scoring plan, with a date and who agreed. Only a person can do this
    (`groundwork freeze --confirm --by NAME`).
-2. **Predict.** For each sampled finding, load the literature as it stood the
-   year before its replication, without the replication, and record the
-   original result's confidence. Predictions carry the fingerprint of the rules
+2. **Predict.** For each sampled case (an original finding and its
+   replication), load the literature as it stood the year before the
+   replication, without it, and record the original finding's confidence. Predictions carry the fingerprint of the rules
    they used. They never look at outcomes.
 3. **Score.** Compare predictions with replication outcomes. Refused unless a
    freeze exists, still matches the rules, code and plan, and every prediction
@@ -112,8 +112,9 @@ def write_csv(path: Path | str, rows: list[dict]) -> None:
 
 
 def predict(root: Path | str, sample: list[dict], rules_name: str) -> list[dict]:
-    """sample rows: finding, result (the original result's id), replication_year, replication (its study id, if in
-    the corpus). Each prediction uses the literature as of the year before the replication, without it."""
+    """sample rows: case (the FReD pair's label), finding (the original finding's id), replication_year,
+    replication (its source id, if in the corpus). Each prediction uses the literature as of the year before the
+    replication, without it."""
     rules = load_rules(root, rules_name)
     rules_sha = fingerprints(root, rules_name)["rules_sha256"]
     out = []
@@ -121,12 +122,12 @@ def predict(root: Path | str, sample: list[dict], rules_name: str) -> list[dict]
         as_of = int(row["replication_year"]) - 1
         leave_out = {row["replication"]} if row.get("replication") else set()
         corpus = load(root, as_of=as_of, leave_out=leave_out)
-        if row["result"] not in corpus.results:
-            value, note = "", f"{row['result']} isn't in the corpus as of {as_of}"
+        if row["finding"] not in corpus.findings:
+            value, note = "", f"{row['finding']} isn't in the corpus as of {as_of}"
         else:
             judgement = confidence.judge(corpus, rules, checks.run(corpus))
-            value, note = f"{judgement.results[row['result']].final:.4f}", ""
-        out.append({"finding": row["finding"], "result": row["result"], "as_of": as_of, "confidence": value,
+            value, note = f"{judgement.findings[row['finding']].final:.4f}", ""
+        out.append({"case": row["case"], "finding": row["finding"], "as_of": as_of, "confidence": value,
                     "rules": rules_name, "rules_sha256": rules_sha, "note": note})
     return out
 
@@ -155,7 +156,7 @@ def log_loss(p: list[float], y: list[int], eps: float = 1e-6) -> float:
 
 
 def auc(p: list[float], y: list[int]) -> float:
-    """The chance that a finding that replicated got a higher number than one that didn't (ties count half)."""
+    """The chance that a case that replicated got a higher number than one that didn't (ties count half)."""
     pos = [a for a, b in zip(p, y, strict=True) if b == 1]
     neg = [a for a, b in zip(p, y, strict=True) if b == 0]
     if not pos or not neg:
@@ -177,17 +178,17 @@ def calibration(p: list[float], y: list[int], bins: int = 5) -> list[tuple[float
 
 def score(root: Path | str, predictions: list[dict], outcomes: list[dict], rules_name: str, constant: float,
           seed: int = 1, draws: int = 2000) -> Score:
-    """outcomes rows: finding, outcome (success or failure). constant: the earlier sample's replication rate."""
+    """outcomes rows: case, outcome (success or failure). constant: the earlier sample's replication rate."""
     problems = check_freeze(root, rules_name)
     frozen_sha = fingerprints(root, rules_name)["rules_sha256"]
-    stale = [row["finding"] for row in predictions if row["rules_sha256"] != frozen_sha]
+    stale = [row["case"] for row in predictions if row["rules_sha256"] != frozen_sha]
     if stale:
         problems.append(f"{len(stale)} predictions were made under different rules ({', '.join(stale[:5])})")
     if problems:
         raise PermissionError("Scoring refused: " + "; ".join(problems))
-    by_finding = {row["finding"]: row["outcome"] for row in outcomes if row["outcome"] in ("success", "failure")}
-    pairs = [(float(row["confidence"]), 1 if by_finding[row["finding"]] == "success" else 0)
-             for row in predictions if row["confidence"] and row["finding"] in by_finding]
+    by_case = {row["case"]: row["outcome"] for row in outcomes if row["outcome"] in ("success", "failure")}
+    pairs = [(float(row["confidence"]), 1 if by_case[row["case"]] == "success" else 0)
+             for row in predictions if row["confidence"] and row["case"] in by_case]
     if not pairs:
         raise ValueError("no prediction has a usable outcome")
     p, y = [a for a, _ in pairs], [b for _, b in pairs]

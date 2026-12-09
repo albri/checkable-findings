@@ -1,26 +1,33 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://groundwork.invalid/schema/study.schema.json",
-  "title": "Extracted study (layer 1)",
-  "description": "Everything pulled out of one study: a paper, or an analysis such as a linkfinder run. Its samples, results, figure data, claims and dependencies, each pointing back to where it came from.",
+  "$id": "https://groundwork.invalid/schema/extraction.schema.json",
+  "title": "What was taken from one source (layer 1)",
+  "description": "Everything taken from one source: who was measured (samples), what was found (findings), what it is said to mean (conclusions) and how these bear on each other and on other sources (links). Each item points back to where it came from.",
   "type": "object",
   "required": [
-    "study",
+    "source",
     "kind",
     "year",
-    "extracted",
-    "samples",
-    "results",
-    "claims"
+    "extracted"
   ],
   "properties": {
-    "study": {
-      "$ref": "common.schema.json#/$defs/study_id"
+    "source": {
+      "$ref": "common.schema.json#/$defs/source_id"
     },
     "kind": {
-      "description": "paper: a published paper, with a text source to quote. analysis: results computed from datasets, with run receipts.",
+      "description": "What kind of source: the same as its sources/<id>/source.yaml. Text sources are quoted; an analysis (findings computed from datasets, such as a linkfinder run) has run receipts and no source.yaml.",
       "enum": [
         "paper",
+        "preprint",
+        "registration",
+        "replication_report",
+        "systematic_review",
+        "notice",
+        "regulator_review",
+        "comment",
+        "reference_work",
+        "news",
+        "policy_document",
         "analysis"
       ]
     },
@@ -28,7 +35,7 @@
       "type": "integer"
     },
     "title": {
-      "description": "A short name, mainly for analyses (papers take theirs from the source).",
+      "description": "A short name, mainly for analyses (text sources take theirs from source.yaml).",
       "type": "string"
     },
     "extracted": {
@@ -55,11 +62,14 @@
       },
       "additionalProperties": false
     },
+    "declared": {
+      "$ref": "common.schema.json#/$defs/declared"
+    },
     "references": {
-      "description": "Studies this one leans on that are not in the corpus yet, as its reference list gives them.",
+      "description": "Sources this one leans on that are not in the corpus yet, as its reference list gives them.",
       "type": "object",
       "propertyNames": {
-        "$ref": "common.schema.json#/$defs/study_id"
+        "$ref": "common.schema.json#/$defs/source_id"
       },
       "additionalProperties": {
         "type": "object",
@@ -83,28 +93,22 @@
         "$ref": "sample.schema.json"
       }
     },
-    "results": {
+    "findings": {
       "type": "array",
       "items": {
-        "$ref": "result.schema.json"
+        "$ref": "finding.schema.json"
       }
     },
-    "figures": {
+    "conclusions": {
       "type": "array",
       "items": {
-        "$ref": "figure.schema.json"
+        "$ref": "conclusion.schema.json"
       }
     },
-    "claims": {
+    "links": {
       "type": "array",
       "items": {
-        "$ref": "claim.schema.json"
-      }
-    },
-    "dependencies": {
-      "type": "array",
-      "items": {
-        "$ref": "dependency.schema.json"
+        "$ref": "link.schema.json"
       }
     }
   },

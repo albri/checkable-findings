@@ -1,18 +1,18 @@
-study: g2017
+source: g2017
 kind: paper
 year: 2017
 extracted: {by: fixture, date: 2026-12-09, checked_by_person: false}
 samples:
   - {id: g2017.s1, n: 100, population: {as_written: students, concept: undergraduates}, receipt: {quote: {exact: "students"}}}
-results:
-  - id: g2017.r1
+findings:
+  - id: g2017.f1
     label: g2017 result 1
     sample: g2017.s1
     estimand:
       intervention: {as_written: a depleting task, concept: self-control-exertion}
       outcome: {as_written: persistence, concept: persistence}
     estimate: {measure: partial_eta_squared, value: ".04"}
-    design: randomised_experiment
-    preregistered: false
+    design: {kind: randomised_experiment, preregistered: false}
+    where: [{form: text}]
     receipt: {quote: {exact: "a result"}}
-claims: []
+conclusions: []

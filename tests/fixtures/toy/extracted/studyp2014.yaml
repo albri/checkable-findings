@@ -1,11 +1,12 @@
-study: studyp2014
+source: studyp2014
 kind: paper
 year: 2014
 extracted: {by: test fixture, date: 2026-12-09, checked_by_person: false}
 samples: []
-results: []
-claims:
+findings: []
+conclusions:
   - id: studyp2014.c1
     says: Glucose restores self-control.
-    rests_on: [{claim: hart2007.c1, role: applies}]
     receipt: {quote: {exact: "glucose"}}
+links:
+  - {id: studyp2014.l1, from: studyp2014.c1, to: hart2007.c1, role: applies}

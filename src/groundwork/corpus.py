@@ -1,4 +1,9 @@
-"""Load the four layers from plain files and check that they hang together."""
+"""Load the four layers from plain files and check that they hang together.
+
+Four objects: sources (layer 0), and from each source its findings,
+conclusions and links (layer 1). Shared words are in vocab/ (layer 2) and
+trust rules in rules/ (layer 3).
+"""
 
 from __future__ import annotations
 
@@ -14,6 +19,14 @@ from referencing import Registry, Resource
 SCHEMA_DIR = Path(__file__).resolve().parents[2] / "schema"
 RULES_DIR = SCHEMA_DIR.parent / "rules"
 
+# Sources that are quoted. An analysis has run receipts instead, and a dataset is only read.
+TEXT_KINDS = {"paper", "preprint", "registration", "replication_report", "systematic_review", "notice",
+              "regulator_review", "comment", "reference_work", "news", "policy_document"}
+
+# A conclusion rests on what supports it (X supports C) and on what it assumes, extends or applies (C assumes X).
+SUPPORT_ROLES = {"supports"}
+LEANING_ROLES = {"assumes", "extends", "applies"}
+PREMISE_ROLES = SUPPORT_ROLES | LEANING_ROLES
 
 # Place schemes everyone can recognise (docs/datasets.md). Anything else needs a place_scheme_detail.
 PLACE_SCHEMES = {
@@ -24,53 +37,111 @@ PLACE_SCHEMES = {
 PLACE_SCHEME_YEARS = re.compile(r"^(uk-lad|nuts)-[0-9]{4}$")
 
 
-def study_of(item_id: str) -> str:
+def source_of(item_id: str) -> str:
     return item_id.split(".")[0]
+
+
+@dataclass
+class Premise:
+    """One thing a conclusion rests on, read from a link."""
+
+    kind: str  # finding, conclusion, source (a whole source not yet split into items), or unread
+    id: str
+    role: str
+    route: str
+    link: str
+
+
+@dataclass
+class Chart:
+    """One figure in one source: how it was drawn and read, and every finding's bars on it."""
+
+    source: str
+    figure: int
+    chart: dict
+    rows: list[tuple[str, dict]]  # (finding id, row)
 
 
 @dataclass
 class Corpus:
     root: Path
-    sources: dict[str, dict] = field(default_factory=dict)
-    studies: dict[str, dict] = field(default_factory=dict)
+    sources: dict[str, dict] = field(default_factory=dict)  # layer 0: sources/<id>/source.yaml
+    extracted: dict[str, dict] = field(default_factory=dict)  # layer 1: extracted/<id>.yaml, by source id
     samples: dict[str, dict] = field(default_factory=dict)
-    results: dict[str, dict] = field(default_factory=dict)
-    figures: dict[str, dict] = field(default_factory=dict)
-    claims: dict[str, dict] = field(default_factory=dict)
-    dependencies: list[dict] = field(default_factory=list)
+    findings: dict[str, dict] = field(default_factory=dict)
+    conclusions: dict[str, dict] = field(default_factory=dict)
+    links: list[dict] = field(default_factory=list)
     concepts: dict[str, dict] = field(default_factory=dict)
     mappings: list[dict] = field(default_factory=list)
-    outcomes: list[dict] = field(default_factory=list)
     left_out: set[str] = field(default_factory=set)
     problems: list[str] = field(default_factory=list)
 
     def label(self, item_id: str) -> str:
         """A short human name for any id."""
-        if item_id in self.results:
-            return self.results[item_id]["label"]
-        if item_id in self.claims:
-            return self.claims[item_id]["says"]
-        for paper in self.studies.values():
-            ref = paper.get("references", {}).get(item_id)
+        if item_id in self.findings:
+            return self.findings[item_id]["label"]
+        if item_id in self.conclusions:
+            return self.conclusions[item_id]["says"]
+        for data in self.extracted.values():
+            ref = data.get("references", {}).get(item_id)
             if ref:
                 return short_cite(item_id, ref["cite"])
         return item_id
 
-    def known_study(self, paper_id: str) -> bool:
-        return paper_id in self.studies
+    def known_source(self, source_id: str) -> bool:
+        return source_id in self.extracted
 
     def kind(self, item_id: str) -> str:
-        """paper or analysis, for the study an item belongs to."""
-        return self.studies.get(study_of(item_id), {}).get("kind", "paper")
+        """The kind of source an item belongs to (paper, analysis, systematic_review...)."""
+        return self.extracted.get(source_of(item_id), {}).get("kind", "paper")
+
+    def quoted(self, source_id: str) -> bool:
+        """Whether a source's items quote its text (rather than cite a run)."""
+        return self.extracted.get(source_id, {}).get("kind") in TEXT_KINDS
 
     def items(self):
-        """Every extracted item: samples, results, figures, claims and dependencies."""
-        for data in self.studies.values():
-            for kind in ("samples", "results", "figures", "claims", "dependencies"):
-                yield from data.get(kind, [])
+        """Every extracted item: samples, findings, conclusions and links."""
+        for data in self.extracted.values():
+            for kind in ("samples", "findings", "conclusions", "links"):
+                yield from data.get(kind) or []
+
+    def premises(self, conclusion_id: str) -> list[Premise]:
+        """What a conclusion rests on, in the order its source lists the links. Only links recorded in the
+        conclusion's own source count: its authors chose what it rests on."""
+        own = self.extracted.get(source_of(conclusion_id), {}).get("links") or []
+        out = []
+        for link in own:
+            if link["role"] in SUPPORT_ROLES and link["to"] == conclusion_id:
+                other = link["from"]
+            elif link["role"] in LEANING_ROLES and link["from"] == conclusion_id:
+                other = link["to"]
+            else:
+                continue
+            if other in self.findings:
+                kind = "finding"
+            elif other in self.conclusions:
+                kind = "conclusion"
+            elif "." not in other:
+                kind = "source"
+            else:
+                kind = "unread"
+            out.append(Premise(kind, other, link["role"], link.get("route", "main"), link["id"]))
+        return out
+
+    def charts(self) -> list[Chart]:
+        """Figures, gathered from the findings that carry their bars."""
+        out: dict[tuple[str, int], Chart] = {}
+        for fid, finding in self.findings.items():
+            for entry in finding["where"]:
+                if entry["form"] != "figure" or "chart" not in entry:
+                    continue
+                key = (source_of(fid), entry["figure"])
+                chart = out.setdefault(key, Chart(key[0], key[1], entry["chart"], []))
+                chart.rows += [(fid, row) for row in entry.get("rows", [])]
+        return list(out.values())
 
 
-def short_cite(paper_id: str, cite: str) -> str:
+def short_cite(source_id: str, cite: str) -> str:
     """'Carter EC, McCullough ME. Publication bias...' -> 'Carter and McCullough (2014)'."""
     authors = cite.split(". ", 1)[0]
     names = [a.strip().split(" ")[0] for a in authors.split(",") if a.strip() and a.strip() != "et al"]
@@ -79,8 +150,8 @@ def short_cite(paper_id: str, cite: str) -> str:
     elif len(names) == 2:
         who = f"{names[0]} and {names[1]}"
     else:
-        who = names[0] if names else paper_id
-    year = re.search(r"[0-9]{4}", paper_id)
+        who = names[0] if names else source_id
+    year = re.search(r"[0-9]{4}", source_id)
     return f"{who} ({year.group()})" if year else who
 
 
@@ -127,8 +198,12 @@ def _validate(validator: Draft202012Validator, data: dict, where: str, problems:
     return not errors
 
 
+def _old_shape(data: dict) -> bool:
+    return "study" in data and "source" not in data
+
+
 def load(root: Path | str, as_of: int | None = None, leave_out: set[str] | frozenset = frozenset()) -> Corpus:
-    """Read every layer under root. Studies after `as_of`, or named in `leave_out`, are skipped."""
+    """Read every layer under root. Sources after `as_of`, or named in `leave_out`, are skipped."""
     root = Path(root)
     corpus = Corpus(root=root)
     validators = _validators()
@@ -149,29 +224,34 @@ def load(root: Path | str, as_of: int | None = None, leave_out: set[str] | froze
     for path in sorted((root / "extracted").glob("*.yaml")):
         data = _read_yaml(path)
         where = str(path.relative_to(root))
-        if not _validate(validators["study"], data, where, corpus.problems):
+        if _old_shape(data):
+            corpus.problems.append(f"{where}: written in the first shape (results and claims); "
+                                   "run `groundwork upgrade` to move it to findings, conclusions and links")
             continue
-        study = data["study"]
-        if path.stem != study:
-            corpus.problems.append(f"{where}: file name should be {study}.yaml")
-        if (as_of is not None and data["year"] > as_of) or study in leave_out:
-            corpus.left_out.add(study)
+        if not _validate(validators["extraction"], data, where, corpus.problems):
             continue
-        corpus.studies[study] = data
-        for kind, store in (
-            ("samples", corpus.samples),
-            ("results", corpus.results),
-            ("figures", corpus.figures),
-            ("claims", corpus.claims),
-        ):
-            for item in data.get(kind, []):
-                if study_of(item["id"]) != study:
-                    corpus.problems.append(f"{where}: {item['id']} should start with {study}.")
+        sid = data["source"]
+        if path.stem != sid:
+            corpus.problems.append(f"{where}: file name should be {sid}.yaml")
+        layer0 = corpus.sources.get(sid)
+        if layer0 and layer0["kind"] != data["kind"]:
+            corpus.problems.append(f"{where}: kind is {data['kind']}, but sources/{sid}/source.yaml says {layer0['kind']}")
+        if (as_of is not None and data["year"] > as_of) or sid in leave_out:
+            corpus.left_out.add(sid)
+            continue
+        corpus.extracted[sid] = data
+        for kind, store in (("samples", corpus.samples), ("findings", corpus.findings),
+                            ("conclusions", corpus.conclusions)):
+            for item in data.get(kind) or []:
+                if source_of(item["id"]) != sid:
+                    corpus.problems.append(f"{where}: {item['id']} should start with {sid}.")
                 if item["id"] in store:
                     corpus.problems.append(f"{where}: {item['id']} appears twice")
                 store[item["id"]] = item
-        for dep in data.get("dependencies", []):
-            corpus.dependencies.append(dep)
+        for link in data.get("links") or []:
+            if source_of(link["id"]) != sid:
+                corpus.problems.append(f"{where}: {link['id']} should start with {sid}.")
+            corpus.links.append(link)
 
     vocab_dir = root / "vocab"
     for path in sorted(vocab_dir.glob("*.yaml")) if vocab_dir.exists() else []:
@@ -186,10 +266,6 @@ def load(root: Path | str, as_of: int | None = None, leave_out: set[str] | froze
                     continue
                 corpus.concepts[concept["id"]] = concept
             corpus.mappings.extend(data.get("mappings", []))
-
-    outcomes_dir = root / "outcomes"
-    for path in sorted(outcomes_dir.glob("*.yaml")) if outcomes_dir.exists() else []:
-        corpus.outcomes.extend(_read_yaml(path).get("outcomes", []))
 
     _check_links(corpus)
     return corpus
@@ -211,51 +287,53 @@ def load_rules(root: Path | str, name: str) -> dict:
 
 
 def _check_links(corpus: Corpus) -> None:
-    """Every id an item points at must exist, unless its paper is not in the corpus."""
+    """Every id an item points at must exist, unless its source is not in the corpus."""
 
     def exists(item_id: str, where: str) -> None:
-        paper = study_of(item_id)
         if "." not in item_id:
             return
-        if paper in corpus.left_out or paper not in corpus.studies:
+        source = source_of(item_id)
+        if source in corpus.left_out or source not in corpus.extracted:
             return
-        if item_id not in {**corpus.results, **corpus.claims, **corpus.samples, **corpus.figures}:
+        if item_id not in {**corpus.findings, **corpus.conclusions, **corpus.samples}:
             corpus.problems.append(f"{where}: points at {item_id}, which doesn't exist")
 
-    for result in corpus.results.values():
-        if result["sample"] not in corpus.samples:
-            corpus.problems.append(f"{result['id']}: sample {result['sample']} doesn't exist")
-        for part in result["estimand"].values():
-            _concept_known(corpus, part.get("concept"), result["id"])
+    for finding in corpus.findings.values():
+        fid = finding["id"]
+        if finding["sample"] not in corpus.samples:
+            corpus.problems.append(f"{fid}: sample {finding['sample']} doesn't exist")
+        for part in finding["estimand"].values():
+            _concept_known(corpus, part.get("concept"), fid)
+        groups = finding.get("groups") or {}
+        for entry in finding["where"]:
+            for row in entry.get("rows", []):
+                if "group" in row and row["group"] not in groups:
+                    corpus.problems.append(f"{fid}: a bar in figure {entry['figure']} shows group {row['group']}, "
+                                           "which the finding doesn't have")
     for sample in corpus.samples.values():
         _concept_known(corpus, sample["population"].get("concept"), sample["id"])
-    for claim in corpus.claims.values():
-        for entry in claim["rests_on"]:
-            target = entry.get("result") or entry.get("claim")
-            if target:
-                exists(target, claim["id"])
-        for concept in claim.get("scope", {}).values():
-            _concept_known(corpus, concept, claim["id"])
-    for figure in corpus.figures.values():
-        for row in figure["rows"]:
-            if "compare_to" in row:
-                exists(row["compare_to"]["result"], figure["id"])
-    for dep in corpus.dependencies:
-        exists(dep["from"], dep["id"])
-        exists(dep["to"], dep["id"])
+    for conclusion in corpus.conclusions.values():
+        for concept in conclusion.get("scope", {}).values():
+            _concept_known(corpus, concept, conclusion["id"])
+    for link in corpus.links:
+        exists(link["from"], link["id"])
+        exists(link["to"], link["id"])
+        if link["role"] in SUPPORT_ROLES and link["to"] not in corpus.conclusions and "." in link["to"] \
+                and source_of(link["to"]) in corpus.extracted:
+            corpus.problems.append(f"{link['id']}: only a conclusion can be supported; {link['to']} isn't one")
     for mapping in corpus.mappings:
         for concept in (mapping["subject"], mapping["object"]):
             _concept_known(corpus, concept, f"mapping {mapping['subject']} -> {mapping['object']}")
-    for result in corpus.results.values():
-        panel = result.get("panel")
+    for finding in corpus.findings.values():
+        panel = finding.get("panel")
         if not panel:
             continue
         control = panel.get("checks", {}).get("control", {}).get("series", [])
         for side in [panel["x"], panel["y"], *control]:
-            _series_known(corpus, side["source"], side["series"], result["id"])
-            _concept_known(corpus, side.get("concept"), result["id"])
+            _series_known(corpus, side["source"], side["series"], finding["id"])
+            _concept_known(corpus, side.get("concept"), finding["id"])
     for item in corpus.items():
-        for entry in item["receipt"].get("run", {}).get("data", []):
+        for entry in (item.get("receipt") or {}).get("run", {}).get("data", []):
             _series_known(corpus, entry["source"], entry.get("series"), item["id"])
 
 

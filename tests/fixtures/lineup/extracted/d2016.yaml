@@ -1,18 +1,18 @@
-study: d2016
+source: d2016
 kind: paper
 year: 2016
 extracted: {by: fixture, date: 2026-12-09, checked_by_person: false}
 samples:
   - {id: d2016.s1, n: 200, population: {as_written: students, concept: undergraduates}, receipt: {quote: {exact: "students"}}}
-results:
-  - id: d2016.r1
+findings:
+  - id: d2016.f1
     label: d2016 result 1
     sample: d2016.s1
     estimand:
       intervention: {as_written: a depleting task, concept: attention-video-task}
       outcome: {as_written: persistence, concept: persistence}
     estimate: {measure: cohens_d, value: "0.10", direction: intervention_higher}
-    design: randomised_experiment
-    preregistered: true
+    design: {kind: randomised_experiment, preregistered: true}
+    where: [{form: text}]
     receipt: {quote: {exact: "a result"}}
-claims: []
+conclusions: []

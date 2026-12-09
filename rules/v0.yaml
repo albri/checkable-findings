@@ -3,7 +3,7 @@
 name: v0
 dated: 2026-12-09
 
-# 1. Base confidence comes from the evidence: start by design...
+# 1. A finding's base confidence comes from how it was produced: start by design...
 start_by_design:
   randomised_experiment: 0.80
   meta_analysis: 0.80
@@ -42,7 +42,27 @@ panel_checks:
 panel_flags:
   made_from_other_side: 0.30
 
-# 2 and 3. How strong each kind of step from premise to claim is, unless a
+# Risk of bias, by the worst domain judged (Cochrane RoB 2 for randomised
+# studies, ROBINS-I otherwise). One GRADE level is 0.10 here, the same size as
+# the other one-level steps; critical is two levels. Judgements not listed
+# cost nothing. The "selection of the reported result" domain is skipped when
+# the not-preregistered step already applies. (Added 2026-12-09, before the
+# freeze; no current record has these judgements, so no number changed.)
+risk_of_bias:
+  high: 0.10
+  serious: 0.10
+  critical: 0.20
+
+# What a source declares about itself (funding, conflicts of interest, data,
+# code) is recorded as fact. v0 doesn't count any of it: whether it should,
+# and how much, is for a later rule set to test.
+declared: {}
+
+# A replication whose authors say the original didn't hold counts as a
+# contradiction of it.
+replication_not_held: true
+
+# 2 and 3. How strong each kind of step from premise to conclusion is, unless a
 # judged step below says otherwise.
 step_by_role:
   supports: 1.0

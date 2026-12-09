@@ -4,9 +4,9 @@
   "title": "Shared pieces",
   "$defs": {
     "item_id": {
-      "description": "A study id, a dot, then r (result), c (claim), f (figure), s (sample) or d (dependency) and a number.",
+      "description": "<source>.<letter><number>: f a finding, c a conclusion, s a sample (who was measured), l a link.",
       "type": "string",
-      "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*\\.[rcfsd][0-9]+$"
+      "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*\\.[fcsl][0-9]+$"
     },
     "concept_id": {
       "description": "A concept in vocab/concepts.yaml.",
@@ -35,27 +35,6 @@
       },
       "additionalProperties": false
     },
-    "where": {
-      "description": "Where in the paper an item sits.",
-      "type": "object",
-      "properties": {
-        "section": {
-          "type": "string"
-        },
-        "table": {
-          "type": "integer"
-        },
-        "figure": {
-          "type": "integer"
-        }
-      },
-      "additionalProperties": false
-    },
-    "study_id": {
-      "description": "A study: a paper (first author's surname and year, lower case, with a letter if needed: hagger2010, smith2019b) or an analysis such as a linkfinder run (a short slug: linkfinder-r2-us-county).",
-      "type": "string",
-      "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
-    },
     "dataset_id": {
       "description": "A dataset in sources/ (kind: dataset).",
       "type": "string",
@@ -78,6 +57,520 @@
       "type": "string",
       "description": "YYYY, YYYY-MM, YYYY-Www or YYYY-MM-DD.",
       "pattern": "^[0-9]{4}(-[0-9]{2}(-[0-9]{2})?|-W[0-9]{2})?$"
+    },
+    "where": {
+      "description": "Where in the source the evidence is, and in what form. A finding always has at least one entry; a number printed in the text and drawn in a figure has two.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/where_entry"
+      }
+    },
+    "where_entry": {
+      "type": "object",
+      "required": [
+        "form"
+      ],
+      "properties": {
+        "form": {
+          "description": "text: a span of the text (the receipt's quote is the span). table: a table cell. figure: a chart; its bars can be recovered as rows. data: a data file the source publishes or a run read. supplement: supplementary material.",
+          "enum": [
+            "text",
+            "table",
+            "figure",
+            "data",
+            "supplement"
+          ]
+        },
+        "section": {
+          "description": "The section heading path, for example \"Results > Hypothesis 1\".",
+          "type": "string"
+        },
+        "table": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "cell": {
+          "description": "Row and column, as the table labels them.",
+          "type": "string"
+        },
+        "figure": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "file": {
+          "description": "A file named in the source's files list.",
+          "type": "string"
+        },
+        "chart": {
+          "$ref": "#/$defs/chart"
+        },
+        "rows": {
+          "description": "This finding's bars or points, read off the chart. Each row names the group it shows.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "x",
+              "mean"
+            ],
+            "properties": {
+              "x": {
+                "type": "string"
+              },
+              "series": {
+                "type": "string"
+              },
+              "group": {
+                "description": "The finding's group that this bar shows.",
+                "type": "string"
+              },
+              "mean": {
+                "type": "number"
+              },
+              "error_half": {
+                "description": "Half the length of the error bar, in data units.",
+                "type": "number"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "form": {
+                "const": "table"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "table"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "form": {
+                "const": "figure"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "figure"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "rows"
+            ]
+          },
+          "then": {
+            "required": [
+              "chart"
+            ],
+            "properties": {
+              "form": {
+                "const": "figure"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "chart": {
+      "description": "How a figure draws its data and how its bars were read off the image, so the reading can be rerun. When one figure shows several findings, each carries the same chart (a YAML anchor keeps one copy).",
+      "type": "object",
+      "required": [
+        "encoding",
+        "measured",
+        "receipt"
+      ],
+      "properties": {
+        "encoding": {
+          "type": "object",
+          "required": [
+            "y"
+          ],
+          "properties": {
+            "x": {
+              "type": "string"
+            },
+            "y": {
+              "type": "string"
+            },
+            "series": {
+              "type": "string"
+            },
+            "error_bars": {
+              "description": "What the error bars show, as the caption states it. Unlabelled bars are a classic trap: standard errors, standard deviations and 95% intervals differ a lot.",
+              "enum": [
+                "standard_error",
+                "standard_deviation",
+                "ci95",
+                "unlabelled",
+                "none"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "measured": {
+          "description": "How the rows were read off the image, so the reading can be rerun.",
+          "type": "object",
+          "required": [
+            "image",
+            "method",
+            "pixel_tolerance"
+          ],
+          "properties": {
+            "image": {
+              "description": "A file named in the source's files list.",
+              "type": "string"
+            },
+            "method": {
+              "type": "string"
+            },
+            "calibration": {
+              "description": "Two known y values and the pixel rows they sit on.",
+              "type": "object",
+              "required": [
+                "value_low",
+                "row_low",
+                "value_high",
+                "row_high"
+              ],
+              "properties": {
+                "value_low": {
+                  "type": "number"
+                },
+                "row_low": {
+                  "type": "number"
+                },
+                "value_high": {
+                  "type": "number"
+                },
+                "row_high": {
+                  "type": "number"
+                }
+              },
+              "additionalProperties": false
+            },
+            "pixel_tolerance": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          },
+          "additionalProperties": false
+        },
+        "receipt": {
+          "description": "Usually the caption's words saying what the error bars are.",
+          "$ref": "receipt.schema.json"
+        }
+      },
+      "additionalProperties": false
+    },
+    "design": {
+      "description": "How the finding was produced: the things that can lower trust in it. Risk-of-bias domains follow Cochrane RoB 2 for randomised studies and ROBINS-I for others (docs/standards.md).",
+      "type": "object",
+      "required": [
+        "kind",
+        "preregistered"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "randomised_experiment",
+            "meta_analysis",
+            "quasi_experiment",
+            "observational",
+            "case_report",
+            "panel_link",
+            "panel_forecast"
+          ]
+        },
+        "preregistered": {
+          "description": "true only when this analysis was in a registration made before the data. \"unclear\" when the source doesn't say.",
+          "enum": [
+            true,
+            false,
+            "unclear"
+          ]
+        },
+        "deviations": {
+          "description": "Departures from the registration that the authors report.",
+          "type": "string"
+        },
+        "analyses_tried": {
+          "description": "How many analyses, outcomes or pairs were tried, of which this is one, when the source says. Many tries make a chance finding more likely.",
+          "type": "integer",
+          "minimum": 1
+        },
+        "risk_of_bias": {
+          "$ref": "#/$defs/risk_of_bias"
+        }
+      },
+      "additionalProperties": false
+    },
+    "risk_of_bias": {
+      "description": "Judgements by domain. RoB 2 (randomised): randomisation, deviations from intended interventions, missing outcome data, measurement of the outcome, selection of the reported result. ROBINS-I (not randomised) adds confounding, selection of participants and classification of interventions. Domains left out count as not assessed.",
+      "type": "object",
+      "required": [
+        "tool",
+        "domains",
+        "by"
+      ],
+      "properties": {
+        "tool": {
+          "enum": [
+            "rob2",
+            "robins-i"
+          ]
+        },
+        "domains": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "judgement"
+            ],
+            "properties": {
+              "judgement": {
+                "enum": [
+                  "low",
+                  "some_concerns",
+                  "high",
+                  "moderate",
+                  "serious",
+                  "critical",
+                  "no_information"
+                ]
+              },
+              "why": {
+                "type": "string"
+              },
+              "quote": {
+                "description": "The source's words the judgement rests on.",
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "by": {
+          "description": "Who made the judgements.",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "tool": {
+                "const": "rob2"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "domains": {
+                "propertyNames": {
+                  "enum": [
+                    "randomisation",
+                    "deviations",
+                    "missing_data",
+                    "measurement",
+                    "reported_result"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "tool": {
+                "const": "robins-i"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "domains": {
+                "propertyNames": {
+                  "enum": [
+                    "confounding",
+                    "selection",
+                    "classification",
+                    "deviations",
+                    "missing_data",
+                    "measurement",
+                    "reported_result"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "declared": {
+      "description": "What the source declares about itself: funding, conflicts of interest, and whether its data and code are available. Recorded as facts; the rules decide how much they count.",
+      "type": "object",
+      "properties": {
+        "funding": {
+          "type": "object",
+          "required": [
+            "status"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "funded",
+                "none",
+                "not_stated"
+              ]
+            },
+            "funders": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "name"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "ror": {
+                    "$ref": "#/$defs/ror"
+                  },
+                  "grant": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "quote": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "conflicts": {
+          "description": "Conflicts of interest.",
+          "type": "object",
+          "required": [
+            "status"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "none_declared",
+                "declared",
+                "not_stated"
+              ]
+            },
+            "detail": {
+              "type": "string"
+            },
+            "where": {
+              "description": "A link to the data or code, when there is one.",
+              "type": "string"
+            },
+            "quote": {
+              "description": "The source's own words.",
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "data": {
+          "description": "Whether the data can be had.",
+          "type": "object",
+          "required": [
+            "status"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "public",
+                "on_request",
+                "not_available",
+                "not_stated"
+              ]
+            },
+            "detail": {
+              "type": "string"
+            },
+            "where": {
+              "description": "A link to the data or code, when there is one.",
+              "type": "string"
+            },
+            "quote": {
+              "description": "The source's own words.",
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "code": {
+          "description": "Whether the analysis code can be had.",
+          "type": "object",
+          "required": [
+            "status"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "public",
+                "on_request",
+                "not_available",
+                "not_stated"
+              ]
+            },
+            "detail": {
+              "type": "string"
+            },
+            "where": {
+              "description": "A link to the data or code, when there is one.",
+              "type": "string"
+            },
+            "quote": {
+              "description": "The source's own words.",
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "orcid": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{4}-[0-9]{4}-[0-9]{3}[0-9X]$"
+    },
+    "ror": {
+      "description": "A Research Organization Registry id, such as 02ttsq026.",
+      "type": "string",
+      "pattern": "^0[a-z0-9]{6}[0-9]{2}$"
+    },
+    "source_id": {
+      "description": "First author's surname and year, lower case (lurquin2016), or a dataset's id.",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
     }
   }
 }

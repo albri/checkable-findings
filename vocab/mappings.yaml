@@ -3,7 +3,7 @@
 # ego-depletion argument actually lives: is this task really self-control?
 mappings:
   - subject: video-attention-control-task
-    relation: narrower_than
+    relation: broadMatch
     object: self-control-exertion
     confidence: 0.7
     receipt:
@@ -18,7 +18,7 @@ mappings:
       checked_by_person: false
 
   - subject: working-memory-span
-    relation: narrower_than
+    relation: broadMatch
     object: self-control-performance
     confidence: 0.6
     receipt:
@@ -33,25 +33,25 @@ mappings:
       checked_by_person: false
 
   - subject: undergraduates
-    relation: narrower_than
+    relation: broadMatch
     object: young-adults
     confidence: 0.9
     receipt: {by: claude-opus-5-5 (Anthropic), date: 2026-12-09, reason: Most undergraduates are young adults; some are not.}
 
   - subject: young-adults
-    relation: narrower_than
+    relation: broadMatch
     object: adults
     confidence: 1.0
     receipt: {by: claude-opus-5-5 (Anthropic), date: 2026-12-09, reason: By definition.}
 
   - subject: adults
-    relation: narrower_than
+    relation: broadMatch
     object: people
     confidence: 1.0
     receipt: {by: claude-opus-5-5 (Anthropic), date: 2026-12-09, reason: By definition.}
 
   - subject: letter-crossing-task
-    relation: narrower_than
+    relation: broadMatch
     object: self-control-exertion
     confidence: 0.8
     receipt:
@@ -65,7 +65,7 @@ mappings:
       checked_by_person: false
 
   - subject: stroop-task
-    relation: narrower_than
+    relation: broadMatch
     object: self-control-exertion
     confidence: 0.7
     receipt:
@@ -78,7 +78,7 @@ mappings:
       checked_by_person: false
 
   - subject: persistence
-    relation: narrower_than
+    relation: broadMatch
     object: self-control-performance
     confidence: 0.8
     receipt:
@@ -91,7 +91,7 @@ mappings:
       checked_by_person: false
 
   - subject: stroop-interference
-    relation: narrower_than
+    relation: broadMatch
     object: self-control-performance
     confidence: 0.8
     receipt:

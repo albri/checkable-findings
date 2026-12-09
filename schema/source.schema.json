@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://groundwork.invalid/schema/source.schema.json",
   "title": "Source (layer 0)",
-  "description": "A pointer to something as published, with fingerprints so anyone can confirm they have the same files: a paper, or a dataset. The files themselves are not stored here; `groundwork fetch` downloads them and checks the fingerprints.",
+  "description": "Layer 0: anything that makes statements, as published: a pointer and fingerprints, never the content. Text sources (papers, preprints, registrations, reviews, notices, comments...) are quoted; datasets are read by analyses.",
   "type": "object",
   "required": [
     "id",
@@ -12,13 +12,23 @@
     "kind": {
       "enum": [
         "paper",
+        "preprint",
+        "registration",
+        "replication_report",
+        "systematic_review",
+        "notice",
+        "regulator_review",
+        "comment",
+        "reference_work",
+        "news",
+        "policy_document",
         "dataset"
       ]
     }
   },
   "oneOf": [
     {
-      "$ref": "#/$defs/paper"
+      "$ref": "#/$defs/text"
     },
     {
       "$ref": "#/$defs/dataset"
@@ -124,67 +134,13 @@
             },
             "additionalProperties": false
           }
-        }
-      },
-      "additionalProperties": false
-    },
-    "paper": {
-      "type": "object",
-      "required": [
-        "id",
-        "kind",
-        "doi",
-        "title",
-        "authors",
-        "year",
-        "journal",
-        "version",
-        "licence",
-        "files"
-      ],
-      "properties": {
-        "id": {
-          "$ref": "common.schema.json#/$defs/study_id"
         },
-        "kind": {
-          "const": "paper"
-        },
-        "doi": {
-          "type": "string",
-          "pattern": "^10\\.[0-9]{4,9}/\\S+$"
-        },
-        "title": {
-          "type": "string"
-        },
-        "authors": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          },
-          "minItems": 1
-        },
-        "year": {
-          "type": "integer"
-        },
-        "journal": {
-          "type": "string"
-        },
-        "version": {
-          "description": "Which version: published, accepted manuscript, preprint, correction.",
-          "type": "string"
-        },
-        "licence": {
-          "type": "string"
-        },
-        "preregistration": {
-          "type": "string"
-        },
-        "files": {
-          "type": "array",
-          "minItems": 1,
-          "items": {
-            "$ref": "#/$defs/file"
-          }
+        "fingerprint": {
+          "description": "What sha256 is taken of: the file as downloaded (bytes, the default), or the text made from it (text), for web pages that change on every download (session tokens) while the article doesn't.",
+          "enum": [
+            "bytes",
+            "text"
+          ]
         }
       },
       "additionalProperties": false
@@ -325,6 +281,196 @@
           "then": {
             "required": [
               "place_scheme_detail"
+            ]
+          }
+        }
+      ]
+    },
+    "text": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "title",
+        "authors",
+        "year",
+        "journal",
+        "version",
+        "licence",
+        "files"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/source_id"
+        },
+        "kind": {
+          "description": "systematic_review covers meta-analyses. notice covers corrections, retractions and expressions of concern. comment covers peer review reports and post-publication comments.",
+          "enum": [
+            "paper",
+            "preprint",
+            "registration",
+            "replication_report",
+            "systematic_review",
+            "notice",
+            "regulator_review",
+            "comment",
+            "reference_work",
+            "news",
+            "policy_document"
+          ]
+        },
+        "doi": {
+          "type": "string",
+          "pattern": "^10\\.[0-9]{4,9}/\\S+$",
+          "description": "Required for papers, preprints, reviews and notices; optional for the rest."
+        },
+        "title": {
+          "type": "string"
+        },
+        "authors": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "object",
+                "required": [
+                  "name"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "orcid": {
+                    "$ref": "common.schema.json#/$defs/orcid"
+                  }
+                },
+                "additionalProperties": false
+              }
+            ]
+          }
+        },
+        "year": {
+          "type": "integer"
+        },
+        "journal": {
+          "type": "string",
+          "description": "Where it appeared: a journal, server, registry, publisher or outlet."
+        },
+        "version": {
+          "description": "Which version: published, accepted manuscript, preprint, correction.",
+          "type": "string"
+        },
+        "licence": {
+          "type": "string"
+        },
+        "preregistration": {
+          "type": "string"
+        },
+        "files": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/file"
+          }
+        },
+        "ids": {
+          "description": "Other identifiers for the same work.",
+          "type": "object",
+          "properties": {
+            "openalex": {
+              "type": "string",
+              "pattern": "^W[0-9]+$"
+            },
+            "pmid": {
+              "type": "string",
+              "pattern": "^[0-9]+$"
+            },
+            "pmcid": {
+              "type": "string",
+              "pattern": "^PMC[0-9]+$"
+            },
+            "arxiv": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "institutions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "ror": {
+                "$ref": "common.schema.json#/$defs/ror"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "notice": {
+          "description": "For a notice: what kind, and which source it is about.",
+          "type": "object",
+          "required": [
+            "type",
+            "about"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "retraction",
+                "correction",
+                "expression_of_concern"
+              ]
+            },
+            "about": {
+              "$ref": "common.schema.json#/$defs/source_id"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "enum": [
+                  "paper",
+                  "preprint",
+                  "systematic_review",
+                  "notice"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "doi"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "notice"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "notice"
             ]
           }
         }

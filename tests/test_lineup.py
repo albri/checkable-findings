@@ -1,4 +1,4 @@
-"""groundwork lineup: which results line up, and how they pool."""
+"""lineup: which findings line up, and how they pool."""
 
 from __future__ import annotations
 
@@ -75,27 +75,27 @@ def test_t_quantile(df):
 
 def test_what_lines_up(question):
     _, found = run(question)
-    assert [e.id for e in found.entries] == ["a2008.r1", "b2012.r1", "c2016.r1", "d2016.r1"]
-    assert [e.id for e in found.beside] == ["e2014.r1", "j2018.r1"]
+    assert [e.id for e in found.entries] == ["a2008.f1", "b2012.f1", "c2016.f1", "d2016.f1"]
+    assert [e.id for e in found.beside] == ["e2014.f1", "j2018.f1"]
     assert any("broader than persistence" in note for note in found.beside[1].notes)
     reasons = dict(found.refused)
-    assert reasons["b2012.r2"].startswith("same people as b2012.r1")
-    assert reasons["f2015.r1"] == "its outcome is working memory span, not persistence"
-    assert "partial eta squared" in reasons["g2017.r1"]
-    assert "no direction" in reasons["h2018.r1"]
-    assert "isn't mapped to a shared concept" in reasons["i2019.r1"]
+    assert reasons["b2012.f2"].startswith("same people as b2012.f1")
+    assert reasons["f2015.f1"] == "its outcome is working memory span, not persistence"
+    assert "partial eta squared" in reasons["g2017.f1"]
+    assert "no direction" in reasons["h2018.f1"]
+    assert "isn't mapped to a shared concept" in reasons["i2019.f1"]
 
 
 def test_effects_are_signed_by_the_hypothesis(question):
     _, found = run(question)
     by_id = {e.id: e for e in found.entries}
-    assert by_id["a2008.r1"].d == pytest.approx(0.60)
-    assert by_id["d2016.r1"].d == pytest.approx(-0.10)  # went the other way
-    assert by_id["b2012.r1"].se == pytest.approx(0.50 / (2 * lineup.Z95))  # from its interval
-    assert any("held at 0.70" in note for note in by_id["d2016.r1"].notes)
+    assert by_id["a2008.f1"].d == pytest.approx(0.60)
+    assert by_id["d2016.f1"].d == pytest.approx(-0.10)  # went the other way
+    assert by_id["b2012.f1"].se == pytest.approx(0.50 / (2 * lineup.Z95))  # from its interval
+    assert any("held at 0.70" in note for note in by_id["d2016.f1"].notes)
 
 
-def test_pool_uses_the_lined_up_results(question):
+def test_pool_uses_the_lined_up_findings(question):
     _, found = run(question)
     direct = lineup.pool([e.d for e in found.entries], [e.se for e in found.entries])
     assert found.pool.estimate == pytest.approx(direct.estimate)
@@ -104,14 +104,14 @@ def test_pool_uses_the_lined_up_results(question):
 
 def test_as_of(question):
     _, found = run(question, as_of=2012)
-    assert [e.id for e in found.entries] == ["a2008.r1", "b2012.r1"]
+    assert [e.id for e in found.entries] == ["a2008.f1", "b2012.f1"]
     assert "c2016" in found.left_out and "e2014" in found.left_out
 
 
 def test_preregistered_only(question):
     _, found = run(question, preregistered_only=True)
-    assert [e.id for e in found.entries] == ["c2016.r1", "d2016.r1"]
-    assert dict(found.refused)["a2008.r1"].startswith("not preregistered")
+    assert [e.id for e in found.entries] == ["c2016.f1", "d2016.f1"]
+    assert dict(found.refused)["a2008.f1"].startswith("not preregistered")
 
 
 def test_command(tmp_path, capsys):
@@ -129,7 +129,26 @@ def test_command(tmp_path, capsys):
 
 def test_direction_is_checked_against_the_means():
     corpus = load(FIXTURE)
-    result = corpus.results["a2008.r1"]
+    result = corpus.findings["a2008.f1"]
     assert checks.check_direction(result).status == "ok"
     result["estimate"]["direction"] = "intervention_higher"
     assert checks.check_direction(result).status == "inconsistent"
+
+
+def test_a_within_subjects_effect_takes_its_error_from_the_paired_test(tmp_path):
+    """Boat et al. (2020): 29 people did both conditions. As two groups of 14 and 15 its interval would cross zero."""
+    root = tmp_path / "corpus"
+    shutil.copytree(FIXTURE, root)
+    path = root / "extracted" / "a2008.yaml"
+    text = path.read_text(encoding="utf-8")
+    start = text.index("    groups:")
+    end = text.index("\n", text.index("    estimate:"))
+    path.write_text(text[:start] + (
+        '    test: {kind: t, statistic: "2.8", df: [28], p: "0.008", design: {kind: paired}}\n'
+        '    estimate: {measure: cohens_d, value: "0.38", direction: intervention_lower}') + text[end:], encoding="utf-8")
+    corpus = load(root)
+    found = lineup.line_up(corpus, lineup.load_question(root, None))
+    entry = next(e for e in found.entries if e.id == "a2008.f1")
+    assert entry.se == pytest.approx(0.38 / 2.652, rel=1e-3)  # z for p = .008
+    assert entry.interval[0] > 0
+    assert any("paired test" in note for note in entry.notes)

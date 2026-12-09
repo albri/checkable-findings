@@ -22,7 +22,7 @@ def root(tmp_path):
     return root
 
 
-SAMPLE = [{"finding": "F1", "result": "hart2007.r1", "replication_year": "2016", "replication": "rep2016"}]
+SAMPLE = [{"case": "F1", "finding": "hart2007.f1", "replication_year": "2016", "replication": "rep2016"}]
 
 
 def test_predictions_use_only_what_came_before(root):
@@ -32,15 +32,15 @@ def test_predictions_use_only_what_came_before(root):
     assert row["rules_sha256"] == validation.fingerprints(root, "v0")["rules_sha256"]
 
 
-def test_a_result_missing_from_the_corpus_gets_no_number(root):
-    [row] = validation.predict(root, [{**SAMPLE[0], "result": "hart2007.r9"}], "v0")
+def test_a_finding_missing_from_the_corpus_gets_no_number(root):
+    [row] = validation.predict(root, [{**SAMPLE[0], "finding": "hart2007.f9"}], "v0")
     assert row["confidence"] == "" and "isn't in the corpus" in row["note"]
 
 
 def test_scoring_is_refused_before_a_freeze(root):
     predictions = validation.predict(root, SAMPLE, "v0")
     with pytest.raises(PermissionError, match="aren't frozen"):
-        validation.score(root, predictions, [{"finding": "F1", "outcome": "failure"}], "v0", 0.36)
+        validation.score(root, predictions, [{"case": "F1", "outcome": "failure"}], "v0", 0.36)
 
 
 def test_a_freeze_is_written_once_and_must_still_match(root):
@@ -62,7 +62,7 @@ def test_predictions_made_under_other_rules_are_refused(root):
     predictions[0]["rules_sha256"] = "0" * 64
     validation.write_freeze(root, "v0", "AB")
     with pytest.raises(PermissionError, match="made under different rules"):
-        validation.score(root, predictions, [{"finding": "F1", "outcome": "failure"}], "v0", 0.36)
+        validation.score(root, predictions, [{"case": "F1", "outcome": "failure"}], "v0", 0.36)
 
 
 def test_the_measures():
@@ -77,13 +77,13 @@ def test_the_measures():
 
 
 def test_scoring_after_a_freeze(root):
-    sample = [{"finding": f"F{i}", "result": "hart2007.r1", "replication_year": "2016", "replication": "rep2016"}
+    sample = [{"case": f"F{i}", "finding": "hart2007.f1", "replication_year": "2016", "replication": "rep2016"}
               for i in range(4)]
     predictions = validation.predict(root, sample, "v0")
     for row, value in zip(predictions, ["0.9", "0.8", "0.2", "0.1"], strict=True):
         row["confidence"] = value
-    outcomes = [{"finding": "F0", "outcome": "success"}, {"finding": "F1", "outcome": "success"},
-                {"finding": "F2", "outcome": "failure"}, {"finding": "F3", "outcome": "failure"}]
+    outcomes = [{"case": "F0", "outcome": "success"}, {"case": "F1", "outcome": "success"},
+                {"case": "F2", "outcome": "failure"}, {"case": "F3", "outcome": "failure"}]
     validation.write_freeze(root, "v0", "AB")
     s = validation.score(root, predictions, outcomes, "v0", 0.36, draws=200)
     assert s.n == 4 and s.base_rate == 0.5 and s.auc == 1.0
@@ -99,10 +99,10 @@ def test_commands(root, capsys):
     validation.write_csv(sample, SAMPLE)
     assert cli.main(["--root", str(root), "predict", "--sample", str(sample)]) == 0
     outcomes = root / "validation" / "outcomes.csv"
-    validation.write_csv(outcomes, [{"finding": "F1", "outcome": "failure"}])
+    validation.write_csv(outcomes, [{"case": "F1", "outcome": "failure"}])
     assert cli.main(["--root", str(root), "score", "--outcomes", str(outcomes)]) == 1
     assert "Scoring refused" in capsys.readouterr().err
     assert cli.main(["--root", str(root), "freeze", "--confirm"]) == 1  # needs --by
     assert cli.main(["--root", str(root), "freeze", "--confirm", "--by", "AB"]) == 0
     assert cli.main(["--root", str(root), "score", "--outcomes", str(outcomes)]) == 0
-    assert "1 finding; 0% replicated." in capsys.readouterr().out
+    assert "1 case; 0% replicated." in capsys.readouterr().out

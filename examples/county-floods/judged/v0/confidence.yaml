@@ -1,25 +1,38 @@
 rules: v0
 as_of: null
-results:
-  linkfinder-r2-us-county.r1:
+findings:
+  linkfinder-r2-us-county.f1:
     base: 0.3
     final: 0.3
     steps:
     - reason: link found in place data, tested on held-out places
       change: 0.6
+      grade: start
     - reason: imprecise (40 places)
       change: -0.2
+      grade: imprecision
     - reason: not preregistered
       change: -0.1
+      grade: risk_of_bias
     - reason: at least twice the placebo (0.33 vs 0.12)
       change: 0.0
+      grade: risk_of_bias
     - reason: same direction early and late (0.33, 0.33)
       change: 0.0
+      grade: inconsistency
     - reason: removing total precipitation (mm) leaves r = 0.24
       change: 0.0
+      grade: risk_of_bias
     contradicted_by: []
     flags: []
-claims:
+    not_known:
+    - 'risk of bias: not assessed'
+    - 'funding: not recorded'
+    - 'conflicts: not recorded'
+    - 'data: not recorded'
+    - 'code: not recorded'
+    - 'publication bias: not assessed under these rules'
+conclusions:
   linkfinder-r2-us-county.c1:
     confidence: 0.3
     premises_read: 1
@@ -29,6 +42,7 @@ claims:
       step: 1.0
       value: 0.3
       premises:
-      - linkfinder-r2-us-county.r1
+      - linkfinder-r2-us-county.f1
     flags: []
+    not_read: []
 waiting: []

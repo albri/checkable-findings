@@ -12,7 +12,7 @@ from groundwork.corpus import _validators, load, load_rules
 
 EXAMPLE = Path(__file__).resolve().parents[1] / "examples" / "county-floods"
 STUDY = "linkfinder-r2-us-county"
-R1, C1 = f"{STUDY}.r1", f"{STUDY}.c1"
+F1, C1 = f"{STUDY}.f1", f"{STUDY}.c1"
 
 
 @pytest.fixture
@@ -22,19 +22,19 @@ def corpus():
     return loaded
 
 
-def by_check(findings, check):
-    return [f for f in findings if f.check == check]
+def by_check(check_results, check):
+    return [r for r in check_results if r.check == check]
 
 
 def test_example_loads_with_datasets_and_an_analysis(corpus):
     assert {s["kind"] for s in corpus.sources.values()} == {"dataset"}
     assert len(corpus.sources) == 3
-    assert corpus.studies[STUDY]["kind"] == "analysis"
+    assert corpus.extracted[STUDY]["kind"] == "analysis"
 
 
 def test_example_checks(corpus):
-    findings = checks.run(corpus)
-    status = {f.check: f.status for f in findings if f.item == R1}
+    check_results = checks.run(corpus)
+    status = {r.check: r.status for r in check_results if r.item == F1}
     assert status == {
         "p from test": "ok",
         "df from sample": "ok",
@@ -45,21 +45,21 @@ def test_example_checks(corpus):
         "false discoveries": "ok",
         "control": "ok",
     }
-    prints = by_check(findings, "data fingerprint")
-    assert [f.status for f in prints] == ["ok", "ok", "ok"]
-    assert "72% of the link left" in by_check(findings, "control")[0].message
+    prints = by_check(check_results, "data fingerprint")
+    assert [r.status for r in prints] == ["ok", "ok", "ok"]
+    assert "72% of the link left" in by_check(check_results, "control")[0].message
 
 
 def test_example_confidence(corpus):
     rules = load_rules(EXAMPLE, "v0")  # the example has no rules/, so the repository's are used
     judgement = confidence.judge(corpus, rules, checks.run(corpus))
-    result = judgement.results[R1]
+    result = judgement.findings[F1]
     assert result.base == pytest.approx(0.30)
-    reasons = [reason for reason, _ in result.steps]
+    reasons = [s.reason for s in result.steps]
     assert "imprecise (40 places)" in reasons
     assert any(r.startswith("at least twice the placebo") for r in reasons)
     assert any(r.startswith("removing total precipitation (mm) leaves r = 0.24") for r in reasons)
-    assert judgement.claims[C1].confidence == pytest.approx(0.30)
+    assert judgement.conclusions[C1].confidence == pytest.approx(0.30)
 
 
 def test_no_quote_checks_for_analyses(corpus):
@@ -78,26 +78,26 @@ def test_no_quote_checks_for_analyses(corpus):
     ],
 )
 def test_failed_panel_checks(corpus, change, check, status, step):
-    result = corpus.results[R1]
+    result = corpus.findings[F1]
     result["panel"]["checks"].update(change)
     found = by_check(checks.check_panel(corpus, result), check)
     assert [f.status for f in found] == [status]
     judgement = confidence.judge(corpus, load_rules(EXAMPLE, "v0"), [])
-    assert judgement.results[R1].base == pytest.approx(0.30 + step)
+    assert judgement.findings[F1].base == pytest.approx(0.30 + step)
 
 
 def test_control_that_explains_most_of_the_link(corpus):
-    result = corpus.results[R1]
+    result = corpus.findings[F1]
     result["panel"]["checks"]["control"]["r_after"] = 0.10
     assert by_check(checks.check_panel(corpus, result), "control")[0].status == "flag"
     judgement = confidence.judge(corpus, load_rules(EXAMPLE, "v0"), [])
-    assert any("less than half the link" in flag for flag in judgement.results[R1].flags)
-    assert judgement.results[R1].base == pytest.approx(0.30)  # flagged, not scored, in v0
+    assert any("less than half the link" in flag for flag in judgement.findings[F1].flags)
+    assert judgement.findings[F1].base == pytest.approx(0.30)  # flagged, not scored, in v0
 
 
 def test_held_out_places_must_match_the_sample(corpus):
-    corpus.results[R1]["panel"]["held_out"]["places"] = 41
-    assert by_check(checks.check_panel(corpus, corpus.results[R1]), "held-out places")[0].status == "inconsistent"
+    corpus.findings[F1]["panel"]["held_out"]["places"] = 41
+    assert by_check(checks.check_panel(corpus, corpus.findings[F1]), "held-out places")[0].status == "inconsistent"
 
 
 def test_fingerprints(corpus):
@@ -105,7 +105,7 @@ def test_fingerprints(corpus):
     run["data"][0]["sha256"] = "0" * 64
     del run["data"][1]["sha256"]
     run["data"][2]["file"] = "elsewhere/other.csv"
-    statuses = [f.status for f in checks.check_runs(corpus)]
+    statuses = [r.status for r in checks.check_runs(corpus)]
     assert statuses == ["inconsistent", "note", "inconsistent"]
 
 
@@ -127,10 +127,10 @@ def test_links_to_datasets_must_exist(tmp_path):
 
 
 def test_scope_flags_cover_exposure(corpus):
-    corpus.claims[C1]["scope"]["exposure"] = "precipitation"
+    corpus.conclusions[C1]["scope"]["exposure"] = "precipitation"
     from groundwork.vocab import Vocab
 
-    found = checks.check_scope(corpus, Vocab(corpus), corpus.claims[C1])
+    found = checks.check_scope(corpus, Vocab(corpus), corpus.conclusions[C1])
     assert [f.check for f in found] == ["scope: exposure"]
 
 
@@ -179,14 +179,14 @@ def test_a_paper_source_still_validates(validators):
 
 
 def test_panel_link_needs_a_panel(validators, corpus):
-    result = copy.deepcopy(corpus.results[R1])
-    assert errors(validators["result"], result) == []
+    result = copy.deepcopy(corpus.findings[F1])
+    assert errors(validators["finding"], result) == []
     del result["panel"]
-    assert errors(validators["result"], result)
+    assert errors(validators["finding"], result)
     for part in ("placebo", "halves"):
-        broken = copy.deepcopy(corpus.results[R1])
+        broken = copy.deepcopy(corpus.findings[F1])
         del broken["panel"]["checks"][part]
-        assert errors(validators["result"], broken), part
+        assert errors(validators["finding"], broken), part
 
 
 def test_a_receipt_needs_a_quote_or_a_run(validators):
@@ -214,30 +214,30 @@ def test_the_test_says_what_it_tests(corpus):
 
 @pytest.mark.parametrize("part", ["placebo", "halves"])
 def test_checks_that_could_not_run(validators, corpus, part):
-    result = corpus.results[R1]
+    result = corpus.findings[F1]
     result["panel"]["checks"][part] = {"computed": False, "why": "too few periods"}
-    assert errors(validators["result"], result) == []
+    assert errors(validators["finding"], result) == []
     found = [f for f in checks.check_panel(corpus, result) if "wasn't run" in f.message]
     assert [f.status for f in found] == ["flag"]
-    assert judge_r1(corpus).results[R1].base == pytest.approx(0.20)
+    assert judge_r1(corpus).findings[F1].base == pytest.approx(0.20)
 
 
 def test_flags_are_shown_and_one_costs(validators, corpus):
-    result = corpus.results[R1]
+    result = corpus.findings[F1]
     result["panel"]["flags"] = [{"kind": "share_of_whole", "side": "y"}]
-    assert errors(validators["result"], result) == []
+    assert errors(validators["finding"], result) == []
     assert [f.status for f in checks.check_panel(corpus, result) if f.check.startswith("flag:")] == ["flag"]
     judgement = judge_r1(corpus)
-    assert judgement.results[R1].base == pytest.approx(0.30)
-    assert any("share of whole" in flag for flag in judgement.results[R1].flags)
+    assert judgement.findings[F1].base == pytest.approx(0.30)
+    assert any("share of whole" in flag for flag in judgement.findings[F1].flags)
     result["panel"]["flags"].append({"kind": "made_from_other_side", "side": "x"})
-    assert judge_r1(corpus).results[R1].base == pytest.approx(0.05)  # 0.30 - 0.30, floored
+    assert judge_r1(corpus).findings[F1].base == pytest.approx(0.05)  # 0.30 - 0.30, floored
 
 
 def test_modelled_data_and_mixed_place_codes_are_reported(corpus):
     corpus.sources["fema-nfip-claims-us-county"]["made"] = "modelled"
     corpus.sources["wikipedia-pageviews-us-county"]["place_scheme"] = "us-county-fips-2010"
-    found = {f.check: f.status for f in checks.check_panel(corpus, corpus.results[R1])}
+    found = {r.check: r.status for r in checks.check_panel(corpus, corpus.findings[F1])}
     assert found["how the data was made"] == "flag"
     assert found["place codes"] == "note"
 
@@ -247,14 +247,14 @@ def test_a_run_that_read_an_earlier_version(corpus):
     run = corpus.samples[f"{STUDY}.s1"]["receipt"]["run"]
     run["data"][1]["sha256"] = "c" * 64
     source["versions"] = [{"sha256": "c" * 64, "retrieved": "2026-11-01"}]
-    statuses = [f.status for f in checks.check_runs(corpus)]
+    statuses = [r.status for r in checks.check_runs(corpus)]
     assert statuses == ["ok", "note", "ok"]
 
 
 def forecast_result(corpus, **forecast):
-    result = copy.deepcopy(corpus.results[R1])
-    result["id"] = f"{STUDY}.r2"
-    result["design"] = "panel_forecast"
+    result = copy.deepcopy(corpus.findings[F1])
+    result["id"] = f"{STUDY}.f2"
+    result["design"] = {"kind": "panel_forecast", "preregistered": False}
     result["estimate"] = {"measure": "forecast_gain", "value": "0.064"}
     result["test"] = {"kind": "wilcoxon", "p": "2.0e-20", "of": "the places' error ratios, one-sided"}
     del result["panel"]["checks"]
@@ -270,24 +270,24 @@ def forecast_result(corpus, **forecast):
 
 def test_forecasts(validators, corpus):
     result = forecast_result(corpus)
-    assert errors(validators["result"], result) == []
+    assert errors(validators["finding"], result) == []
     no_forecast = copy.deepcopy(result)
     del no_forecast["panel"]["forecast"]
-    assert errors(validators["result"], no_forecast)
-    assert {f.check: f.status for f in checks.check_panel(corpus, result)}["forecast"] == "ok"
-    corpus.results[result["id"]] = result
-    assert judge_r1(corpus).results[result["id"]].base == pytest.approx(0.30)
+    assert errors(validators["finding"], no_forecast)
+    assert {r.check: r.status for r in checks.check_panel(corpus, result)}["forecast"] == "ok"
+    corpus.findings[result["id"]] = result
+    assert judge_r1(corpus).findings[result["id"]].base == pytest.approx(0.30)
 
 
 def test_forecast_that_does_not_help(corpus):
     result = forecast_result(corpus, gain_median=-0.01, places_improved=0.45, places_worse=0.55, scored_on="held_out",
                              beyond_shared={"gain_median": -0.002, "places_improved": 0.4, "places_worse": 0.6})
-    found = {f.check: f.status for f in checks.check_panel(corpus, result)}
+    found = {r.check: r.status for r in checks.check_panel(corpus, result)}
     assert found["forecast"] == "flag"
     assert found["forecast beyond shared movement"] == "flag"
     assert found["forecast places"] == "note"
-    corpus.results[result["id"]] = result
-    assert judge_r1(corpus).results[result["id"]].base == pytest.approx(0.10)
+    corpus.findings[result["id"]] = result
+    assert judge_r1(corpus).findings[result["id"]].base == pytest.approx(0.10)
 
 
 def test_a_sample_can_name_many_places(validators, corpus):
@@ -329,16 +329,16 @@ def test_a_forecast_without_checks_loads_from_a_file(tmp_path):
     root = tmp_path / "corpus"
     shutil.copytree(EXAMPLE, root)
     path = root / "extracted" / f"{STUDY}.yaml"
-    data = load(EXAMPLE).studies[STUDY]
+    data = load(EXAMPLE).extracted[STUDY]
     forecast = forecast_result(load(EXAMPLE))
     forecast["panel"]["forecast"]["p"] = "PLACEHOLDER"
-    data["results"].append(forecast)
+    data["findings"].append(forecast)
     text = pyyaml.safe_dump(data, sort_keys=False).replace("PLACEHOLDER", "4e-08")  # YAML 1.2 style float
     path.write_text(text, encoding="utf-8")
     corpus = load(root)
     assert corpus.problems == []
-    assert corpus.results[f"{STUDY}.r2"]["panel"]["forecast"]["p"] == pytest.approx(4e-08)
-    assert {f.check for f in checks.run(corpus) if f.item == f"{STUDY}.r2"} >= {"forecast", "held-out places"}
+    assert corpus.findings[f"{STUDY}.f2"]["panel"]["forecast"]["p"] == pytest.approx(4e-08)
+    assert {r.check for r in checks.run(corpus) if r.item == f"{STUDY}.f2"} >= {"forecast", "held-out places"}
 
 
 def test_a_run_that_read_a_file_since_converted_to_another_format(corpus):

@@ -1,8 +1,8 @@
-"""The checker: recompute what a paper reports and say where the numbers disagree.
+"""The checker: recompute what a source reports and say where the numbers disagree.
 
-Every check works with ranges, because papers print rounded numbers. A finding
-is about the paper; a problem (in corpus.problems) is about our own files, such
-as a quote that isn't in the source.
+Every check works with ranges, because papers print rounded numbers. A check
+result is about the source; a problem (in corpus.problems) is about our own
+files, such as a quote that isn't in the source.
 """
 
 from __future__ import annotations
@@ -13,7 +13,7 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 
 from . import stats
-from .corpus import Corpus, study_of
+from .corpus import Chart, Corpus, source_of
 from .stats import Reported
 from .vocab import Vocab
 
@@ -21,7 +21,9 @@ ORDER = {"decision_error": 0, "inconsistent": 1, "flag": 2, "note": 3, "ok": 4}
 
 
 @dataclass
-class Finding:
+class CheckResult:
+    """What one check found about one item."""
+
     item: str
     check: str
     status: str  # ok, note, flag, inconsistent, decision_error
@@ -60,7 +62,7 @@ def _test_text(test: dict) -> str:
 # --- results -----------------------------------------------------------------
 
 
-def check_p(result: dict, printed_by: str = "the paper prints") -> Finding | None:
+def check_p(result: dict, printed_by: str = "the paper prints") -> CheckResult | None:
     test = result.get("test")
     if not test or test["kind"] == "none" or "statistic" not in test or "df" not in test:
         return None
@@ -72,15 +74,15 @@ def check_p(result: dict, printed_by: str = "the paper prints") -> Finding | Non
     of = f" (a test of {test['of']})" if test.get("of") else ""
     shown = f"{_test_text(test)}{of} gives p = {_range(*computed)}; {printed_by} {printed_text}"
     if stats.overlaps(computed, printed):
-        return Finding(result["id"], "p from test", "ok", shown + ".")
+        return CheckResult(result["id"], "p from test", "ok", shown + ".")
     nominal = stats.p_bounds(test["kind"], Reported(stat.value, 12), test["df"])[0]
     printed_significant = printed[1] < 0.05 or (p.relation == "<" and p.value <= 0.05)
     if printed_significant != (nominal < 0.05):
-        return Finding(
+        return CheckResult(
             result["id"], "p from test", "decision_error",
             shown + ". The two are on different sides of .05, so the conclusion changes.",
         )
-    return Finding(
+    return CheckResult(
         result["id"], "p from test", "inconsistent",
         shown + ". They don't match even allowing for rounding, but both are on the same side of .05.",
     )
@@ -104,26 +106,31 @@ def _expected_df(kind: str, design: dict, n: int) -> list[int] | None:
         return [g - 1, n - g]
     if kind == "regression_term":
         return [1, n - design["predictors"] - 1]
+    if kind == "regression_term_t":
+        return [n - design["predictors"] - 1]
     if kind == "places":
         return [n - 1]
     return None
 
 
-def check_df(corpus: Corpus, result: dict) -> Finding | None:
+def check_df(corpus: Corpus, result: dict) -> CheckResult | None:
     test = result.get("test") or {}
     design = test.get("design")
     if not design or "df" not in test:
         return None
     n = _total_n(corpus, result)
-    expected = _expected_df(design["kind"], design, n)
+    kind = design["kind"]
+    if kind == "regression_term" and test["kind"] == "t":
+        kind = "regression_term_t"  # a t for one term has one df: n - predictors - 1
+    expected = _expected_df(kind, design, n)
     if expected is None:
         return None
     shown = ", ".join(map(str, test["df"]))
     want = ", ".join(map(str, expected))
     unit = "places" if design["kind"] == "places" else "people"
     if test["df"] == expected:
-        return Finding(result["id"], "df from sample", "ok", f"df ({shown}) fit {n} {unit} in this design.")
-    return Finding(
+        return CheckResult(result["id"], "df from sample", "ok", f"df ({shown}) fit {n} {unit} in this design.")
+    return CheckResult(
         result["id"], "df from sample", "note",
         f"df ({shown}) don't fit the design described ({design['kind'].replace('_', ' ')}, "
         f"{n} {unit}), which gives ({want}). Usually a reporting slip or a slightly different analysis.",
@@ -135,7 +142,7 @@ def _two_groups(result: dict) -> list[tuple[str, dict]] | None:
     return groups if len(groups) == 2 else None
 
 
-def check_d_from_means(result: dict) -> Finding | None:
+def check_d_from_means(result: dict) -> CheckResult | None:
     est, groups = result.get("estimate"), _two_groups(result)
     if not est or est["measure"] != "cohens_d" or not groups:
         return None
@@ -151,10 +158,10 @@ def check_d_from_means(result: dict) -> Finding | None:
     printed = tuple(sorted(abs(x) for x in d.bounds()))
     shown = f"means and SDs give d = {_range(*allowed, 2)}; the paper prints d = {est['value']}"
     status = "ok" if stats.overlaps(allowed, printed) else "inconsistent"
-    return Finding(result["id"], "d from means", status, shown + ".")
+    return CheckResult(result["id"], "d from means", status, shown + ".")
 
 
-def check_d_from_t(result: dict) -> Finding | None:
+def check_d_from_t(result: dict) -> CheckResult | None:
     est, groups, test = result.get("estimate"), _two_groups(result), result.get("test") or {}
     if not est or est["measure"] != "cohens_d" or not groups or test.get("kind") != "t":
         return None
@@ -165,15 +172,15 @@ def check_d_from_t(result: dict) -> Finding | None:
     printed = tuple(sorted(abs(x) for x in Reported.parse(est["value"]).bounds()))
     shown = f"t = {test['statistic']} with {n1} and {n2} people gives d = {_range(*allowed, 3)}; the paper prints d = {est['value']}"
     if stats.overlaps(allowed, printed):
-        return Finding(result["id"], "d from t", "ok", shown + ".")
-    return Finding(
+        return CheckResult(result["id"], "d from t", "ok", shown + ".")
+    return CheckResult(
         result["id"], "d from t", "inconsistent",
         shown + ". A small gap like this usually means d was worked out a different way "
         "(for example without pooling the two SDs); the conclusion doesn't change.",
     )
 
 
-def check_direction(result: dict) -> Finding | None:
+def check_direction(result: dict) -> CheckResult | None:
     """A recorded direction must agree with the group means (intervention group first)."""
     est, groups = result.get("estimate") or {}, _two_groups(result)
     if "direction" not in est or not groups or "intervention" not in result["estimand"]:
@@ -187,8 +194,8 @@ def check_direction(result: dict) -> Finding | None:
     from_means = "intervention_higher" if m1 > m2 else "intervention_lower"
     said = est["direction"].replace("_", " ")
     if from_means == est["direction"]:
-        return Finding(result["id"], "direction", "ok", f"{first} ({g1['mean']}) against {second} ({g2['mean']}): {said}.")
-    return Finding(result["id"], "direction", "inconsistent",
+        return CheckResult(result["id"], "direction", "ok", f"{first} ({g1['mean']}) against {second} ({g2['mean']}): {said}.")
+    return CheckResult(result["id"], "direction", "inconsistent",
                    f"Recorded as {said}, but {first} ({g1['mean']}) against {second} ({g2['mean']}) says otherwise. "
                    "Either the direction or the order of the groups is wrong (the intervention group goes first).")
 
@@ -205,20 +212,20 @@ def _direction(result: dict) -> str | None:
     return None
 
 
-def check_as_coded(corpus: Corpus, dep: dict) -> Finding | None:
+def check_as_coded(corpus: Corpus, dep: dict) -> CheckResult | None:
     """A meta-analysis that includes a study in the corpus: does the effect it entered match the study's own record?"""
     coded = dep.get("as_coded")
     if not coded:
         return None
-    citing, name = study_of(dep["id"]), "g" if coded["measure"] == "hedges_g" else "d"
-    target = corpus.results.get(dep["to"])
+    citing, name = source_of(dep["id"]), "g" if coded["measure"] == "hedges_g" else "d"
+    target = corpus.findings.get(dep["to"])
     if target is None:
-        return Finding(dep["id"], "as coded", "note",
-                       f"{dep['to']} isn't a result in the corpus, so the {name} = {coded['value']} {citing} entered "
+        return CheckResult(dep["id"], "as coded", "note",
+                       f"{dep['to']} isn't a finding in the corpus, so the {name} = {coded['value']} {citing} entered "
                        "can't be compared with it yet.")
     est, direction = target.get("estimate") or {}, _direction(target)
     if est.get("measure") not in ("cohens_d", "hedges_g") or direction is None:
-        return Finding(dep["id"], "as coded", "note",
+        return CheckResult(dep["id"], "as coded", "note",
                        f"{dep['to']} has no d or g with a known direction to compare {citing}'s {name} = {coded['value']} with.")
     sign = 1 if direction == coded["positive_means"] else -1
     lo, hi = sorted(sign * abs(x) for x in Reported.parse(est["value"]).bounds())
@@ -229,48 +236,48 @@ def check_as_coded(corpus: Corpus, dep: dict) -> Finding | None:
     own = (f"{dep['to']} records {'d' if est['measure'] == 'cohens_d' else 'g'} = {est['value']} with the intervention "
            f"group {direction.removeprefix('intervention_')}, which in {citing}'s coding is {_range(lo, hi, 3)}")
     if stats.overlaps((lo, hi), printed):
-        return Finding(dep["id"], "as coded", "ok", f"{citing} entered {name} = {coded['value']}; {own}.")
+        return CheckResult(dep["id"], "as coded", "ok", f"{citing} entered {name} = {coded['value']}; {own}.")
     if stats.overlaps((-hi, -lo), printed):
-        return Finding(dep["id"], "as coded", "inconsistent",
+        return CheckResult(dep["id"], "as coded", "inconsistent",
                        f"{citing} entered {name} = {coded['value']}, the opposite sign: {own}. Either the study was "
                        "entered the wrong way round, or the coding convention is recorded wrongly here.")
-    return Finding(dep["id"], "as coded", "inconsistent", f"{citing} entered {name} = {coded['value']}, but {own}.")
+    return CheckResult(dep["id"], "as coded", "inconsistent", f"{citing} entered {name} = {coded['value']}, but {own}.")
 
 
 # --- figures -----------------------------------------------------------------
 
 
-def _per_unit(figure: dict) -> float | None:
-    cal = figure["measured"].get("calibration")
+def _per_unit(chart: dict) -> float | None:
+    cal = chart["measured"].get("calibration")
     if not cal:
         return None
     return abs(cal["row_low"] - cal["row_high"]) / abs(cal["value_high"] - cal["value_low"])
 
 
-def check_figure(corpus: Corpus, figure: dict) -> list[Finding]:
-    out: list[Finding] = []
-    ppu = _per_unit(figure)
-    tol = figure["measured"]["pixel_tolerance"] / ppu if ppu else 0.0
-    declared = figure["encoding"].get("error_bars", "unlabelled")
-    offsets: dict[str, list[tuple[str, float]]] = {}
-    for row in figure["rows"]:
-        ref = row.get("compare_to")
-        if not ref or ref["result"] not in corpus.results:
-            continue
-        group = (corpus.results[ref["result"]].get("groups") or {}).get(ref["group"])
+def check_chart(corpus: Corpus, chart: Chart) -> list[CheckResult]:
+    """Compare each bar read off a figure with the number the text gives for the same group, and the error bars
+    with what the caption says they are. Each result is about the finding the bar belongs to."""
+    out: list[CheckResult] = []
+    drawn = chart.chart
+    ppu = _per_unit(drawn)
+    tol = drawn["measured"]["pixel_tolerance"] / ppu if ppu else 0.0
+    declared = drawn["encoding"].get("error_bars", "unlabelled")
+    offsets: dict[str, list[tuple[str, str, float]]] = {}
+    for fid, row in chart.rows:
+        group = (corpus.findings[fid].get("groups") or {}).get(row.get("group", ""))
         if not group or "mean" not in group:
             continue
-        name = f"{row.get('series', '')} {row['x']}".strip()
+        name = f"Figure {chart.figure}, {row.get('series', '')} {row['x']}".replace(",  ", ", ").strip()
         mean = Reported.parse(group["mean"])
         lo, hi = mean.bounds()
         if lo - tol <= row["mean"] <= hi + tol:
-            out.append(Finding(figure["id"], "bar vs text", "ok",
-                               f"{name}: the bar reads {row['mean']:.2f}; the text gives {mean}."))
+            out.append(CheckResult(fid, "bar vs text", "ok",
+                                   f"{name}: the bar reads {row['mean']:.2f}; the text gives {mean}."))
         else:
             gap = row["mean"] - mean.value
-            offsets.setdefault(row.get("series", ""), []).append((name, gap))
-            out.append(Finding(
-                figure["id"], "bar vs text", "inconsistent",
+            offsets.setdefault(row.get("series", ""), []).append((fid, name, gap))
+            out.append(CheckResult(
+                fid, "bar vs text", "inconsistent",
                 f"{name}: the bar reads {row['mean']:.2f}, but the text gives {mean} "
                 f"({'+' if gap > 0 else ''}{gap:.2f}, far more than the ±{tol:.2f} a reading can be off by).",
             ))
@@ -287,24 +294,25 @@ def check_figure(corpus: Corpus, figure: dict) -> list[Finding]:
             words = {"standard_error": "a standard error", "standard_deviation": "a standard deviation",
                      "ci95": "a 95% interval"}
             if declared in fits:
-                out.append(Finding(figure["id"], "error bar type", "ok",
-                                   f"{name}: the error bar (±{half:.3f}) fits {words[declared]}, as the caption says."))
+                out.append(CheckResult(fid, "error bar type", "ok",
+                                       f"{name}: the error bar (±{half:.3f}) fits {words[declared]}, as the caption says."))
             elif fits:
-                out.append(Finding(figure["id"], "error bar type", "inconsistent",
-                                   f"{name}: the error bar (±{half:.3f}) fits {words[fits[0]]}, "
-                                   f"but the caption says {words.get(declared, declared)}."))
+                out.append(CheckResult(fid, "error bar type", "inconsistent",
+                                       f"{name}: the error bar (±{half:.3f}) fits {words[fits[0]]}, "
+                                       f"but the caption says {words.get(declared, declared)}."))
             else:
-                out.append(Finding(figure["id"], "error bar type", "note",
-                                   f"{name}: the error bar (±{half:.3f}) fits none of standard error, "
-                                   "standard deviation or 95% interval."))
+                out.append(CheckResult(fid, "error bar type", "note",
+                                       f"{name}: the error bar (±{half:.3f}) fits none of standard error, "
+                                       "standard deviation or 95% interval."))
     for gaps in offsets.values():
-        if len(gaps) >= 2 and max(g for _, g in gaps) - min(g for _, g in gaps) <= 2 * tol:
-            mean_gap = sum(g for _, g in gaps) / len(gaps)
-            names = ", ".join(n for n, _ in gaps)
-            out.append(Finding(
-                figure["id"], "bar vs text", "note",
-                f"The mismatched bars ({names}) are all off by the same amount ({mean_gap:+.2f}). "
-                "A constant shift suggests the figure, not the text, is off (for example a different scale).",
+        if len(gaps) >= 2 and max(g for _, _, g in gaps) - min(g for _, _, g in gaps) <= 2 * tol:
+            mean_gap = sum(g for _, _, g in gaps) / len(gaps)
+            names = ", ".join(n.removeprefix(f"Figure {chart.figure}, ") for _, n, _ in gaps)
+            out.append(CheckResult(
+                gaps[0][0], "bar vs text", "note",
+                f"In Figure {chart.figure}, the mismatched bars ({names}) are all off by the same amount "
+                f"({mean_gap:+.2f}). A constant shift suggests the figure, not the text, is off "
+                "(for example a different scale).",
             ))
     return out
 
@@ -316,7 +324,7 @@ def _r(value: float) -> str:
     return f"{value:.2f}"
 
 
-def check_panel(corpus: Corpus, result: dict) -> list[Finding]:
+def check_panel(corpus: Corpus, result: dict) -> list[CheckResult]:
     """Redo the arithmetic of a link found in data, and say what its own checks found."""
     panel = result.get("panel")
     if not panel:
@@ -325,9 +333,9 @@ def check_panel(corpus: Corpus, result: dict) -> list[Finding]:
     n = corpus.samples[result["sample"]]["n"]
     held = panel["held_out"]["places"]
     if held == n:
-        out.append(Finding(rid, "held-out places", "ok", f"Measured on {held} places it was not found or fitted on."))
+        out.append(CheckResult(rid, "held-out places", "ok", f"Measured on {held} places it was not found or fitted on."))
     else:
-        out.append(Finding(rid, "held-out places", "inconsistent",
+        out.append(CheckResult(rid, "held-out places", "inconsistent",
                            f"The panel says {held} held-out places, but the sample says {n}."))
 
     interval = result["estimate"].get("interval")
@@ -335,10 +343,10 @@ def check_panel(corpus: Corpus, result: dict) -> list[Finding]:
         value = Reported.parse(result["estimate"]["value"]).value
         lo, hi = (Reported.parse(v).value for v in interval)
         if not lo <= value <= hi:
-            out.append(Finding(rid, "interval", "inconsistent",
+            out.append(CheckResult(rid, "interval", "inconsistent",
                                f"The estimate {result['estimate']['value']} lies outside its interval [{lo}, {hi}]."))
         elif result["estimate"].get("interval_method"):
-            out.append(Finding(rid, "interval", "note",
+            out.append(CheckResult(rid, "interval", "note",
                                f"The interval [{interval[0]}, {interval[1]}] wasn't reported; it was worked out "
                                "afterwards, so treat it as approximate (how: estimate.interval_method)."))
 
@@ -361,66 +369,66 @@ FLAG_WORDS = {
 SIDE_WORDS = {"x": "X", "y": "Y", "both": "Each side"}
 
 
-def _check_sides(corpus: Corpus, rid: str, panel: dict) -> list[Finding]:
+def _check_sides(corpus: Corpus, rid: str, panel: dict) -> list[CheckResult]:
     """What the dataset sources say about the two sides, and the tool's own warning flags."""
     out = []
     for side in ("x", "y"):
         source = corpus.sources.get(panel[side]["source"], {})
         scheme = source.get("place_scheme")
         if scheme and scheme != panel["scheme"]:
-            out.append(Finding(rid, "place codes", "note",
+            out.append(CheckResult(rid, "place codes", "note",
                                f"{side.upper()} is coded {scheme} but the link joins places as {panel['scheme']}; "
                                "places whose codes changed between the two may not line up."))
         if source.get("made") in ("modelled", "calculated"):
-            out.append(Finding(rid, "how the data was made", "flag",
+            out.append(CheckResult(rid, "how the data was made", "flag",
                                f"{side.upper()} ({panel[side]['series']}) is {source['made']}, not measured: a link may "
                                "come from the model or the calculation rather than the world."))
     for flag in panel.get("flags", []):
         who = SIDE_WORDS.get(flag.get("side", ""), "One side")
-        out.append(Finding(rid, f"flag: {flag['kind'].replace('_', ' ')}", "flag",
+        out.append(CheckResult(rid, f"flag: {flag['kind'].replace('_', ' ')}", "flag",
                            f"{who} {FLAG_WORDS[flag['kind']]}." + (f" {flag['note']}" if flag.get("note") else "")))
     return out
 
 
-def _check_link(rid: str, r: float, checks: dict) -> list[Finding]:
+def _check_link(rid: str, r: float, checks: dict) -> list[CheckResult]:
     out = []
     placebo = checks["placebo"]
     if placebo.get("computed") is False:
-        out.append(Finding(rid, "placebo", "flag", f"The placebo check wasn't run: {placebo['why']}."))
+        out.append(CheckResult(rid, "placebo", "flag", f"The placebo check wasn't run: {placebo['why']}."))
     else:
         passes = abs(r) >= 2 * placebo["r_max"]
         said = "passed" if placebo["passed"] else "failed"
         sums = f"|r| = {abs(r):.3f} against twice the placebo, {2 * placebo['r_max']:.3f}"
         if passes != placebo["passed"]:
-            out.append(Finding(rid, "placebo", "inconsistent", f"Marked {said}, but {sums}."))
+            out.append(CheckResult(rid, "placebo", "inconsistent", f"Marked {said}, but {sums}."))
         elif passes:
-            out.append(Finding(rid, "placebo", "ok", f"The link is at least twice the shifted-periods placebo ({sums})."))
+            out.append(CheckResult(rid, "placebo", "ok", f"The link is at least twice the shifted-periods placebo ({sums})."))
         else:
-            out.append(Finding(rid, "placebo", "flag",
+            out.append(CheckResult(rid, "placebo", "flag",
                                f"The link is not twice the shifted-periods placebo ({sums}), so slow trends may explain it."))
 
     halves = checks["halves"]
     if halves.get("computed") is False:
-        out.append(Finding(rid, "early and late halves", "flag", f"The halves check wasn't run: {halves['why']}."))
+        out.append(CheckResult(rid, "early and late halves", "flag", f"The halves check wasn't run: {halves['why']}."))
     else:
         same = (halves["r_early"] > 0) == (halves["r_late"] > 0)
         shown = f"early half {_r(halves['r_early'])}, late half {_r(halves['r_late'])}"
         if same != halves["same_direction"]:
-            out.append(Finding(rid, "early and late halves", "inconsistent",
+            out.append(CheckResult(rid, "early and late halves", "inconsistent",
                                f"Marked {'same' if halves['same_direction'] else 'different'} direction, but {shown}."))
         elif same:
-            out.append(Finding(rid, "early and late halves", "ok", f"Same direction in both halves of the period ({shown})."))
+            out.append(CheckResult(rid, "early and late halves", "ok", f"Same direction in both halves of the period ({shown})."))
         else:
-            out.append(Finding(rid, "early and late halves", "flag", f"The link flips between the halves of the period ({shown})."))
+            out.append(CheckResult(rid, "early and late halves", "flag", f"The link flips between the halves of the period ({shown})."))
 
     fdr = checks.get("fdr")
     if fdr and "q" in fdr and "limit" in fdr:
         tried = f" across {fdr['pairs_tried']} pairs tried" if "pairs_tried" in fdr else ""
         if fdr["q"] <= fdr["limit"]:
-            out.append(Finding(rid, "false discoveries", "ok",
+            out.append(CheckResult(rid, "false discoveries", "ok",
                                f"q = {fdr['q']:.2g}, under the limit of {fdr['limit']}{tried}."))
         else:
-            out.append(Finding(rid, "false discoveries", "flag",
+            out.append(CheckResult(rid, "false discoveries", "flag",
                                f"q = {fdr['q']:.2g}, over the limit of {fdr['limit']}{tried}: it may be a chance find."))
 
     control = checks.get("control")
@@ -429,9 +437,9 @@ def _check_link(rid: str, r: float, checks: dict) -> list[Finding]:
         kept = control["r_after"] / r if r else 0.0
         shown = f"Removing {names} takes r from {_r(r)} to {_r(control['r_after'])} ({kept:.0%} of the link left)"
         if kept >= 0.5:
-            out.append(Finding(rid, "control", "ok", shown + "."))
+            out.append(CheckResult(rid, "control", "ok", shown + "."))
         else:
-            out.append(Finding(rid, "control", "flag", shown + ": that shared cause explains most of it."))
+            out.append(CheckResult(rid, "control", "flag", shown + ": that shared cause explains most of it."))
     return out
 
 
@@ -441,11 +449,11 @@ def forecast_beats_baseline(forecast: dict) -> bool:
     return forecast["gain_median"] > 0 and forecast["places_improved"] > 0.5 and reliable
 
 
-def _check_forecast(rid: str, forecast: dict) -> list[Finding]:
+def _check_forecast(rid: str, forecast: dict) -> list[CheckResult]:
     out = []
     shares = forecast["places_improved"] + forecast["places_worse"]
     if shares > 1 + 1e-9:
-        out.append(Finding(rid, "forecast", "inconsistent",
+        out.append(CheckResult(rid, "forecast", "inconsistent",
                            f"Better in {forecast['places_improved']:.0%} and worse in {forecast['places_worse']:.0%} "
                            "of places adds up to more than all of them."))
     shown = (f"adding X cuts the typical forecast error by {forecast['gain_median']:.1%} against {forecast['baseline']}, "
@@ -453,16 +461,16 @@ def _check_forecast(rid: str, forecast: dict) -> list[Finding]:
     if "q" in forecast:
         shown += f" (q = {forecast['q']:.2g})"
     if forecast_beats_baseline(forecast):
-        out.append(Finding(rid, "forecast", "ok", shown[0].upper() + shown[1:] + "."))
+        out.append(CheckResult(rid, "forecast", "ok", shown[0].upper() + shown[1:] + "."))
     else:
-        out.append(Finding(rid, "forecast", "flag", shown[0].upper() + shown[1:] + ": not a reliable improvement."))
+        out.append(CheckResult(rid, "forecast", "flag", shown[0].upper() + shown[1:] + ": not a reliable improvement."))
     beyond = forecast.get("beyond_shared")
     if beyond and beyond["gain_median"] <= 0:
-        out.append(Finding(rid, "forecast beyond shared movement", "flag",
+        out.append(CheckResult(rid, "forecast beyond shared movement", "flag",
                            "Once the forecast knows how Y moved in other places that period, X adds nothing "
                            f"({beyond['gain_median']:+.1%})."))
     if forecast["scored_on"] == "held_out":
-        out.append(Finding(rid, "forecast places", "note",
+        out.append(CheckResult(rid, "forecast places", "note",
                            "Scored on the places that also confirmed the link, which flatters a link that only just "
                            "passed. Places new to the run would be a harder test."))
     return out
@@ -501,15 +509,15 @@ def _tie(entry: dict, source: dict, where: str) -> tuple[str, str]:
                             "Rerun it, or add that version to the source.")
 
 
-def check_runs(corpus: Corpus) -> list[Finding]:
+def check_runs(corpus: Corpus) -> list[CheckResult]:
     """For every analysis receipt, tie each file it read to a file in a dataset source, or to an earlier version
     of one (a file rebuilt as data grew, or converted to another format)."""
     out, seen = [], set()
     for item in corpus.items():
-        run = item["receipt"].get("run")
+        run = (item.get("receipt") or {}).get("run")
         if not run:
             continue
-        study = study_of(item["id"])
+        source_id = source_of(item["id"])
         for entry in run["data"]:
             key = (run["command"], entry["source"], entry["file"])
             if key in seen:
@@ -519,34 +527,34 @@ def check_runs(corpus: Corpus) -> list[Finding]:
             if not source or source["kind"] != "dataset":
                 continue  # reported as a problem with our files
             status, message = _tie(entry, source, f"sources/{entry['source']}")
-            out.append(Finding(study, "data fingerprint", status, message))
+            out.append(CheckResult(source_id, "data fingerprint", status, message))
     return out
 
 
-# --- claims ------------------------------------------------------------------
+# --- conclusions -------------------------------------------------------------
 
 SCOPE_ROLES = {"supports", "extends", "applies"}
 DIMENSIONS = ("intervention", "exposure", "outcome", "population")
 
 
 def evidence_scope(corpus: Corpus, item_id: str) -> dict[str, str]:
-    if item_id in corpus.results:
-        result = corpus.results[item_id]
-        scope = {d: result["estimand"][d]["concept"] for d in DIMENSIONS
-                 if d in result["estimand"] and "concept" in result["estimand"][d]}
-        sample = corpus.samples.get(result["sample"])
+    if item_id in corpus.findings:
+        finding = corpus.findings[item_id]
+        scope = {d: finding["estimand"][d]["concept"] for d in DIMENSIONS
+                 if d in finding["estimand"] and "concept" in finding["estimand"][d]}
+        sample = corpus.samples.get(finding["sample"])
         if "population" not in scope and sample and "concept" in sample["population"]:
             scope["population"] = sample["population"]["concept"]
         return scope
-    if item_id in corpus.claims:
-        return dict(corpus.claims[item_id].get("scope", {}))
+    if item_id in corpus.conclusions:
+        return dict(corpus.conclusions[item_id].get("scope", {}))
     return {}
 
 
-def check_scope(corpus: Corpus, vocab: Vocab, claim: dict) -> list[Finding]:
-    scope = claim.get("scope") or {}
-    premises = [e.get("result") or e.get("claim") for e in claim["rests_on"] if e["role"] in SCOPE_ROLES]
-    evidence = [evidence_scope(corpus, p) for p in premises if p]
+def check_scope(corpus: Corpus, vocab: Vocab, conclusion: dict) -> list[CheckResult]:
+    scope = conclusion.get("scope") or {}
+    premises = [p.id for p in corpus.premises(conclusion["id"]) if p.role in SCOPE_ROLES]
+    evidence = [evidence_scope(corpus, p) for p in premises]
     out = []
     for dim in DIMENSIONS:
         if dim not in scope:
@@ -563,9 +571,9 @@ def check_scope(corpus: Corpus, vocab: Vocab, claim: dict) -> list[Finding]:
             detail = (f"which is narrower (the link holds with confidence {r.confidence:.2f})")
         else:
             detail = "and the vocabulary has no link between the two"
-        out.append(Finding(
-            claim["id"], f"scope: {dim}", "flag",
-            f"The claim is about {claim_label}; its evidence is about {evidence_label}, {detail}. "
+        out.append(CheckResult(
+            conclusion["id"], f"scope: {dim}", "flag",
+            f"The conclusion is about {claim_label}; its evidence is about {evidence_label}, {detail}. "
             "Version 0 flags this rather than lowering the number.",
         ))
     return out
@@ -574,8 +582,8 @@ def check_scope(corpus: Corpus, vocab: Vocab, claim: dict) -> list[Finding]:
 # --- quotes ------------------------------------------------------------------
 
 
-def source_text(root: Path, paper: str) -> str | None:
-    path = root / ".cache" / "sources" / paper / "text.txt"
+def source_text(root: Path, source: str) -> str | None:
+    path = root / ".cache" / "sources" / source / "text.txt"
     return path.read_text(encoding="utf-8") if path.exists() else None
 
 
@@ -583,26 +591,37 @@ def _squash(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
-def receipts(corpus: Corpus, paper: str):
-    """Every (item id, quote) pair that should be found in this paper's text."""
-    data = corpus.studies[paper]
-    for kind in ("samples", "results", "figures", "claims", "dependencies"):
-        for item in data.get(kind, []):
-            if "quote" in item["receipt"]:
-                yield item["id"], item["receipt"]["quote"]["exact"]
-            for entry in item.get("rests_on", []):
-                if entry.get("quote"):
-                    yield item["id"], entry["quote"]
+def receipts(corpus: Corpus, source: str):
+    """Every (item id, quote) pair that should be found in this source's text."""
+    data = corpus.extracted[source]
+    charts_seen = set()
+    for kind in ("samples", "findings", "conclusions", "links"):
+        for item in data.get(kind) or []:
+            quote = (item.get("receipt") or {}).get("quote")
+            if quote:
+                yield item["id"], quote["exact"]
+            for entry in item.get("where", []):
+                chart = entry.get("chart")
+                if chart and entry["figure"] not in charts_seen and "quote" in chart["receipt"]:
+                    charts_seen.add(entry["figure"])  # one caption, however many findings it shows
+                    yield item["id"], chart["receipt"]["quote"]["exact"]
+            rob = ((item.get("design") or {}).get("risk_of_bias") or {}).get("domains", {})
+            for name, domain in rob.items():
+                if domain.get("quote"):
+                    yield f"{item['id']} risk of bias ({name})", domain["quote"]
+    for name, statement in (data.get("declared") or {}).items():
+        if statement.get("quote"):
+            yield f"{source} declared {name}", statement["quote"]
     for mapping in corpus.mappings:
-        source = mapping["receipt"].get("source")
-        if source and study_of(source) == paper and mapping["receipt"].get("quote"):
+        origin = mapping["receipt"].get("source")
+        if origin and source_of(origin) == source and mapping["receipt"].get("quote"):
             yield f"mapping {mapping['subject']} -> {mapping['object']}", mapping["receipt"]["quote"]
 
 
-def check_quotes(corpus: Corpus, paper: str) -> tuple[int, int, bool]:
+def check_quotes(corpus: Corpus, source: str) -> tuple[int, int, bool]:
     """Returns (found, total, text_available) and records missing quotes as problems."""
-    text = source_text(corpus.root, paper)
-    pairs = list(receipts(corpus, paper))
+    text = source_text(corpus.root, source)
+    pairs = list(receipts(corpus, source))
     if text is None:
         return 0, len(pairs), False
     haystack = _squash(text)
@@ -611,28 +630,28 @@ def check_quotes(corpus: Corpus, paper: str) -> tuple[int, int, bool]:
         if _squash(quote) in haystack:
             found += 1
         else:
-            corpus.problems.append(f"{item}: quote not found in {paper}'s text: {quote!r}")
+            corpus.problems.append(f"{item}: quote not found in {source}'s text: {quote!r}")
     return found, len(pairs), True
 
 
 # --- all ---------------------------------------------------------------------
 
 
-def run(corpus: Corpus) -> list[Finding]:
+def run(corpus: Corpus) -> list[CheckResult]:
     vocab = Vocab(corpus)
-    findings: list[Finding] = []
-    for result in corpus.results.values():
-        printed_by = "the paper prints" if corpus.kind(result["id"]) == "paper" else "the run reports"
-        for check in (check_p(result, printed_by), check_df(corpus, result), check_d_from_means(result),
-                      check_d_from_t(result), check_direction(result)):
+    out: list[CheckResult] = []
+    for finding in corpus.findings.values():
+        printed_by = "the run reports" if corpus.kind(finding["id"]) == "analysis" else "the paper prints"
+        for check in (check_p(finding, printed_by), check_df(corpus, finding), check_d_from_means(finding),
+                      check_d_from_t(finding), check_direction(finding)):
             if check:
-                findings.append(check)
-        findings.extend(check_panel(corpus, result))
-    findings.extend(check_runs(corpus))
-    findings.extend(f for f in (check_as_coded(corpus, dep) for dep in corpus.dependencies) if f)
-    for figure in corpus.figures.values():
-        findings.extend(check_figure(corpus, figure))
-    for claim in corpus.claims.values():
-        findings.extend(check_scope(corpus, vocab, claim))
-    findings.sort(key=lambda f: (ORDER[f.status], f.item))
-    return findings
+                out.append(check)
+        out.extend(check_panel(corpus, finding))
+    out.extend(check_runs(corpus))
+    out.extend(r for r in (check_as_coded(corpus, link) for link in corpus.links) if r)
+    for chart in corpus.charts():
+        out.extend(check_chart(corpus, chart))
+    for conclusion in corpus.conclusions.values():
+        out.extend(check_scope(corpus, vocab, conclusion))
+    out.sort(key=lambda r: (ORDER[r.status], r.item))
+    return out

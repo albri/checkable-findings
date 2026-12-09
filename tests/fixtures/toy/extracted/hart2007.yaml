@@ -1,4 +1,4 @@
-study: hart2007
+source: hart2007
 kind: paper
 year: 2007
 extracted: {by: test fixture, date: 2026-12-09, checked_by_person: false}
@@ -8,19 +8,20 @@ samples:
     population: {as_written: undergraduates, concept: undergraduates}
     lab: hart-moreno
     receipt: {quote: {exact: "Seventy-two undergraduates"}}
-results:
-  - id: hart2007.r1
+findings:
+  - id: hart2007.f1
     label: Restraint lowers persistence
     sample: hart2007.s1
     estimand: {outcome: {as_written: minutes before giving up}}
     groups: {depletion: {n: 36}, control: {n: 36}}
     estimate: {measure: cohens_d, value: "0.78"}
-    design: randomised_experiment
-    preregistered: false
+    design: {kind: randomised_experiment, preregistered: false}
+    where: [{form: text}]
     receipt: {quote: {exact: "gave up sooner"}}
-claims:
+conclusions:
   - id: hart2007.c1
     says: Self-control relies on a limited resource.
     scope: {population: undergraduates}
-    rests_on: [{result: hart2007.r1, role: supports}]
     receipt: {quote: {exact: "a limited resource"}}
+links:
+  - {id: hart2007.l1, from: hart2007.f1, to: hart2007.c1, role: supports}

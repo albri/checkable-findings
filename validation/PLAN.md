@@ -8,7 +8,7 @@ then, `groundwork score` refuses to run.
 
 ## The question
 
-When groundwork gives a published finding a confidence, does that number tell
+When these rules give a published finding a confidence, does that number tell
 us anything about whether the finding will hold up when someone repeats the
 study?
 
@@ -51,9 +51,9 @@ psychology with replications of them, with both effect sizes and sample sizes.
 
 ## What is predicted
 
-- **The unit is the original result**, not a claim. It is the record of the
-  effect that FReD says was replicated.
-- **Its prediction is the result's confidence under the frozen rules**, after
+- **The unit is the original finding**, not a conclusion. It is the record of
+  the effect that FReD says was replicated.
+- **Its prediction is the finding's confidence under the frozen rules**, after
   contradictions. The literature is taken as of the year before the
   replication was published (`--as-of`), with the replication itself left out.
 - `groundwork predict` writes these predictions to a file, and stamps each one

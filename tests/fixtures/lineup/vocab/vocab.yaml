@@ -7,9 +7,6 @@ concepts:
   - {id: people, label: people}
   - {id: undergraduates, label: undergraduates}
 mappings:
-  - {subject: attention-video-task, relation: narrower_than, object: self-control-exertion, confidence: 0.7,
-     receipt: {by: fixture, reason: contested}}
-  - {subject: undergraduates, relation: narrower_than, object: people, confidence: 1.0,
-     receipt: {by: fixture, reason: they are people}}
-  - {subject: persistence, relation: narrower_than, object: self-control-performance, confidence: 0.8,
-     receipt: {by: fixture, reason: persisting is one kind of self-control}}
+  - {subject: attention-video-task, relation: broadMatch, object: self-control-exertion, confidence: 0.7, receipt: {by: fixture, reason: contested}}
+  - {subject: undergraduates, relation: broadMatch, object: people, confidence: 1.0, receipt: {by: fixture, reason: they are people}}
+  - {subject: persistence, relation: broadMatch, object: self-control-performance, confidence: 0.8, receipt: {by: fixture, reason: persisting is one kind of self-control}}

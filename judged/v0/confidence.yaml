@@ -1,241 +1,454 @@
 rules: v0
 as_of: null
-results:
-  lurquin2016.r1:
+findings:
+  lurquin2016.f1:
     base: 0.8
     final: 0.8
     steps:
     - reason: randomised experiment
       change: 0.8
+      grade: start
     - reason: '200 people, interval 0.56 wide: precise enough'
       change: 0.0
+      grade: imprecision
     - reason: preregistered
       change: 0.0
+      grade: risk_of_bias
     contradicted_by: []
     flags: []
-  lurquin2016.r2:
+    not_known:
+    - 'risk of bias: not assessed'
+    - 'funding: not recorded'
+    - 'conflicts: not recorded'
+    - 'data: not recorded'
+    - 'code: not recorded'
+    - 'analyses tried: not known'
+    - 'publication bias: not assessed under these rules'
+  lurquin2016.f2:
     base: 0.8
     final: 0.8
     steps:
     - reason: randomised experiment
       change: 0.8
+      grade: start
     - reason: '200 people: precise enough'
       change: 0.0
+      grade: imprecision
     - reason: preregistered
       change: 0.0
+      grade: risk_of_bias
     contradicted_by: []
     flags: []
-  lurquin2016.r3:
+    not_known:
+    - 'risk of bias: not assessed'
+    - 'funding: not recorded'
+    - 'conflicts: not recorded'
+    - 'data: not recorded'
+    - 'code: not recorded'
+    - 'analyses tried: not known'
+    - 'publication bias: not assessed under these rules'
+  lurquin2016.f3:
     base: 0.8
     final: 0.8
     steps:
     - reason: randomised experiment
       change: 0.8
+      grade: start
     - reason: '200 people: precise enough'
       change: 0.0
+      grade: imprecision
     - reason: preregistered
       change: 0.0
+      grade: risk_of_bias
     contradicted_by: []
     flags: []
-  lurquin2016.r4:
+    not_known:
+    - 'risk of bias: not assessed'
+    - 'funding: not recorded'
+    - 'conflicts: not recorded'
+    - 'data: not recorded'
+    - 'code: not recorded'
+    - 'analyses tried: not known'
+    - 'publication bias: not assessed under these rules'
+  lurquin2016.f4:
     base: 0.8
     final: 0.8
     steps:
     - reason: randomised experiment
       change: 0.8
+      grade: start
     - reason: '200 people: precise enough'
       change: 0.0
+      grade: imprecision
     - reason: preregistered
       change: 0.0
+      grade: risk_of_bias
     contradicted_by: []
     flags: []
-  lurquin2016.r5:
+    not_known:
+    - 'risk of bias: not assessed'
+    - 'funding: not recorded'
+    - 'conflicts: not recorded'
+    - 'data: not recorded'
+    - 'code: not recorded'
+    - 'analyses tried: not known'
+    - 'publication bias: not assessed under these rules'
+  lurquin2016.f5:
     base: 0.7
     final: 0.7
     steps:
     - reason: randomised experiment
       change: 0.8
+      grade: start
     - reason: '200 people: precise enough'
       change: 0.0
+      grade: imprecision
     - reason: unclear if preregistered
       change: -0.1
+      grade: risk_of_bias
     contradicted_by: []
     flags:
     - The paper doesn't say whether this analysis was planned; counted as not preregistered.
     - 'The authors themselves doubt it: "there was no reason to expect this and so the effect was likely
       spurious"; one of five set sizes tested.'
-  lurquin2016.r6:
+    not_known:
+    - 'risk of bias: not assessed'
+    - 'preregistration: not stated'
+    - 'funding: not recorded'
+    - 'conflicts: not recorded'
+    - 'data: not recorded'
+    - 'code: not recorded'
+    - 'analyses tried: not known'
+    - 'publication bias: not assessed under these rules'
+  lurquin2016.f6:
     base: 0.8
     final: 0.8
     steps:
     - reason: randomised experiment
       change: 0.8
+      grade: start
     - reason: '200 people: precise enough'
       change: 0.0
+      grade: imprecision
     - reason: preregistered
       change: 0.0
+      grade: risk_of_bias
     contradicted_by: []
     flags: []
-  lurquin2016.r7:
+    not_known:
+    - 'risk of bias: not assessed'
+    - 'funding: not recorded'
+    - 'conflicts: not recorded'
+    - 'data: not recorded'
+    - 'code: not recorded'
+    - 'analyses tried: not known'
+    - 'publication bias: not assessed under these rules'
+  lurquin2016.f7:
     base: 0.8
     final: 0.8
     steps:
     - reason: randomised experiment
       change: 0.8
+      grade: start
     - reason: '200 people: precise enough'
       change: 0.0
+      grade: imprecision
     - reason: preregistered
       change: 0.0
+      grade: risk_of_bias
     contradicted_by: []
     flags: []
-  lurquin2016.r8:
+    not_known:
+    - 'risk of bias: not assessed'
+    - 'funding: not recorded'
+    - 'conflicts: not recorded'
+    - 'data: not recorded'
+    - 'code: not recorded'
+    - 'analyses tried: not known'
+    - 'publication bias: not assessed under these rules'
+  lurquin2016.f8:
     base: 0.8
     final: 0.8
     steps:
     - reason: randomised experiment
       change: 0.8
+      grade: start
     - reason: '200 people: precise enough'
       change: 0.0
+      grade: imprecision
     - reason: preregistered
       change: 0.0
+      grade: risk_of_bias
     contradicted_by: []
     flags: []
-  lurquin2016.r9:
+    not_known:
+    - 'risk of bias: not assessed'
+    - 'funding: not recorded'
+    - 'conflicts: not recorded'
+    - 'data: not recorded'
+    - 'code: not recorded'
+    - 'analyses tried: not known'
+    - 'publication bias: not assessed under these rules'
+  lurquin2016.f9:
     base: 0.8
     final: 0.8
     steps:
     - reason: randomised experiment
       change: 0.8
+      grade: start
     - reason: '200 people, interval 0.55 wide: precise enough'
       change: 0.0
+      grade: imprecision
     - reason: preregistered
       change: 0.0
+      grade: risk_of_bias
     contradicted_by: []
     flags: []
-  lurquin2016.r10:
+    not_known:
+    - 'risk of bias: not assessed'
+    - 'funding: not recorded'
+    - 'conflicts: not recorded'
+    - 'data: not recorded'
+    - 'code: not recorded'
+    - 'analyses tried: not known'
+    - 'publication bias: not assessed under these rules'
+  lurquin2016.f10:
     base: 0.8
     final: 0.8
     steps:
     - reason: randomised experiment
       change: 0.8
+      grade: start
     - reason: '200 people, interval 0.56 wide: precise enough'
       change: 0.0
+      grade: imprecision
     - reason: preregistered
       change: 0.0
+      grade: risk_of_bias
     contradicted_by: []
     flags: []
-  lurquin2016.r11:
+    not_known:
+    - 'risk of bias: not assessed'
+    - 'funding: not recorded'
+    - 'conflicts: not recorded'
+    - 'data: not recorded'
+    - 'code: not recorded'
+    - 'analyses tried: not known'
+    - 'publication bias: not assessed under these rules'
+  lurquin2016.f11:
     base: 0.8
     final: 0.8
     steps:
     - reason: randomised experiment
       change: 0.8
+      grade: start
     - reason: '200 people, interval 0.56 wide: precise enough'
       change: 0.0
+      grade: imprecision
     - reason: preregistered
       change: 0.0
+      grade: risk_of_bias
     contradicted_by: []
     flags: []
-  lurquin2016.r12:
+    not_known:
+    - 'risk of bias: not assessed'
+    - 'funding: not recorded'
+    - 'conflicts: not recorded'
+    - 'data: not recorded'
+    - 'code: not recorded'
+    - 'analyses tried: not known'
+    - 'publication bias: not assessed under these rules'
+  lurquin2016.f12:
     base: 0.8
     final: 0.8
     steps:
     - reason: randomised experiment
       change: 0.8
+      grade: start
     - reason: '200 people, interval 0.55 wide: precise enough'
       change: 0.0
+      grade: imprecision
     - reason: preregistered
       change: 0.0
+      grade: risk_of_bias
     contradicted_by: []
     flags: []
-  lurquin2016.r13:
+    not_known:
+    - 'risk of bias: not assessed'
+    - 'funding: not recorded'
+    - 'conflicts: not recorded'
+    - 'data: not recorded'
+    - 'code: not recorded'
+    - 'analyses tried: not known'
+    - 'publication bias: not assessed under these rules'
+  lurquin2016.f13:
     base: 0.8
     final: 0.8
     steps:
     - reason: randomised experiment
       change: 0.8
+      grade: start
     - reason: '200 people: precise enough'
       change: 0.0
+      grade: imprecision
     - reason: preregistered
       change: 0.0
+      grade: risk_of_bias
     contradicted_by: []
     flags: []
-  lurquin2016.r14:
+    not_known:
+    - 'risk of bias: not assessed'
+    - 'funding: not recorded'
+    - 'conflicts: not recorded'
+    - 'data: not recorded'
+    - 'code: not recorded'
+    - 'analyses tried: not known'
+    - 'publication bias: not assessed under these rules'
+  lurquin2016.f14:
     base: 0.8
     final: 0.8
     steps:
     - reason: randomised experiment
       change: 0.8
+      grade: start
     - reason: '200 people, interval 0.62 wide: precise enough'
       change: 0.0
+      grade: imprecision
     - reason: preregistered
       change: 0.0
+      grade: risk_of_bias
     contradicted_by: []
     flags: []
-  lurquin2016.r15:
+    not_known:
+    - 'risk of bias: not assessed'
+    - 'funding: not recorded'
+    - 'conflicts: not recorded'
+    - 'data: not recorded'
+    - 'code: not recorded'
+    - 'analyses tried: not known'
+    - 'publication bias: not assessed under these rules'
+  lurquin2016.f15:
     base: 0.7
     final: 0.7
     steps:
     - reason: randomised experiment
       change: 0.8
+      grade: start
     - reason: '200 people, interval 0.59 wide: precise enough'
       change: 0.0
+      grade: imprecision
     - reason: unclear if preregistered
       change: -0.1
+      grade: risk_of_bias
     contradicted_by: []
     flags:
     - The paper doesn't say whether this analysis was planned; counted as not preregistered.
-  lurquin2016.r16:
+    not_known:
+    - 'risk of bias: not assessed'
+    - 'preregistration: not stated'
+    - 'funding: not recorded'
+    - 'conflicts: not recorded'
+    - 'data: not recorded'
+    - 'code: not recorded'
+    - 'analyses tried: not known'
+    - 'publication bias: not assessed under these rules'
+  lurquin2016.f16:
     base: 0.7
     final: 0.7
     steps:
     - reason: randomised experiment
       change: 0.8
+      grade: start
     - reason: '200 people, interval 0.65 wide: precise enough'
       change: 0.0
+      grade: imprecision
     - reason: unclear if preregistered
       change: -0.1
+      grade: risk_of_bias
     contradicted_by: []
     flags:
     - The paper doesn't say whether this analysis was planned; counted as not preregistered.
-  lurquin2016.r17:
+    not_known:
+    - 'risk of bias: not assessed'
+    - 'preregistration: not stated'
+    - 'funding: not recorded'
+    - 'conflicts: not recorded'
+    - 'data: not recorded'
+    - 'code: not recorded'
+    - 'analyses tried: not known'
+    - 'publication bias: not assessed under these rules'
+  lurquin2016.f17:
     base: 0.7
     final: 0.7
     steps:
     - reason: randomised experiment
       change: 0.8
+      grade: start
     - reason: '200 people: precise enough'
       change: 0.0
+      grade: imprecision
     - reason: not preregistered
       change: -0.1
+      grade: risk_of_bias
     contradicted_by: []
     flags: []
-  lurquin2016.r18:
+    not_known:
+    - 'risk of bias: not assessed'
+    - 'funding: not recorded'
+    - 'conflicts: not recorded'
+    - 'data: not recorded'
+    - 'code: not recorded'
+    - 'analyses tried: not known'
+    - 'publication bias: not assessed under these rules'
+  lurquin2016.f18:
     base: 0.7
     final: 0.7
     steps:
     - reason: randomised experiment
       change: 0.8
+      grade: start
     - reason: '200 people: precise enough'
       change: 0.0
+      grade: imprecision
     - reason: not preregistered
       change: -0.1
+      grade: risk_of_bias
     contradicted_by: []
     flags: []
-  lurquin2016.r19:
+    not_known:
+    - 'risk of bias: not assessed'
+    - 'funding: not recorded'
+    - 'conflicts: not recorded'
+    - 'data: not recorded'
+    - 'code: not recorded'
+    - 'analyses tried: not known'
+    - 'publication bias: not assessed under these rules'
+  lurquin2016.f19:
     base: 0.5
     final: 0.5
     steps:
     - reason: observational study
       change: 0.6
+      grade: start
     - reason: '100 people: precise enough'
       change: 0.0
+      grade: imprecision
     - reason: unclear if preregistered
       change: -0.1
+      grade: risk_of_bias
     contradicted_by: []
     flags:
     - The paper doesn't say whether this analysis was planned; counted as not preregistered.
-claims:
+    not_known:
+    - 'risk of bias: not assessed'
+    - 'preregistration: not stated'
+    - 'funding: not recorded'
+    - 'conflicts: not recorded'
+    - 'data: not recorded'
+    - 'code: not recorded'
+    - 'analyses tried: not known'
+    - 'publication bias: not assessed under these rules'
+conclusions:
   lurquin2016.c1:
     confidence: 0.8
     premises_read: 4
@@ -245,14 +458,16 @@ claims:
       step: 1.0
       value: 0.8
       premises:
-      - lurquin2016.r1
-      - lurquin2016.r4
-      - lurquin2016.r8
-      - lurquin2016.r13
+      - lurquin2016.f1
+      - lurquin2016.f4
+      - lurquin2016.f8
+      - lurquin2016.f13
       - lurquin2016.c4
     flags:
-    - 1 of 5 premises can't be read yet (papers not in the corpus, or claims with nothing under them);
+    - 1 of 5 premises can't be read yet (papers not in the corpus, or conclusions with nothing under them);
       the number uses only what can be read.
+    not_read:
+    - 'not read yet: The working memory task (OSPAN) is a fair measure of self-control. [lurquin2016.c4]'
   lurquin2016.c2:
     confidence: 0.8
     premises_read: 1
@@ -284,8 +499,13 @@ claims:
       premises:
       - carter2015
     flags:
-    - 4 of 5 premises can't be read yet (papers not in the corpus, or claims with nothing under them);
+    - 4 of 5 premises can't be read yet (papers not in the corpus, or conclusions with nothing under them);
       the number uses only what can be read.
+    not_read:
+    - 'not read yet: Carter and McCullough (2013) [carter2013]'
+    - 'not read yet: Xu et al. (2014) [xu2014]'
+    - 'not read yet: Carter and McCullough (2014) [carter2014]'
+    - 'not read yet: Carter et al. (2015) [carter2015]'
   lurquin2016.c3:
     confidence: 0.5
     premises_read: 4
@@ -295,11 +515,12 @@ claims:
       step: 1.0
       value: 0.5
       premises:
-      - lurquin2016.r14
-      - lurquin2016.r15
-      - lurquin2016.r16
-      - lurquin2016.r19
+      - lurquin2016.f14
+      - lurquin2016.f15
+      - lurquin2016.f16
+      - lurquin2016.f19
     flags: []
+    not_read: []
   lurquin2016.c4:
     confidence: null
     premises_read: 0
@@ -321,8 +542,12 @@ claims:
       premises:
       - engle2002
     flags:
-    - 3 of 3 premises can't be read yet (papers not in the corpus, or claims with nothing under them);
+    - 3 of 3 premises can't be read yet (papers not in the corpus, or conclusions with nothing under them);
       the number uses only what can be read.
+    not_read:
+    - 'not read yet: Schmeichel (2007) [schmeichel2007]'
+    - 'not read yet: Healey et al. (2011) [healey2011]'
+    - 'not read yet: Engle (2002) [engle2002]'
 waiting:
-- 'lurquin2016.d1: lurquin2016.r1 contradicts Schmeichel (2007), which isn''t in the corpus yet.'
-- 'lurquin2016.d2: lurquin2016.r1 contradicts Healey et al. (2011), which isn''t in the corpus yet.'
+- 'lurquin2016.l18: lurquin2016.f1 contradicts Schmeichel (2007), which isn''t in the corpus yet.'
+- 'lurquin2016.l19: lurquin2016.f1 contradicts Healey et al. (2011), which isn''t in the corpus yet.'

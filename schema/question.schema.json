@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://groundwork.invalid/schema/question.schema.json",
   "title": "Question",
-  "description": "A question the corpus is gathered around. It fixes the estimand, so `groundwork lineup` knows which results estimate the same thing and can be pooled.",
+  "description": "A question the corpus is gathered around. It fixes the estimand, so `groundwork lineup` knows which findings estimate the same thing and can be pooled.",
   "type": "object",
   "required": [
     "id",
@@ -20,7 +20,7 @@
       "type": "string"
     },
     "estimand": {
-      "description": "Shared concepts. A result lines up when each of its own concepts is the same as, or narrower than, these.",
+      "description": "Shared concepts. A finding lines up when each of its own concepts is the same as, or narrower than, these.",
       "type": "object",
       "required": [
         "intervention",

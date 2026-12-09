@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://groundwork.invalid/schema/result.schema.json",
-  "title": "Result",
-  "description": "The base unit: an estimate of a relationship, in a population, with its uncertainty. Two studies that never cite each other become comparable whenever their results estimate the same thing. A result comes from a paper, or from an analysis of datasets (design panel_link).",
+  "$id": "https://groundwork.invalid/schema/finding.schema.json",
+  "title": "Finding",
+  "description": "Something measured: what (the estimand), on whom (the sample), how (the design), how precisely (groups, test, estimate) and where in the source the evidence is. Its confidence is computed under the rules, never asserted.",
   "type": "object",
   "required": [
     "id",
@@ -10,7 +10,7 @@
     "sample",
     "estimand",
     "design",
-    "preregistered",
+    "where",
     "receipt"
   ],
   "properties": {
@@ -25,7 +25,7 @@
       "$ref": "common.schema.json#/$defs/item_id"
     },
     "estimand": {
-      "description": "What is being estimated. For an experiment: an intervention against a comparison, on an outcome, in a population (medicine's PICO is the narrow ancestor). For a link found in data: an exposure X and an outcome Y measured in the same places.",
+      "description": "PICO: population, intervention (or exposure), comparison and outcome, each in the source's words plus a shared concept.",
       "type": "object",
       "required": [
         "outcome"
@@ -181,7 +181,7 @@
           "type": "string"
         },
         "direction": {
-          "description": "Which way the intervention group differed from the comparison on the outcome. Papers often print d without a sign, so this is needed to line results up. Checked against the group means when they are given.",
+          "description": "Which way the intervention group differed from the comparison on the outcome. Papers often print d without a sign, so this is needed to line findings up. Checked against the group means when they are given.",
           "enum": [
             "intervention_higher",
             "intervention_lower"
@@ -196,24 +196,7 @@
       "description": "forecast_gain: the typical (median over places) share of forecast error removed when X is added to a forecast of Y, against the baseline in panel.forecast. 0.06 means 6% less error."
     },
     "design": {
-      "enum": [
-        "randomised_experiment",
-        "meta_analysis",
-        "quasi_experiment",
-        "observational",
-        "case_report",
-        "panel_link",
-        "panel_forecast"
-      ],
-      "description": "panel_link: X and Y measured in the same places over time, found on some places and tested on others (linkfinder). panel_forecast: the same kind of link used as a forecast, scored on places it wasn't fitted on."
-    },
-    "preregistered": {
-      "description": "unclear counts as no in version 0 and is flagged.",
-      "enum": [
-        true,
-        false,
-        "unclear"
-      ]
+      "$ref": "common.schema.json#/$defs/design"
     },
     "authors_caveat": {
       "description": "A doubt the authors raise about this result themselves.",
@@ -610,12 +593,13 @@
       "if": {
         "properties": {
           "design": {
-            "const": "panel_link"
+            "properties": {
+              "kind": {
+                "const": "panel_link"
+              }
+            }
           }
-        },
-        "required": [
-          "design"
-        ]
+        }
       },
       "then": {
         "required": [
@@ -634,12 +618,13 @@
       "if": {
         "properties": {
           "design": {
-            "const": "panel_forecast"
+            "properties": {
+              "kind": {
+                "const": "panel_forecast"
+              }
+            }
           }
-        },
-        "required": [
-          "design"
-        ]
+        }
       },
       "then": {
         "required": [

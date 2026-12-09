@@ -5,12 +5,12 @@ concepts:
   - {id: working-age-adults, label: working-age adults}
 mappings:
   - subject: undergraduates
-    relation: narrower_than
+    relation: broadMatch
     object: young-adults
     confidence: 0.9
     receipt: {by: test, reason: invented}
   - subject: employees
-    relation: narrower_than
+    relation: broadMatch
     object: working-age-adults
     confidence: 0.9
     receipt: {by: test, reason: invented}

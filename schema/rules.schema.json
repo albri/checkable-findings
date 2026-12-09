@@ -108,7 +108,7 @@
       }
     },
     "steps": {
-      "description": "Judged step strengths for particular routes, each with a reason: claim id -> route name -> {strength, reason}.",
+      "description": "Judged step strengths for particular routes, each with a reason: conclusion id -> route name -> {strength, reason}.",
       "type": "object",
       "additionalProperties": {
         "type": "object",
@@ -155,7 +155,7 @@
       "additionalProperties": false
     },
     "panel_flags": {
-      "description": "Steps down for a link's warning flags (see panel.flags in the result schema). Flags not listed are shown but cost nothing.",
+      "description": "Steps down for a link's warning flags (see panel.flags in the finding schema). Flags not listed are shown but cost nothing.",
       "type": "object",
       "propertyNames": {
         "enum": [
@@ -170,6 +170,48 @@
       "additionalProperties": {
         "type": "number"
       }
+    },
+    "risk_of_bias": {
+      "description": "Step down by the worst risk-of-bias domain judgement (judgements left out cost nothing). The 'selection of the reported result' domain is skipped when the not-preregistered step already applies, so the same worry isn't counted twice.",
+      "type": "object",
+      "propertyNames": {
+        "enum": [
+          "low",
+          "some_concerns",
+          "high",
+          "moderate",
+          "serious",
+          "critical",
+          "no_information"
+        ]
+      },
+      "additionalProperties": {
+        "type": "number",
+        "minimum": 0
+      }
+    },
+    "declared": {
+      "description": "Steps down for what a source declares (funding, conflicts, data, code), by status.",
+      "type": "object",
+      "propertyNames": {
+        "enum": [
+          "funding",
+          "conflicts",
+          "data",
+          "code"
+        ]
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "replication_not_held": {
+      "description": "Whether a replication that didn't hold counts as a contradiction (it always does in v0).",
+      "type": "boolean"
     }
   },
   "additionalProperties": false

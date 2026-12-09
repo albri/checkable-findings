@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://groundwork.invalid/schema/conclusion.schema.json",
+  "title": "Conclusion",
+  "description": "What someone asserts the findings mean, with its scope. What it rests on is recorded as links (supports, assumes, extends, applies). Its confidence is computed from those, never asserted.",
+  "type": "object",
+  "required": [
+    "id",
+    "says",
+    "receipt"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/$defs/item_id"
+    },
+    "says": {
+      "description": "The conclusion in one plain-English sentence.",
+      "type": "string"
+    },
+    "hedged": {
+      "description": "True when the paper words it as a suggestion (\"suggests\", \"may\").",
+      "type": "boolean"
+    },
+    "scope": {
+      "description": "What the conclusion is about, as shared concepts. The checker compares this with what its evidence measured.",
+      "type": "object",
+      "properties": {
+        "intervention": {
+          "$ref": "common.schema.json#/$defs/concept_id"
+        },
+        "outcome": {
+          "$ref": "common.schema.json#/$defs/concept_id"
+        },
+        "population": {
+          "$ref": "common.schema.json#/$defs/concept_id"
+        },
+        "exposure": {
+          "$ref": "common.schema.json#/$defs/concept_id"
+        }
+      },
+      "additionalProperties": false
+    },
+    "where": {
+      "$ref": "common.schema.json#/$defs/where"
+    },
+    "receipt": {
+      "$ref": "receipt.schema.json"
+    }
+  },
+  "additionalProperties": false
+}

@@ -3,7 +3,7 @@
 # format by hand from linkfinder's receipt L0002. The receipt here is the
 # command and fingerprints of what it read, not a quote: an analysis has no
 # text to quote, but it can be run again.
-study: linkfinder-r2-us-county
+source: linkfinder-r2-us-county
 kind: analysis
 year: 2026
 title: linkfinder round two, US counties by month, with rain as a control
@@ -54,8 +54,8 @@ samples:
             series: "total precipitation (mm)"
             note: The control series. The run recorded no fingerprint for it; the file fingerprint was added at export.
 
-results:
-  - id: linkfinder-r2-us-county.r1
+findings:
+  - id: linkfinder-r2-us-county.f1
     label: County pageviews and flood claims rise together in the same month
     sample: linkfinder-r2-us-county.s1
     estimand:
@@ -85,8 +85,8 @@ results:
         as if it were the average of the 40 counties' own correlations, which it
         isn't quite; linkfinder should export the interval from those 40
         correlations instead.
-    design: panel_link
-    preregistered: false
+    design: {kind: panel_link, preregistered: false, analyses_tried: 173}
+    where: [{form: data}]
     panel:
       scheme: us-county-fips
       frequency: month
@@ -122,7 +122,7 @@ results:
           r_after: 0.2360
     receipt: *run
 
-claims:
+conclusions:
   - id: linkfinder-r2-us-county.c1
     says: >-
       In US counties, months when a county's Wikipedia article gets more views
@@ -131,9 +131,9 @@ claims:
       exposure: online-attention-to-place
       outcome: flood-insurance-claims
       population: us-counties
-    rests_on:
-      - result: linkfinder-r2-us-county.r1
-        role: supports
     receipt:
       <<: *run
       note: linkfinder's own statement for L0002, in plainer words.
+      by: linkfinder 0.1
+links:
+  - {id: linkfinder-r2-us-county.l1, from: linkfinder-r2-us-county.f1, to: linkfinder-r2-us-county.c1, role: supports}

@@ -1,12 +1,13 @@
-study: studyq2015
+source: studyq2015
 kind: paper
 year: 2015
 extracted: {by: test fixture, date: 2026-12-09, checked_by_person: false}
 samples: []
-results: []
-claims:
+findings: []
+conclusions:
   - id: studyq2015.c1
     says: Organisations should schedule hard decisions early in the day.
     scope: {population: employees}
-    rests_on: [{claim: okafor2011.c1, role: applies}]
     receipt: {quote: {exact: "Because willpower is finite"}}
+links:
+  - {id: studyq2015.l1, from: studyq2015.c1, to: okafor2011.c1, role: applies}

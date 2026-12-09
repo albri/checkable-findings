@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://groundwork.invalid/schema/sample.schema.json",
   "title": "Sample",
-  "description": "A group of people (or things) measured together. Results that share a sample, or a lab, are not independent support for each other.",
+  "description": "Who (or what) was measured, together: the 'on whom' of a finding, with where and when. Findings that share a sample, a lab or a dataset are not independent support for each other.",
   "type": "object",
   "required": [
     "id",
@@ -41,7 +41,7 @@
       "type": "string"
     },
     "lab": {
-      "description": "A short label for the lab or team, used to spot routes that are not independent.",
+      "description": "A short label for the lab or author group, used to spot evidence that isn't independent.",
       "type": "string"
     },
     "dataset": {

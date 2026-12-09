@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://groundwork.invalid/schema/link.schema.json",
+  "title": "Link",
+  "description": "How one item bears on another. Read it as a sentence: <from> <role> <to>. supports: evidence for a conclusion (from a finding or conclusion, to a conclusion). assumes, extends, applies: a conclusion leaning on something (from the conclusion, to what it leans on). Together these are a conclusion's premises, when they are recorded in the conclusion's own source. contradicts: a finding that goes against another finding or conclusion; it lowers that one's confidence. replicates: a finding that repeats another's study; its verdict says whether it held. retracts, corrects, raises_concern: a notice about a source or finding. mentions: cited in passing; never moves a number.",
+  "type": "object",
+  "required": [
+    "id",
+    "from",
+    "to",
+    "role"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/$defs/item_id"
+    },
+    "from": {
+      "description": "An item id, or a source id for a whole source (also one not in the corpus yet).",
+      "anyOf": [
+        {
+          "$ref": "common.schema.json#/$defs/item_id"
+        },
+        {
+          "$ref": "common.schema.json#/$defs/source_id"
+        }
+      ]
+    },
+    "to": {
+      "description": "An item id, or a source id for a whole source (also one not in the corpus yet).",
+      "anyOf": [
+        {
+          "$ref": "common.schema.json#/$defs/item_id"
+        },
+        {
+          "$ref": "common.schema.json#/$defs/source_id"
+        }
+      ]
+    },
+    "role": {
+      "enum": [
+        "supports",
+        "contradicts",
+        "assumes",
+        "extends",
+        "applies",
+        "replicates",
+        "retracts",
+        "corrects",
+        "raises_concern",
+        "mentions"
+      ]
+    },
+    "route": {
+      "description": "For premises: entries with the same route are all needed together (the weakest sets the route). Different routes are separate ways of supporting the conclusion and add up. Premises without a route share the route called main.",
+      "type": "string"
+    },
+    "verdict": {
+      "description": "For replicates: whether the original held up, as the replication's authors judge it.",
+      "enum": [
+        "held",
+        "did_not_hold",
+        "mixed"
+      ]
+    },
+    "as_coded": {
+      "description": "When a meta-analysis or review includes another source's finding, the effect size it entered for that finding, as printed. The checker compares it with the finding's own record, so a slip in copying a study into a meta-analysis shows up.",
+      "type": "object",
+      "required": [
+        "measure",
+        "value",
+        "positive_means"
+      ],
+      "properties": {
+        "measure": {
+          "enum": [
+            "cohens_d",
+            "hedges_g"
+          ]
+        },
+        "value": {
+          "$ref": "common.schema.json#/$defs/reported"
+        },
+        "positive_means": {
+          "description": "What a positive value means in the citing paper's coding, for this finding's outcome as the number runs: the intervention group scored higher, or lower.",
+          "enum": [
+            "intervention_higher",
+            "intervention_lower"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "note": {
+      "type": "string"
+    },
+    "receipt": {
+      "description": "The words that make the link, when they aren't already the conclusion's own.",
+      "$ref": "receipt.schema.json"
+    }
+  },
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "role": {
+            "const": "replicates"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "verdict"
+        ]
+      }
+    }
+  ]
+}

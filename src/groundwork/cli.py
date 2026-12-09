@@ -1,16 +1,18 @@
-"""groundwork: check what scientific claims stand on.
+"""Check what scientific conclusions stand on.
 
-  groundwork fetch <source>     download a paper's files and confirm their fingerprints
-  groundwork check              recompute what papers report; write judged/checks.yaml
-  groundwork confidence         confidence under a rule set; write judged/<rules>/
-  groundwork why <claim>        the chain that sets one claim's confidence
-  groundwork lineup             pool results that estimate the same thing (random effects)
-  groundwork links [<study>]    links between studies, and which of them count
-  groundwork enters <study>     what changes when one study enters the corpus
-  groundwork review <study>     a person confirms or corrects each extracted card
-  groundwork freeze             show (or, with --confirm, record) the fingerprints that fix a rule set
-  groundwork predict            confidence for sampled findings, as of the year before each replication
-  groundwork score              compare predictions with replication outcomes (only after a freeze)
+  groundwork fetch <source>       download a source's files and confirm their fingerprints
+  groundwork check                recompute what sources report; write judged/checks.yaml
+  groundwork confidence           confidence under a rule set; write judged/<rules>/
+  groundwork why <conclusion>     the chain that sets one conclusion's confidence
+  groundwork lineup               pool findings that estimate the same thing (random effects)
+  groundwork links [<source>]     links between sources, and which of them count
+  groundwork enters <source>      what changes when one source enters the corpus
+  groundwork review <source>      a person confirms or corrects each extracted card
+  groundwork upgrade              move records in the first shape to findings, conclusions and links
+  groundwork export               write each finding and conclusion as a nanopublication (JSON-LD)
+  groundwork freeze               show (or, with --confirm, record) the fingerprints that fix a rule set
+  groundwork predict              confidence for sampled findings, as of the year before each replication
+  groundwork score                compare predictions with replication outcomes (only after a freeze)
 """
 
 from __future__ import annotations
@@ -22,7 +24,17 @@ from pathlib import Path
 
 import yaml
 
-from . import checks, confidence, lineup, links, review, sources, validation
+from . import (
+    checks,
+    confidence,
+    export,
+    lineup,
+    links,
+    review,
+    sources,
+    upgrade,
+    validation,
+)
 from .corpus import Corpus, load, load_rules
 
 STATUS_WORDS = {
@@ -64,38 +76,37 @@ def cmd_fetch(args) -> int:
               f"(see each file's script). To confirm a copy is the same file, compare `shasum -a 256 FILE` with "
               f"the sha256 in sources/{args.paper}/source.yaml.")
         return 0
-    print(f"Fetching {args.paper} ({source['doi']})")
+    print(f"Fetching {args.paper}" + (f" ({source['doi']})" if source.get("doi") else ""))
     problems = sources.fetch(Path(args.root), source)
     for problem in problems:
         print(f"  ! {problem}", file=sys.stderr)
     return 1 if problems else 0
 
 
-def run_checks(corpus: Corpus) -> tuple[list[checks.Finding], dict[str, tuple[int, int, bool]]]:
-    findings = checks.run(corpus)
-    quotes = {study: checks.check_quotes(corpus, study) for study, data in corpus.studies.items()
-              if data["kind"] == "paper"}
-    return findings, quotes
+def run_checks(corpus: Corpus) -> tuple[list[checks.CheckResult], dict[str, tuple[int, int, bool]]]:
+    check_results = checks.run(corpus)
+    quotes = {source: checks.check_quotes(corpus, source) for source in corpus.extracted if corpus.quoted(source)}
+    return check_results, quotes
 
 
 def cmd_check(args) -> int:
     corpus = _load(args)
-    findings, quotes = run_checks(corpus)
-    counts = Counter(f.status for f in findings)
-    print(f"Checked {_count(corpus.results, 'result')}, {_count(corpus.figures, 'figure')} and "
-          f"{_count(corpus.claims, 'claim')} from {_count(corpus.studies, 'study', 'studies')}.")
+    check_results, quotes = run_checks(corpus)
+    counts = Counter(r.status for r in check_results)
+    print(f"Checked {_count(corpus.findings, 'finding')} (with {_count(corpus.charts(), 'figure')} read as data) "
+          f"and {_count(corpus.conclusions, 'conclusion')} from {_count(corpus.extracted, 'source')}.")
     print("  " + ", ".join(f"{counts[s]} {STATUS_WORDS[s]}" for s in checks.ORDER if counts[s]))
-    for paper, (found, total, available) in quotes.items():
+    for source, (found, total, available) in quotes.items():
         if available:
-            print(f"  quotes: {found} of {total} found in {paper}'s text")
+            print(f"  quotes: {found} of {total} found in {source}'s text")
         else:
-            print(f"  quotes: not checked for {paper} (run `groundwork fetch {paper}` first)")
+            print(f"  quotes: not checked for {source} (run `groundwork fetch {source}` first)")
     print()
-    for finding in findings:
-        if finding.status == "ok" and not args.all:
+    for r in check_results:
+        if r.status == "ok" and not args.all:
             continue
-        print(f"[{STATUS_WORDS[finding.status]}] {finding.item} ({finding.check})")
-        print(f"    {finding.message}")
+        print(f"[{STATUS_WORDS[r.status]}] {r.item} ({r.check})")
+        print(f"    {r.message}")
     if not args.all and counts["ok"]:
         print(f"\n({counts['ok']} checks passed; --all lists them.)")
     if args.write:
@@ -103,63 +114,69 @@ def cmd_check(args) -> int:
         out.parent.mkdir(parents=True, exist_ok=True)
         payload = {
             "quotes": {p: {"found": f, "total": t, "checked": a} for p, (f, t, a) in quotes.items()},
-            "findings": [f.as_dict() for f in findings],
+            "checks": [r.as_dict() for r in check_results],
         }
         out.write_text(yaml.safe_dump(payload, sort_keys=False, allow_unicode=True, width=100), encoding="utf-8")
         print(f"\nWrote {out.relative_to(args.root)}")
     return 1 if _fail_on_problems(corpus) else 0
 
 
-def _judge(args) -> tuple[Corpus, confidence.Judgement, list[checks.Finding]]:
+def _judge(args) -> tuple[Corpus, confidence.Judgement, list[checks.CheckResult]]:
     corpus = _load(args)
     rules = load_rules(args.root, args.rules)
-    findings = checks.run(corpus)
-    return corpus, confidence.judge(corpus, rules, findings), findings
+    check_results = checks.run(corpus)
+    return corpus, confidence.judge(corpus, rules, check_results), check_results
 
 
-def _report(corpus: Corpus, judgement: confidence.Judgement, findings: list[checks.Finding], as_of) -> str:
+def _report(corpus: Corpus, judgement: confidence.Judgement, check_results: list[checks.CheckResult], as_of) -> str:
     rules = judgement.rules
     lines = [
         f"# Confidence under rules {rules['name']} ({rules['dated']})",
         "",
         "Written by `groundwork confidence`. Don't edit by hand." + (f" Literature as of {as_of}." if as_of else ""),
         "",
-        "## Claims",
+        ("Each finding's steps are filed under GRADE's reasons for marking evidence down (risk of bias, "
+         "inconsistency, indirectness, imprecision, publication bias). Each number also says what it couldn't take "
+         "into account."),
         "",
-        "| Claim | Says | Confidence | Premises read | Flags |",
+        "## Conclusions",
+        "",
+        "| Conclusion | Says | Confidence | Premises read | Flags |",
         "| --- | --- | ---: | ---: | --- |",
     ]
     flags_by_item: dict[str, list[str]] = {}
-    for f in findings:
-        if f.status == "flag":
-            flags_by_item.setdefault(f.item, []).append(f.check)
-    for cid in corpus.claims:
-        j = judgement.claims[cid]
+    for r in check_results:
+        if r.status == "flag":
+            flags_by_item.setdefault(r.item, []).append(r.check)
+    for cid in corpus.conclusions:
+        j = judgement.conclusions[cid]
         flags = flags_by_item.get(cid, []) + (["unread premises"] if j.read < j.total else [])
         conf = "unknown" if j.confidence is None else f"{j.confidence:.2f}"
-        lines.append(f"| {cid} | {corpus.claims[cid]['says']} | {conf} | {j.read} of {j.total} | {', '.join(flags)} |")
-    lines += ["", "## Results", "", "| Result | What it measured | Base | After contradictions | How the base was set |",
-              "| --- | --- | ---: | ---: | --- |"]
-    for rid, j in judgement.results.items():
-        how = confidence.describe_steps(j)
-        lines.append(f"| {rid} | {corpus.results[rid]['label']} | {j.base:.2f} | {j.final:.2f} | {how} |")
+        lines.append(f"| {cid} | {corpus.conclusions[cid]['says']} | {conf} | {j.read} of {j.total} | {', '.join(flags)} |")
+    lines += ["", "## Findings", "",
+              "| Finding | What it measured | Base | After contradictions | How the base was set | Not known |",
+              "| --- | --- | ---: | ---: | --- | --- |"]
+    for fid, j in judgement.findings.items():
+        how = "<br>".join(confidence.describe_by_grade(j))
+        unknown = "; ".join(j.coverage)
+        lines.append(f"| {fid} | {corpus.findings[fid]['label']} | {j.base:.2f} | {j.final:.2f} | {how} | {unknown} |")
     if judgement.pending:
-        lines += ["", "## Waiting on papers not in the corpus", ""] + [f"- {p}" for p in judgement.pending]
-    lines += ["", "## Why each claim has its number", ""]
-    for cid in corpus.claims:
-        lines += ["```text", *confidence.explain(corpus, judgement, cid, findings=findings), "```", ""]
+        lines += ["", "## Waiting on sources not in the corpus", ""] + [f"- {p}" for p in judgement.pending]
+    lines += ["", "## Why each conclusion has its number", ""]
+    for cid in corpus.conclusions:
+        lines += ["```text", *confidence.explain(corpus, judgement, cid, check_results=check_results), "```", ""]
     return "\n".join(lines)
 
 
 def cmd_confidence(args) -> int:
-    corpus, judgement, findings = _judge(args)
+    corpus, judgement, check_results = _judge(args)
     if _fail_on_problems(corpus):
         return 1
     print(f"Rules {judgement.rules['name']}" + (f", literature as of {args.as_of}" if args.as_of else ""))
-    for cid in corpus.claims:
-        j = judgement.claims[cid]
+    for cid in corpus.conclusions:
+        j = judgement.conclusions[cid]
         conf = "unknown" if j.confidence is None else f"{j.confidence:.2f}"
-        print(f"  {conf:>7}  {cid}  {corpus.claims[cid]['says']}")
+        print(f"  {conf:>7}  {cid}  {corpus.conclusions[cid]['says']}")
     for line in judgement.pending:
         print(f"  waiting: {line}")
     if args.write:
@@ -168,37 +185,38 @@ def cmd_confidence(args) -> int:
         data = {
             "rules": judgement.rules["name"],
             "as_of": args.as_of,
-            "results": {
-                rid: {"base": round(j.base, 4), "final": round(j.final, 4),
-                      "steps": [{"reason": r, "change": round(c, 4)} for r, c in j.steps],
-                      "contradicted_by": [s for s, _ in j.contradicted_by], "flags": j.flags}
-                for rid, j in judgement.results.items()
+            "findings": {
+                fid: {"base": round(j.base, 4), "final": round(j.final, 4),
+                      "steps": [{"reason": s.reason, "change": round(s.change, 4), "grade": s.grade} for s in j.steps],
+                      "contradicted_by": [s for s, _ in j.contradicted_by], "flags": j.flags,
+                      "not_known": j.coverage}
+                for fid, j in judgement.findings.items()
             },
-            "claims": {
+            "conclusions": {
                 cid: {"confidence": None if j.confidence is None else round(j.confidence, 4),
                       "premises_read": j.read, "premises": j.total,
                       "routes": [{"name": r.name, "step": r.step, "value": None if r.value is None else round(r.value, 4),
                                   "premises": [p.id for p in r.premises]} for r in j.routes],
-                      "flags": j.flags}
-                for cid, j in ((c, judgement.claims[c]) for c in corpus.claims)
+                      "flags": j.flags, "not_read": j.coverage}
+                for cid, j in ((c, judgement.conclusions[c]) for c in corpus.conclusions)
             },
             "waiting": judgement.pending,
         }
         (folder / "confidence.yaml").write_text(
             yaml.safe_dump(data, sort_keys=False, allow_unicode=True, width=100), encoding="utf-8")
-        (folder / "REPORT.md").write_text(_report(corpus, judgement, findings, args.as_of), encoding="utf-8")
+        (folder / "REPORT.md").write_text(_report(corpus, judgement, check_results, args.as_of), encoding="utf-8")
         print(f"Wrote {folder.relative_to(args.root)}/confidence.yaml and REPORT.md")
     return 0
 
 
 def cmd_why(args) -> int:
-    corpus, judgement, findings = _judge(args)
+    corpus, judgement, check_results = _judge(args)
     if _fail_on_problems(corpus):
         return 1
-    if args.claim not in judgement.claims:
-        print(f"No claim {args.claim}", file=sys.stderr)
+    if args.conclusion not in judgement.conclusions:
+        print(f"No conclusion {args.conclusion}", file=sys.stderr)
         return 1
-    print("\n".join(confidence.explain(corpus, judgement, args.claim, findings=findings)))
+    print("\n".join(confidence.explain(corpus, judgement, args.conclusion, check_results=check_results)))
     return 0
 
 
@@ -228,10 +246,10 @@ def cmd_links(args) -> int:
     corpus = _load(args)
     if _fail_on_problems(corpus):
         return 1
-    if args.study and not corpus.known_study(args.study):
-        print(f"No study {args.study}", file=sys.stderr)
+    if args.source and not corpus.known_source(args.source):
+        print(f"No source {args.source} in extracted/", file=sys.stderr)
         return 1
-    print("\n".join(links.describe_links(corpus, links.gather(corpus), args.study)))
+    print("\n".join(links.describe_links(corpus, links.gather(corpus), args.source)))
     return 0
 
 
@@ -240,14 +258,14 @@ def cmd_enters(args) -> int:
     if _fail_on_problems(corpus):
         return 1
     try:
-        results, claims, pooled = links.enters(args.root, args.study, args.rules)
+        moved, conclusions, pooled = links.enters(args.root, args.source, args.rules)
     except ValueError as error:
         print(error, file=sys.stderr)
         return 1
-    lines = links.describe_enters(args.study, args.rules, results, claims, pooled)
+    lines = links.describe_enters(args.source, args.rules, moved, conclusions, pooled)
     print("\n".join(lines))
     if args.write:
-        out = Path(args.root) / "judged" / args.rules / f"enters-{args.study}.md"
+        out = Path(args.root) / "judged" / args.rules / f"enters-{args.source}.md"
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text("# " + lines[0] + "\n\nWritten by `groundwork enters`. Don't edit by hand.\n\n```text\n"
                        + "\n".join(lines[2:]) + "\n```\n", encoding="utf-8")
@@ -261,12 +279,40 @@ def cmd_review(args) -> int:
         print("A review needs a name or initials.", file=sys.stderr)
         return 1
     try:
-        review.run(args.root, args.study, by, include_checked=args.all)
+        review.run(args.root, args.source, by, include_checked=args.all)
     except ValueError as error:
         print(error, file=sys.stderr)
         return 1
     except (EOFError, KeyboardInterrupt):
         print("\nStopped. Decisions made so far are saved.")
+    return 0
+
+
+def cmd_upgrade(args) -> int:
+    try:
+        changed = upgrade.upgrade(args.root, write=not args.dry_run)
+    except ValueError as error:
+        print(error, file=sys.stderr)
+        return 1
+    if not changed:
+        print("Nothing to upgrade: every file is already in the four-object shape.")
+        return 0
+    verb = "Would upgrade" if args.dry_run else "Upgraded"
+    print(f"{verb} {_count(changed, 'file')}:")
+    for path in changed:
+        print(f"  {path}")
+    if not args.dry_run:
+        print("Run `groundwork check` to confirm the result.")
+    return 0
+
+
+def cmd_export(args) -> int:
+    corpus = _load(args)
+    if _fail_on_problems(corpus):
+        return 1
+    out = Path(args.out or Path(args.root) / "export" / "nanopubs")
+    written = export.write_nanopubs(corpus, out)
+    print(f"Wrote {_count(written, 'nanopublication')} to {out}")
     return 0
 
 
@@ -313,7 +359,7 @@ def cmd_score(args) -> int:
         print(error, file=sys.stderr)
         return 1
     lo, hi = s.brier_gain_interval
-    print(f"{s.n} finding{'s' if s.n != 1 else ''}; {s.base_rate:.0%} replicated.")
+    print(f"{s.n} case{'s' if s.n != 1 else ''}; {s.base_rate:.0%} replicated.")
     print(f"Brier {s.brier:.3f} against {s.brier_constant:.3f} for the constant {args.constant}: "
           f"improvement {s.brier_constant - s.brier:+.3f} (95% interval {lo:+.3f} to {hi:+.3f}).")
     print(f"AUC {s.auc:.3f}; log loss {s.log_loss:.3f}.")
@@ -329,53 +375,61 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--root", default=".", help="the corpus folder (default: here)")
     sub = parser.add_subparsers(dest="command", required=True)
 
-    p = sub.add_parser("fetch", help="download a paper's files and confirm their fingerprints")
-    p.add_argument("paper")
+    p = sub.add_parser("fetch", help="download a source's files and confirm their fingerprints")
+    p.add_argument("paper", metavar="source")
     p.set_defaults(run=cmd_fetch)
 
-    p = sub.add_parser("check", help="recompute what papers report")
+    p = sub.add_parser("check", help="recompute what sources report")
     p.add_argument("--all", action="store_true", help="list passing checks too")
     p.add_argument("--write", action="store_true", help="write judged/checks.yaml")
     p.set_defaults(run=cmd_check)
 
     for name, helptext, run in (
-        ("confidence", "confidence for every claim under a rule set", cmd_confidence),
-        ("why", "the chain that sets one claim's confidence", cmd_why),
+        ("confidence", "confidence for every conclusion under a rule set", cmd_confidence),
+        ("why", "the chain that sets one conclusion's confidence", cmd_why),
     ):
         p = sub.add_parser(name, help=helptext)
         if name == "why":
-            p.add_argument("claim")
+            p.add_argument("conclusion")
         p.add_argument("--rules", default="v0")
-        p.add_argument("--as-of", type=int, help="only papers published up to this year")
-        p.add_argument("--leave-out", help="comma-separated paper ids to leave out")
+        p.add_argument("--as-of", type=int, help="only sources published up to this year")
+        p.add_argument("--leave-out", help="comma-separated source ids to leave out")
         if name == "confidence":
             p.add_argument("--write", action="store_true", help="write judged/<rules>/")
         p.set_defaults(run=run)
 
-    p = sub.add_parser("lineup", help="pool results that estimate the same thing (random effects)")
+    p = sub.add_parser("lineup", help="pool findings that estimate the same thing (random effects)")
     p.add_argument("--question", help="which file in questions/ (needed when there is more than one)")
-    p.add_argument("--as-of", type=int, help="only studies published up to this year")
-    p.add_argument("--leave-out", help="comma-separated study ids to leave out")
-    p.add_argument("--preregistered-only", action="store_true", help="pool only preregistered results")
-    p.add_argument("--by-year", action="store_true", help="also show the pooled estimate as each year's studies arrive")
+    p.add_argument("--as-of", type=int, help="only sources published up to this year")
+    p.add_argument("--leave-out", help="comma-separated source ids to leave out")
+    p.add_argument("--preregistered-only", action="store_true", help="pool only preregistered findings")
+    p.add_argument("--by-year", action="store_true", help="also show the pooled estimate as each year's sources arrive")
     p.add_argument("--write", action="store_true", help="write judged/lineup/<question>.yaml")
     p.set_defaults(run=cmd_lineup)
 
-    p = sub.add_parser("links", help="links between studies, and which of them count")
-    p.add_argument("study", nargs="?", help="one study, with the links into it too")
+    p = sub.add_parser("links", help="links between sources, and which of them count")
+    p.add_argument("source", nargs="?", help="one source, with the links into it too")
     p.set_defaults(run=cmd_links)
 
-    p = sub.add_parser("enters", help="what changes when one study enters the corpus")
-    p.add_argument("study")
+    p = sub.add_parser("enters", help="what changes when one source enters the corpus")
+    p.add_argument("source")
     p.add_argument("--rules", default="v0")
-    p.add_argument("--write", action="store_true", help="write judged/<rules>/enters-<study>.md")
+    p.add_argument("--write", action="store_true", help="write judged/<rules>/enters-<source>.md")
     p.set_defaults(run=cmd_enters)
 
     p = sub.add_parser("review", help="a person confirms or corrects each extracted card")
-    p.add_argument("study")
+    p.add_argument("source")
     p.add_argument("--by", help="the reviewer's name or initials")
     p.add_argument("--all", action="store_true", help="include cards already checked")
     p.set_defaults(run=cmd_review)
+
+    p = sub.add_parser("upgrade", help="move records in the first shape to findings, conclusions and links")
+    p.add_argument("--dry-run", action="store_true", help="say which files would change, and change nothing")
+    p.set_defaults(run=cmd_upgrade)
+
+    p = sub.add_parser("export", help="write each finding and conclusion as a nanopublication (JSON-LD)")
+    p.add_argument("--out", help="default: export/nanopubs/")
+    p.set_defaults(run=cmd_export)
 
     p = sub.add_parser("freeze", help="show, or with --confirm record, the fingerprints that fix a rule set")
     p.add_argument("--rules", default="v0")
@@ -384,13 +438,13 @@ def main(argv: list[str] | None = None) -> int:
     p.set_defaults(run=cmd_freeze)
 
     p = sub.add_parser("predict", help="confidence for sampled findings, as of the year before each replication")
-    p.add_argument("--sample", required=True, help="CSV: finding, result, replication_year, replication")
+    p.add_argument("--sample", required=True, help="CSV: case, finding, replication_year, replication")
     p.add_argument("--rules", default="v0")
     p.add_argument("--out", help="default: validation/predictions-<rules>.csv")
     p.set_defaults(run=cmd_predict)
 
     p = sub.add_parser("score", help="compare predictions with replication outcomes (only after a freeze)")
-    p.add_argument("--outcomes", required=True, help="CSV: finding, outcome (success or failure)")
+    p.add_argument("--outcomes", required=True, help="CSV: case, outcome (success or failure)")
     p.add_argument("--predictions", help="default: validation/predictions-<rules>.csv")
     p.add_argument("--rules", default="v0")
     p.add_argument("--constant", type=float, default=0.36, help="the constant to beat (validation/PLAN.md)")

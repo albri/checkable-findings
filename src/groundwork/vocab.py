@@ -22,10 +22,11 @@ class Vocab:
         self.up: dict[str, list[tuple[str, float]]] = {}  # concept -> broader concepts
         for m in corpus.mappings:
             s, o, c = m["subject"], m["object"], m["confidence"]
-            if m["relation"] == "same_as":
+            # SKOS: "s broadMatch o" means o is the broader idea; "s narrowMatch o" means o is the narrower one.
+            if m["relation"] in ("exactMatch", "closeMatch"):
                 self.same.setdefault(s, []).append((o, c))
                 self.same.setdefault(o, []).append((s, c))
-            elif m["relation"] == "narrower_than":
+            elif m["relation"] == "broadMatch":
                 self.up.setdefault(s, []).append((o, c))
             else:
                 self.up.setdefault(o, []).append((s, c))
@@ -34,7 +35,7 @@ class Vocab:
         return self.labels.get(concept, concept)
 
     def _walk(self, start: str, goal: str, upward: bool) -> tuple[float, tuple[str, ...]] | None:
-        """Breadth-first search through same-as and (if upward) narrower-than links."""
+        """Breadth-first search through matches and (if upward) links to broader concepts."""
         queue = deque([(start, 1.0, (start,))])
         seen = {start}
         while queue:

@@ -1,12 +1,13 @@
-study: okafor2011
+source: okafor2011
 kind: paper
 year: 2011
 extracted: {by: test fixture, date: 2026-12-09, checked_by_person: false}
 samples: []
-results: []
-claims:
+findings: []
+conclusions:
   - id: okafor2011.c1
     says: Restraint cuts later effort.
     scope: {population: undergraduates}
-    rests_on: [{claim: hart2007.c1, role: extends}]
     receipt: {quote: {exact: "Building on the strength model"}}
+links:
+  - {id: okafor2011.l1, from: okafor2011.c1, to: hart2007.c1, role: extends}

@@ -2,24 +2,62 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://groundwork.invalid/schema/mapping.schema.json",
   "title": "Concept mapping",
-  "description": "How two shared concepts relate. Each mapping is itself a claim, with a confidence and a receipt, because deciding that two words mean the same thing is where much of the disagreement lives.",
+  "description": "A link between two concepts, named as in SKOS. subject exactMatch object: the same idea. closeMatch: close enough to use in place of each other here. broadMatch: the object is the broader idea (persistence broadMatch self-control-performance). narrowMatch: the object is the narrower idea. Each has a confidence and a reason.",
   "type": "object",
-  "required": ["subject", "relation", "object", "confidence", "receipt"],
+  "required": [
+    "subject",
+    "relation",
+    "object",
+    "confidence",
+    "receipt"
+  ],
   "properties": {
-    "subject": { "$ref": "common.schema.json#/$defs/concept_id" },
-    "relation": { "enum": ["same_as", "narrower_than", "broader_than"] },
-    "object": { "$ref": "common.schema.json#/$defs/concept_id" },
-    "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+    "subject": {
+      "$ref": "common.schema.json#/$defs/concept_id"
+    },
+    "relation": {
+      "enum": [
+        "exactMatch",
+        "closeMatch",
+        "broadMatch",
+        "narrowMatch"
+      ]
+    },
+    "object": {
+      "$ref": "common.schema.json#/$defs/concept_id"
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
     "receipt": {
       "type": "object",
-      "required": ["by", "reason"],
+      "required": [
+        "by",
+        "reason"
+      ],
       "properties": {
-        "by": { "type": "string" },
-        "date": { "type": "string", "format": "date" },
-        "reason": { "type": "string" },
-        "source": { "description": "A paper id or item id the reason quotes, if any.", "type": "string" },
-        "quote": { "type": "string" },
-        "checked_by_person": { "type": "boolean" }
+        "by": {
+          "type": "string"
+        },
+        "date": {
+          "type": "string",
+          "format": "date"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "source": {
+          "description": "A paper id or item id the reason quotes, if any.",
+          "type": "string"
+        },
+        "quote": {
+          "type": "string"
+        },
+        "checked_by_person": {
+          "type": "boolean"
+        }
       },
       "additionalProperties": false
     }

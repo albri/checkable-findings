@@ -1,7 +1,7 @@
 [project]
 name = "groundwork"
 version = "0.1.0"
-description = "Check what scientific claims stand on: results, receipts, and confidence that travels."
+description = "A proof of concept for checkable science: findings with receipts, and confidence that travels."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]

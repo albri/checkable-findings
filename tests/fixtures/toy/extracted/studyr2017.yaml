@@ -1,4 +1,4 @@
-study: studyr2017
+source: studyr2017
 kind: paper
 year: 2017
 extracted: {by: test fixture, date: 2026-12-09, checked_by_person: false}
@@ -8,18 +8,18 @@ samples:
     population: {as_written: staff at three firms, concept: employees}
     dataset: three-firms
     receipt: {quote: {exact: "three firms"}}
-results:
-  - id: studyr2017.r1
+findings:
+  - id: studyr2017.f1
     label: Diligence falls through the working day
     sample: studyr2017.s1
     estimand: {outcome: {as_written: diligence ratings}}
-    design: observational
-    preregistered: false
+    design: {kind: observational, preregistered: false}
+    where: [{form: text}]
     receipt: {quote: {exact: "diligence fell"}}
-claims:
+conclusions:
   - id: studyr2017.c1
     says: Fatigue lowers diligence.
-    rests_on:
-      - {claim: studyp2014.c1, role: assumes, route: theory}
-      - {result: studyr2017.r1, role: supports, route: field-data}
     receipt: {quote: {exact: "fatigue lowers diligence"}}
+links:
+  - {id: studyr2017.l1, from: studyr2017.c1, to: studyp2014.c1, role: assumes, route: theory}
+  - {id: studyr2017.l2, from: studyr2017.f1, to: studyr2017.c1, role: supports, route: field-data}

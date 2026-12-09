@@ -1,4 +1,4 @@
-"""Links between studies, and what changes when one enters."""
+"""Links between sources, and what changes when one enters."""
 
 from __future__ import annotations
 
@@ -14,21 +14,21 @@ TOY = Path(__file__).parent / "fixtures" / "toy"
 
 
 def test_replication_entering_matches_the_field_guide():
-    results, claims, _ = links.enters(TOY, "rep2016")
-    by_id = {c.id: c for c in claims}
+    moved, conclusions, _ = links.enters(TOY, "rep2016")
+    by_id = {c.id: c for c in conclusions}
     assert by_id["studyq2015.c1"].before == pytest.approx(0.60)
     assert by_id["studyq2015.c1"].after == pytest.approx(0.12)
     assert by_id["studyr2017.c1"].before == pytest.approx(0.80)
     assert by_id["studyr2017.c1"].after == pytest.approx(0.56)
-    assert [r.id for r in results] == ["hart2007.r1"]
-    assert "contradicted by rep2016.r1" in results[0].why[0]
+    assert [f.id for f in moved] == ["hart2007.f1"]
+    assert "contradicted by rep2016.f1" in moved[0].why[0]
     assert "its premise hart2007.c1 went from 0.60 to 0.12" in by_id["okafor2011.c1"].why
 
 
-def test_a_study_nothing_depends_on():
-    results, claims, pooled = links.enters(TOY, "studyr2017")
-    assert results == claims == pooled == []
-    lines = links.describe_enters("studyr2017", "v0", results, claims, pooled)
+def test_a_source_nothing_depends_on():
+    moved, conclusions, pooled = links.enters(TOY, "studyr2017")
+    assert moved == conclusions == pooled == []
+    lines = links.describe_enters("studyr2017", "v0", moved, conclusions, pooled)
     assert "Nothing else changes" in lines[-1]
 
 
@@ -37,16 +37,29 @@ def test_gather_links():
     found = links.gather(corpus)
     roles = {(link.source, link.target): (link.role, link.moves) for link in found}
     assert roles[("okafor2011.c1", "hart2007.c1")] == ("extends", True)
-    assert roles[("rep2016.r1", "hart2007.r1")] == ("contradicts", True)
+    assert roles[("rep2016.f1", "hart2007.f1")] == ("contradicts", True)
 
 
-def test_citations_that_build_on_a_study_are_shown_but_never_count(tmp_path):
+def test_a_replication_that_did_not_hold_counts_as_a_contradiction(tmp_path):
+    root = tmp_path / "toy"
+    shutil.copytree(TOY, root)
+    path = root / "extracted" / "rep2016.yaml"
+    path.write_text(path.read_text(encoding="utf-8").replace("role: contradicts", "role: replicates\n    verdict: did_not_hold"),
+                    encoding="utf-8")
+    corpus = load(root)
+    assert corpus.problems == []
+    link = next(link for link in links.gather(corpus) if link.source == "rep2016.f1")
+    assert (link.role, link.kind, link.moves) == ("replicates", "contradiction", True)
+    judgement = confidence.judge(corpus, load_rules(root, "v0"), [])
+    assert judgement.findings["hart2007.f1"].final == pytest.approx(0.12)
+
+
+def test_citations_that_build_on_a_source_are_shown_but_never_count(tmp_path):
     root = tmp_path / "toy"
     shutil.copytree(TOY, root)
     path = root / "extracted" / "studyr2017.yaml"
-    text = path.read_text(encoding="utf-8")
-    text = text.rstrip() + "\n" if "dependencies:" in text else text.rstrip() + "\ndependencies:\n"
-    text += ("  - id: studyr2017.d1\n    from: studyr2017\n    to: hart2007.r1\n    role: applies\n"
+    text = path.read_text(encoding="utf-8").rstrip() + "\n"
+    text += ("  - id: studyr2017.l3\n    from: studyr2017\n    to: hart2007.f1\n    role: applies\n"
              "    receipt: {quote: {exact: \"we used the same task\"}}\n")
     path.write_text(text, encoding="utf-8")
     corpus = load(root)
@@ -55,15 +68,15 @@ def test_citations_that_build_on_a_study_are_shown_but_never_count(tmp_path):
     assert link.role == "applies" and not link.moves
     before = confidence.judge(load(TOY), load_rules(TOY, "v0"), [])
     after = confidence.judge(corpus, load_rules(root, "v0"), checks.run(corpus))
-    assert after.claims["studyr2017.c1"].confidence == pytest.approx(before.claims["studyr2017.c1"].confidence)
+    assert after.conclusions["studyr2017.c1"].confidence == pytest.approx(before.conclusions["studyr2017.c1"].confidence)
 
 
-def test_a_premise_on_a_whole_study_that_has_arrived_is_listed(tmp_path):
+def test_a_premise_on_a_whole_source_that_has_arrived_is_listed(tmp_path):
     root = tmp_path / "toy"
     shutil.copytree(TOY, root)
     path = root / "extracted" / "studyr2017.yaml"
-    text = path.read_text(encoding="utf-8")
-    path.write_text(text.replace("rests_on:\n", "rests_on:\n      - {paper: hart2007, role: supports, route: extra}\n", 1),
+    text = path.read_text(encoding="utf-8").rstrip() + "\n"
+    path.write_text(text + "  - {id: studyr2017.l3, from: hart2007, to: studyr2017.c1, role: supports, route: extra}\n",
                     encoding="utf-8")
     corpus = load(root)
     assert corpus.problems == []

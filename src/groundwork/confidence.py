@@ -1,14 +1,20 @@
 """The judgement layer: confidence under a named rule set.
 
 Rules (version 0, see RULES.md):
-1. A result's base confidence comes from its evidence: start by design, step down.
+1. A finding's base confidence comes from how it was produced: start by
+   design, then step down. Each step is filed under one of GRADE's five
+   reasons for marking evidence down: risk of bias, inconsistency,
+   indirectness, imprecision and publication bias.
 2. A chain is as strong as its weakest link: a route takes the lowest of its
    premises and its own step.
 3. Independent routes add up: c = 1 - prod(1 - c_route). Routes that share a
    sample, lab or dataset count once (the strongest of them).
-4. Failures propagate: a contradicting result multiplies the base by
+4. Failures propagate: a contradicting finding multiplies the base by
    (1 - its own base); a retraction sets the base near zero. Everything
    downstream is then recomputed.
+
+Every number also says what it couldn't take into account (its coverage):
+premises not read yet, and things about the evidence nobody has recorded.
 """
 
 from __future__ import annotations
@@ -17,8 +23,8 @@ import math
 from dataclasses import dataclass, field
 
 from . import stats
-from .checks import Finding, forecast_beats_baseline
-from .corpus import Corpus, study_of
+from .checks import CheckResult, forecast_beats_baseline
+from .corpus import Corpus, source_of
 from .stats import Reported
 
 DESIGN_WORDS = {
@@ -31,20 +37,52 @@ DESIGN_WORDS = {
     "panel_forecast": "forecast from place data, scored on places it wasn't fitted on",
 }
 
+# What each step is filed under. "start" is the design's starting value; "retraction" is outside GRADE.
+GRADE_WORDS = {
+    "start": "starting point",
+    "risk_of_bias": "risk of bias",
+    "inconsistency": "inconsistency",
+    "indirectness": "indirectness",
+    "imprecision": "imprecision",
+    "publication_bias": "publication bias",
+    "retraction": "retraction",
+}
+ROB_ORDER = ["low", "no_information", "some_concerns", "moderate", "high", "serious", "critical"]
+ROB_DOMAIN_WORDS = {
+    "randomisation": "randomisation", "deviations": "deviations from the intended intervention",
+    "missing_data": "missing outcome data", "measurement": "measurement of the outcome",
+    "reported_result": "selection of the reported result", "confounding": "confounding",
+    "selection": "selection of participants", "classification": "classification of the intervention",
+}
+ROB_DOMAINS = {
+    "rob2": ["randomisation", "deviations", "missing_data", "measurement", "reported_result"],
+    "robins-i": ["confounding", "selection", "classification", "deviations", "missing_data", "measurement",
+                 "reported_result"],
+}
+DECLARED = ("funding", "conflicts", "data", "code")
+
 
 @dataclass
-class ResultJudgement:
+class Step:
+    reason: str
+    change: float
+    grade: str
+
+
+@dataclass
+class FindingJudgement:
     id: str
-    steps: list[tuple[str, float]]  # (reason, change); the first is the starting value
+    steps: list[Step]  # the first is the starting value
     base: float
     contradicted_by: list[tuple[str, float]] = field(default_factory=list)
     final: float = 0.0
     flags: list[str] = field(default_factory=list)
+    coverage: list[str] = field(default_factory=list)  # what wasn't known
 
 
 @dataclass
 class Premise:
-    kind: str  # result, claim, paper
+    kind: str  # finding, conclusion, source, unread
     id: str
     role: str
     value: float | None  # None when it can't be read
@@ -61,7 +99,7 @@ class Route:
 
 
 @dataclass
-class ClaimJudgement:
+class ConclusionJudgement:
     id: str
     confidence: float | None
     routes: list[Route]
@@ -70,43 +108,52 @@ class ClaimJudgement:
     read: int
     total: int
     flags: list[str] = field(default_factory=list)
+    coverage: list[str] = field(default_factory=list)  # premises not read
 
 
 @dataclass
 class Judgement:
     rules: dict
-    results: dict[str, ResultJudgement]
-    claims: dict[str, ClaimJudgement]
-    pending: list[str]  # contradictions waiting for a paper not yet in the corpus
+    findings: dict[str, FindingJudgement]
+    conclusions: dict[str, ConclusionJudgement]
+    pending: list[str]  # links waiting for a source not in the corpus, or for an item id
 
 
-def _total_n(corpus: Corpus, result: dict) -> int:
-    groups = result.get("groups") or {}
-    return sum(g["n"] for g in groups.values()) if groups else corpus.samples[result["sample"]]["n"]
+def _total_n(corpus: Corpus, finding: dict) -> int:
+    groups = finding.get("groups") or {}
+    return sum(g["n"] for g in groups.values()) if groups else corpus.samples[finding["sample"]]["n"]
 
 
-def _interval_width(result: dict) -> float | None:
-    est = result.get("estimate") or {}
+def _interval_width(finding: dict) -> float | None:
+    est = finding.get("estimate") or {}
     if est.get("measure") != "cohens_d":
         return None
     if "interval" in est:
         lo, hi = (Reported.parse(v).value for v in est["interval"])
         return hi - lo
-    groups = list((result.get("groups") or {}).values())
+    groups = list((finding.get("groups") or {}).values())
     if len(groups) != 2:
         return None
     lo, hi = stats.interval_of_d(Reported.parse(est["value"]).value, groups[0]["n"], groups[1]["n"])
     return hi - lo
 
 
-def _base(corpus: Corpus, rules: dict, result: dict, findings: list[Finding]) -> ResultJudgement:
-    if result["design"] not in rules["start_by_design"]:
-        raise ValueError(f"rules {rules['name']} give no starting value for {result['design']} ({result['id']})")
-    start = rules["start_by_design"][result["design"]]
-    steps = [(DESIGN_WORDS[result["design"]], start)]
-    flags = []
-    n, width = _total_n(corpus, result), _interval_width(result)
-    unit = "places" if result.get("panel") else "people"
+def _retracted(corpus: Corpus) -> dict[str, str]:
+    """Sources and findings a notice retracts: id -> the notice link's id."""
+    return {link["to"]: link["id"] for link in corpus.links if link["role"] == "retracts"}
+
+
+def _base(corpus: Corpus, rules: dict, finding: dict, check_results: list[CheckResult],
+          retracted: dict[str, str]) -> FindingJudgement:
+    fid, design = finding["id"], finding["design"]
+    kind, prereg = design["kind"], design["preregistered"]
+    if kind not in rules["start_by_design"]:
+        raise ValueError(f"rules {rules['name']} give no starting value for {kind} ({fid})")
+    start = rules["start_by_design"][kind]
+    steps = [Step(DESIGN_WORDS[kind], start, "start")]
+    flags: list[str] = []
+    n, width = _total_n(corpus, finding), _interval_width(finding)
+    unit = "places" if finding.get("panel") else "people"
     imprecise = rules["imprecision"]
     for level in ("very_small", "small"):
         rule = imprecise[level]
@@ -114,168 +161,239 @@ def _base(corpus: Corpus, rules: dict, result: dict, findings: list[Finding]) ->
         too_wide = width is not None and width > rule["interval_wider_than"]
         if too_few or too_wide:
             why = f"{n} {unit}" if too_few else f"95% interval {width:.2f} wide"
-            steps.append((f"imprecise ({why})", -rule["step"]))
+            steps.append(Step(f"imprecise ({why})", -rule["step"], "imprecision"))
             break
     else:
-        steps.append((f"{n} {unit}" + (f", interval {width:.2f} wide" if width else "") + ": precise enough", 0.0))
-    if result["preregistered"] is True:
-        steps.append(("preregistered", 0.0))
+        steps.append(Step(f"{n} {unit}" + (f", interval {width:.2f} wide" if width else "") + ": precise enough",
+                          0.0, "imprecision"))
+    if prereg is True:
+        steps.append(Step("preregistered", 0.0, "risk_of_bias"))
     else:
-        word = "unclear if preregistered" if result["preregistered"] == "unclear" else "not preregistered"
-        steps.append((word, -rules["not_preregistered"]))
-        if result["preregistered"] == "unclear":
+        word = "unclear if preregistered" if prereg == "unclear" else "not preregistered"
+        steps.append(Step(word, -rules["not_preregistered"], "risk_of_bias"))
+        if prereg == "unclear":
             flags.append("The paper doesn't say whether this analysis was planned; counted as not preregistered.")
-    if any(f.item == result["id"] and f.status == "decision_error" for f in findings):
-        steps.append(("a reported p doesn't recompute and the conclusion changes", -rules["decision_error"]))
-    if result.get("panel"):
-        panel_steps, panel_flags = _panel_steps(rules, result)
+    if any(r.item == fid and r.status == "decision_error" for r in check_results):
+        steps.append(Step("a reported p doesn't recompute and the conclusion changes", -rules["decision_error"],
+                          "risk_of_bias"))
+    steps += _risk_of_bias_steps(rules, design)
+    steps += _declared_steps(rules, corpus.extracted[source_of(fid)].get("declared") or {})
+    if finding.get("panel"):
+        panel_steps, panel_flags = _panel_steps(rules, finding)
         steps += panel_steps
         flags += panel_flags
-    base = max(rules["floor"], round(sum(change for _, change in steps), 10))
-    retracted = [o for o in corpus.outcomes if o.get("kind") == "retraction" and o.get("paper") == study_of(result["id"])]
-    if retracted:
-        steps.append(("the paper was retracted", rules["retracted"] - base))
+    base = max(rules["floor"], round(sum(s.change for s in steps), 10))
+    notice = retracted.get(fid) or retracted.get(source_of(fid))
+    if notice:
+        steps.append(Step(f"retracted ({notice})", rules["retracted"] - base, "retraction"))
         base = rules["retracted"]
-    if result.get("authors_caveat"):
-        flags.append(f"The authors themselves doubt it: {result['authors_caveat']}")
-    return ResultJudgement(result["id"], steps, base, flags=flags)
+    if finding.get("authors_caveat"):
+        flags.append(f"The authors themselves doubt it: {finding['authors_caveat']}")
+    return FindingJudgement(fid, steps, base, flags=flags, coverage=_coverage(corpus, finding))
 
 
-def _panel_steps(rules: dict, result: dict) -> tuple[list[tuple[str, float]], list[str]]:
-    """A panel result's own checks, each shown as a step (zero when it passes)."""
-    panel = result["panel"]
+def _risk_of_bias_steps(rules: dict, design: dict) -> list[Step]:
+    """One step for the worst risk-of-bias domain. 'Selection of the reported result' is left to the
+    preregistration step when that already applies, so the same worry isn't counted twice."""
+    rob = design.get("risk_of_bias")
+    cost = rules.get("risk_of_bias", {})
+    if not rob or not cost:
+        return []
+    domains = dict(rob["domains"])
+    if design["preregistered"] is not True:
+        domains.pop("reported_result", None)
+    if not domains:
+        return []
+    name, worst = max(domains.items(), key=lambda kv: ROB_ORDER.index(kv[1]["judgement"]))
+    level = worst["judgement"]
+    words = f"{level.replace('_', ' ')} risk of bias ({ROB_DOMAIN_WORDS[name]})"
+    return [Step(words, -cost.get(level, 0.0), "risk_of_bias")] if cost.get(level) else []
+
+
+def _declared_steps(rules: dict, declared: dict) -> list[Step]:
+    out = []
+    for name, by_status in rules.get("declared", {}).items():
+        status = (declared.get(name) or {}).get("status")
+        if status and by_status.get(status):
+            out.append(Step(f"{name}: {status.replace('_', ' ')}", -by_status[status], "risk_of_bias"))
+    return out
+
+
+def _coverage(corpus: Corpus, finding: dict) -> list[str]:
+    """What nobody has recorded about how this finding was produced."""
+    design = finding["design"]
+    out = []
+    rob = design.get("risk_of_bias")
+    if not rob:
+        out.append("risk of bias: not assessed")
+    else:
+        missing = [ROB_DOMAIN_WORDS[d] for d in ROB_DOMAINS[rob["tool"]]
+                   if rob["domains"].get(d, {}).get("judgement", "no_information") == "no_information"]
+        if missing:
+            out.append("risk of bias: no information on " + ", ".join(missing))
+    if design["preregistered"] == "unclear":
+        out.append("preregistration: not stated")
+    declared = corpus.extracted[source_of(finding["id"])].get("declared") or {}
+    for name in DECLARED:
+        status = (declared.get(name) or {}).get("status")
+        if status is None:
+            out.append(f"{name}: not recorded")
+        elif status == "not_stated":
+            out.append(f"{name}: not stated by the source")
+    if "analyses_tried" not in design:
+        out.append("analyses tried: not known")
+    out.append("publication bias: not assessed under these rules")
+    return out
+
+
+def _panel_steps(rules: dict, finding: dict) -> tuple[list[Step], list[str]]:
+    """A panel finding's own checks, each shown as a step (zero when it passes)."""
+    panel = finding["panel"]
     cost, flag_cost = rules.get("panel_checks", {}), rules.get("panel_flags", {})
     steps, flags = [], []
     checks = panel.get("checks")
     if checks:
-        r = Reported.parse(result["estimate"]["value"]).value
+        r = Reported.parse(finding["estimate"]["value"]).value
         placebo = checks["placebo"]
         if placebo.get("computed") is False:
-            steps.append((f"placebo not run ({placebo['why']})", -cost.get("placebo_not_run", 0.0)))
+            steps.append(Step(f"placebo not run ({placebo['why']})", -cost.get("placebo_not_run", 0.0), "risk_of_bias"))
         elif abs(r) >= 2 * placebo["r_max"]:
-            steps.append((f"at least twice the placebo ({abs(r):.2f} vs {placebo['r_max']:.2f})", 0.0))
+            steps.append(Step(f"at least twice the placebo ({abs(r):.2f} vs {placebo['r_max']:.2f})", 0.0,
+                              "risk_of_bias"))
         else:
-            steps.append((f"not twice the placebo ({abs(r):.2f} vs {placebo['r_max']:.2f})", -cost.get("placebo_failed", 0.0)))
+            steps.append(Step(f"not twice the placebo ({abs(r):.2f} vs {placebo['r_max']:.2f})",
+                              -cost.get("placebo_failed", 0.0), "risk_of_bias"))
         halves = checks["halves"]
         if halves.get("computed") is False:
-            steps.append((f"halves not checked ({halves['why']})", -cost.get("halves_not_run", 0.0)))
+            steps.append(Step(f"halves not checked ({halves['why']})", -cost.get("halves_not_run", 0.0),
+                              "inconsistency"))
         elif (halves["r_early"] > 0) == (halves["r_late"] > 0):
-            steps.append((f"same direction early and late ({halves['r_early']:.2f}, {halves['r_late']:.2f})", 0.0))
+            steps.append(Step(f"same direction early and late ({halves['r_early']:.2f}, {halves['r_late']:.2f})",
+                              0.0, "inconsistency"))
         else:
-            steps.append((f"flips between early and late ({halves['r_early']:.2f}, {halves['r_late']:.2f})",
-                          -cost.get("halves_disagree", 0.0)))
+            steps.append(Step(f"flips between early and late ({halves['r_early']:.2f}, {halves['r_late']:.2f})",
+                              -cost.get("halves_disagree", 0.0), "inconsistency"))
         control = checks.get("control")
         if control:
             names = ", ".join(s["series"] for s in control["series"])
-            steps.append((f"removing {names} leaves r = {control['r_after']:.2f}", 0.0))
+            steps.append(Step(f"removing {names} leaves r = {control['r_after']:.2f}", 0.0, "risk_of_bias"))
             if r and control["r_after"] / r < 0.5:
                 flags.append(f"Removing {names} leaves less than half the link: a shared cause may explain most of it.")
     forecast = panel.get("forecast")
     if forecast:
         shown = f"{forecast['gain_median']:+.1%} error, better in {forecast['places_improved']:.0%} of places"
         if forecast_beats_baseline(forecast):
-            steps.append((f"beats the baseline forecast ({shown})", 0.0))
+            steps.append(Step(f"beats the baseline forecast ({shown})", 0.0, "imprecision"))
         else:
-            steps.append((f"doesn't reliably beat the baseline forecast ({shown})", -cost.get("forecast_not_better", 0.0)))
+            steps.append(Step(f"doesn't reliably beat the baseline forecast ({shown})",
+                              -cost.get("forecast_not_better", 0.0), "imprecision"))
         if forecast["scored_on"] == "held_out":
             flags.append("Scored on the places that also confirmed the link; new places would be a harder test.")
     for flag in panel.get("flags", []):
         kind = flag["kind"]
         words = kind.replace("_", " ")
         if flag_cost.get(kind):
-            steps.append((f"flagged: {words}", -flag_cost[kind]))
+            steps.append(Step(f"flagged: {words}", -flag_cost[kind], "risk_of_bias"))
         else:
             flags.append(f"Flagged by the tool that found it: {words}" + (f" ({flag['note']})" if flag.get("note") else "") + ".")
     return steps, flags
 
 
-def _sample_keys(corpus: Corpus, result_id: str) -> set[str]:
-    """What a result shares with others: its sample, lab and datasets. Routes that share any count once."""
-    result = corpus.results[result_id]
-    sample = corpus.samples.get(result["sample"], {})
-    keys = {result["sample"]}
+def _sample_keys(corpus: Corpus, finding_id: str) -> set[str]:
+    """What a finding shares with others: its sample, lab and datasets. Routes that share any count once."""
+    finding = corpus.findings[finding_id]
+    sample = corpus.samples.get(finding["sample"], {})
+    keys = {finding["sample"]}
     if sample.get("lab"):
         keys.add("lab:" + sample["lab"])
     if sample.get("dataset"):
         keys.add("dataset:" + sample["dataset"])
-    panel = result.get("panel")
+    panel = finding.get("panel")
     if panel:
         keys |= {"dataset:" + side["source"] for side in (panel["x"], panel["y"])}
     return keys
 
 
-def judge(corpus: Corpus, rules: dict, findings: list[Finding]) -> Judgement:
-    results = {rid: _base(corpus, rules, r, findings) for rid, r in corpus.results.items()}
+def _contradictions(corpus: Corpus, rules: dict) -> tuple[dict[str, list[str]], list[str]]:
+    """target -> the findings that contradict it, and the links that can't count yet."""
+    out: dict[str, list[str]] = {}
     pending: list[str] = []
-
-    contradictions: dict[str, list[str]] = {}
-    for dep in corpus.dependencies:
-        if dep["role"] != "contradicts":
+    for link in corpus.links:
+        failed_repeat = (link["role"] == "replicates" and link.get("verdict") == "did_not_hold"
+                         and rules.get("replication_not_held", True))
+        if link["role"] != "contradicts" and not failed_repeat:
             continue
-        source, target = dep["from"], dep["to"]
-        if source not in corpus.results:
-            pending.append(f"{dep['id']}: {source} contradicts {target}, but only a result can move a number.")
+        what = "contradicts" if link["role"] == "contradicts" else "failed to replicate"
+        source, target = link["from"], link["to"]
+        if source not in corpus.findings:
+            pending.append(f"{link['id']}: {source} {what} {target}, but only a finding can move a number.")
             continue
-        if target in corpus.results or target in corpus.claims:
-            contradictions.setdefault(target, []).append(source)
-        elif not corpus.known_study(study_of(target)):
-            pending.append(f"{dep['id']}: {source} contradicts {corpus.label(target)}, which isn't in the corpus yet.")
+        if target in corpus.findings or target in corpus.conclusions:
+            out.setdefault(target, []).append(source)
+        elif not corpus.known_source(source_of(target)):
+            pending.append(f"{link['id']}: {source} {what} {corpus.label(target)}, which isn't in the corpus yet.")
         else:
-            pending.append(f"{dep['id']}: points at the whole of {target}; it needs a result or claim id.")
+            pending.append(f"{link['id']}: points at the whole of {target}; it needs a finding or conclusion id.")
+    return out, pending
 
-    for rid, judgement in results.items():
+
+def judge(corpus: Corpus, rules: dict, check_results: list[CheckResult]) -> Judgement:
+    retracted = _retracted(corpus)
+    findings = {fid: _base(corpus, rules, f, check_results, retracted) for fid, f in corpus.findings.items()}
+    contradictions, pending = _contradictions(corpus, rules)
+
+    for fid, judgement in findings.items():
         value = judgement.base
-        for source in contradictions.get(rid, []):
-            other = results[source].base
+        for source in contradictions.get(fid, []):
+            other = findings[source].base
             judgement.contradicted_by.append((source, other))
             value *= 1 - other
         judgement.final = value
 
-    claims: dict[str, ClaimJudgement] = {}
+    conclusions: dict[str, ConclusionJudgement] = {}
     visiting: set[str] = set()
 
-    def claim(cid: str) -> ClaimJudgement:
-        if cid in claims:
-            return claims[cid]
+    def conclusion(cid: str) -> ConclusionJudgement:
+        if cid in conclusions:
+            return conclusions[cid]
         if cid in visiting:
-            raise ValueError(f"claims depend on each other in a loop through {cid}")
+            raise ValueError(f"conclusions depend on each other in a loop through {cid}")
         visiting.add(cid)
-        data = corpus.claims[cid]
-        grouped: dict[str, list[dict]] = {}
-        for entry in data["rests_on"]:
-            grouped.setdefault(entry.get("route", "main"), []).append(entry)
-        routes, read, total, flags = [], 0, 0, []
+        grouped: dict[str, list] = {}
+        for premise in corpus.premises(cid):
+            grouped.setdefault(premise.route, []).append(premise)
+        routes, read, total, flags, unread = [], 0, 0, [], []
         for name, entries in grouped.items():
             premises, samples = [], set()
             for entry in entries:
                 total += 1
-                if "result" in entry and entry["result"] in results:
-                    value = results[entry["result"]].final
-                    samples |= _sample_keys(corpus, entry["result"])
-                    premises.append(Premise("result", entry["result"], entry["role"], value))
-                elif "claim" in entry and entry["claim"] in corpus.claims:
-                    inner = claim(entry["claim"])
+                if entry.kind == "finding":
+                    value = findings[entry.id].final
+                    samples |= _sample_keys(corpus, entry.id)
+                    premises.append(Premise("finding", entry.id, entry.role, value))
+                elif entry.kind == "conclusion":
+                    inner = conclusion(entry.id)
                     samples |= {k for r in inner.routes for k in r.samples}
-                    premises.append(Premise("claim", entry["claim"], entry["role"], inner.confidence))
+                    premises.append(Premise("conclusion", entry.id, entry.role, inner.confidence))
                 else:
-                    target = entry.get("result") or entry.get("claim") or entry["paper"]
-                    premises.append(Premise("paper" if "paper" in entry else "unread", target, entry["role"], None))
+                    premises.append(Premise(entry.kind, entry.id, entry.role, None))
                 if premises[-1].value is not None:
                     read += 1
+                else:
+                    unread.append(entry.id)
             override = rules.get("steps", {}).get(cid, {}).get(name)
             if override:
                 step, reason = override["strength"], f"judged: {override['reason']}"
             else:
-                roles = sorted({e["role"] for e in entries}, key=lambda r: rules["step_by_role"][r])
+                roles = sorted({e.role for e in entries}, key=lambda r: rules["step_by_role"][r])
                 step = min(rules["step_by_role"][r] for r in roles)
                 reason = "default for " + " and ".join(roles)
             known = [p.value for p in premises if p.value is not None]
             value = min([step, *known]) if known else None
             routes.append(Route(name, step, reason, premises, value, samples))
-        unread = total - read
         if unread:
-            flags.append(f"{unread} of {total} premises can't be read yet (papers not in the corpus, "
-                         "or claims with nothing under them); the number uses only what can be read.")
+            flags.append(f"{len(unread)} of {total} premises can't be read yet (papers not in the corpus, "
+                         "or conclusions with nothing under them); the number uses only what can be read.")
 
         live = [r for r in routes if r.value is not None]
         clusters: list[list[Route]] = []
@@ -283,32 +401,31 @@ def judge(corpus: Corpus, rules: dict, findings: list[Finding]) -> Judgement:
             joined = [c for c in clusters if any(route.samples & other.samples for other in c)]
             merged = [route] + [r for c in joined for r in c]
             clusters = [c for c in clusters if c not in joined] + [merged]
-        if live:
-            confidence = 1 - math.prod(1 - max(r.value for r in c) for c in clusters)
-        else:
-            confidence = None
+        confidence = 1 - math.prod(1 - max(r.value for r in c) for c in clusters) if live else None
         if len(live) > len(clusters):
             flags.append("Some routes share a sample, lab or dataset, so they count once.")
         contradicted = []
         if confidence is not None:
             for source in contradictions.get(cid, []):
-                other = results[source].base
+                other = findings[source].base
                 contradicted.append((source, other))
                 confidence *= 1 - other
         visiting.discard(cid)
-        claims[cid] = ClaimJudgement(
+        conclusions[cid] = ConclusionJudgement(
             cid, confidence, routes, [[r.name for r in c] for c in clusters], contradicted, read, total, flags,
+            [f"not read yet: {corpus.label(u)} [{u}]" if corpus.label(u) != u else f"not read yet: {u}"
+             for u in unread],
         )
-        return claims[cid]
+        return conclusions[cid]
 
-    for cid in corpus.claims:
-        claim(cid)
-    for cid, data in corpus.claims.items():
-        for entry in data["rests_on"]:
-            if "paper" in entry and corpus.known_study(entry["paper"]):
-                pending.append(f"{cid}: rests on {entry['paper']} as a whole, which is in the corpus now; "
-                               "point the premise at one of its claims or results so it counts.")
-    return Judgement(rules, results, claims, pending)
+    for cid in corpus.conclusions:
+        conclusion(cid)
+    for cid in corpus.conclusions:
+        for premise in corpus.premises(cid):
+            if premise.kind == "source" and corpus.known_source(premise.id):
+                pending.append(f"{cid}: rests on {premise.id} as a whole, which is in the corpus now; "
+                               f"point link {premise.link} at one of its conclusions or findings so it counts.")
+    return Judgement(rules, findings, conclusions, pending)
 
 
 # --- explaining ----------------------------------------------------------------
@@ -318,14 +435,29 @@ def _n(value: float | None) -> str:
     return "unknown" if value is None else f"{value:.2f}"
 
 
-def describe_steps(j: ResultJudgement) -> str:
-    """How a result's base was set, in one line: 'randomised experiment 0.80; 72 people -0.10; ...'."""
-    parts = [f"{j.steps[0][0]} {j.steps[0][1]:.2f}"]
-    parts += [reason if change == 0 else f"{reason} {change:+.2f}" for reason, change in j.steps[1:]]
+def describe_steps(j: FindingJudgement) -> str:
+    """How a finding's base was set, in one line: 'randomised experiment 0.80; 72 people -0.10; ...'."""
+    parts = [f"{j.steps[0].reason} {j.steps[0].change:.2f}"]
+    parts += [s.reason if s.change == 0 else f"{s.reason} {s.change:+.2f}" for s in j.steps[1:]]
     return "; ".join(parts)
 
 
-def explain_result(corpus: Corpus, j: ResultJudgement, indent: str) -> list[str]:
+def describe_by_grade(j: FindingJudgement) -> list[str]:
+    """The same steps, filed under GRADE's reasons: 'imprecision: 200 people: precise enough'."""
+    lines = [f"starting point: {j.steps[0].reason} {j.steps[0].change:.2f}"]
+    for grade, words in GRADE_WORDS.items():
+        if grade == "start":
+            continue
+        steps = [s for s in j.steps[1:] if s.grade == grade]
+        if grade == "inconsistency" and j.contradicted_by:
+            steps += [Step(f"contradicted by {source} (× (1 − {b:.2f}))", 0.0, grade) for source, b in j.contradicted_by]
+        if steps:
+            lines.append(f"{words}: " + "; ".join(s.reason if s.change == 0 else f"{s.reason} {s.change:+.2f}"
+                                                 for s in steps))
+    return lines
+
+
+def explain_finding(corpus: Corpus, j: FindingJudgement, indent: str) -> list[str]:
     lines = [f"{indent}base {j.base:.2f}: {describe_steps(j)}"]
     for flag in j.flags:
         lines.append(f"{indent}note: {flag}")
@@ -342,14 +474,14 @@ def explain(
     cid: str,
     depth: int = 0,
     max_depth: int = 6,
-    findings: list[Finding] | None = None,
+    check_results: list[CheckResult] | None = None,
 ) -> list[str]:
-    """The chain that sets a claim's confidence, in plain words."""
+    """The chain that sets a conclusion's confidence, in plain words."""
     pad = "  " * depth
-    j = judgement.claims[cid]
+    j = judgement.conclusions[cid]
     lines = []
     if depth == 0:
-        lines.append(f"{cid}: {corpus.claims[cid]['says']}")
+        lines.append(f"{cid}: {corpus.conclusions[cid]['says']}")
         lines.append(f"Confidence {_n(j.confidence)} under rules {judgement.rules['name']}")
         lines.append("")
     many = len(j.routes) > 1
@@ -359,9 +491,9 @@ def explain(
         for p in route.premises:
             name = corpus.label(p.id)
             lines.append(f"{pad}  {p.role} {p.kind} {p.id} \"{name}\": {_n(p.value)}")
-            if p.kind == "result":
-                lines += explain_result(corpus, judgement.results[p.id], pad + "    ")
-            elif p.kind == "claim" and depth < max_depth:
+            if p.kind == "finding":
+                lines += explain_finding(corpus, judgement.findings[p.id], pad + "    ")
+            elif p.kind == "conclusion" and depth < max_depth:
                 lines += explain(corpus, judgement, p.id, depth + 2, max_depth)
             elif p.value is None:
                 lines.append(f"{pad}    not in the corpus yet, so it can't be counted")
@@ -379,9 +511,11 @@ def explain(
         lines.append(f"{pad}contradicted by {source} (base {base:.2f}): × (1 − {base:.2f})")
     if depth == 0:
         lines.append("")
-        for f in findings or []:
-            if f.item == cid and f.status == "flag":
-                lines.append(f"Flag ({f.check}): {f.message}")
+        for r in check_results or []:
+            if r.item == cid and r.status == "flag":
+                lines.append(f"Flag ({r.check}): {r.message}")
         for flag in j.flags:
             lines.append(f"Note: {flag}")
+        if j.coverage:
+            lines.append("Coverage: " + "; ".join(j.coverage) + ".")
     return lines

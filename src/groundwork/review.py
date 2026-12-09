@@ -1,11 +1,13 @@
 """A person checks what was extracted, one card at a time.
 
-Each card is one item (a sample, result, figure, claim or dependency) with the
-words it was taken from and what the checker found. The person confirms it,
-corrects it, or skips it. Confirming or correcting sets the item's
-`receipt.checked_by_person`; once every item in a study is checked, so is the
-study. Every decision is also logged in reviews/<study>.yaml, with who made it,
-when, and what changed, so a later extraction can be compared with it.
+Each card is one item (a sample, finding, conclusion, or a link with its own
+quote) with the words it was taken from and what the checker found. A
+conclusion's card also lists what it rests on, so the links without a quote of
+their own are confirmed with it. The person confirms the card, corrects it, or
+skips it. Confirming or correcting sets the item's `receipt.checked_by_person`;
+once every card in a source is checked, so is the source. Every decision is
+also logged in reviews/<source>.yaml, with who made it, when, and what changed,
+so a later extraction can be compared with it.
 
 The extraction file is edited in place with a round-trip YAML writer, so its
 comments and layout survive.
@@ -24,16 +26,9 @@ from ruamel.yaml import YAML
 
 from . import checks
 from .corpus import _validators, load
+from .upgrade import round_trip_yaml
 
-KINDS = {"samples": "sample", "results": "result", "figures": "figure", "claims": "claim", "dependencies": "dependency"}
-
-
-def _yaml() -> YAML:
-    y = YAML()
-    y.preserve_quotes = True
-    y.indent(mapping=2, sequence=4, offset=2)
-    y.width = 4096
-    return y
+KINDS = {"samples": "sample", "findings": "finding", "conclusions": "conclusion", "links": "link"}
 
 
 def _short(item: dict) -> str:
@@ -43,7 +38,8 @@ def _short(item: dict) -> str:
     return "\n".join("    " + line for line in text.rstrip().splitlines())
 
 
-def card(item: dict, kind: str, number: int, total: int, findings: list[checks.Finding], text: str | None) -> list[str]:
+def card(item: dict, kind: str, number: int, total: int, check_results: list[checks.CheckResult], text: str | None,
+         rests_on: list[str] | None = None) -> list[str]:
     receipt = item["receipt"]
     lines = [f"Card {number} of {total}: {kind} {item['id']}"]
     title = item.get("label") or item.get("says") or ""
@@ -61,9 +57,11 @@ def card(item: dict, kind: str, number: int, total: int, findings: list[checks.F
     elif "run" in receipt:
         lines.append(f"  from the run: {receipt['run']['command']}")
     lines.append(_short(item))
-    for f in findings:
-        if f.item == item["id"]:
-            lines.append(f"  check [{checks_word(f.status)}] {f.check}: {f.message}")
+    for line in rests_on or []:
+        lines.append(f"  rests on: {line}")
+    for r in check_results:
+        if r.item == item["id"]:
+            lines.append(f"  check [{checks_word(r.status)}] {r.check}: {r.message}")
     return lines
 
 
@@ -111,7 +109,7 @@ def _find(data, item_id: str):
 
 def run(
     root: Path | str,
-    study: str,
+    source: str,
     by: str,
     ask: Callable[[str], str] | None = None,
     say: Callable[[str], None] | None = None,
@@ -121,24 +119,29 @@ def run(
     ask, say = ask or input, say or print
     root = Path(root)
     corpus = load(root)
-    if study not in corpus.studies:
-        raise ValueError(f"no study {study}")
-    findings = checks.run(corpus)
-    text = checks.source_text(root, study)
-    path = root / "extracted" / f"{study}.yaml"
-    y = _yaml()
-    data = y.load(path.read_text(encoding="utf-8"))
+    if source not in corpus.extracted:
+        raise ValueError(f"no source {source} in extracted/")
+    check_results = checks.run(corpus)
+    text = checks.source_text(root, source)
+    path = root / "extracted" / f"{source}.yaml"
+    raw = path.read_text(encoding="utf-8")
+    y = round_trip_yaml(raw)
+    data = y.load(raw)
     validators = _validators()
-    log_path = root / "reviews" / f"{study}.yaml"
+    log_path = root / "reviews" / f"{source}.yaml"
     log = (yaml.safe_load(log_path.read_text(encoding="utf-8")) or []) if log_path.exists() else []
 
-    todo = [(kind, item) for kind in KINDS for item in corpus.studies[study].get(kind) or []
-            if include_checked or not item["receipt"].get("checked_by_person")]
+    todo = [(kind, item) for kind in KINDS for item in corpus.extracted[source].get(kind) or []
+            if "receipt" in item and (include_checked or not item["receipt"].get("checked_by_person"))]
     counts = {"confirmed": 0, "corrected": 0, "skipped": 0}
     if not todo:
-        say(f"Every card in {study} has been checked by a person.")
+        say(f"Every card in {source} has been checked by a person.")
     for number, (kind, item) in enumerate(todo, 1):
-        say("\n".join(card(item, KINDS[kind], number, len(todo), findings, text)))
+        rests_on = None
+        if kind == "conclusions":
+            rests_on = [f"{p.role} {p.id} \"{corpus.label(p.id)}\"" + (f" (route {p.route})" if p.route != "main" else "")
+                        for p in corpus.premises(item["id"])]
+        say("\n".join(card(item, KINDS[kind], number, len(todo), check_results, text, rests_on)))
         while True:
             answer = ask("Is this right? [y] yes  [c] correct it  [s] skip  [q] stop: ").strip().lower()
             if answer in ("y", "c", "s", "q"):
@@ -167,11 +170,11 @@ def run(
         counts[entry["verdict"]] += 1
         _save(y, data, path, log, log_path)
 
-    every = [item for kind in KINDS for item in data.get(kind) or []]
+    every = [item for kind in KINDS for item in data.get(kind) or [] if "receipt" in item]
     if every and all(item["receipt"].get("checked_by_person") for item in every) and not data["extracted"]["checked_by_person"]:
         data["extracted"]["checked_by_person"] = True
         _save(y, data, path, log, log_path)
-        say(f"Every card in {study} is now checked by a person; the study is marked checked.")
+        say(f"Every card in {source} is now checked by a person; the source is marked checked.")
     say(f"{counts['confirmed']} confirmed, {counts['corrected']} corrected, {counts['skipped']} skipped.")
     return counts
 

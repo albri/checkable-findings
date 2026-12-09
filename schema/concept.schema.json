@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://groundwork.invalid/schema/concept.schema.json",
   "title": "Concept",
-  "description": "A shared idea that results from different papers can be mapped to. The vocabulary grows where questions are asked; it is not designed up front.",
+  "description": "A shared idea that findings from different sources can be mapped to. The vocabulary grows where questions are asked; it is not designed up front.",
   "type": "object",
   "required": ["id", "label"],
   "properties": {
