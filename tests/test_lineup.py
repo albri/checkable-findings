@@ -76,7 +76,8 @@ def test_t_quantile(df):
 def test_what_lines_up(question):
     _, found = run(question)
     assert [e.id for e in found.entries] == ["a2008.r1", "b2012.r1", "c2016.r1", "d2016.r1"]
-    assert [e.id for e in found.beside] == ["e2014.r1"]
+    assert [e.id for e in found.beside] == ["e2014.r1", "j2018.r1"]
+    assert any("broader than persistence" in note for note in found.beside[1].notes)
     reasons = dict(found.refused)
     assert reasons["b2012.r2"].startswith("same people as b2012.r1")
     assert reasons["f2015.r1"] == "its outcome is working memory span, not persistence"

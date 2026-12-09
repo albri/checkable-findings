@@ -119,8 +119,10 @@ def _concept(corpus: Corpus, result: dict, dim: str) -> str | None:
     return concept
 
 
-def _fits(corpus: Corpus, vocab: Vocab, question: dict, result: dict) -> tuple[str | None, list[str]]:
-    """(why it doesn't line up, or None; notes on how it does)."""
+def _fits(corpus: Corpus, vocab: Vocab, question: dict, result: dict,
+          broader_ok: bool = False) -> tuple[str | None, list[str]]:
+    """(why it doesn't line up, or None; notes on how it does). broader_ok: a broader concept is noted, not refused
+    (for meta-analyses, which are shown beside the pool for context and never pooled)."""
     notes = []
     for dim in DIMENSIONS:
         wanted = question["estimand"].get(dim)
@@ -137,6 +139,9 @@ def _fits(corpus: Corpus, vocab: Vocab, question: dict, result: dict) -> tuple[s
         if relation.kind == "unrelated":
             return f"its {dim} is {label}, not {wanted_label}", notes
         if relation.kind == "broader":
+            if broader_ok:
+                notes.append(f"{dim}: {label}, broader than {wanted_label}, so it covers more than the question asks")
+                continue
             return f"its {dim} ({label}) is broader than the question's ({wanted_label})", notes
         if relation.confidence < 1:
             notes.append(f"{dim}: {label} counts as {wanted_label} through a mapping held at {relation.confidence:.2f}")
@@ -176,7 +181,7 @@ def line_up(corpus: Corpus, question: dict, as_of: int | None = None, preregiste
     entries, beside, refused = [], [], []
     used_samples: dict[str, str] = {}
     for rid, result in corpus.results.items():
-        why, notes = _fits(corpus, vocab, question, result)
+        why, notes = _fits(corpus, vocab, question, result, broader_ok=result["design"] == "meta_analysis")
         if why:
             refused.append((rid, why))
             continue
@@ -276,6 +281,8 @@ def describe(corpus: Corpus, lineup: Lineup, by_year: bool = False) -> list[str]
         lines += ["", "Shown beside, not pooled (meta-analyses contain studies like those above):"]
         for e in lineup.beside:
             lines.append(f"  {e.id:<24} {e.year:>4}  d = {_d(e.d)} {_ci(*e.interval)}")
+            for note in e.notes:
+                lines.append(f"{'':<26}note: {note}")
     if lineup.refused:
         lines += ["", "Not lined up:"]
         for rid, why in lineup.refused:

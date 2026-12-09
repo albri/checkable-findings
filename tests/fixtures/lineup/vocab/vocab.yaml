@@ -2,6 +2,7 @@ concepts:
   - {id: self-control-exertion, label: exerting self-control}
   - {id: attention-video-task, label: ignoring words in a video}
   - {id: persistence, label: persistence}
+  - {id: self-control-performance, label: later self-control}
   - {id: working-memory-span, label: working memory span}
   - {id: people, label: people}
   - {id: undergraduates, label: undergraduates}
@@ -10,3 +11,5 @@ mappings:
      receipt: {by: fixture, reason: contested}}
   - {subject: undergraduates, relation: narrower_than, object: people, confidence: 1.0,
      receipt: {by: fixture, reason: they are people}}
+  - {subject: persistence, relation: narrower_than, object: self-control-performance, confidence: 0.8,
+     receipt: {by: fixture, reason: persisting is one kind of self-control}}
