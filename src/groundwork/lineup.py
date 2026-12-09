@@ -172,7 +172,7 @@ def _effect(corpus: Corpus, question: dict, result: dict) -> tuple[float, float,
             notes.append("group sizes not given; assumed equal")
         se = stats.se_of_d(magnitude, n1, n2)
     if est["measure"] == "hedges_g":
-        notes.append("Hedges' g, pooled with Cohen's d")
+        notes.append("Hedges' g, treated the same as Cohen's d")
     return sign * magnitude, se, notes
 
 
