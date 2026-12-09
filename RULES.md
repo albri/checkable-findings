@@ -168,7 +168,20 @@ contradict each other can't loop.
 - Should a confidence carry its own interval instead of a single number?
 - Should later evidence that supports a conclusion count towards it, or only
   what its own authors cited? Counting it risks double-counting a study that
-  was itself built on the conclusion.
+  was itself built on the conclusion. In the ego-depletion corpus, the 36-lab
+  preregistered test (Vohs et al. 2021) moves no conclusion at all, because
+  nobody in the corpus could cite it and it cites none of them.
+- Do independent routes add up too fast? Lurquin et al.'s "ego depletion may
+  not be a reliable effect" reaches 0.97 from its own study (0.80), a
+  bias-corrected review (0.70) and two small studies (0.60 and 0.50). Each
+  route alone is moderate. Their absences of an effect are also not quite
+  independent, since all of them depend on the tasks used to cause and measure
+  depletion.
+- Should two conclusions that say opposite things about the same question be
+  set against each other when no paper links them? Dang's review ("the effect
+  exists, small to medium", 0.70) and Lurquin's general claim (0.97) are both
+  high. A lineup already knows which findings answer the same question; a rule
+  could use it.
 - Should undeclared funding, a declared conflict, or unavailable data lower a
   finding? The fields are there so the test can say.
 - How should a person contest a score, and how is that recorded?

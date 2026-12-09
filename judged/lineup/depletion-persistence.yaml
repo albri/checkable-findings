@@ -1,0 +1,287 @@
+question: depletion-persistence
+as_of: null
+preregistered_only: false
+pooled:
+  method: random effects, DerSimonian-Laird
+  k: 5
+  d: 0.0872
+  interval:
+  - -0.0539
+  - 0.2283
+  p: 0.226
+  tau: 0.1067
+  i2: 0.5568
+  prediction:
+  - -0.3225
+  - 0.4969
+lined_up:
+- finding: xu2014.f1
+  year: 2014
+  n: 52
+  d: -0.302
+  se: 0.2797
+  weight: 0.0578
+  preregistered: unclear
+  notes:
+  - 'intervention: crossing out letters by a rule that gets harder counts as using self-control on a first
+    task through a mapping held at 0.80'
+- finding: xu2014.f2
+  year: 2014
+  n: 49
+  d: -0.002
+  se: 0.2863
+  weight: 0.0555
+  preregistered: unclear
+  notes:
+  - 'intervention: crossing out letters by a rule that gets harder counts as using self-control on a first
+    task through a mapping held at 0.80'
+- finding: vadillo2018.f1
+  year: 2018
+  n: 2062
+  d: 0.0072
+  se: 0.0441
+  weight: 0.3889
+  preregistered: false
+  notes:
+  - 'intervention: naming the ink colour of colour words that don''t match counts as using self-control
+    on a first task through a mapping held at 0.70'
+- finding: boat2020.f2
+  year: 2020
+  n: 29
+  d: 0.38
+  se: 0.1433
+  weight: 0.1624
+  preregistered: unclear
+  notes:
+  - 'intervention: naming the ink colour of colour words that don''t match counts as using self-control
+    on a first task through a mapping held at 0.70'
+  - within-subjects; standard error from the paired test (p = 0.008)
+- finding: vohs2021.f2
+  year: 2021
+  n: 1216
+  d: 0.12
+  se: 0.0638
+  weight: 0.3354
+  preregistered: true
+  notes:
+  - 'intervention: crossing out letters by a rule that gets harder counts as using self-control on a first
+    task through a mapping held at 0.80'
+by_year:
+- year: 2014
+  k: 2
+  d: -0.1554
+  interval:
+  - -0.5476
+  - 0.2367
+- year: 2018
+  k: 3
+  d: -0.0003
+  interval:
+  - -0.0847
+  - 0.084
+- year: 2020
+  k: 4
+  d: 0.0698
+  interval:
+  - -0.1778
+  - 0.3174
+- year: 2021
+  k: 5
+  d: 0.0872
+  interval:
+  - -0.0539
+  - 0.2283
+beside:
+- finding: carter2014.f1
+  d: -0.1
+  se: 0.0638
+- finding: carter2014.f2
+  d: 0.25
+  se: 0.0357
+- finding: carter2014.f3
+  d: 0.5
+  se: 0.0306
+- finding: carter2014.f4
+  d: 0.68
+  se: 0.0281
+- finding: carter2014.f7
+  d: -0.24
+  se: 0.1327
+- finding: carter2014.f8
+  d: 0.02
+  se: 0.1888
+- finding: carter2014.f9
+  d: 0.06
+  se: 0.1046
+- finding: carter2014.f10
+  d: 0.18
+  se: 0.1454
+- finding: dang2018.f1
+  d: 0.38
+  se: 0.0357
+- finding: dang2018.f2
+  d: 0.24
+  se: 0.0408
+- finding: dang2018.f3
+  d: 0.42
+  se: 0.0485
+- finding: dang2018.f4
+  d: 0.21
+  se: 0.0638
+- finding: dang2018.f5
+  d: 0.13
+  se: 0.0765
+- finding: dang2018.f6
+  d: 0.44
+  se: 0.1301
+not_lined_up:
+- finding: boat2020.f1
+  why: it reports no effect size, only a test
+- finding: boat2020.f3
+  why: same people as boat2020.f2, already lined up; one finding per sample
+- finding: boat2020.f4
+  why: same people as boat2020.f2, already lined up; one finding per sample
+- finding: boat2020.f5
+  why: its intervention is how long someone has been doing a task, not using self-control on a first task
+- finding: boat2020.f6
+  why: its intervention is how long someone has been doing a task, not using self-control on a first task
+- finding: boat2020.f7
+  why: its intervention is how long someone has been doing a task, not using self-control on a first task
+- finding: boat2020.f8
+  why: its outcome is how much effort people say they put in, not how long or how many times someone keeps
+    trying at a hard task before giving up
+- finding: boat2020.f9
+  why: its outcome is how much pain people say they feel, not how long or how many times someone keeps
+    trying at a hard task before giving up
+- finding: boat2020.f10
+  why: its outcome is how much pain people say they feel, not how long or how many times someone keeps
+    trying at a hard task before giving up
+- finding: boat2020.f11
+  why: its outcome is how motivated people say they were, not how long or how many times someone keeps
+    trying at a hard task before giving up
+- finding: boat2020.f12
+  why: its outcome is how motivated people say they were, not how long or how many times someone keeps
+    trying at a hard task before giving up
+- finding: boat2020.f13
+  why: its outcome is how motivated people say they were, not how long or how many times someone keeps
+    trying at a hard task before giving up
+- finding: boat2020.f14
+  why: its outcome is how motivated people say they were, not how long or how many times someone keeps
+    trying at a hard task before giving up
+- finding: boat2020.f15
+  why: it doesn't say what its intervention is
+- finding: carter2013.f1
+  why: its outcome is how many items someone can hold and recall in order while doing something else,
+    not how long or how many times someone keeps trying at a hard task before giving up
+- finding: carter2013.f2
+  why: its outcome is how many items someone can hold and recall in order while doing something else,
+    not how long or how many times someone keeps trying at a hard task before giving up
+- finding: carter2013.f3
+  why: its outcome is how many items someone can hold and recall in order while doing something else,
+    not how long or how many times someone keeps trying at a hard task before giving up
+- finding: carter2013.f4
+  why: its outcome is how many items someone can hold and recall in order while doing something else,
+    not how long or how many times someone keeps trying at a hard task before giving up
+- finding: carter2013.f5
+  why: its outcome is how many items someone can hold and recall in order while doing something else,
+    not how long or how many times someone keeps trying at a hard task before giving up
+- finding: carter2013.f6
+  why: its outcome is how hard people say a task was, not how long or how many times someone keeps trying
+    at a hard task before giving up
+- finding: carter2014.f5
+  why: its outcome (relationship between effect size and its standard error (PET slope, b1)) isn't mapped
+    to a shared concept yet
+- finding: carter2014.f6
+  why: its outcome (number of tests with p < 0.05 (151) against the number expected from average power)
+    isn't mapped to a shared concept yet
+- finding: lurquin2016.f1
+  why: its outcome is how many items someone can hold and recall in order while doing something else,
+    not how long or how many times someone keeps trying at a hard task before giving up
+- finding: lurquin2016.f2
+  why: its intervention is how many items must be held in mind at once, not using self-control on a first
+    task
+- finding: lurquin2016.f3
+  why: its intervention is how many items must be held in mind at once, not using self-control on a first
+    task
+- finding: lurquin2016.f4
+  why: its outcome is how many items someone can hold and recall in order while doing something else,
+    not how long or how many times someone keeps trying at a hard task before giving up
+- finding: lurquin2016.f5
+  why: its outcome is how many items someone can hold and recall in order while doing something else,
+    not how long or how many times someone keeps trying at a hard task before giving up
+- finding: lurquin2016.f6
+  why: its outcome is how many items someone can hold and recall in order while doing something else,
+    not how long or how many times someone keeps trying at a hard task before giving up
+- finding: lurquin2016.f7
+  why: its intervention is how long someone has been doing a task, not using self-control on a first task
+- finding: lurquin2016.f8
+  why: its outcome is how many items someone can hold and recall in order while doing something else,
+    not how long or how many times someone keeps trying at a hard task before giving up
+- finding: lurquin2016.f9
+  why: its outcome is how motivated people say they were, not how long or how many times someone keeps
+    trying at a hard task before giving up
+- finding: lurquin2016.f10
+  why: its outcome is how much effort people say they put in, not how long or how many times someone keeps
+    trying at a hard task before giving up
+- finding: lurquin2016.f11
+  why: its outcome is how motivated people say they were, not how long or how many times someone keeps
+    trying at a hard task before giving up
+- finding: lurquin2016.f12
+  why: its outcome is how much effort people say they put in, not how long or how many times someone keeps
+    trying at a hard task before giving up
+- finding: lurquin2016.f13
+  why: its outcome is how many items someone can hold and recall in order while doing something else,
+    not how long or how many times someone keeps trying at a hard task before giving up
+- finding: lurquin2016.f14
+  why: its outcome is telling seen items from new ones, not how long or how many times someone keeps trying
+    at a hard task before giving up
+- finding: lurquin2016.f15
+  why: its outcome is what people say they tried to do, not how long or how many times someone keeps trying
+    at a hard task before giving up
+- finding: lurquin2016.f16
+  why: its outcome is what people say they tried to do, not how long or how many times someone keeps trying
+    at a hard task before giving up
+- finding: lurquin2016.f17
+  why: its outcome is how many items someone can hold and recall in order while doing something else,
+    not how long or how many times someone keeps trying at a hard task before giving up
+- finding: lurquin2016.f18
+  why: its outcome is how many items someone can hold and recall in order while doing something else,
+    not how long or how many times someone keeps trying at a hard task before giving up
+- finding: lurquin2016.f19
+  why: it doesn't say what its intervention is
+- finding: vadillo2018.f2
+  why: it reports no effect size, only a test
+- finding: vadillo2018.f3
+  why: it reports no effect size, only a test
+- finding: vadillo2018.f4
+  why: its intervention is how long someone has been doing a task, not using self-control on a first task
+- finding: vadillo2018.f5
+  why: its intervention is how long someone has been doing a task, not using self-control on a first task
+- finding: vohs2021.f1
+  why: its outcome (how well someone does on a later task that needs self-control) is broader than the
+    question's (how long or how many times someone keeps trying at a hard task before giving up)
+- finding: vohs2021.f3
+  why: same people as vohs2021.f2, already lined up; one finding per sample
+- finding: vohs2021.f4
+  why: same people as vohs2021.f2, already lined up; one finding per sample
+- finding: vohs2021.f5
+  why: its outcome is giving sensible estimates to questions with no ready answer, not how long or how
+    many times someone keeps trying at a hard task before giving up
+- finding: vohs2021.f6
+  why: its outcome is how much effort people say they put in, not how long or how many times someone keeps
+    trying at a hard task before giving up
+- finding: vohs2021.f7
+  why: its outcome is how much effort people say they put in, not how long or how many times someone keeps
+    trying at a hard task before giving up
+- finding: xu2014.f3
+  why: same people as xu2014.f1, xu2014.f2, already lined up; one finding per sample
+- finding: xu2014.f4
+  why: its outcome is how much mismatched colour words slow people down or trip them up, not how long
+    or how many times someone keeps trying at a hard task before giving up
+- finding: xu2014.f5
+  why: its outcome is how much mismatched colour words slow people down or trip them up, not how long
+    or how many times someone keeps trying at a hard task before giving up
+- finding: xu2014.f6
+  why: its outcome is how much mismatched colour words slow people down or trip them up, not how long
+    or how many times someone keeps trying at a hard task before giving up
+left_out: []

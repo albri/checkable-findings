@@ -10,8 +10,8 @@ words they came from, and carry a confidence anyone can recompute. When a
 foundation weakens, everything built on it is recomputed too.
 
 This is a first working version: the record format, a checker, the confidence
-rules, and one real paper worked through end to end. The same format also holds
-links found in data, such as linkfinder's; see
+rules, and eight real papers on one question, worked through end to end. The
+same format also holds links found in data, such as linkfinder's; see
 [docs/datasets.md](docs/datasets.md).
 
 ## What it found in its first paper
@@ -40,19 +40,78 @@ which other papers it leans on or goes against. Then it checked them:
   higher than their F statistics give; one effect size (0.22) is 0.01 higher
   than its t statistic gives; two ANOVA results report degrees of freedom that
   don't quite fit the design described.
-- **One conclusion goes beyond its evidence.** "Ego depletion may not be a
-  reliable effect" is about people and self-control in general; this study
-  measured undergraduates, one task and one kind of memory test. The authors
-  hedge it themselves ("suggesting") and lean on four other papers not yet in
-  the corpus.
+- **One conclusion went beyond its evidence, until its sources arrived.** "Ego
+  depletion may not be a reliable effect" is about people and self-control in
+  general; this study measured undergraduates, one task and one kind of memory
+  test. The authors hedge it themselves ("suggesting") and lean on four other
+  papers. With only Lurquin in the corpus, the checker flagged the claim as
+  broader than its evidence. Three of those four papers are now in, and one of
+  them, a review pooling 198 published tests, is as broad as the claim, so the
+  flags are gone.
 
 None of this changes the paper's conclusions. It's the kind of thing a careful
 reader might catch, done every time and written down.
 
-Confidence under the version 0 rules: the main finding (no effect) scores 0.80;
-the general conclusion scores 0.80 but with three scope flags and four of its
-five supports unread; the conclusion that the working memory test measures
-self-control can't be scored until the papers it relies on are added.
+Confidence under the version 0 rules: the main finding (no effect) scores 0.80.
+The general conclusion scored 0.80 with one of its five supports read; with
+four read it scores 0.97 (see below for why that is probably too high). The
+conclusion that the working memory test measures self-control can't be scored
+until the papers it relies on are added.
+
+## What it found across eight papers on one question
+
+The corpus now holds eight papers on one question: **does using
+self-control on one task make people give up sooner on the next?** They are
+two reviews that pool many studies (Carter and McCullough 2014, Dang 2018),
+four small experiments (Carter and McCullough 2013, Xu et al. 2014, Lurquin et
+al. 2016, Boat et al. 2020), a reanalysis of a 20-lab replication (Vadillo et
+al. 2018) and a preregistered test run in 36 labs (Vohs et al. 2021). From
+them it recorded 74 findings and 21 conclusions.
+
+- **All 165 quotes** were found word for word in the published texts, and
+  **117 checks passed**.
+- **Six numbers don't add up**: Lurquin's five, and one of Xu et al.'s p-values
+  (.993, where the F statistic gives .97 to .98).
+- **Small slips the extraction caught**: Dang's Table 2 says 39 effects where
+  Table 1 adds up to 40; Xu et al. give their combined samples as 102 and 83
+  people, where 101 and 84 were analysed.
+
+**Pooling the findings that answer the question** (`groundwork lineup`): five
+findings measure persistence after a self-control task. Together they give
+d = +0.09, 95% interval −0.05 to +0.23: close to zero. The 36-lab study, the
+only preregistered one, gives d = +0.12 (−0.00 to +0.24) on its own. Beside the
+pool, the reviews tell the history. The 198 published tests average d = +0.68.
+Corrected for the bias towards publishing small studies with big effects,
+that falls to between −0.10 and
++0.50, depending on the method. Dang's review finds 0.38. Fifty-five other
+findings were left out, each with the reason (a different outcome, the same
+people counted twice, or no effect size).
+
+**When a replication enters** (`groundwork enters`):
+- *Vadillo et al. (2018)* reanalyse the 20-lab replication, which used the
+  Stroop colour-naming task, and set their null result against Dang's estimate
+  for Stroop studies: they had the power to detect even its low end. When
+  Vadillo enters, confidence in Dang's Stroop-only estimate falls from 0.50 to
+  0.15.
+- *Vohs et al. (2021)*, the largest study, and the only preregistered one among
+  the five pooled, moves the pooled estimate and narrows its interval (from −0.18 to +0.32, to −0.05 to
+  +0.23). It moves no other number, because it cites none of the other
+  papers, and the older papers can't cite it.
+- *Carter and McCullough (2014)*, the review, raises four conclusions in other
+  papers that rest on it, for example Xu et al.'s "depletion may have more
+  limited effects than published studies imply", from 0.50 to 0.85.
+
+The results are in `judged/lineup/` and `judged/v0/enters-*.md`.
+
+**What this shows about the rules.** Two things look wrong, and are left for a
+person to decide rather than tuned here:
+- **Separate lines of support add up quickly.** Lurquin's general claim rests
+  on its own null study and on three small or bias-corrected sources. That
+  takes it to 0.97, while Dang's review, which says the opposite, sits at 0.70.
+  Nothing joins the two, because neither paper says it contradicts the other.
+- **Evidence flows only along stated links.** The largest study in the corpus
+  changes no conclusion. Two papers can measure the same thing and still never
+  affect each other's numbers; only the pooled estimate brings them together.
 
 ## What it records: four things
 
@@ -206,7 +265,7 @@ uv run groundwork why studyr2017.c1 --root tests/fixtures/toy
 | `extracted/` | Layer 1: one YAML file per source, holding its samples, findings, conclusions and links. |
 | `vocab/` | Layer 2: concepts and how they relate, each relation with a confidence and a reason. |
 | `rules/`, `RULES.md` | Layer 3's rules, dated. |
-| `judged/` | Layer 3's output: `checks.yaml`, and `v0/` with every confidence and a readable `REPORT.md`. Written by the commands; don't edit by hand. |
+| `judged/` | Layer 3's output: `checks.yaml`; `v0/` with every confidence, a readable `REPORT.md` and what changes as each source enters; `lineup/` with the pooled estimates. Written by the commands; don't edit by hand. |
 | `schema/` | JSON Schema for every kind of record. |
 | `extract/` | Tools for extraction; so far a bar-chart reader. |
 | `src/groundwork/` | The checker and the rules engine. |
@@ -258,8 +317,8 @@ Following the design doc's milestones:
 
 1. ✅ Record format, rules, a checker that runs, one real paper.
 2. Ten to fifty ego-depletion papers, extracted by a model and spot-checked by
-   people, so the contradictions now waiting (Schmeichel 2007, Healey et al.
-   2011) can take effect.
+   people. Eight are in. Nine contradictions are still waiting for the papers
+   they point at, most often Hagger et al. (2010) and Schmeichel (2007).
 3. A clickable graph showing confidence before and after 2016.
 4. The real test: 100 to 200 findings from FReD, with confidence frozen before
    each replication, compared with what the replication found.
@@ -290,11 +349,27 @@ paper or dataset is stored here: only links and fingerprints.
 
 ## Credits
 
-The worked example quotes short passages from Lurquin, Michaelson, Barker,
-Gustavson, von Bastian, Carruth and Miyake (2016), PLOS ONE 11(2): e0147770,
-<https://doi.org/10.1371/journal.pone.0147770>, published under
-[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Figure values were
-measured from its published images.
+The records quote short passages from these papers. Each `sources/*/source.yaml`
+gives the full author list and the licence as the publisher states it.
+
+- Lurquin, Michaelson, Barker, Gustavson, von Bastian, Carruth and Miyake
+  (2016), PLOS ONE 11(2): e0147770, <https://doi.org/10.1371/journal.pone.0147770>,
+  CC BY 4.0. Figure values were measured from its published images.
+- Carter and McCullough (2013), BMC Psychology 1: 22,
+  <https://doi.org/10.1186/2050-7283-1-22>, CC BY 2.0.
+- Carter and McCullough (2014), Frontiers in Psychology 5: 823,
+  <https://doi.org/10.3389/fpsyg.2014.00823>, CC BY 3.0.
+- Xu, Demos, Leahey and others (2014), PLOS ONE 9(10): e109950,
+  <https://doi.org/10.1371/journal.pone.0109950>, CC BY 4.0.
+- Dang (2018), Psychological Research 82: 645–651,
+  <https://doi.org/10.1007/s00426-017-0862-x>, CC BY 4.0.
+- Vadillo, Gold and Osman (2018), Royal Society Open Science 5: 180390,
+  <https://doi.org/10.1098/rsos.180390>, CC BY 4.0.
+- Boat, Hunte, Welsh and others (2020), Frontiers in Neuroscience 14: 571312,
+  <https://doi.org/10.3389/fnins.2020.571312>, CC BY 4.0.
+- Vohs, Schmeichel, Lohmann and others (2021), Psychological Science 32(10):
+  1566–1581, <https://doi.org/10.1177/0956797621989733>. Free to read but not
+  openly licensed, so only numbers and short quotes are kept.
 
 The dataset example describes files built by linkfinder from Wikimedia pageview
 counts (CC0), FEMA's OpenFEMA flood insurance claims and NOAA's GHCN-Daily

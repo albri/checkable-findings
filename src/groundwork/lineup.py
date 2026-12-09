@@ -285,9 +285,7 @@ def describe(corpus: Corpus, lineup: Lineup, by_year: bool = False) -> list[str]
                          f"{_d(p.prediction[1])} (95% prediction interval).")
         if by_year:
             lines += ["", "As the years go by:"]
-            for year in sorted({e.year for e in lineup.entries}):
-                upto = [e for e in lineup.entries if e.year <= year]
-                yp = pool([e.d for e in upto], [e.se for e in upto])
+            for year, yp in _by_year(lineup):
                 lines.append(f"  by {year}: d = {_d(yp.estimate)} {_ci(*yp.interval)} from {yp.k}")
     if lineup.beside:
         lines += ["", "Shown beside, not pooled (meta-analyses contain studies like those above):"]
@@ -305,6 +303,15 @@ def describe(corpus: Corpus, lineup: Lineup, by_year: bool = False) -> list[str]
     return lines
 
 
+def _by_year(lineup: Lineup) -> list[tuple[int, Pool]]:
+    """The pooled estimate as each year's findings arrive."""
+    out = []
+    for year in sorted({e.year for e in lineup.entries}):
+        upto = [e for e in lineup.entries if e.year <= year]
+        out.append((year, pool([e.d for e in upto], [e.se for e in upto])))
+    return out
+
+
 def as_data(lineup: Lineup) -> dict:
     p = lineup.pool
     return {
@@ -318,6 +325,8 @@ def as_data(lineup: Lineup) -> dict:
         "lined_up": [{"finding": e.id, "year": e.year, "n": e.n, "d": round(e.d, 4), "se": round(e.se, 4),
                       "weight": round(w, 4), "preregistered": e.preregistered, "notes": e.notes}
                      for e, w in zip(lineup.entries, p.weights if p else [], strict=False)],
+        "by_year": [{"year": year, "k": yp.k, "d": round(yp.estimate, 4), "interval": [round(x, 4) for x in yp.interval]}
+                    for year, yp in _by_year(lineup)],
         "beside": [{"finding": e.id, "d": round(e.d, 4), "se": round(e.se, 4)} for e in lineup.beside],
         "not_lined_up": [{"finding": rid, "why": why} for rid, why in lineup.refused],
         "left_out": lineup.left_out,

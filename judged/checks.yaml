@@ -1,7 +1,35 @@
 quotes:
+  boat2020:
+    found: 22
+    total: 22
+    checked: true
+  carter2013:
+    found: 15
+    total: 15
+    checked: true
+  carter2014:
+    found: 23
+    total: 23
+    checked: true
+  dang2018:
+    found: 14
+    total: 14
+    checked: true
   lurquin2016:
     found: 38
     total: 38
+    checked: true
+  vadillo2018:
+    found: 18
+    total: 18
+    checked: true
+  vohs2021:
+    found: 14
+    total: 14
+    checked: true
+  xu2014:
+    found: 21
+    total: 21
     checked: true
 checks:
 - item: lurquin2016.f1
@@ -30,24 +58,22 @@ checks:
   status: inconsistent
   message: F(1, 196) = 0.58 gives p = .445 to .449; the paper prints p = .454. They don't match even allowing
     for rounding, but both are on the same side of .05.
-- item: lurquin2016.c2
-  check: 'scope: intervention'
+- item: xu2014.f2
+  check: p from test
+  status: inconsistent
+  message: F(1, 47) = 0.001 gives p = .969 to .982; the paper prints p = .993. They don't match even allowing
+    for rounding, but both are on the same side of .05.
+- item: vadillo2018.c3
+  check: 'scope: population'
   status: flag
-  message: The conclusion is about using self-control on a first task; its evidence is about watching
-    a video while ignoring words on screen, which is narrower (the link holds with confidence 0.70). Version
-    0 flags this rather than lowering the number.
-- item: lurquin2016.c2
+  message: The conclusion is about people in general; its evidence is about adults, which is narrower
+    (the link holds with confidence 1.00). Version 0 flags this rather than lowering the number.
+- item: xu2014.c1
   check: 'scope: outcome'
   status: flag
   message: The conclusion is about how well someone does on a later task that needs self-control; its
-    evidence is about how many items someone can hold and recall in order while doing something else,
-    which is narrower (the link holds with confidence 0.60). Version 0 flags this rather than lowering
-    the number.
-- item: lurquin2016.c2
-  check: 'scope: population'
-  status: flag
-  message: The conclusion is about people in general; its evidence is about university undergraduates,
-    which is narrower (the link holds with confidence 0.90). Version 0 flags this rather than lowering
+    evidence is about how long or how many times someone keeps trying at a hard task before giving up,
+    which is narrower (the link holds with confidence 0.80). Version 0 flags this rather than lowering
     the number.
 - item: lurquin2016.f15
   check: bar vs text
@@ -65,6 +91,177 @@ checks:
   status: note
   message: df (1, 199) don't fit the design described (mixed within contrast, 200 people), which gives
     (1, 198). Usually a reporting slip or a slightly different analysis.
+- item: boat2020.f1
+  check: p from test
+  status: ok
+  message: F(3, 84) = 22.7 gives p = 7.1e-11 to 7.7e-11; the paper prints p < 0.001.
+- item: boat2020.f1
+  check: df from sample
+  status: ok
+  message: df (3, 84) fit 29 people in this design.
+- item: boat2020.f10
+  check: p from test
+  status: ok
+  message: t(84) = 3.1 (a test of the long-duration term in a linear mixed model with trial as a factor
+    and a random intercept for each participant) gives p = .002 to .003; the paper prints p = 0.003.
+- item: boat2020.f11
+  check: p from test
+  status: ok
+  message: t(86) = -4.7 (a test of the trial term in a linear mixed model with a random intercept for
+    each participant) gives p = 8.1e-06 to 1.2e-05; the paper prints p < 0.001.
+- item: boat2020.f12
+  check: p from test
+  status: ok
+  message: t(84) = -3.3 (a test of the short-duration term in a linear mixed model with trial as a factor
+    and a random intercept for each participant) gives p = .001 to .002; the paper prints p = 0.001.
+- item: boat2020.f13
+  check: p from test
+  status: ok
+  message: t(84) = -5.0 (a test of the long-duration term in a linear mixed model with trial as a factor
+    and a random intercept for each participant) gives p = 2.5e-06 to 3.8e-06; the paper prints p < 0.001.
+- item: boat2020.f14
+  check: p from test
+  status: ok
+  message: t(470) = -2.3 (a test of the trial × time interaction in a linear mixed model with a random
+    intercept for each participant) gives p = .019 to .025; the paper prints p = 0.022.
+- item: boat2020.f2
+  check: p from test
+  status: ok
+  message: t(28) = 2.8 gives p = .008 to .010; the paper prints p = 0.008.
+- item: boat2020.f2
+  check: df from sample
+  status: ok
+  message: df (28) fit 29 people in this design.
+- item: boat2020.f3
+  check: p from test
+  status: ok
+  message: t(28) = 3.9 gives p = 0.00048 to 0.00063; the paper prints p = 0.001.
+- item: boat2020.f3
+  check: df from sample
+  status: ok
+  message: df (28) fit 29 people in this design.
+- item: boat2020.f4
+  check: p from test
+  status: ok
+  message: t(28) = 9.4 gives p = 3.3e-10 to 4.2e-10; the paper prints p < 0.001.
+- item: boat2020.f4
+  check: df from sample
+  status: ok
+  message: df (28) fit 29 people in this design.
+- item: boat2020.f5
+  check: p from test
+  status: ok
+  message: t(28) = 5.1 gives p = 1.8e-05 to 2.4e-05; the paper prints p < 0.001.
+- item: boat2020.f5
+  check: df from sample
+  status: ok
+  message: df (28) fit 29 people in this design.
+- item: boat2020.f6
+  check: p from test
+  status: ok
+  message: t(28) = 4.6 gives p = 7.2e-05 to 9.5e-05; the paper prints p < 0.001.
+- item: boat2020.f6
+  check: df from sample
+  status: ok
+  message: df (28) fit 29 people in this design.
+- item: boat2020.f8
+  check: p from test
+  status: ok
+  message: F(3, 84) = 77.1 gives p = 4.6e-24 to 4.8e-24; the paper prints p < 0.001.
+- item: boat2020.f8
+  check: df from sample
+  status: ok
+  message: df (3, 84) fit 29 people in this design.
+- item: boat2020.f9
+  check: p from test
+  status: ok
+  message: t(86) = 3.3 (a test of the trial term in a linear mixed model with a random intercept for each
+    participant) gives p = .001 to .002; the paper prints p = 0.001.
+- item: carter2013.f1
+  check: p from test
+  status: ok
+  message: t(48) = -1.76 gives p = .084 to .086; the paper prints p = .09.
+- item: carter2013.f1
+  check: df from sample
+  status: ok
+  message: df (48) fit 50 people in this design.
+- item: carter2013.f1
+  check: d from means
+  status: ok
+  message: means and SDs give d = .48 to .51; the paper prints d = .50.
+- item: carter2013.f1
+  check: d from t
+  status: ok
+  message: t = -1.76 with 26 and 24 people gives d = .497 to .500; the paper prints d = .50.
+- item: carter2013.f1
+  check: direction
+  status: ok
+  message: 'high-effort (0.25) against low-effort (-0.25): intervention higher.'
+- item: carter2013.f2
+  check: p from test
+  status: ok
+  message: t(90) = -.59 gives p = .553 to .560; the paper prints p = .56.
+- item: carter2013.f2
+  check: df from sample
+  status: ok
+  message: df (90) fit 92 people in this design.
+- item: carter2013.f2
+  check: d from means
+  status: ok
+  message: means and SDs give d = .12 to .14; the paper prints d = -.12.
+- item: carter2013.f2
+  check: d from t
+  status: ok
+  message: t = -.59 with 45 and 47 people gives d = .122 to .124; the paper prints d = -.12.
+- item: carter2013.f2
+  check: direction
+  status: ok
+  message: 'high-effort (-0.11) against low-effort (0.02): intervention lower.'
+- item: carter2013.f3
+  check: p from test
+  status: ok
+  message: t(91) = -3.05 gives p = .003; the paper prints p = .003.
+- item: carter2013.f3
+  check: df from sample
+  status: ok
+  message: df (91) fit 93 people in this design.
+- item: carter2013.f3
+  check: d from means
+  status: ok
+  message: means and SDs give d = .62 to .65; the paper prints d = .63.
+- item: carter2013.f3
+  check: d from t
+  status: ok
+  message: t = -3.05 with 45 and 48 people gives d = .632 to .634; the paper prints d = .63.
+- item: carter2013.f3
+  check: direction
+  status: ok
+  message: 'high-effort (0.31) against low-effort (-0.29): intervention higher.'
+- item: carter2013.f4
+  check: p from test
+  status: ok
+  message: F(1, 229) = 5.86 gives p = .016; the paper prints p < .05.
+- item: carter2013.f4
+  check: df from sample
+  status: ok
+  message: df (1, 229) fit 235 people in this design.
+- item: carter2013.f5
+  check: p from test
+  status: ok
+  message: F(2, 229) = 3.54 gives p = .030 to .031; the paper prints p < .05.
+- item: carter2013.f6
+  check: p from test
+  status: ok
+  message: F(1, 229) = 412.00 gives p = 4.3e-53; the paper prints p < .001.
+- item: carter2013.f6
+  check: df from sample
+  status: ok
+  message: df (1, 229) fit 235 people in this design.
+- item: dang2018.l4
+  check: as coded
+  status: ok
+  message: dang2018 entered g = -0.22; lurquin2016.f1 records d = 0.22 with the intervention group higher,
+    which in dang2018's coding is -0.226 to -0.214.
 - item: lurquin2016.f1
   check: p from test
   status: ok
@@ -286,3 +483,90 @@ checks:
   check: d from t
   status: ok
   message: t = 0.19 with 100 and 100 people gives d = .026 to .028; the paper prints d = 0.03.
+- item: vadillo2018.f1
+  check: p from test
+  status: ok
+  message: t(2059) = 0.163 (a test of the condition coefficient (AF = +1, SF = −1) in a regression of
+    persistence on slot and condition) gives p = .870 to .871; the paper prints p = 0.871.
+- item: vadillo2018.f1
+  check: d from t
+  status: ok
+  message: t = 0.163 with 1059 and 1003 people gives d = .007; the paper prints d = 0.0072.
+- item: vadillo2018.f3
+  check: p from test
+  status: ok
+  message: t(1300) = 0.187 (a test of the condition coefficient (AF = +1, SF-2 = −1) in a regression of
+    persistence on slot and condition) gives p = .851 to .852; the paper prints p = 0.852.
+- item: vadillo2018.f4
+  check: p from test
+  status: ok
+  message: t(2059) = -2.025 (a test of the slot coefficient in a regression of persistence on slot and
+    condition) gives p = .043; the paper prints p = 0.043.
+- item: xu2014.f1
+  check: p from test
+  status: ok
+  message: F(1, 50) = 1.178 gives p = .283; the paper prints p = .283.
+- item: xu2014.f1
+  check: df from sample
+  status: ok
+  message: df (1, 50) fit 52 people in this design.
+- item: xu2014.f1
+  check: direction
+  status: ok
+  message: 'depletion (-2.52) against control (-7.04): intervention higher.'
+- item: xu2014.f2
+  check: df from sample
+  status: ok
+  message: df (1, 47) fit 49 people in this design.
+- item: xu2014.f2
+  check: direction
+  status: ok
+  message: 'depletion (-2.77) against control (-2.79): intervention higher.'
+- item: xu2014.f3
+  check: p from test
+  status: ok
+  message: F(1, 99) = .963 gives p = .329; the paper prints p = .329.
+- item: xu2014.f3
+  check: df from sample
+  status: ok
+  message: df (1, 99) fit 101 people in this design.
+- item: xu2014.f3
+  check: direction
+  status: ok
+  message: 'depletion (-2.65) against control (-5.12): intervention higher.'
+- item: xu2014.f4
+  check: p from test
+  status: ok
+  message: F(1, 36) = .210 gives p = .649 to .650; the paper prints p = .649.
+- item: xu2014.f4
+  check: df from sample
+  status: ok
+  message: df (1, 36) fit 38 people in this design.
+- item: xu2014.f4
+  check: direction
+  status: ok
+  message: 'depletion (-130.12) against control (-161.34): intervention higher.'
+- item: xu2014.f5
+  check: p from test
+  status: ok
+  message: F(1, 44) = .497 gives p = .484 to .485; the paper prints p = .485.
+- item: xu2014.f5
+  check: df from sample
+  status: ok
+  message: df (1, 44) fit 46 people in this design.
+- item: xu2014.f5
+  check: direction
+  status: ok
+  message: 'depletion (-82.56) against control (-63.30): intervention lower.'
+- item: xu2014.f6
+  check: p from test
+  status: ok
+  message: F(1, 82) = .066 gives p = .797 to .799; the paper prints p = .798.
+- item: xu2014.f6
+  check: df from sample
+  status: ok
+  message: df (1, 82) fit 84 people in this design.
+- item: xu2014.f6
+  check: direction
+  status: ok
+  message: 'depletion (-102.28) against control (-111.18): intervention higher.'

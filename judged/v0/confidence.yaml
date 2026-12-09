@@ -1,6 +1,970 @@
 rules: v0
 as_of: null
 findings:
+  boat2020.f1:
+    base: 0.5
+    final: 0.5
+    steps:
+    - reason: randomised experiment
+      change: 0.8
+      grade: start
+    - reason: imprecise (29 people)
+      change: -0.2
+      grade: imprecision
+    - reason: unclear if preregistered
+      change: -0.1
+      grade: risk_of_bias
+    contradicted_by: []
+    flags:
+    - The paper doesn't say whether this analysis was planned; counted as not preregistered.
+    not_known:
+    - 'risk of bias: not assessed'
+    - 'preregistration: not stated'
+    - 'funding: not recorded'
+    - 'conflicts: not recorded'
+    - 'data: not recorded'
+    - 'code: not recorded'
+    - 'analyses tried: not known'
+    - 'publication bias: not assessed under these rules'
+  boat2020.f2:
+    base: 0.5
+    final: 0.5
+    steps:
+    - reason: randomised experiment
+      change: 0.8
+      grade: start
+    - reason: imprecise (29 people)
+      change: -0.2
+      grade: imprecision
+    - reason: unclear if preregistered
+      change: -0.1
+      grade: risk_of_bias
+    contradicted_by: []
+    flags:
+    - The paper doesn't say whether this analysis was planned; counted as not preregistered.
+    not_known:
+    - 'risk of bias: not assessed'
+    - 'preregistration: not stated'
+    - 'funding: not recorded'
+    - 'conflicts: not recorded'
+    - 'data: not recorded'
+    - 'code: not recorded'
+    - 'analyses tried: not known'
+    - 'publication bias: not assessed under these rules'
+  boat2020.f3:
+    base: 0.5
+    final: 0.5
+    steps:
+    - reason: randomised experiment
+      change: 0.8
+      grade: start
+    - reason: imprecise (29 people)
+      change: -0.2
+      grade: imprecision
+    - reason: unclear if preregistered
+      change: -0.1
+      grade: risk_of_bias
+    contradicted_by: []
+    flags:
+    - The paper doesn't say whether this analysis was planned; counted as not preregistered.
+    - 'The authors themselves doubt it: The authors note they used the 4-min congruent task "as the reference
+      performance for all self-control depleting conditions" and suggest future studies compare tasks
+      of the same duration (for example 8-min congruent vs 8-min incongruent). So this contrast mixes
+      self-control with twice the time on the first task.'
+    not_known:
+    - 'risk of bias: not assessed'
+    - 'preregistration: not stated'
+    - 'funding: not recorded'
+    - 'conflicts: not recorded'
+    - 'data: not recorded'
+    - 'code: not recorded'
+    - 'analyses tried: not known'
+    - 'publication bias: not assessed under these rules'
+  boat2020.f4:
+    base: 0.5
+    final: 0.5
+    steps:
+    - reason: randomised experiment
+      change: 0.8
+      grade: start
+    - reason: imprecise (29 people)
+      change: -0.2
+      grade: imprecision
+    - reason: unclear if preregistered
+      change: -0.1
+      grade: risk_of_bias
+    contradicted_by: []
+    flags:
+    - The paper doesn't say whether this analysis was planned; counted as not preregistered.
+    - 'The authors themselves doubt it: The authors note they used the 4-min congruent task "as the reference
+      performance for all self-control depleting conditions" and suggest future studies compare tasks
+      of the same duration. So this contrast mixes self-control with four times the time on the first
+      task.'
+    not_known:
+    - 'risk of bias: not assessed'
+    - 'preregistration: not stated'
+    - 'funding: not recorded'
+    - 'conflicts: not recorded'
+    - 'data: not recorded'
+    - 'code: not recorded'
+    - 'analyses tried: not known'
+    - 'publication bias: not assessed under these rules'
+  boat2020.f5:
+    base: 0.5
+    final: 0.5
+    steps:
+    - reason: randomised experiment
+      change: 0.8
+      grade: start
+    - reason: imprecise (29 people)
+      change: -0.2
+      grade: imprecision
+    - reason: unclear if preregistered
+      change: -0.1
+      grade: risk_of_bias
+    contradicted_by: []
+    flags:
+    - The paper doesn't say whether this analysis was planned; counted as not preregistered.
+    not_known:
+    - 'risk of bias: not assessed'
+    - 'preregistration: not stated'
+    - 'funding: not recorded'
+    - 'conflicts: not recorded'
+    - 'data: not recorded'
+    - 'code: not recorded'
+    - 'analyses tried: not known'
+    - 'publication bias: not assessed under these rules'
+  boat2020.f6:
+    base: 0.5
+    final: 0.5
+    steps:
+    - reason: randomised experiment
+      change: 0.8
+      grade: start
+    - reason: imprecise (29 people)
+      change: -0.2
+      grade: imprecision
+    - reason: unclear if preregistered
+      change: -0.1
+      grade: risk_of_bias
+    contradicted_by: []
+    flags:
+    - The paper doesn't say whether this analysis was planned; counted as not preregistered.
+    not_known:
+    - 'risk of bias: not assessed'
+    - 'preregistration: not stated'
+    - 'funding: not recorded'
+    - 'conflicts: not recorded'
+    - 'data: not recorded'
+    - 'code: not recorded'
+    - 'analyses tried: not known'
+    - 'publication bias: not assessed under these rules'
+  boat2020.f7:
+    base: 0.5
+    final: 0.5
+    steps:
+    - reason: randomised experiment
+      change: 0.8
+      grade: start
+    - reason: imprecise (29 people)
+      change: -0.2
+      grade: imprecision
+    - reason: unclear if preregistered
+      change: -0.1
+      grade: risk_of_bias
+    contradicted_by: []
+    flags:
+    - The paper doesn't say whether this analysis was planned; counted as not preregistered.
+    not_known:
+    - 'risk of bias: not assessed'
+    - 'preregistration: not stated'
+    - 'funding: not recorded'
+    - 'conflicts: not recorded'
+    - 'data: not recorded'
+    - 'code: not recorded'
+    - 'analyses tried: not known'
+    - 'publication bias: not assessed under these rules'
+  boat2020.f8:
+    base: 0.5
+    final: 0.5
+    steps:
+    - reason: randomised experiment
+      change: 0.8
+      grade: start
+    - reason: imprecise (29 people)
+      change: -0.2
+      grade: imprecision
+    - reason: unclear if preregistered
+      change: -0.1
+      grade: risk_of_bias
+    contradicted_by: []
+    flags:
+    - The paper doesn't say whether this analysis was planned; counted as not preregistered.
+    not_known:
+    - 'risk of bias: not assessed'
+    - 'preregistration: not stated'
+    - 'funding: not recorded'
+    - 'conflicts: not recorded'
+    - 'data: not recorded'
+    - 'code: not recorded'
+    - 'analyses tried: not known'
+    - 'publication bias: not assessed under these rules'
+  boat2020.f9:
+    base: 0.5
+    final: 0.5
+    steps:
+    - reason: randomised experiment
+      change: 0.8
+      grade: start
+    - reason: imprecise (29 people)
+      change: -0.2
+      grade: imprecision
+    - reason: unclear if preregistered
+      change: -0.1
+      grade: risk_of_bias
+    contradicted_by: []
+    flags:
+    - The paper doesn't say whether this analysis was planned; counted as not preregistered.
+    not_known:
+    - 'risk of bias: not assessed'
+    - 'preregistration: not stated'
+    - 'funding: not recorded'
+    - 'conflicts: not recorded'
+    - 'data: not recorded'
+    - 'code: not recorded'
+    - 'analyses tried: not known'
+    - 'publication bias: not assessed under these rules'
+  boat2020.f10:
+    base: 0.5
+    final: 0.5
+    steps:
+    - reason: randomised experiment
+      change: 0.8
+      grade: start
+    - reason: imprecise (29 people)
+      change: -0.2
+      grade: imprecision
+    - reason: unclear if preregistered
+      change: -0.1
+      grade: risk_of_bias
+    contradicted_by: []
+    flags:
+    - The paper doesn't say whether this analysis was planned; counted as not preregistered.
+    - 'The authors themselves doubt it: The 4-min congruent task was "the reference performance for all
+      self-control depleting conditions", so this contrast also mixes self-control with time on the first
+      task.'
+    not_known:
+    - 'risk of bias: not assessed'
+    - 'preregistration: not stated'
+    - 'funding: not recorded'
+    - 'conflicts: not recorded'
+    - 'data: not recorded'
+    - 'code: not recorded'
+    - 'analyses tried: not known'
+    - 'publication bias: not assessed under these rules'
+  boat2020.f11:
+    base: 0.5
+    final: 0.5
+    steps:
+    - reason: randomised experiment
+      change: 0.8
+      grade: start
+    - reason: imprecise (29 people)
+      change: -0.2
+      grade: imprecision
+    - reason: unclear if preregistered
+      change: -0.1
+      grade: risk_of_bias
+    contradicted_by: []
+    flags:
+    - The paper doesn't say whether this analysis was planned; counted as not preregistered.
+    not_known:
+    - 'risk of bias: not assessed'
+    - 'preregistration: not stated'
+    - 'funding: not recorded'
+    - 'conflicts: not recorded'
+    - 'data: not recorded'
+    - 'code: not recorded'
+    - 'analyses tried: not known'
+    - 'publication bias: not assessed under these rules'
+  boat2020.f12:
+    base: 0.5
+    final: 0.5
+    steps:
+    - reason: randomised experiment
+      change: 0.8
+      grade: start
+    - reason: imprecise (29 people)
+      change: -0.2
+      grade: imprecision
+    - reason: unclear if preregistered
+      change: -0.1
+      grade: risk_of_bias
+    contradicted_by: []
+    flags:
+    - The paper doesn't say whether this analysis was planned; counted as not preregistered.
+    not_known:
+    - 'risk of bias: not assessed'
+    - 'preregistration: not stated'
+    - 'funding: not recorded'
+    - 'conflicts: not recorded'
+    - 'data: not recorded'
+    - 'code: not recorded'
+    - 'analyses tried: not known'
+    - 'publication bias: not assessed under these rules'
+  boat2020.f13:
+    base: 0.5
+    final: 0.5
+    steps:
+    - reason: randomised experiment
+      change: 0.8
+      grade: start
+    - reason: imprecise (29 people)
+      change: -0.2
+      grade: imprecision
+    - reason: unclear if preregistered
+      change: -0.1
+      grade: risk_of_bias
+    contradicted_by: []
+    flags:
+    - The paper doesn't say whether this analysis was planned; counted as not preregistered.
+    - 'The authors themselves doubt it: The 4-min congruent task was "the reference performance for all
+      self-control depleting conditions", so this contrast also mixes self-control with time on the first
+      task.'
+    not_known:
+    - 'risk of bias: not assessed'
+    - 'preregistration: not stated'
+    - 'funding: not recorded'
+    - 'conflicts: not recorded'
+    - 'data: not recorded'
+    - 'code: not recorded'
+    - 'analyses tried: not known'
+    - 'publication bias: not assessed under these rules'
+  boat2020.f14:
+    base: 0.5
+    final: 0.5
+    steps:
+    - reason: randomised experiment
+      change: 0.8
+      grade: start
+    - reason: imprecise (29 people)
+      change: -0.2
+      grade: imprecision
+    - reason: unclear if preregistered
+      change: -0.1
+      grade: risk_of_bias
+    contradicted_by: []
+    flags:
+    - The paper doesn't say whether this analysis was planned; counted as not preregistered.
+    - 'The authors themselves doubt it: The 4-min congruent task was "the reference performance for all
+      self-control depleting conditions", so this contrast also mixes self-control with time on the first
+      task.'
+    not_known:
+    - 'risk of bias: not assessed'
+    - 'preregistration: not stated'
+    - 'funding: not recorded'
+    - 'conflicts: not recorded'
+    - 'data: not recorded'
+    - 'code: not recorded'
+    - 'analyses tried: not known'
+    - 'publication bias: not assessed under these rules'
+  boat2020.f15:
+    base: 0.3
+    final: 0.3
+    steps:
+    - reason: observational study
+      change: 0.6
+      grade: start
+    - reason: imprecise (29 people)
+      change: -0.2
+      grade: imprecision
+    - reason: unclear if preregistered
+      change: -0.1
+      grade: risk_of_bias
+    contradicted_by: []
+    flags:
+    - The paper doesn't say whether this analysis was planned; counted as not preregistered.
+    not_known:
+    - 'risk of bias: not assessed'
+    - 'preregistration: not stated'
+    - 'funding: not recorded'
+    - 'conflicts: not recorded'
+    - 'data: not recorded'
+    - 'code: not recorded'
+    - 'analyses tried: not known'
+    - 'publication bias: not assessed under these rules'
+  carter2013.f1:
+    base: 0.6
+    final: 0.6
+    steps:
+    - reason: randomised experiment
+      change: 0.8
+      grade: start
+    - reason: imprecise (50 people)
+      change: -0.1
+      grade: imprecision
+    - reason: unclear if preregistered
+      change: -0.1
+      grade: risk_of_bias
+    contradicted_by: []
+    flags:
+    - The paper doesn't say whether this analysis was planned; counted as not preregistered.
+    - 'The authors themselves doubt it: The authors ran no power analysis; they say the test had 80% power
+      only for d of 0.47 or more, and that a smaller true effect would be missed. They also looked at
+      the data during collection and then stopped assigning people to this condition.'
+    not_known:
+    - 'risk of bias: not assessed'
+    - 'preregistration: not stated'
+    - 'funding: not recorded'
+    - 'conflicts: not recorded'
+    - 'data: not recorded'
+    - 'code: not recorded'
+    - 'analyses tried: not known'
+    - 'publication bias: not assessed under these rules'
+  carter2013.f2:
+    base: 0.6
+    final: 0.6
+    steps:
+    - reason: randomised experiment
+      change: 0.8
+      grade: start
+    - reason: imprecise (92 people)
+      change: -0.1
+      grade: imprecision
+    - reason: unclear if preregistered
+      change: -0.1
+      grade: risk_of_bias
+    contradicted_by: []
+    flags:
+    - The paper doesn't say whether this analysis was planned; counted as not preregistered.
+    - 'The authors themselves doubt it: As for f1: no power analysis, 80% power only for d of 0.47 or
+      more, and the data were looked at during collection.'
+    not_known:
+    - 'risk of bias: not assessed'
+    - 'preregistration: not stated'
+    - 'funding: not recorded'
+    - 'conflicts: not recorded'
+    - 'data: not recorded'
+    - 'code: not recorded'
+    - 'analyses tried: not known'
+    - 'publication bias: not assessed under these rules'
+  carter2013.f3:
+    base: 0.6
+    final: 0.6
+    steps:
+    - reason: randomised experiment
+      change: 0.8
+      grade: start
+    - reason: imprecise (93 people)
+      change: -0.1
+      grade: imprecision
+    - reason: unclear if preregistered
+      change: -0.1
+      grade: risk_of_bias
+    contradicted_by: []
+    flags:
+    - The paper doesn't say whether this analysis was planned; counted as not preregistered.
+    - 'The authors themselves doubt it: "we offer this interpretation post hoc, and the experiment reported
+      here was exploratory, so we caution against overconfidence in this explanation"'
+    not_known:
+    - 'risk of bias: not assessed'
+    - 'preregistration: not stated'
+    - 'funding: not recorded'
+    - 'conflicts: not recorded'
+    - 'data: not recorded'
+    - 'code: not recorded'
+    - 'analyses tried: not known'
+    - 'publication bias: not assessed under these rules'
+  carter2013.f4:
+    base: 0.7
+    final: 0.7
+    steps:
+    - reason: randomised experiment
+      change: 0.8
+      grade: start
+    - reason: '235 people: precise enough'
+      change: 0.0
+      grade: imprecision
+    - reason: unclear if preregistered
+      change: -0.1
+      grade: risk_of_bias
+    contradicted_by: []
+    flags:
+    - The paper doesn't say whether this analysis was planned; counted as not preregistered.
+    not_known:
+    - 'risk of bias: not assessed'
+    - 'preregistration: not stated'
+    - 'funding: not recorded'
+    - 'conflicts: not recorded'
+    - 'data: not recorded'
+    - 'code: not recorded'
+    - 'analyses tried: not known'
+    - 'publication bias: not assessed under these rules'
+  carter2013.f5:
+    base: 0.7
+    final: 0.7
+    steps:
+    - reason: randomised experiment
+      change: 0.8
+      grade: start
+    - reason: '235 people: precise enough'
+      change: 0.0
+      grade: imprecision
+    - reason: unclear if preregistered
+      change: -0.1
+      grade: risk_of_bias
+    contradicted_by: []
+    flags:
+    - The paper doesn't say whether this analysis was planned; counted as not preregistered.
+    not_known:
+    - 'risk of bias: not assessed'
+    - 'preregistration: not stated'
+    - 'funding: not recorded'
+    - 'conflicts: not recorded'
+    - 'data: not recorded'
+    - 'code: not recorded'
+    - 'analyses tried: not known'
+    - 'publication bias: not assessed under these rules'
+  carter2013.f6:
+    base: 0.7
+    final: 0.7
+    steps:
+    - reason: randomised experiment
+      change: 0.8
+      grade: start
+    - reason: '235 people: precise enough'
+      change: 0.0
+      grade: imprecision
+    - reason: unclear if preregistered
+      change: -0.1
+      grade: risk_of_bias
+    contradicted_by: []
+    flags:
+    - The paper doesn't say whether this analysis was planned; counted as not preregistered.
+    not_known:
+    - 'risk of bias: not assessed'
+    - 'preregistration: not stated'
+    - 'funding: not recorded'
+    - 'conflicts: not recorded'
+    - 'data: not recorded'
+    - 'code: not recorded'
+    - 'analyses tried: not known'
+    - 'publication bias: not assessed under these rules'
+  carter2014.f1:
+    base: 0.7
+    final: 0.7
+    steps:
+    - reason: meta-analysis
+      change: 0.8
+      grade: start
+    - reason: '198 people, interval 0.25 wide: precise enough'
+      change: 0.0
+      grade: imprecision
+    - reason: unclear if preregistered
+      change: -0.1
+      grade: risk_of_bias
+    contradicted_by: []
+    flags:
+    - The paper doesn't say whether this analysis was planned; counted as not preregistered.
+    - 'The authors themselves doubt it: "The claim that the depletion effect is indistinguishable from
+      zero is dependent on the validity of PET-PEESE, which, although promising, is still a relatively
+      new method."'
+    not_known:
+    - 'risk of bias: not assessed'
+    - 'preregistration: not stated'
+    - 'funding: not recorded'
+    - 'conflicts: not recorded'
+    - 'data: not recorded'
+    - 'code: not recorded'
+    - 'analyses tried: not known'
+    - 'publication bias: not assessed under these rules'
+  carter2014.f2:
+    base: 0.7
+    final: 0.7
+    steps:
+    - reason: meta-analysis
+      change: 0.8
+      grade: start
+    - reason: '198 people, interval 0.14 wide: precise enough'
+      change: 0.0
+      grade: imprecision
+    - reason: unclear if preregistered
+      change: -0.1
+      grade: risk_of_bias
+    contradicted_by: []
+    flags:
+    - The paper doesn't say whether this analysis was planned; counted as not preregistered.
+    - 'The authors themselves doubt it: Because PET''s estimate was not significant, the authors read
+      PEESE as an overestimate of the true effect.'
+    not_known:
+    - 'risk of bias: not assessed'
+    - 'preregistration: not stated'
+    - 'funding: not recorded'
+    - 'conflicts: not recorded'
+    - 'data: not recorded'
+    - 'code: not recorded'
+    - 'analyses tried: not known'
+    - 'publication bias: not assessed under these rules'
+  carter2014.f3:
+    base: 0.7
+    final: 0.7
+    steps:
+    - reason: meta-analysis
+      change: 0.8
+      grade: start
+    - reason: '198 people, interval 0.12 wide: precise enough'
+      change: 0.0
+      grade: imprecision
+    - reason: unclear if preregistered
+      change: -0.1
+      grade: risk_of_bias
+    contradicted_by: []
+    flags:
+    - The paper doesn't say whether this analysis was planned; counted as not preregistered.
+    - 'The authors themselves doubt it: The authors note that trim and fill tends to under-correct for
+      publication bias.'
+    not_known:
+    - 'risk of bias: not assessed'
+    - 'preregistration: not stated'
+    - 'funding: not recorded'
+    - 'conflicts: not recorded'
+    - 'data: not recorded'
+    - 'code: not recorded'
+    - 'analyses tried: not known'
+    - 'publication bias: not assessed under these rules'
+  carter2014.f4:
+    base: 0.7
+    final: 0.7
+    steps:
+    - reason: meta-analysis
+      change: 0.8
+      grade: start
+    - reason: '198 people, interval 0.11 wide: precise enough'
+      change: 0.0
+      grade: imprecision
+    - reason: unclear if preregistered
+      change: -0.1
+      grade: risk_of_bias
+    contradicted_by: []
+    flags:
+    - The paper doesn't say whether this analysis was planned; counted as not preregistered.
+    not_known:
+    - 'risk of bias: not assessed'
+    - 'preregistration: not stated'
+    - 'funding: not recorded'
+    - 'conflicts: not recorded'
+    - 'data: not recorded'
+    - 'code: not recorded'
+    - 'analyses tried: not known'
+    - 'publication bias: not assessed under these rules'
+  carter2014.f5:
+    base: 0.7
+    final: 0.7
+    steps:
+    - reason: meta-analysis
+      change: 0.8
+      grade: start
+    - reason: '198 people: precise enough'
+      change: 0.0
+      grade: imprecision
+    - reason: unclear if preregistered
+      change: -0.1
+      grade: risk_of_bias
+    contradicted_by: []
+    flags:
+    - The paper doesn't say whether this analysis was planned; counted as not preregistered.
+    not_known:
+    - 'risk of bias: not assessed'
+    - 'preregistration: not stated'
+    - 'funding: not recorded'
+    - 'conflicts: not recorded'
+    - 'data: not recorded'
+    - 'code: not recorded'
+    - 'analyses tried: not known'
+    - 'publication bias: not assessed under these rules'
+  carter2014.f6:
+    base: 0.7
+    final: 0.7
+    steps:
+    - reason: meta-analysis
+      change: 0.8
+      grade: start
+    - reason: '198 people: precise enough'
+      change: 0.0
+      grade: imprecision
+    - reason: unclear if preregistered
+      change: -0.1
+      grade: risk_of_bias
+    contradicted_by: []
+    flags:
+    - The paper doesn't say whether this analysis was planned; counted as not preregistered.
+    not_known:
+    - 'risk of bias: not assessed'
+    - 'preregistration: not stated'
+    - 'funding: not recorded'
+    - 'conflicts: not recorded'
+    - 'data: not recorded'
+    - 'code: not recorded'
+    - 'analyses tried: not known'
+    - 'publication bias: not assessed under these rules'
+  carter2014.f7:
+    base: 0.7
+    final: 0.7
+    steps:
+    - reason: meta-analysis
+      change: 0.8
+      grade: start
+    - reason: '104 people, interval 0.52 wide: precise enough'
+      change: 0.0
+      grade: imprecision
+    - reason: unclear if preregistered
+      change: -0.1
+      grade: risk_of_bias
+    contradicted_by: []
+    flags:
+    - The paper doesn't say whether this analysis was planned; counted as not preregistered.
+    not_known:
+    - 'risk of bias: not assessed'
+    - 'preregistration: not stated'
+    - 'funding: not recorded'
+    - 'conflicts: not recorded'
+    - 'data: not recorded'
+    - 'code: not recorded'
+    - 'analyses tried: not known'
+    - 'publication bias: not assessed under these rules'
+  carter2014.f8:
+    base: 0.5
+    final: 0.5
+    steps:
+    - reason: meta-analysis
+      change: 0.8
+      grade: start
+    - reason: imprecise (47 people)
+      change: -0.2
+      grade: imprecision
+    - reason: unclear if preregistered
+      change: -0.1
+      grade: risk_of_bias
+    contradicted_by: []
+    flags:
+    - The paper doesn't say whether this analysis was planned; counted as not preregistered.
+    not_known:
+    - 'risk of bias: not assessed'
+    - 'preregistration: not stated'
+    - 'funding: not recorded'
+    - 'conflicts: not recorded'
+    - 'data: not recorded'
+    - 'code: not recorded'
+    - 'analyses tried: not known'
+    - 'publication bias: not assessed under these rules'
+  carter2014.f9:
+    base: 0.5
+    final: 0.5
+    steps:
+    - reason: meta-analysis
+      change: 0.8
+      grade: start
+    - reason: imprecise (8 people)
+      change: -0.2
+      grade: imprecision
+    - reason: unclear if preregistered
+      change: -0.1
+      grade: risk_of_bias
+    contradicted_by: []
+    flags:
+    - The paper doesn't say whether this analysis was planned; counted as not preregistered.
+    - 'The authors themselves doubt it: Fewer than 10 experiments, so the authors say its PET-PEESE results
+      should be treated with caution.'
+    not_known:
+    - 'risk of bias: not assessed'
+    - 'preregistration: not stated'
+    - 'funding: not recorded'
+    - 'conflicts: not recorded'
+    - 'data: not recorded'
+    - 'code: not recorded'
+    - 'analyses tried: not known'
+    - 'publication bias: not assessed under these rules'
+  carter2014.f10:
+    base: 0.5
+    final: 0.5
+    steps:
+    - reason: meta-analysis
+      change: 0.8
+      grade: start
+    - reason: imprecise (33 people)
+      change: -0.2
+      grade: imprecision
+    - reason: unclear if preregistered
+      change: -0.1
+      grade: risk_of_bias
+    contradicted_by: []
+    flags:
+    - The paper doesn't say whether this analysis was planned; counted as not preregistered.
+    not_known:
+    - 'risk of bias: not assessed'
+    - 'preregistration: not stated'
+    - 'funding: not recorded'
+    - 'conflicts: not recorded'
+    - 'data: not recorded'
+    - 'code: not recorded'
+    - 'analyses tried: not known'
+    - 'publication bias: not assessed under these rules'
+  dang2018.f1:
+    base: 0.7
+    final: 0.7
+    steps:
+    - reason: meta-analysis
+      change: 0.8
+      grade: start
+    - reason: '142 people: precise enough'
+      change: 0.0
+      grade: imprecision
+    - reason: unclear if preregistered
+      change: -0.1
+      grade: risk_of_bias
+    contradicted_by: []
+    flags:
+    - The paper doesn't say whether this analysis was planned; counted as not preregistered.
+    not_known:
+    - 'risk of bias: not assessed'
+    - 'preregistration: not stated'
+    - 'funding: not recorded'
+    - 'conflicts: not recorded'
+    - 'data: not recorded'
+    - 'code: not recorded'
+    - 'analyses tried: not known'
+    - 'publication bias: not assessed under these rules'
+  dang2018.f2:
+    base: 0.7
+    final: 0.7
+    steps:
+    - reason: meta-analysis
+      change: 0.8
+      grade: start
+    - reason: '142 people: precise enough'
+      change: 0.0
+      grade: imprecision
+    - reason: unclear if preregistered
+      change: -0.1
+      grade: risk_of_bias
+    contradicted_by: []
+    flags:
+    - The paper doesn't say whether this analysis was planned; counted as not preregistered.
+    - 'The authors themselves doubt it: Some researchers question trim and fill as a bias correction,
+      so the author says it might be inadequate to draw strong conclusions from these analyses.'
+    not_known:
+    - 'risk of bias: not assessed'
+    - 'preregistration: not stated'
+    - 'funding: not recorded'
+    - 'conflicts: not recorded'
+    - 'data: not recorded'
+    - 'code: not recorded'
+    - 'analyses tried: not known'
+    - 'publication bias: not assessed under these rules'
+  dang2018.f3:
+    base: 0.5
+    final: 0.5
+    steps:
+    - reason: meta-analysis
+      change: 0.8
+      grade: start
+    - reason: imprecise (39 people)
+      change: -0.2
+      grade: imprecision
+    - reason: unclear if preregistered
+      change: -0.1
+      grade: risk_of_bias
+    contradicted_by: []
+    flags:
+    - The paper doesn't say whether this analysis was planned; counted as not preregistered.
+    - 'The authors themselves doubt it: "this was a tentative post hoc analysis and thus should be treated
+      as illuminating rather than conclusive". The three tasks were picked after seeing which gave homogeneous
+      effects.'
+    not_known:
+    - 'risk of bias: not assessed'
+    - 'preregistration: not stated'
+    - 'funding: not recorded'
+    - 'conflicts: not recorded'
+    - 'data: not recorded'
+    - 'code: not recorded'
+    - 'analyses tried: not known'
+    - 'publication bias: not assessed under these rules'
+  dang2018.f4:
+    base: 0.5
+    final: 0.5
+    steps:
+    - reason: meta-analysis
+      change: 0.8
+      grade: start
+    - reason: imprecise (28 people)
+      change: -0.2
+      grade: imprecision
+    - reason: unclear if preregistered
+      change: -0.1
+      grade: risk_of_bias
+    contradicted_by: []
+    flags:
+    - The paper doesn't say whether this analysis was planned; counted as not preregistered.
+    not_known:
+    - 'risk of bias: not assessed'
+    - 'preregistration: not stated'
+    - 'funding: not recorded'
+    - 'conflicts: not recorded'
+    - 'data: not recorded'
+    - 'code: not recorded'
+    - 'analyses tried: not known'
+    - 'publication bias: not assessed under these rules'
+  dang2018.f5:
+    base: 0.5
+    final: 0.5
+    steps:
+    - reason: meta-analysis
+      change: 0.8
+      grade: start
+    - reason: imprecise (28 people)
+      change: -0.2
+      grade: imprecision
+    - reason: unclear if preregistered
+      change: -0.1
+      grade: risk_of_bias
+    contradicted_by: []
+    flags:
+    - The paper doesn't say whether this analysis was planned; counted as not preregistered.
+    not_known:
+    - 'risk of bias: not assessed'
+    - 'preregistration: not stated'
+    - 'funding: not recorded'
+    - 'conflicts: not recorded'
+    - 'data: not recorded'
+    - 'code: not recorded'
+    - 'analyses tried: not known'
+    - 'publication bias: not assessed under these rules'
+  dang2018.f6:
+    base: 0.5
+    final: 0.15
+    steps:
+    - reason: meta-analysis
+      change: 0.8
+      grade: start
+    - reason: imprecise (6 people)
+      change: -0.2
+      grade: imprecision
+    - reason: unclear if preregistered
+      change: -0.1
+      grade: risk_of_bias
+    contradicted_by:
+    - vadillo2018.f1
+    flags:
+    - The paper doesn't say whether this analysis was planned; counted as not preregistered.
+    not_known:
+    - 'risk of bias: not assessed'
+    - 'preregistration: not stated'
+    - 'funding: not recorded'
+    - 'conflicts: not recorded'
+    - 'data: not recorded'
+    - 'code: not recorded'
+    - 'analyses tried: not known'
+    - 'publication bias: not assessed under these rules'
   lurquin2016.f1:
     base: 0.8
     final: 0.8
@@ -448,7 +1412,611 @@ findings:
     - 'code: not recorded'
     - 'analyses tried: not known'
     - 'publication bias: not assessed under these rules'
+  vadillo2018.f1:
+    base: 0.7
+    final: 0.7
+    steps:
+    - reason: randomised experiment
+      change: 0.8
+      grade: start
+    - reason: '2062 people, interval 0.17 wide: precise enough'
+      change: 0.0
+      grade: imprecision
+    - reason: not preregistered
+      change: -0.1
+      grade: risk_of_bias
+    contradicted_by: []
+    flags:
+    - 'The authors themselves doubt it: Persistence was capped at 240 s and 366 of the 2062 hit the cap,
+      giving a bimodal outcome; the authors say results were "virtually identical" without them but that
+      keeping them "violates the normality assumption of the regression tests". The Stroop task was brief
+      (12 practice and 63 test trials, a third of them congruent), which they raise as a possible reason
+      for the null but think unlikely, since the Stroop effect itself was large (d = 0.91). They also
+      raise that a long, probably tiresome session may have left people unmotivated on the anagrams, but
+      say Figure 1 doesn''t fit that.'
+    not_known:
+    - 'risk of bias: not assessed'
+    - 'funding: not recorded'
+    - 'conflicts: not recorded'
+    - 'data: not recorded'
+    - 'code: not recorded'
+    - 'analyses tried: not known'
+    - 'publication bias: not assessed under these rules'
+  vadillo2018.f2:
+    base: 0.7
+    final: 0.7
+    steps:
+    - reason: randomised experiment
+      change: 0.8
+      grade: start
+    - reason: '2062 people: precise enough'
+      change: 0.0
+      grade: imprecision
+    - reason: not preregistered
+      change: -0.1
+      grade: risk_of_bias
+    contradicted_by: []
+    flags: []
+    not_known:
+    - 'risk of bias: not assessed'
+    - 'funding: not recorded'
+    - 'conflicts: not recorded'
+    - 'data: not recorded'
+    - 'code: not recorded'
+    - 'analyses tried: not known'
+    - 'publication bias: not assessed under these rules'
+  vadillo2018.f3:
+    base: 0.7
+    final: 0.7
+    steps:
+    - reason: randomised experiment
+      change: 0.8
+      grade: start
+    - reason: '2062 people: precise enough'
+      change: 0.0
+      grade: imprecision
+    - reason: not preregistered
+      change: -0.1
+      grade: risk_of_bias
+    contradicted_by: []
+    flags: []
+    not_known:
+    - 'risk of bias: not assessed'
+    - 'funding: not recorded'
+    - 'conflicts: not recorded'
+    - 'data: not recorded'
+    - 'code: not recorded'
+    - 'analyses tried: not known'
+    - 'publication bias: not assessed under these rules'
+  vadillo2018.f4:
+    base: 0.7
+    final: 0.7
+    steps:
+    - reason: randomised experiment
+      change: 0.8
+      grade: start
+    - reason: '2062 people: precise enough'
+      change: 0.0
+      grade: imprecision
+    - reason: not preregistered
+      change: -0.1
+      grade: risk_of_bias
+    contradicted_by: []
+    flags: []
+    not_known:
+    - 'risk of bias: not assessed'
+    - 'funding: not recorded'
+    - 'conflicts: not recorded'
+    - 'data: not recorded'
+    - 'code: not recorded'
+    - 'analyses tried: not known'
+    - 'publication bias: not assessed under these rules'
+  vadillo2018.f5:
+    base: 0.7
+    final: 0.7
+    steps:
+    - reason: randomised experiment
+      change: 0.8
+      grade: start
+    - reason: '2062 people: precise enough'
+      change: 0.0
+      grade: imprecision
+    - reason: not preregistered
+      change: -0.1
+      grade: risk_of_bias
+    contradicted_by: []
+    flags: []
+    not_known:
+    - 'risk of bias: not assessed'
+    - 'funding: not recorded'
+    - 'conflicts: not recorded'
+    - 'data: not recorded'
+    - 'code: not recorded'
+    - 'analyses tried: not known'
+    - 'publication bias: not assessed under these rules'
+  vohs2021.f1:
+    base: 0.8
+    final: 0.8
+    steps:
+    - reason: randomised experiment
+      change: 0.8
+      grade: start
+    - reason: '2461 people, interval 0.16 wide: precise enough'
+      change: 0.0
+      grade: imprecision
+    - reason: preregistered
+      change: 0.0
+      grade: risk_of_bias
+    contradicted_by: []
+    flags: []
+    not_known:
+    - 'risk of bias: not assessed'
+    - 'funding: not recorded'
+    - 'conflicts: not recorded'
+    - 'data: not recorded'
+    - 'code: not recorded'
+    - 'analyses tried: not known'
+    - 'publication bias: not assessed under these rules'
+  vohs2021.f2:
+    base: 0.8
+    final: 0.8
+    steps:
+    - reason: randomised experiment
+      change: 0.8
+      grade: start
+    - reason: '1216 people, interval 0.25 wide: precise enough'
+      change: 0.0
+      grade: imprecision
+    - reason: preregistered
+      change: 0.0
+      grade: risk_of_bias
+    contradicted_by: []
+    flags: []
+    not_known:
+    - 'risk of bias: not assessed'
+    - 'funding: not recorded'
+    - 'conflicts: not recorded'
+    - 'data: not recorded'
+    - 'code: not recorded'
+    - 'analyses tried: not known'
+    - 'publication bias: not assessed under these rules'
+  vohs2021.f3:
+    base: 0.8
+    final: 0.8
+    steps:
+    - reason: randomised experiment
+      change: 0.8
+      grade: start
+    - reason: '1216 people, interval 0.27 wide: precise enough'
+      change: 0.0
+      grade: imprecision
+    - reason: preregistered
+      change: 0.0
+      grade: risk_of_bias
+    contradicted_by: []
+    flags: []
+    not_known:
+    - 'risk of bias: not assessed'
+    - 'funding: not recorded'
+    - 'conflicts: not recorded'
+    - 'data: not recorded'
+    - 'code: not recorded'
+    - 'analyses tried: not known'
+    - 'publication bias: not assessed under these rules'
+  vohs2021.f4:
+    base: 0.8
+    final: 0.8
+    steps:
+    - reason: randomised experiment
+      change: 0.8
+      grade: start
+    - reason: '1216 people, interval 0.23 wide: precise enough'
+      change: 0.0
+      grade: imprecision
+    - reason: preregistered
+      change: 0.0
+      grade: risk_of_bias
+    contradicted_by: []
+    flags: []
+    not_known:
+    - 'risk of bias: not assessed'
+    - 'funding: not recorded'
+    - 'conflicts: not recorded'
+    - 'data: not recorded'
+    - 'code: not recorded'
+    - 'analyses tried: not known'
+    - 'publication bias: not assessed under these rules'
+  vohs2021.f5:
+    base: 0.8
+    final: 0.8
+    steps:
+    - reason: randomised experiment
+      change: 0.8
+      grade: start
+    - reason: '1245 people, interval 0.22 wide: precise enough'
+      change: 0.0
+      grade: imprecision
+    - reason: preregistered
+      change: 0.0
+      grade: risk_of_bias
+    contradicted_by: []
+    flags: []
+    not_known:
+    - 'risk of bias: not assessed'
+    - 'funding: not recorded'
+    - 'conflicts: not recorded'
+    - 'data: not recorded'
+    - 'code: not recorded'
+    - 'analyses tried: not known'
+    - 'publication bias: not assessed under these rules'
+  vohs2021.f6:
+    base: 0.8
+    final: 0.8
+    steps:
+    - reason: randomised experiment
+      change: 0.8
+      grade: start
+    - reason: '1216 people, interval 0.23 wide: precise enough'
+      change: 0.0
+      grade: imprecision
+    - reason: preregistered
+      change: 0.0
+      grade: risk_of_bias
+    contradicted_by: []
+    flags:
+    - 'The authors themselves doubt it: The authors conclude that one protocol was more effortful than
+      the other; the writing task''s gap was far larger (f7).'
+    not_known:
+    - 'risk of bias: not assessed'
+    - 'funding: not recorded'
+    - 'conflicts: not recorded'
+    - 'data: not recorded'
+    - 'code: not recorded'
+    - 'analyses tried: not known'
+    - 'publication bias: not assessed under these rules'
+  vohs2021.f7:
+    base: 0.8
+    final: 0.8
+    steps:
+    - reason: randomised experiment
+      change: 0.8
+      grade: start
+    - reason: '1245 people, interval 0.43 wide: precise enough'
+      change: 0.0
+      grade: imprecision
+    - reason: preregistered
+      change: 0.0
+      grade: risk_of_bias
+    contradicted_by: []
+    flags: []
+    not_known:
+    - 'risk of bias: not assessed'
+    - 'funding: not recorded'
+    - 'conflicts: not recorded'
+    - 'data: not recorded'
+    - 'code: not recorded'
+    - 'analyses tried: not known'
+    - 'publication bias: not assessed under these rules'
+  xu2014.f1:
+    base: 0.6
+    final: 0.6
+    steps:
+    - reason: randomised experiment
+      change: 0.8
+      grade: start
+    - reason: imprecise (52 people)
+      change: -0.1
+      grade: imprecision
+    - reason: unclear if preregistered
+      change: -0.1
+      grade: risk_of_bias
+    contradicted_by: []
+    flags:
+    - The paper doesn't say whether this analysis was planned; counted as not preregistered.
+    not_known:
+    - 'risk of bias: not assessed'
+    - 'preregistration: not stated'
+    - 'funding: not recorded'
+    - 'conflicts: not recorded'
+    - 'data: not recorded'
+    - 'code: not recorded'
+    - 'analyses tried: not known'
+    - 'publication bias: not assessed under these rules'
+  xu2014.f2:
+    base: 0.5
+    final: 0.5
+    steps:
+    - reason: randomised experiment
+      change: 0.8
+      grade: start
+    - reason: imprecise (49 people)
+      change: -0.2
+      grade: imprecision
+    - reason: unclear if preregistered
+      change: -0.1
+      grade: risk_of_bias
+    contradicted_by: []
+    flags:
+    - The paper doesn't say whether this analysis was planned; counted as not preregistered.
+    not_known:
+    - 'risk of bias: not assessed'
+    - 'preregistration: not stated'
+    - 'funding: not recorded'
+    - 'conflicts: not recorded'
+    - 'data: not recorded'
+    - 'code: not recorded'
+    - 'analyses tried: not known'
+    - 'publication bias: not assessed under these rules'
+  xu2014.f3:
+    base: 0.7
+    final: 0.7
+    steps:
+    - reason: randomised experiment
+      change: 0.8
+      grade: start
+    - reason: '101 people, interval 0.78 wide: precise enough'
+      change: 0.0
+      grade: imprecision
+    - reason: unclear if preregistered
+      change: -0.1
+      grade: risk_of_bias
+    contradicted_by: []
+    flags:
+    - The paper doesn't say whether this analysis was planned; counted as not preregistered.
+    not_known:
+    - 'risk of bias: not assessed'
+    - 'preregistration: not stated'
+    - 'funding: not recorded'
+    - 'conflicts: not recorded'
+    - 'data: not recorded'
+    - 'code: not recorded'
+    - 'analyses tried: not known'
+    - 'publication bias: not assessed under these rules'
+  xu2014.f4:
+    base: 0.5
+    final: 0.5
+    steps:
+    - reason: randomised experiment
+      change: 0.8
+      grade: start
+    - reason: imprecise (38 people)
+      change: -0.2
+      grade: imprecision
+    - reason: unclear if preregistered
+      change: -0.1
+      grade: risk_of_bias
+    contradicted_by: []
+    flags:
+    - The paper doesn't say whether this analysis was planned; counted as not preregistered.
+    not_known:
+    - 'risk of bias: not assessed'
+    - 'preregistration: not stated'
+    - 'funding: not recorded'
+    - 'conflicts: not recorded'
+    - 'data: not recorded'
+    - 'code: not recorded'
+    - 'analyses tried: not known'
+    - 'publication bias: not assessed under these rules'
+  xu2014.f5:
+    base: 0.5
+    final: 0.5
+    steps:
+    - reason: randomised experiment
+      change: 0.8
+      grade: start
+    - reason: imprecise (46 people)
+      change: -0.2
+      grade: imprecision
+    - reason: unclear if preregistered
+      change: -0.1
+      grade: risk_of_bias
+    contradicted_by: []
+    flags:
+    - The paper doesn't say whether this analysis was planned; counted as not preregistered.
+    not_known:
+    - 'risk of bias: not assessed'
+    - 'preregistration: not stated'
+    - 'funding: not recorded'
+    - 'conflicts: not recorded'
+    - 'data: not recorded'
+    - 'code: not recorded'
+    - 'analyses tried: not known'
+    - 'publication bias: not assessed under these rules'
+  xu2014.f6:
+    base: 0.6
+    final: 0.6
+    steps:
+    - reason: randomised experiment
+      change: 0.8
+      grade: start
+    - reason: imprecise (84 people)
+      change: -0.1
+      grade: imprecision
+    - reason: unclear if preregistered
+      change: -0.1
+      grade: risk_of_bias
+    contradicted_by: []
+    flags:
+    - The paper doesn't say whether this analysis was planned; counted as not preregistered.
+    not_known:
+    - 'risk of bias: not assessed'
+    - 'preregistration: not stated'
+    - 'funding: not recorded'
+    - 'conflicts: not recorded'
+    - 'data: not recorded'
+    - 'code: not recorded'
+    - 'analyses tried: not known'
+    - 'publication bias: not assessed under these rules'
 conclusions:
+  boat2020.c1:
+    confidence: 0.5
+    premises_read: 2
+    premises: 2
+    routes:
+    - name: main
+      step: 1.0
+      value: 0.5
+      premises:
+      - boat2020.f2
+      - boat2020.f8
+    flags: []
+    not_read: []
+  boat2020.c2:
+    confidence: 0.5
+    premises_read: 3
+    premises: 3
+    routes:
+    - name: main
+      step: 1.0
+      value: 0.5
+      premises:
+      - boat2020.f1
+      - boat2020.f5
+      - boat2020.f6
+    flags: []
+    not_read: []
+  boat2020.c3:
+    confidence: 0.3
+    premises_read: 7
+    premises: 7
+    routes:
+    - name: main
+      step: 1.0
+      value: 0.3
+      premises:
+      - boat2020.f9
+      - boat2020.f10
+      - boat2020.f11
+      - boat2020.f12
+      - boat2020.f13
+      - boat2020.f14
+      - boat2020.f15
+    flags: []
+    not_read: []
+  carter2013.c1:
+    confidence: 0.6
+    premises_read: 3
+    premises: 3
+    routes:
+    - name: main
+      step: 1.0
+      value: 0.6
+      premises:
+      - carter2013.f1
+      - carter2013.f2
+      - carter2013.f6
+    flags: []
+    not_read: []
+  carter2013.c2:
+    confidence: 0.6
+    premises_read: 2
+    premises: 2
+    routes:
+    - name: main
+      step: 1.0
+      value: 0.6
+      premises:
+      - carter2013.f3
+      - carter2013.f5
+    flags: []
+    not_read: []
+  carter2013.c3:
+    confidence: 0.7
+    premises_read: 2
+    premises: 3
+    routes:
+    - name: this-study
+      step: 1.0
+      value: 0.6
+      premises:
+      - carter2013.c1
+    - name: carter2014
+      step: 1.0
+      value: 0.7
+      premises:
+      - carter2014.c1
+    - name: carter2013b
+      step: 1.0
+      value: null
+      premises:
+      - carter2013b
+    flags:
+    - 1 of 3 premises can't be read yet (papers not in the corpus, or conclusions with nothing under them);
+      the number uses only what can be read.
+    - Some routes share a sample, lab or dataset, so they count once.
+    not_read:
+    - 'not read yet: Carter and McCullough (2013) [carter2013b]'
+  carter2014.c1:
+    confidence: 0.7
+    premises_read: 5
+    premises: 7
+    routes:
+    - name: main
+      step: 1.0
+      value: 0.7
+      premises:
+      - carter2014.f1
+      - hagger2010
+      - stanley2013
+    - name: subsamples
+      step: 1.0
+      value: 0.5
+      premises:
+      - carter2014.f7
+      - carter2014.f8
+      - carter2014.f9
+      - carter2014.f10
+    flags:
+    - 2 of 7 premises can't be read yet (papers not in the corpus, or conclusions with nothing under them);
+      the number uses only what can be read.
+    - Some routes share a sample, lab or dataset, so they count once.
+    not_read:
+    - 'not read yet: Hagger et al. (2010) [hagger2010]'
+    - 'not read yet: Stanley and Doucouliagos (2013) [stanley2013]'
+  carter2014.c2:
+    confidence: 0.7
+    premises_read: 4
+    premises: 5
+    routes:
+    - name: main
+      step: 1.0
+      value: 0.7
+      premises:
+      - carter2014.f5
+      - carter2014.f6
+      - carter2014.f3
+      - carter2014.f4
+      - hagger2010
+    flags:
+    - 1 of 5 premises can't be read yet (papers not in the corpus, or conclusions with nothing under them);
+      the number uses only what can be read.
+    not_read:
+    - 'not read yet: Hagger et al. (2010) [hagger2010]'
+  dang2018.c1:
+    confidence: 0.7
+    premises_read: 2
+    premises: 2
+    routes:
+    - name: main
+      step: 1.0
+      value: 0.7
+      premises:
+      - dang2018.f1
+      - dang2018.f2
+    flags: []
+    not_read: []
+  dang2018.c2:
+    confidence: 0.5
+    premises_read: 1
+    premises: 1
+    routes:
+    - name: main
+      step: 1.0
+      value: 0.5
+      premises:
+      - dang2018.f5
+    flags: []
+    not_read: []
   lurquin2016.c1:
     confidence: 0.8
     premises_read: 4
@@ -469,8 +2037,8 @@ conclusions:
     not_read:
     - 'not read yet: The working memory task (OSPAN) is a fair measure of self-control. [lurquin2016.c4]'
   lurquin2016.c2:
-    confidence: 0.8
-    premises_read: 1
+    confidence: 0.97
+    premises_read: 4
     premises: 5
     routes:
     - name: this-study
@@ -480,31 +2048,29 @@ conclusions:
       - lurquin2016.c1
     - name: carter2013
       step: 1.0
-      value: null
+      value: 0.6
       premises:
-      - carter2013
+      - carter2013.c1
     - name: xu2014
       step: 1.0
-      value: null
+      value: 0.5
       premises:
-      - xu2014
+      - xu2014.c1
     - name: carter2014
       step: 1.0
-      value: null
+      value: 0.7
       premises:
-      - carter2014
+      - carter2014.c1
     - name: carter2015
       step: 1.0
       value: null
       premises:
       - carter2015
     flags:
-    - 4 of 5 premises can't be read yet (papers not in the corpus, or conclusions with nothing under them);
+    - 1 of 5 premises can't be read yet (papers not in the corpus, or conclusions with nothing under them);
       the number uses only what can be read.
+    - Some routes share a sample, lab or dataset, so they count once.
     not_read:
-    - 'not read yet: Carter and McCullough (2013) [carter2013]'
-    - 'not read yet: Xu et al. (2014) [xu2014]'
-    - 'not read yet: Carter and McCullough (2014) [carter2014]'
     - 'not read yet: Carter et al. (2015) [carter2015]'
   lurquin2016.c3:
     confidence: 0.5
@@ -548,6 +2114,159 @@ conclusions:
     - 'not read yet: Schmeichel (2007) [schmeichel2007]'
     - 'not read yet: Healey et al. (2011) [healey2011]'
     - 'not read yet: Engle (2002) [engle2002]'
+  vadillo2018.c1:
+    confidence: 0.7
+    premises_read: 3
+    premises: 3
+    routes:
+    - name: main
+      step: 1.0
+      value: 0.7
+      premises:
+      - vadillo2018.f1
+      - vadillo2018.f2
+      - vadillo2018.f3
+    flags: []
+    not_read: []
+  vadillo2018.c2:
+    confidence: 0.91
+    premises_read: 2
+    premises: 4
+    routes:
+    - name: this-study
+      step: 1.0
+      value: 0.7
+      premises:
+      - vadillo2018.c1
+    - name: hagger2016
+      step: 1.0
+      value: null
+      premises:
+      - hagger2016
+    - name: carter2014
+      step: 1.0
+      value: 0.7
+      premises:
+      - carter2014.c2
+    - name: carter2015
+      step: 1.0
+      value: null
+      premises:
+      - carter2015
+    flags:
+    - 2 of 4 premises can't be read yet (papers not in the corpus, or conclusions with nothing under them);
+      the number uses only what can be read.
+    not_read:
+    - 'not read yet: Hagger et al. (2016) [hagger2016]'
+    - 'not read yet: Carter et al. (2015) [carter2015]'
+  vadillo2018.c3:
+    confidence: 0.7
+    premises_read: 2
+    premises: 3
+    routes:
+    - name: this-study
+      step: 1.0
+      value: 0.7
+      premises:
+      - vadillo2018.f4
+      - vadillo2018.f5
+    - name: carter2015
+      step: 1.0
+      value: null
+      premises:
+      - carter2015
+    flags:
+    - 1 of 3 premises can't be read yet (papers not in the corpus, or conclusions with nothing under them);
+      the number uses only what can be read.
+    not_read:
+    - 'not read yet: Carter et al. (2015) [carter2015]'
+  vohs2021.c1:
+    confidence: 0.8
+    premises_read: 1
+    premises: 1
+    routes:
+    - name: main
+      step: 1.0
+      value: 0.8
+      premises:
+      - vohs2021.f1
+    flags: []
+    not_read: []
+  vohs2021.c2:
+    confidence: 0.8
+    premises_read: 1
+    premises: 3
+    routes:
+    - name: this-study
+      step: 1.0
+      value: 0.8
+      premises:
+      - vohs2021.f1
+    - name: hagger2016
+      step: 1.0
+      value: null
+      premises:
+      - hagger2016
+    - name: dang2021
+      step: 1.0
+      value: null
+      premises:
+      - dang2021
+    flags:
+    - 2 of 3 premises can't be read yet (papers not in the corpus, or conclusions with nothing under them);
+      the number uses only what can be read.
+    not_read:
+    - 'not read yet: Hagger et al. (2016) [hagger2016]'
+    - 'not read yet: Dang et al. (2021) [dang2021]'
+  xu2014.c1:
+    confidence: 0.5
+    premises_read: 6
+    premises: 6
+    routes:
+    - name: main
+      step: 1.0
+      value: 0.5
+      premises:
+      - xu2014.f1
+      - xu2014.f2
+      - xu2014.f3
+      - xu2014.f4
+      - xu2014.f5
+      - xu2014.f6
+    flags: []
+    not_read: []
+  xu2014.c2:
+    confidence: 0.85
+    premises_read: 2
+    premises: 3
+    routes:
+    - name: this-study
+      step: 1.0
+      value: 0.5
+      premises:
+      - xu2014.c1
+    - name: carter2014
+      step: 1.0
+      value: 0.7
+      premises:
+      - carter2014.c2
+    - name: carter2013b
+      step: 1.0
+      value: null
+      premises:
+      - carter2013b
+    flags:
+    - 1 of 3 premises can't be read yet (papers not in the corpus, or conclusions with nothing under them);
+      the number uses only what can be read.
+    not_read:
+    - 'not read yet: Carter and McCullough (2013) [carter2013b]'
 waiting:
+- 'boat2020.l13: boat2020.f5 contradicts Giboin and Wolff (2019), which isn''t in the corpus yet.'
+- 'carter2013.l9: carter2013.f1 contradicts Schmeichel (2007), which isn''t in the corpus yet.'
+- 'carter2013.l10: carter2013.f1 contradicts Hagger et al. (2010), which isn''t in the corpus yet.'
+- 'carter2014.l13: carter2014.f1 contradicts Hagger et al. (2010), which isn''t in the corpus yet.'
 - 'lurquin2016.l18: lurquin2016.f1 contradicts Schmeichel (2007), which isn''t in the corpus yet.'
 - 'lurquin2016.l19: lurquin2016.f1 contradicts Healey et al. (2011), which isn''t in the corpus yet.'
+- 'vadillo2018.l13: vadillo2018.f1 contradicts Hagger et al. (2010), which isn''t in the corpus yet.'
+- 'xu2014.l10: xu2014.f3 contradicts Hagger et al. (2010), which isn''t in the corpus yet.'
+- 'xu2014.l11: xu2014.f6 contradicts Hagger et al. (2010), which isn''t in the corpus yet.'
