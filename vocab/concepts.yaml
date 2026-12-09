@@ -9,6 +9,12 @@ concepts:
   - id: video-attention-control-task
     label: watching a video while ignoring words on screen
     description: A widely used first task in ego-depletion studies.
+  - id: letter-crossing-task
+    label: crossing out letters by a rule that gets harder
+    description: Crossing out every e, then only some e's by extra rules. A widely used first task.
+  - id: stroop-task
+    label: naming the ink colour of colour words that don't match
+    description: The Stroop task used as a first task, usually with many mismatched (incongruent) trials.
   - id: no-self-control-demand
     label: a comparison task meant to need little self-control
   - id: memory-load
@@ -22,6 +28,8 @@ concepts:
   - id: persistence
     label: how long or how many times someone keeps trying at a hard task before giving up
     description: Time or attempts on unsolvable or hard puzzles, anagrams or tracing tasks, or holding a handgrip.
+  - id: stroop-interference
+    label: how much mismatched colour words slow people down or trip them up
   - id: working-memory-span
     label: how many items someone can hold and recall in order while doing something else
   - id: recognition-memory

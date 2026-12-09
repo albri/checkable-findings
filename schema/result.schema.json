@@ -186,6 +186,10 @@
             "intervention_higher",
             "intervention_lower"
           ]
+        },
+        "worked_out": {
+          "description": "When the paper doesn't print the estimate: how it was worked out from what it does print, for example 'd from t(2059) = 0.163 with 1003 and 1059 people'. The value is then rounded as the inputs allow, and the checker redoes the sum where it can.",
+          "type": "string"
         }
       },
       "additionalProperties": false,

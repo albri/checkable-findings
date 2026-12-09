@@ -10,6 +10,7 @@ import hashlib
 import re
 import urllib.request
 import xml.etree.ElementTree as ET
+from html.parser import HTMLParser
 from pathlib import Path
 
 USER_AGENT = "groundwork-research/0.1"
@@ -45,7 +46,9 @@ def fetch(root: Path, source: dict, log=print) -> list[str]:
                             "the publisher may have changed the file, which makes it a new version")
     text_file = next((f for f in source["files"] if f.get("role") == "text"), None)
     if text_file and (folder / text_file["name"]).exists():
-        (folder / "text.txt").write_text(jats_to_text(folder / text_file["name"]), encoding="utf-8")
+        path = folder / text_file["name"]
+        text = html_to_text(path) if path.suffix in (".html", ".htm") else jats_to_text(path)
+        (folder / "text.txt").write_text(text, encoding="utf-8")
         log("  text.txt: written for quote checks")
     return problems
 
@@ -73,4 +76,39 @@ def jats_to_text(path: Path) -> str:
         if found is not None:
             walk(found)
     text = "".join(parts)
+    return re.sub(r"[ \t]+", " ", re.sub(r"\n\s*\n+", "\n\n", text)).strip() + "\n"
+
+
+class _Text(HTMLParser):
+    BLOCK = frozenset({"p", "div", "section", "h1", "h2", "h3", "h4", "li", "tr", "td", "th", "caption", "figcaption", "br"})
+    SKIP = frozenset({"script", "style", "nav", "header", "footer", "noscript"})
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.parts: list[str] = []
+        self.skipping = 0
+
+    def handle_starttag(self, tag, attrs):
+        if tag in self.SKIP:
+            self.skipping += 1
+        elif tag in self.BLOCK:
+            self.parts.append("\n")
+
+    def handle_endtag(self, tag):
+        if tag in self.SKIP and self.skipping:
+            self.skipping -= 1
+        elif tag in self.BLOCK:
+            self.parts.append("\n")
+
+    def handle_data(self, data):
+        if not self.skipping:
+            self.parts.append(data)
+
+
+def html_to_text(path: Path) -> str:
+    """Flatten an article web page (for example PubMed Central's) into plain text for quote checks."""
+    parser = _Text()
+    parser.feed(path.read_text(encoding="utf-8", errors="replace"))
+    parser.close()
+    text = "".join(parser.parts)  # entities are already decoded (convert_charrefs)
     return re.sub(r"[ \t]+", " ", re.sub(r"\n\s*\n+", "\n\n", text)).strip() + "\n"

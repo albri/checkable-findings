@@ -49,3 +49,55 @@ mappings:
     object: people
     confidence: 1.0
     receipt: {by: claude-opus-5-5 (Anthropic), date: 2026-12-09, reason: By definition.}
+
+  - subject: letter-crossing-task
+    relation: narrower_than
+    object: self-control-exertion
+    confidence: 0.8
+    receipt:
+      by: claude-opus-5-5 (Anthropic)
+      date: 2026-12-09
+      reason: >-
+        The task asks people to override a habit they have just formed (crossing
+        out every e), which is the textbook case of self-control. Less contested
+        than the video task, though some versions may be too short or easy to tire
+        anyone.
+      checked_by_person: false
+
+  - subject: stroop-task
+    relation: narrower_than
+    object: self-control-exertion
+    confidence: 0.7
+    receipt:
+      by: claude-opus-5-5 (Anthropic)
+      date: 2026-12-09
+      reason: >-
+        Contested. Mismatched trials need people to override reading the word,
+        but short versions, or ones with few mismatched trials, may not demand
+        much.
+      checked_by_person: false
+
+  - subject: persistence
+    relation: narrower_than
+    object: self-control-performance
+    confidence: 0.8
+    receipt:
+      by: claude-opus-5-5 (Anthropic)
+      date: 2026-12-09
+      reason: >-
+        The strength model's standard outcome: keeping going at something hard
+        or dull takes self-control. But giving up sooner can also reflect lower
+        motivation or boredom rather than less capacity.
+      checked_by_person: false
+
+  - subject: stroop-interference
+    relation: narrower_than
+    object: self-control-performance
+    confidence: 0.8
+    receipt:
+      by: claude-opus-5-5 (Anthropic)
+      date: 2026-12-09
+      reason: >-
+        Overriding the urge to read the word is a standard measure of inhibitory
+        control, one part of self-control.
+      checked_by_person: false
