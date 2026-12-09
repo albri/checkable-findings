@@ -81,6 +81,36 @@ samples:
       quote: {exact: "46 young adults (14 men and 32 women)"}
       note: Stroop study. Depletion 24, control 22 (Data S2).
 
+  - id: xu2014.s5
+    n: 101
+    population:
+      as_written: the community adults and young adults of the two handgrip studies, analysed together
+      concept: adults
+    combines: [xu2014.s1, xu2014.s2]
+    place: US-RI
+    period: not reported (before April 2014)
+    lab: wing-miriam
+    receipt:
+      quote: {exact: "given our combined sample size of 102"}
+      note: >-
+        The paper gives 102, the number recruited; 101 were analysed (s1 plus s2, whose
+        df of 99 fit 101 people).
+
+  - id: xu2014.s6
+    n: 84
+    population:
+      as_written: the community adults and young adults of the two Stroop studies, analysed together
+      concept: adults
+    combines: [xu2014.s3, xu2014.s4]
+    place: US-RI
+    period: not reported (before April 2014)
+    lab: wing-miriam
+    receipt:
+      quote: {exact: "given our combined sample of 83"}
+      note: >-
+        The paper's Discussion gives 83, but s3 and s4 add up to 84, and the combined test's
+        df of 82 fit 84 people.
+
 findings:
   # --- Handgrip persistence ---
   - id: xu2014.f1
@@ -135,7 +165,7 @@ findings:
 
   - id: xu2014.f3
     label: "Handgrip persistence, both handgrip samples combined (community and young adults)"
-    sample: xu2014.s1
+    sample: xu2014.s5
     estimand:
       outcome: {as_written: "change in handgrip persistence, pre-test to post-test (seconds held at 70% of maximum grip)", concept: persistence}
       intervention: {as_written: "cross out only the e's not next to or one letter away from another vowel, on faintly printed text, after 2 minutes of crossing out every e", concept: letter-crossing-task}
@@ -152,9 +182,9 @@ findings:
     receipt:
       quote: {exact: "DEPLETION = −2.65±1.65 s, CONTROL = −5.12±1.90 s, F(1,99) = .963, p = .329"}
       note: >-
-        COMBINED ANALYSIS of s1 and s2, not a separate sample: filed under s1 so the lineup
-        refuses it as the same people as f1 rather than counting them twice. d = −.195 follows
-        after the dropped partial eta squared. Group sizes are from Data S1.
+        The two handgrip samples analysed together (s5 combines s1 and s2), so the lineup
+        takes either this or f1 and f2, never both. d = −.195 follows after the dropped partial
+        eta squared. Group sizes are from Data S1.
 
   # --- Modified Stroop ---
   - id: xu2014.f4
@@ -203,7 +233,7 @@ findings:
 
   - id: xu2014.f6
     label: "Stroop reaction time, both Stroop samples combined (community and young adults)"
-    sample: xu2014.s3
+    sample: xu2014.s6
     estimand:
       outcome: {as_written: "change in reaction time on correct trials of an all-incongruent Stroop task, pre-test (20 trials) to post-test (80 trials), ms", concept: stroop-interference}
       intervention: {as_written: "cross out only the e's not next to or one letter away from another vowel, on faintly printed text, after 2 minutes of crossing out every e", concept: letter-crossing-task}
@@ -222,9 +252,8 @@ findings:
     receipt:
       quote: {exact: "DEPLETION = −102.28±107.79 ms, mean change in RT CONTROL = −111.18±107.79 ms, F(1,82) = .066, p = .798"}
       note: >-
-        COMBINED ANALYSIS of s3 and s4, not a separate sample: filed under s3 so the lineup
-        can't count those people twice. d = −.056 follows after the dropped partial eta squared.
-        Group sizes are from Data S2.
+        The two Stroop samples analysed together (s6 combines s3 and s4). d = −.056 follows
+        after the dropped partial eta squared. Group sizes are from Data S2.
 
 conclusions:
   - id: xu2014.c1

@@ -188,7 +188,7 @@ def _effect(corpus: Corpus, question: dict, finding: dict) -> tuple[float, float
 def line_up(corpus: Corpus, question: dict, as_of: int | None = None, preregistered_only: bool = False) -> Lineup:
     vocab = Vocab(corpus)
     entries, beside, refused = [], [], []
-    used_samples: dict[str, str] = {}
+    used_people: dict[str, str] = {}  # a sample whose people are already lined up -> the finding that has them
     for fid, finding in corpus.findings.items():
         why, notes = _fits(corpus, vocab, question, finding, broader_ok=finding["design"]["kind"] == "meta_analysis")
         if why:
@@ -209,11 +209,13 @@ def line_up(corpus: Corpus, question: dict, as_of: int | None = None, preregiste
         if preregistered_only and design["preregistered"] is not True:
             refused.append((fid, "not preregistered (only preregistered findings asked for)"))
             continue
-        if finding["sample"] in used_samples:
-            refused.append((fid, (f"same people as {used_samples[finding['sample']]}, already lined up; "
+        people = corpus.people(finding["sample"])
+        taken = sorted({used_people[p] for p in people if p in used_people})
+        if taken:
+            refused.append((fid, (f"same people as {', '.join(taken)}, already lined up; "
                                  "one finding per sample")))
             continue
-        used_samples[finding["sample"]] = fid
+        used_people.update({p: fid for p in people})
         entries.append(entry)
     entries.sort(key=lambda e: (e.year, e.id))
     pooled = pool([e.d for e in entries], [e.se for e in entries]) if entries else None

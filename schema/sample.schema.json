@@ -48,6 +48,19 @@
       "description": "A shared dataset this sample comes from, if any.",
       "type": "string"
     },
+    "combines": {
+      "description": "This sample is these samples of the same source taken together, as when a paper pools two studies. Findings on overlapping samples are not independent: confidence counts them once, and the lineup takes only one of them.",
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/item_id"
+      },
+      "minItems": 2,
+      "uniqueItems": true
+    },
+    "part_of": {
+      "description": "Everyone in this sample is also in that one (a subgroup, or a subset of a meta-analysis's studies). It is treated as overlapping with that sample and with its other parts, which errs towards counting evidence once.",
+      "$ref": "common.schema.json#/$defs/item_id"
+    },
     "excluded": {
       "type": "string"
     },

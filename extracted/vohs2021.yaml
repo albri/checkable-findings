@@ -57,6 +57,7 @@ samples:
       concept: young-adults
     place: [US, DE, CA, NL, AU, IT]
     lab: paradigmatic-ego-depletion
+    combines: [vohs2021.s1, vohs2021.s2]
     excluded: >-
       1,068 of 3,531 by the preregistered rules (30.25%), leaving 2,463; 2 more
       lack an outcome score. 1,762 were assigned to depletion and 1,769 to the

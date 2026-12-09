@@ -44,6 +44,7 @@ samples:
       as_written: "experiments whose second task taps \"controlling impulses\" (resisting temptation or overriding habits)"
       concept: people
     lab: mccullough-miami
+    part_of: carter2014.s1
     dataset: hagger2010
     receipt:
       quote: {exact: "tasks that required participants to resist temptation or override habits; k = 104"}
@@ -54,6 +55,7 @@ samples:
       as_written: "experiments whose second task taps \"cognitive processing\" (keeping up a high level of cognitive effort)"
       concept: people
     lab: mccullough-miami
+    part_of: carter2014.s1
     dataset: hagger2010
     receipt:
       quote: {exact: "tasks that required the maintenance of a high level of cognitive effort; k = 47"}
@@ -64,6 +66,7 @@ samples:
       as_written: "experiments whose second task taps \"choice and volition\" (actively making choices)"
       concept: people
     lab: mccullough-miami
+    part_of: carter2014.s1
     dataset: hagger2010
     receipt:
       quote: {exact: "tasks that required participants to actively make choices; k = 8"}
@@ -74,6 +77,7 @@ samples:
       as_written: "experiments whose second task taps \"social processing\" (responding appropriately in social contexts)"
       concept: people
     lab: mccullough-miami
+    part_of: carter2014.s1
     dataset: hagger2010
     receipt:
       quote: {exact: "tasks that required participants to respond appropriately in social contexts; k = 33"}

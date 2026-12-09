@@ -303,7 +303,7 @@ def _sample_keys(corpus: Corpus, finding_id: str) -> set[str]:
     """What a finding shares with others: its sample, lab and datasets. Routes that share any count once."""
     finding = corpus.findings[finding_id]
     sample = corpus.samples.get(finding["sample"], {})
-    keys = {finding["sample"]}
+    keys = {"sample:" + sid for sid in corpus.people(finding["sample"])}
     if sample.get("lab"):
         keys.add("lab:" + sample["lab"])
     if sample.get("dataset"):

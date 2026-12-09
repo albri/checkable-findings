@@ -40,6 +40,7 @@ samples:
       as_written: the effects from experiments using attention essay, emotion video or Stroop as the depleting task
       concept: people
     lab: dang-lund
+    part_of: dang2018.s1
     excluded: >-
       Table 2 prints k = 39, but Table 1 gives 13 + 21 + 6 = 40 effects for these
       three tasks, and the text's Q (39) also implies 40. Kept as printed.
@@ -52,6 +53,7 @@ samples:
       as_written: the effects from experiments using attention video as the depleting task
       concept: people
     lab: dang-lund
+    part_of: dang2018.s1
     receipt:
       quote: {exact: "AV 28 0.21** (0.08, 0.33)"}
 
@@ -61,6 +63,7 @@ samples:
       as_written: the effects from experiments using the Stroop as the depleting task
       concept: people
     lab: dang-lund
+    part_of: dang2018.s2
     receipt:
       quote: {exact: "S 6 0.44*** (0.18, 0.69)"}
 

@@ -75,6 +75,12 @@ file). Write down what it says, with its words, and judge nothing:
 - Give a `lab` label, so studies from the same lab or project count once.
   Multi-site projects use the project's name (`many-labs-3`).
 - For a meta-analysis, `n` is the number of effects pooled.
+- When a source analyses two of its samples together, give the pooled analysis
+  its own sample with `combines: [<id>, <id>]`. A subgroup or subset gets
+  `part_of: <id>`. Never file a pooled finding under one of its parts: the
+  check refuses groups that add up to more people than their sample. Findings
+  on overlapping samples count once for confidence, and the lineup takes only
+  one of them.
 
 **Findings.** Include the ones that bear on a question in `questions/`, and
 the ones the source's conclusions rest on.

@@ -128,6 +128,24 @@ class Corpus:
             out.append(Premise(kind, other, link["role"], link.get("route", "main"), link["id"]))
         return out
 
+    def people(self, sample_id: str) -> frozenset[str]:
+        """The samples whose people this one is made of: what it combines, or what it is part of, else itself.
+        Two samples overlap when these share anything."""
+        seen: set[str] = set()
+
+        def walk(sid: str) -> set[str]:
+            if sid in seen or sid not in self.samples:
+                return {sid}
+            seen.add(sid)
+            sample = self.samples[sid]
+            if sample.get("part_of"):
+                return walk(sample["part_of"])
+            if sample.get("combines"):
+                return set().union(*(walk(other) for other in sample["combines"]))
+            return {sid}
+
+        return frozenset(walk(sample_id))
+
     def charts(self) -> list[Chart]:
         """Figures, gathered from the findings that carry their bars."""
         out: dict[tuple[str, int], Chart] = {}
@@ -305,6 +323,23 @@ def load_rules(root: Path | str, name: str) -> dict:
     return data
 
 
+# Test designs where each group is different people, so the groups can't add up to more than the sample.
+_BETWEEN = {"independent", "mixed_interaction", "mixed_interaction_contrast"}
+
+
+def _check_group_sizes(corpus: Corpus, finding: dict) -> None:
+    sample = corpus.samples.get(finding["sample"])
+    groups = finding.get("groups") or {}
+    if not sample or not groups:
+        return
+    sizes = [g["n"] for g in groups.values()]
+    between = ((finding.get("test") or {}).get("design") or {}).get("kind") in _BETWEEN
+    if max(sizes) > sample["n"] or (between and sum(sizes) > sample["n"]):
+        corpus.problems.append(
+            f"{finding['id']}: its groups have {sum(sizes) if between else max(sizes)} people, more than its sample "
+            f"{finding['sample']} ({sample['n']}). If it pools samples, give it a sample that `combines` them.")
+
+
 def _check_links(corpus: Corpus) -> None:
     """Every id an item points at must exist, unless its source is not in the corpus."""
 
@@ -329,8 +364,18 @@ def _check_links(corpus: Corpus) -> None:
                 if "group" in row and row["group"] not in groups:
                     corpus.problems.append(f"{fid}: a bar in figure {entry['figure']} shows group {row['group']}, "
                                            "which the finding doesn't have")
+        _check_group_sizes(corpus, finding)
     for sample in corpus.samples.values():
         _concept_known(corpus, sample["population"].get("concept"), sample["id"])
+        for other in sample.get("combines", []) + ([sample["part_of"]] if sample.get("part_of") else []):
+            if other not in corpus.samples or source_of(other) != source_of(sample["id"]):
+                corpus.problems.append(f"{sample['id']}: {other} isn't a sample of the same source")
+        parts = sample.get("combines", [])
+        if parts and all(p in corpus.samples for p in parts):
+            total = sum(corpus.samples[p]["n"] for p in parts)
+            if total < sample["n"]:
+                corpus.problems.append(f"{sample['id']}: it combines {', '.join(parts)}, {total} people in all, "
+                                       f"but has n = {sample['n']}")
     for conclusion in corpus.conclusions.values():
         for concept in conclusion.get("scope", {}).values():
             _concept_known(corpus, concept, conclusion["id"])
