@@ -339,3 +339,19 @@ def test_a_forecast_without_checks_loads_from_a_file(tmp_path):
     assert corpus.problems == []
     assert corpus.results[f"{STUDY}.r2"]["panel"]["forecast"]["p"] == pytest.approx(4e-08)
     assert {f.check for f in checks.run(corpus) if f.item == f"{STUDY}.r2"} >= {"forecast", "held-out places"}
+
+
+def test_a_run_that_read_a_file_since_converted_to_another_format(corpus):
+    """linkfinder converted its CSVs to Parquet; old runs read x.csv, the source now lists x.parquet."""
+    source = corpus.sources["fema-nfip-claims-us-county"]
+    run = corpus.samples[f"{STUDY}.s1"]["receipt"]["run"]
+    csv_sha = run["data"][1]["sha256"]
+    source["files"][0] |= {"name": "fema_nfip_claims_county_monthly.parquet", "sha256": "d" * 64,
+                           "versions": [{"name": "fema_nfip_claims_county_monthly.csv", "sha256": csv_sha,
+                                         "note": "converted to Parquet; every value checked identical"}]}
+    found = checks.check_runs(corpus)[1]
+    assert found.status == "note"
+    assert "now lists as fema_nfip_claims_county_monthly.parquet" in found.message
+    assert "every value checked identical" in found.message
+    run["data"][1]["sha256"] = "e" * 64
+    assert checks.check_runs(corpus)[1].status == "inconsistent"  # a CSV the source never recorded

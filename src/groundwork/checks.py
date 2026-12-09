@@ -424,8 +424,42 @@ def _check_forecast(rid: str, forecast: dict) -> list[Finding]:
     return out
 
 
+def _versions_named(source: dict, name: str) -> list[tuple[dict, dict]]:
+    """Earlier versions recorded under any of the source's files with this name: (current file, version).
+    A version without its own name has the file's name."""
+    return [(f, v) for f in source["files"] for v in f.get("versions", []) if v.get("name", f["name"]) == name]
+
+
+def _tie(entry: dict, source: dict, where: str) -> tuple[str, str]:
+    """Tie one file a run read to the dataset source: (status, message)."""
+    name = Path(entry["file"]).name
+    sha = entry.get("sha256")
+    listed = {f["name"]: f for f in source["files"]}
+    earlier = _versions_named(source, name)
+    if name not in listed and not earlier:
+        return "inconsistent", f"The run read {name}, which {where} doesn't list, now or as an earlier version."
+    if sha is None:
+        return "note", (f"The run didn't record a fingerprint for {name}, so it can't be tied to the exact file "
+                        f"{where} describes.")
+    if name in listed and sha == listed[name]["sha256"]:
+        return "ok", f"The run's {name} is the file {where} describes."
+    match = next(((f, v) for f, v in earlier if v["sha256"] == sha), None)
+    if match:
+        current, version = match
+        when = f" (retrieved {version['retrieved']})" if version.get("retrieved") else ""
+        why = f" {version['note'].rstrip('.')}." if version.get("note") else ""
+        if current["name"] == name:
+            return "note", (f"The run read an earlier version of {name}{when}; the file has been rebuilt since.{why} "
+                            "Rerunning on the current file may give a different answer.")
+        return "note", (f"The run read {name}{when}, an earlier version of what {where} now lists as "
+                        f"{current['name']}.{why}")
+    return "inconsistent", (f"The run read a version of {name} that {where} doesn't record. "
+                            "Rerun it, or add that version to the source.")
+
+
 def check_runs(corpus: Corpus) -> list[Finding]:
-    """For every analysis receipt, tie each file it read to a file in a dataset source."""
+    """For every analysis receipt, tie each file it read to a file in a dataset source, or to an earlier version
+    of one (a file rebuilt as data grew, or converted to another format)."""
     out, seen = [], set()
     for item in corpus.items():
         run = item["receipt"].get("run")
@@ -440,28 +474,8 @@ def check_runs(corpus: Corpus) -> list[Finding]:
             source = corpus.sources.get(entry["source"])
             if not source or source["kind"] != "dataset":
                 continue  # reported as a problem with our files
-            name = Path(entry["file"]).name
-            listed = {f["name"]: f for f in source["files"]}
-            where = f"sources/{entry['source']}"
-            if name not in listed:
-                out.append(Finding(study, "data fingerprint", "inconsistent",
-                                   f"The run read {name}, which {where} doesn't list."))
-            elif "sha256" not in entry:
-                out.append(Finding(study, "data fingerprint", "note",
-                                   f"The run didn't record a fingerprint for {name}, so it can't be tied to the "
-                                   f"exact file {where} describes."))
-            elif entry["sha256"] == listed[name]["sha256"]:
-                out.append(Finding(study, "data fingerprint", "ok", f"The run's {name} is the file {where} describes."))
-            elif any(v["sha256"] == entry["sha256"] for v in listed[name].get("versions", [])):
-                version = next(v for v in listed[name]["versions"] if v["sha256"] == entry["sha256"])
-                when = f" (retrieved {version['retrieved']})" if version.get("retrieved") else ""
-                out.append(Finding(study, "data fingerprint", "note",
-                                   f"The run read an earlier version of {name}{when}; the file has been rebuilt "
-                                   "since. Rerunning on the current file may give a different answer."))
-            else:
-                out.append(Finding(study, "data fingerprint", "inconsistent",
-                                   f"The run read a different version of {name} than {where} describes. "
-                                   "Rerun it, or update the source."))
+            status, message = _tie(entry, source, f"sources/{entry['source']}")
+            out.append(Finding(study, "data fingerprint", status, message))
     return out
 
 
