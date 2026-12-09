@@ -45,6 +45,34 @@
         "mentions"
       ]
     },
+    "as_coded": {
+      "description": "When a meta-analysis or review includes another study's result, the effect size it entered for that result, as printed. groundwork compares it with the result's own record, so a slip in copying a study into a meta-analysis shows up.",
+      "type": "object",
+      "required": [
+        "measure",
+        "value",
+        "positive_means"
+      ],
+      "properties": {
+        "measure": {
+          "enum": [
+            "cohens_d",
+            "hedges_g"
+          ]
+        },
+        "value": {
+          "$ref": "common.schema.json#/$defs/reported"
+        },
+        "positive_means": {
+          "description": "What a positive value means in the citing paper's coding, for this result's outcome as the number runs: the intervention group scored higher, or lower.",
+          "enum": [
+            "intervention_higher",
+            "intervention_lower"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
     "note": {
       "type": "string"
     },

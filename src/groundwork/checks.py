@@ -193,6 +193,50 @@ def check_direction(result: dict) -> Finding | None:
                    "Either the direction or the order of the groups is wrong (the intervention group goes first).")
 
 
+def _direction(result: dict) -> str | None:
+    """The recorded direction, or failing that the one the group means give (intervention group first)."""
+    est, groups = result.get("estimate") or {}, _two_groups(result)
+    if "direction" in est:
+        return est["direction"]
+    if groups and all("mean" in g for _, g in groups):
+        m1, m2 = (Reported.parse(g["mean"]).value for _, g in groups)
+        if m1 != m2:
+            return "intervention_higher" if m1 > m2 else "intervention_lower"
+    return None
+
+
+def check_as_coded(corpus: Corpus, dep: dict) -> Finding | None:
+    """A meta-analysis that includes a study in the corpus: does the effect it entered match the study's own record?"""
+    coded = dep.get("as_coded")
+    if not coded:
+        return None
+    citing, name = study_of(dep["id"]), "g" if coded["measure"] == "hedges_g" else "d"
+    target = corpus.results.get(dep["to"])
+    if target is None:
+        return Finding(dep["id"], "as coded", "note",
+                       f"{dep['to']} isn't a result in the corpus, so the {name} = {coded['value']} {citing} entered "
+                       "can't be compared with it yet.")
+    est, direction = target.get("estimate") or {}, _direction(target)
+    if est.get("measure") not in ("cohens_d", "hedges_g") or direction is None:
+        return Finding(dep["id"], "as coded", "note",
+                       f"{dep['to']} has no d or g with a known direction to compare {citing}'s {name} = {coded['value']} with.")
+    sign = 1 if direction == coded["positive_means"] else -1
+    lo, hi = sorted(sign * abs(x) for x in Reported.parse(est["value"]).bounds())
+    if est["measure"] != coded["measure"]:  # g = J × d, with J just under 1; allow either
+        j = 1 - 3 / (4 * _total_n(corpus, target) - 9)
+        lo, hi = min(lo, lo * j, lo / j), max(hi, hi * j, hi / j)
+    printed = Reported.parse(coded["value"]).bounds()
+    own = (f"{dep['to']} records {'d' if est['measure'] == 'cohens_d' else 'g'} = {est['value']} with the intervention "
+           f"group {direction.removeprefix('intervention_')}, which in {citing}'s coding is {_range(lo, hi, 3)}")
+    if stats.overlaps((lo, hi), printed):
+        return Finding(dep["id"], "as coded", "ok", f"{citing} entered {name} = {coded['value']}; {own}.")
+    if stats.overlaps((-hi, -lo), printed):
+        return Finding(dep["id"], "as coded", "inconsistent",
+                       f"{citing} entered {name} = {coded['value']}, the opposite sign: {own}. Either the study was "
+                       "entered the wrong way round, or the coding convention is recorded wrongly here.")
+    return Finding(dep["id"], "as coded", "inconsistent", f"{citing} entered {name} = {coded['value']}, but {own}.")
+
+
 # --- figures -----------------------------------------------------------------
 
 
@@ -585,6 +629,7 @@ def run(corpus: Corpus) -> list[Finding]:
                 findings.append(check)
         findings.extend(check_panel(corpus, result))
     findings.extend(check_runs(corpus))
+    findings.extend(f for f in (check_as_coded(corpus, dep) for dep in corpus.dependencies) if f)
     for figure in corpus.figures.values():
         findings.extend(check_figure(corpus, figure))
     for claim in corpus.claims.values():

@@ -88,6 +88,11 @@ sentence.
 - `contradicts`: a result that goes against another study's result or claim.
 - `applies`, `extends`, `assumes`: a borrowed method or idea.
 - `mentions`: cited in passing.
+- **`as_coded`:** when a meta-analysis lists the effect it entered for a study
+  that is already in the corpus, record that number, its measure and what a
+  positive value means in the meta-analysis's coding. The check compares it
+  with the study's own record, so a study copied in with the wrong sign or size
+  shows up.
 
 ## 4. Check it
 

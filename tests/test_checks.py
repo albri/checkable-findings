@@ -103,3 +103,25 @@ def test_a_constant_shift_across_bars_is_called_out():
     findings = checks.check_figure(corpus, figure(rows))
     assert [f.status for f in findings] == ["inconsistent", "inconsistent", "note"]
     assert "same amount" in findings[-1].message
+
+
+def test_a_meta_analysis_entry_is_compared_with_the_study_itself():
+    # Like lurquin2016.r1: d = 0.22, the depletion group remembered slightly more.
+    study = result(groups={"depletion": {"n": 100, "mean": ".39", "sd": ".14"},
+                           "control": {"n": 100, "mean": ".36", "sd": ".13"}},
+                   estimate={"measure": "cohens_d", "value": "0.22"})
+    corpus = corpus_with(study)
+
+    def entered(value, positive_means="intervention_lower", to="test2020.r1"):
+        dep = {"id": "meta2018.d1", "from": "meta2018.r1", "to": to, "role": "mentions",
+               "as_coded": {"measure": "hedges_g", "value": value, "positive_means": positive_means}}
+        return checks.check_as_coded(corpus, dep)
+
+    # Positive g means depletion lowered performance, so this study goes in as negative.
+    right = entered("-0.22")
+    assert right.status == "ok" and "-0.226 to -0.214" in right.message
+    flipped = entered("0.22")
+    assert flipped.status == "inconsistent" and "opposite sign" in flipped.message
+    assert entered("-0.42").status == "inconsistent"
+    assert entered("0.22", positive_means="intervention_higher").status == "ok"
+    assert entered("-0.22", to="other2019.r1").status == "note"
