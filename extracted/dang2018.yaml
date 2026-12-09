@@ -1,0 +1,221 @@
+# Layer 1: what was pulled out of Dang (2018), Psychological Research, CC BY 4.0.
+# A meta-analysis: each sample is a set of pooled effects, and its n is the
+# number of effects. Hedges' g is coded so that a positive value is the
+# depletion effect: worse self-control after the depleting task.
+source: dang2018
+kind: systematic_review
+year: 2018
+extracted:
+  by: claude-opus-5-5 (Anthropic), working by hand in a Claude Code session
+  date: 2026-12-09
+  checked_by_person: false
+  note: >-
+    Numbers come from the text and Tables 1 and 2 of the Europe PMC XML. The
+    supplementary list of studies (an XLSX file) was not downloaded, so which
+    study is which rests on the text alone. No person has checked this file yet.
+
+references:
+  carter2015:
+    cite: "Carter EC, Kofler LM, Forster DE, McCullough ME. A series of meta-analytic tests of the depletion effect: Self-control does not seem to rely on a limited resource. Journal of Experimental Psychology: General. 2015;144:796–815."
+    doi: 10.1037/xge0000083
+
+samples:
+  - id: dang2018.s1
+    n: 142
+    population:
+      as_written: >-
+        effect sizes from ego depletion experiments with a depletion and a control
+        condition: Carter et al.'s (2015) set, with some removed or corrected, plus 32
+        new effects found up to 29 February 2016
+      concept: people
+    period: experiments reported up to 29 February 2016
+    lab: dang-lund
+    receipt:
+      quote: {exact: "Including all depletionsa 142"}
+      note: Table 2, first row. Agrees with Q (141) in the text and with Table 1's counts (136) plus six transcription and difficult-math experiments.
+
+  - id: dang2018.s2
+    n: 39
+    population:
+      as_written: the effects from experiments using attention essay, emotion video or Stroop as the depleting task
+      concept: people
+    lab: dang-lund
+    excluded: >-
+      Table 2 prints k = 39, but Table 1 gives 13 + 21 + 6 = 40 effects for these
+      three tasks, and the text's Q (39) also implies 40. Kept as printed.
+    receipt:
+      quote: {exact: "Only reliable depletions 39"}
+
+  - id: dang2018.s3
+    n: 28
+    population:
+      as_written: the effects from experiments using attention video as the depleting task
+      concept: people
+    lab: dang-lund
+    receipt:
+      quote: {exact: "AV 28 0.21** (0.08, 0.33)"}
+
+  - id: dang2018.s4
+    n: 6
+    population:
+      as_written: the effects from experiments using the Stroop as the depleting task
+      concept: people
+    lab: dang-lund
+    receipt:
+      quote: {exact: "S 6 0.44*** (0.18, 0.69)"}
+
+findings:
+  # --- The overall effect (Table 2) ---
+  - id: dang2018.f1
+    label: Using self-control first worsens later self-control, across 142 effects
+    sample: dang2018.s1
+    estimand:
+      intervention: {as_written: "a depleting task: one of the frequently used self-control tasks", concept: self-control-exertion}
+      comparison: {as_written: a comparable but neutral task, concept: no-self-control-demand}
+      outcome: {as_written: "performance on a second, unrelated self-control task (any of the 8 frequently used outcome tasks); positive g means worse after depletion", concept: self-control-performance}
+    test: {kind: none, p: "<.001"}
+    estimate: {measure: hedges_g, value: "0.38", interval: ["0.31", "0.45"], direction: intervention_lower}
+    design: {kind: meta_analysis, preregistered: unclear}
+    also_reported: >-
+      Random effects. Z = 10.80; Q(141) = 358.87, p < .001; I² = 60.67%. Neither
+      the PET (−0.18) nor the PEESE (0.05) coefficient was significant, which the
+      author sets aside because the heterogeneity is too high for PET-PEESE.
+    where: [{form: table, table: 2, section: "Result > The overall effect"}]
+    receipt:
+      quote: {exact: "g = 0.38 (0.31, 0.45), Z = 10.80, p < .001, Q (141) = 358.87"}
+
+  - id: dang2018.f2
+    label: The overall effect shrinks but stays after trim-and-fill correction
+    sample: dang2018.s1
+    estimand:
+      intervention: {as_written: "a depleting task: one of the frequently used self-control tasks", concept: self-control-exertion}
+      comparison: {as_written: a comparable but neutral task, concept: no-self-control-demand}
+      outcome: {as_written: "performance on a second, unrelated self-control task; positive g means worse after depletion", concept: self-control-performance}
+    test: {kind: none, p: "<0.001"}
+    estimate: {measure: hedges_g, value: "0.24", interval: ["0.16", "0.32"], direction: intervention_lower}
+    design: {kind: meta_analysis, preregistered: unclear}
+    authors_caveat: >-
+      Some researchers question trim and fill as a bias correction, so the author
+      says it might be inadequate to draw strong conclusions from these analyses.
+    also_reported: Trim and fill imputed 31 effects (Table 2). Z = 5.88.
+    where: [{form: table, table: 2, section: "Result > The overall effect"}]
+    receipt:
+      quote: {exact: "after imputing new effect sizes by the trim and fill, g = 0.24 (0.16, 0.32), Z = 5.88, p < 0.001"}
+
+  - id: dang2018.f3
+    label: A larger effect when only the three 'reliable' depleting tasks are pooled
+    sample: dang2018.s2
+    estimand:
+      intervention: {as_written: "attention essay, emotion video or Stroop as the depleting task", concept: self-control-exertion}
+      comparison: {as_written: a comparable but neutral task, concept: no-self-control-demand}
+      outcome: {as_written: "performance on a second, unrelated self-control task; positive g means worse after depletion", concept: self-control-performance}
+    test: {kind: none, p: "<0.001"}
+    estimate: {measure: hedges_g, value: "0.42", interval: ["0.32", "0.51"], direction: intervention_lower}
+    design: {kind: meta_analysis, preregistered: unclear}
+    authors_caveat: >-
+      "this was a tentative post hoc analysis and thus should be treated as
+      illuminating rather than conclusive". The three tasks were picked after
+      seeing which gave homogeneous effects.
+    also_reported: >-
+      Z = 8.61. Q(39) = 49.74, p = 0.116; I² = 25.08%. Trim and fill imputed none.
+      PET b = 0.79 and PEESE b = 0.56, both p < 0.001.
+    where: [{form: table, table: 2, section: "Result > The overall effect"}]
+    receipt:
+      quote: {exact: "g = 0.42 (0.32, 0.51), Z = 8.61, p < 0.001"}
+
+  # --- Attention video, the task Lurquin et al. (2016) used (Table 1) ---
+  - id: dang2018.f4
+    label: Attention video as the depleting task, before correction
+    sample: dang2018.s3
+    estimand:
+      intervention: {as_written: attention video, concept: video-attention-control-task}
+      comparison: {as_written: a comparable but neutral task, concept: no-self-control-demand}
+      outcome: {as_written: "performance on a second, unrelated self-control task; positive g means worse after depletion", concept: self-control-performance}
+    test: {kind: none, p: "0.001"}
+    estimate: {measure: hedges_g, value: "0.21", interval: ["0.08", "0.33"], direction: intervention_lower}
+    design: {kind: meta_analysis, preregistered: unclear}
+    also_reported: Z = 3.28. Q = 56.84, p < .001; I² = 51.84% (Table 1).
+    where: [{form: table, table: 1, section: "Result > The effect of each depleting task"}]
+    receipt:
+      quote: {exact: "the random effects model revealed a significant effect for attention video, g = 0.21 (0.08, 0.33), Z = 3.28, p = 0.001"}
+
+  - id: dang2018.f5
+    label: Attention video's effect is no longer significant after trim-and-fill correction
+    sample: dang2018.s3
+    estimand:
+      intervention: {as_written: attention video, concept: video-attention-control-task}
+      comparison: {as_written: a comparable but neutral task, concept: no-self-control-demand}
+      outcome: {as_written: "performance on a second, unrelated self-control task; positive g means worse after depletion", concept: self-control-performance}
+    test: {kind: none, p: "0.09"}
+    estimate: {measure: hedges_g, value: "0.13", interval: ["-0.02", "0.28"], direction: intervention_lower}
+    design: {kind: meta_analysis, preregistered: unclear}
+    also_reported: Trim and fill imputed 4 effects (Table 1). Z = 1.72.
+    where: [{form: table, table: 1, section: "Result > The effect of each depleting task"}]
+    receipt:
+      quote: {exact: "g = 0.13 (−0.02, 0.28), Z = 1.72, p = 0.09"}
+
+  # --- Stroop, the first task Vadillo et al. (2018) tested against this estimate ---
+  - id: dang2018.f6
+    label: Stroop as the depleting task
+    sample: dang2018.s4
+    estimand:
+      intervention: {as_written: stroop, concept: stroop-task}
+      comparison: {as_written: a comparable but neutral task, concept: no-self-control-demand}
+      outcome: {as_written: "performance on a second, unrelated self-control task; positive g means worse after depletion", concept: self-control-performance}
+    test: {kind: none, p: "<.001"}
+    estimate: {measure: hedges_g, value: "0.44", interval: ["0.18", "0.69"], direction: intervention_lower}
+    design: {kind: meta_analysis, preregistered: unclear}
+    also_reported: Q = 7.63; I² = 32.13%. Trim and fill imputed none, so g′ is the same (Table 1). p from the table's *** mark.
+    where: [{form: table, table: 1, section: "Result > The effect of each depleting task"}]
+    receipt:
+      quote: {exact: "S 6 0.44*** (0.18, 0.69)"}
+
+conclusions:
+  - id: dang2018.c1
+    says: >-
+      Exerting self-control lowers performance on a later self-control task by a
+      small to medium amount, even after trim-and-fill correction for small-study
+      bias, though these analyses are not strong enough for a firm conclusion that
+      the effect exists.
+    hedged: true
+    scope: {intervention: self-control-exertion, outcome: self-control-performance, population: people}
+    where: [{form: text, section: "Discussion > Does ego depletion exist?"}]
+    receipt:
+      quote: {exact: "Both analyses found a small-to-medium level of effect size after bias correction by using the trim and fill method (g = 0.24)"}
+
+  - id: dang2018.c2
+    says: Watching a video while ignoring words on screen (the attention video task) does not reliably deplete self-control.
+    hedged: true
+    scope: {intervention: video-attention-control-task, outcome: self-control-performance, population: people}
+    where: [{form: text, section: Abstract}]
+    receipt:
+      quote: {exact: "The results suggest that attention video should be an ineffective depleting task"}
+
+links:
+  - {id: dang2018.l1, from: dang2018.f1, to: dang2018.c1, role: supports}
+  - {id: dang2018.l2, from: dang2018.f2, to: dang2018.c1, role: supports}
+  - {id: dang2018.l3, from: dang2018.f5, to: dang2018.c2, role: supports}
+  - id: dang2018.l4
+    from: dang2018.f1
+    to: lurquin2016.f1
+    role: mentions
+    as_coded: {measure: hedges_g, value: "-0.22", positive_means: intervention_lower}
+    note: >-
+      Included as g = −0.22, the reverse of the depletion effect: the depletion group
+      did slightly better on OSPAN. It sits in the attention video pool (f4, f5) and so
+      in the overall pool (f1). Dang doesn't name the study in the text or the
+      reference list; it is identified by n = 200, preregistration, the attention
+      video task and the effect. The supplementary study list wasn't checked.
+    receipt:
+      quote: {exact: "The experiment with the second largest sample size (n = 200), which was a pre-registered study, even reported a non-significant reversed effect (g = −0.22)"}
+  - id: dang2018.l5
+    from: dang2018
+    to: carter2015
+    role: extends
+    note: >-
+      Starts from Carter et al.'s (2015) set of studies, removes or corrects some, and
+      adds 32 newer effects. Disagrees with Carter et al. that PET-PEESE shows the
+      effect is indistinguishable from zero, arguing the heterogeneity is too high
+      for that method; its trim-and-fill estimate (0.24) matches theirs.
+    receipt:
+      quote: {exact: "Based on Carter et al.’s (2015) work, the current project conducted a stricter and updated meta-analysis"}

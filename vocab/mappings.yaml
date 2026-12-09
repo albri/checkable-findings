@@ -1,5 +1,6 @@
-# Layer 2: how concepts relate. Each mapping is a claim in its own right, with
-# a confidence and a reason. The two marked "contested" are where the
+# Layer 2: how concepts relate, named as in SKOS ("a broadMatch b": b is the
+# broader idea). Each mapping is a judgement in its own right, with a
+# confidence and a reason. The two marked "contested" are where the
 # ego-depletion argument actually lives: is this task really self-control?
 mappings:
   - subject: video-attention-control-task
@@ -100,4 +101,61 @@ mappings:
       reason: >-
         Overriding the urge to read the word is a standard measure of inhibitory
         control, one part of self-control.
+      checked_by_person: false
+
+  - subject: letter-avoidance-writing-task
+    relation: broadMatch
+    object: self-control-exertion
+    confidence: 0.7
+    receipt:
+      by: claude-opus-5-5 (Anthropic)
+      date: 2026-12-09
+      reason: >-
+        Writing without common letters means overriding habitual word choice.
+        In Vohs et al. people rated it far more effortful than the unrestricted
+        version (d = 3.09), but effort is not the same thing as self-control.
+      source: vohs2021
+      quote: "had people write a story with or without difficult instructions"
+      checked_by_person: false
+
+  - subject: multiple-self-control-tasks
+    relation: broadMatch
+    object: self-control-exertion
+    confidence: 0.8
+    receipt:
+      by: claude-opus-5-5 (Anthropic)
+      date: 2026-12-09
+      reason: >-
+        Two first tasks, each thought to need self-control. As contested as the
+        tasks it is made of; two in a row should, if anything, demand more.
+      source: carter2013
+      quote: "two initial tasks thought to require self-control"
+      checked_by_person: false
+
+  - subject: cognitive-estimation
+    relation: broadMatch
+    object: self-control-performance
+    confidence: 0.5
+    receipt:
+      by: claude-opus-5-5 (Anthropic)
+      date: 2026-12-09
+      reason: >-
+        Contested. Vohs et al. chose it as a self-control outcome because the
+        answers can't be looked up or worked out by rule, but it is mainly a
+        test of reasoning, and few depletion studies use it.
+      source: vohs2021
+      quote: "is thought to require self-control because answers cannot be determined algorithmically or with declarative knowledge"
+      checked_by_person: false
+
+  - subject: self-reported-difficulty
+    relation: closeMatch
+    object: self-reported-effort
+    confidence: 0.7
+    receipt:
+      by: claude-opus-5-5 (Anthropic)
+      date: 2026-12-09
+      reason: >-
+        Both are manipulation checks on the first task: did it feel demanding?
+        Vohs et al. average the two into one effort index. They can diverge
+        (a task can feel hard without people trying hard).
       checked_by_person: false

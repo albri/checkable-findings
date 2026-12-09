@@ -141,10 +141,29 @@ class Corpus:
         return list(out.values())
 
 
+_INITIALS = re.compile(r"^(?:[A-Z]\.?-?){1,4}$")
+
+
+def _surnames(authors: str) -> list[str]:
+    """Surnames from an author list in any of the usual styles: 'Carter EC, McCullough ME',
+    'Boat R., Taylor I. M.' or 'Stanley, T. D., and Doucouliagos, H.'."""
+    names = []
+    for piece in authors.split(","):
+        piece = re.sub(r"^(?:and|&)\s+", "", piece.strip())
+        words = piece.split()
+        while len(words) > 1 and _INITIALS.match(words[-1]):
+            words.pop()  # trailing initials: 'Taylor I. M.' -> 'Taylor'
+        if not words or piece.rstrip(".") == "et al" or _INITIALS.match(words[0]):
+            continue  # empty, 'et al', or the initials half of 'Stanley, T. D.'
+        names.append(" ".join(words))
+    return names
+
+
 def short_cite(source_id: str, cite: str) -> str:
     """'Carter EC, McCullough ME. Publication bias...' -> 'Carter and McCullough (2014)'."""
-    authors = cite.split(". ", 1)[0]
-    names = [a.strip().split(" ")[0] for a in authors.split(",") if a.strip() and a.strip() != "et al"]
+    year_in_brackets = re.search(r"\((?:19|20)[0-9]{2}[a-z]?\)", cite)
+    authors = cite[:year_in_brackets.start()] if year_in_brackets else cite.split(". ", 1)[0]
+    names = _surnames(authors)
     if "et al" in authors or len(names) > 2:
         who = f"{names[0]} et al."
     elif len(names) == 2:

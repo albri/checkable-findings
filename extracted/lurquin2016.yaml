@@ -398,9 +398,9 @@ links:
   - {id: lurquin2016.l4, from: lurquin2016.f13, to: lurquin2016.c1, role: supports}
   - {id: lurquin2016.l5, from: lurquin2016.c1, to: lurquin2016.c4, role: assumes}
   - {id: lurquin2016.l6, from: lurquin2016.c1, to: lurquin2016.c2, role: supports, route: this-study}
-  - {id: lurquin2016.l7, from: carter2013, to: lurquin2016.c2, role: supports, route: carter2013, receipt: {quote: {exact: "There are also more recent failures to replicate the ego-depletion effect"}}}
-  - {id: lurquin2016.l8, from: xu2014, to: lurquin2016.c2, role: supports, route: xu2014, receipt: {quote: {exact: "There are also more recent failures to replicate the ego-depletion effect"}}}
-  - {id: lurquin2016.l9, from: carter2014, to: lurquin2016.c2, role: supports, route: carter2014, receipt: {quote: {exact: "suggested that the true effect of ego-depletion was not significantly different from zero"}}}
+  - {id: lurquin2016.l7, from: carter2013.c1, to: lurquin2016.c2, role: supports, route: carter2013, receipt: {quote: {exact: "There are also more recent failures to replicate the ego-depletion effect"}}}
+  - {id: lurquin2016.l8, from: xu2014.c1, to: lurquin2016.c2, role: supports, route: xu2014, receipt: {quote: {exact: "There are also more recent failures to replicate the ego-depletion effect"}}}
+  - {id: lurquin2016.l9, from: carter2014.c1, to: lurquin2016.c2, role: supports, route: carter2014, receipt: {quote: {exact: "suggested that the true effect of ego-depletion was not significantly different from zero"}}}
   - {id: lurquin2016.l10, from: carter2015, to: lurquin2016.c2, role: supports, route: carter2015, receipt: {quote: {exact: "found little evidence for the ego-depletion effect"}}}
   - {id: lurquin2016.l11, from: lurquin2016.f14, to: lurquin2016.c3, role: supports}
   - {id: lurquin2016.l12, from: lurquin2016.f15, to: lurquin2016.c3, role: supports}

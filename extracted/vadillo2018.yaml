@@ -1,0 +1,286 @@
+# Layer 1: what was pulled out of Vadillo, Gold and Osman (2018), Royal Society
+# Open Science, CC BY 4.0. A reanalysis of the public Many Labs 3 data: did
+# people who happened to do the Stroop task before the unsolvable anagrams give
+# up on the anagrams sooner? Numbers are kept as printed text.
+source: vadillo2018
+kind: paper
+year: 2018
+extracted:
+  by: claude-opus-5-5 (Anthropic), working by hand in a Claude Code session
+  date: 2026-12-09
+  checked_by_person: false
+  note: >-
+    From the Europe PMC full text. The paper prints no d for its main test, so
+    the d in vadillo2018.f1 is worked out from t and the two group sizes. The
+    text conversion flattens subscripts, so t with 2059 df appears as "t2059"
+    and the coefficient's standard error as "s.e.b". No person has checked this
+    file yet.
+
+references:
+  ebersole2016:
+    cite: "Ebersole CR, Atherton OE, Belanger AL, Skulborstad HM, Allen JM, Banks JB, Nosek BA. 2016. Many Labs 3: evaluating participant pool quality across the academic semester via replication. J. Exp. Social Psychol. 67, 68–82."
+    doi: 10.1016/j.jesp.2015.10.012
+  hagger2010:
+    cite: "Hagger MS, Wood C, Stiff C, Chatzisarantis NL. 2010. Ego depletion and the strength model of self-control: a meta-analysis. Psychol. Bull. 136, 495–525."
+    doi: 10.1037/a0019486
+  carter2014:
+    cite: "Carter EC, McCullough ME. 2014. Publication bias and the limited strength model of self-control: has the evidence for ego depletion been overestimated? Front. Psychol. 5, 823"
+    doi: 10.3389/fpsyg.2014.00823
+  carter2015:
+    cite: "Carter EC, Kofler LM, Forster DE, McCullough ME. 2015. A series of meta-analytic tests of the depletion effect: self-control does not seem to rely on a limited resource. J. Exp. Psychol. Gen. 144, 796–815."
+    doi: 10.1037/xge0000083
+  dang2018:
+    cite: "Dang J. 2018. An updated meta-analysis of the ego depletion effect. Psychol. Res. 82, 645–651."
+    doi: 10.1007/s00426-017-0862-x
+  hagger2016:
+    cite: "Hagger MS, Chatzisarantis NLD, Alberts H, Anggono CO, Batailler C, Birt AR, Zwienenberg M. 2016. A multilab preregistered replication of the ego-depletion effect. Perspect. Psychol. Sci. 11, 546–573."
+    doi: 10.1177/1745691616652873
+  baumeister2016:
+    cite: "Baumeister RF, Vohs KD. 2016. Misguided effort with elusive implications. Perspect. Psychol. Sci. 11, 574–575."
+    doi: 10.1177/1745691616652878
+
+samples:
+  - id: vadillo2018.s1
+    n: 2062
+    population:
+      as_written: Many Labs 3 participants, gathered by 20 teams of researchers including a sample tested on mTurk, who did the anagram task between slots 6 and 22 of the session
+      concept: adults
+    period: one academic term (Many Labs 3's data collection; dates not given in this paper)
+    lab: many-labs-3
+    dataset: many-labs-3
+    excluded: 1371 of the 3433 in Many Labs 3. Only those who did the anagram task between slots 6 and 22 were eligible, to reduce the overlap between task order and position in the session.
+    receipt:
+      quote: {exact: "Consequently, the following analyses are based on a sample of 2062 participants."}
+      note: Many Labs 3 (Ebersole et al. 2016) is the data source; it is not in the corpus yet, so it is listed under references.
+
+findings:
+  # --- The main test ---
+  - id: vadillo2018.f1
+    label: Persistence on unsolvable anagrams after a short Stroop task vs before it
+    sample: vadillo2018.s1
+    estimand:
+      outcome: {as_written: "time spent on the unsolvable anagram task, in seconds (capped at 240 s)", concept: persistence}
+      intervention: {as_written: "Stroop first (SF): the Stroop task came earlier in the session than the anagrams", concept: stroop-task}
+      comparison: {as_written: "anagram first (AF): the anagrams came before the Stroop task", concept: no-self-control-demand}
+    groups:
+      stroop_first: {n: 1059}
+      anagrams_first: {n: 1003}
+    test:
+      kind: t
+      statistic: "0.163"
+      df: [2059]
+      p: "0.871"
+      of: "the condition coefficient (AF = +1, SF = −1) in a regression of persistence on slot and condition"
+    estimate:
+      measure: cohens_d
+      value: "0.0072"
+      direction: intervention_lower
+      worked_out: >-
+        d = t × √(1/n1 + 1/n2) from t(2059) = 0.163 with 1059 (Stroop first)
+        and 1003 (anagrams first) people, giving 0.00718 (0.00716 to 0.00720
+        across t's rounding). The t comes from a regression that also allows
+        for slot, so this is a slot-adjusted d; slot explains little of the
+        variation in persistence (r = −0.0493), so an unadjusted d would be
+        much the same. Direction: b = +0.266 with anagrams first coded +1, so
+        the anagrams-first group persisted slightly longer and the Stroop-first
+        group slightly less.
+    design: {kind: randomised_experiment, preregistered: false}
+    authors_caveat: >-
+      Persistence was capped at 240 s and 366 of the 2062 hit the cap, giving a
+      bimodal outcome; the authors say results were "virtually identical" without
+      them but that keeping them "violates the normality assumption of the
+      regression tests". The Stroop task was brief (12 practice and 63 test
+      trials, a third of them congruent), which they raise as a possible reason
+      for the null but think unlikely, since the Stroop effect itself was large
+      (d = 0.91). They also raise that a long, probably tiresome session may have
+      left people unmotivated on the anagrams, but say Figure 1 doesn't fit that.
+    also_reported: >-
+      b = 0.266 s (s.e. 1.635), with anagrams first coded +1 and Stroop first −1,
+      so after allowing for slot the Stroop-first group persisted about 0.5 s
+      less. Means are shown only in Figure 1.
+    where: [{form: text, section: "3. Results"}, {form: figure, figure: 1}]
+    receipt:
+      quote: {exact: "but not condition, b = 0.266, s.e.b = 1.635, t2059 = 0.163, p = 0.871"}
+      note: >-
+        Group sizes from the Discussion ("With 1003 participants in condition AF
+        and 1059 in SF"). Coding from the Results ("condition (AF = +1 versus SF
+        = −1)"). Task order came from Many Labs 3's random ordering of tasks
+        ("sorted randomly across a sequence of slots"; "semi-random order"), so
+        the comparison is randomised, but the Stroop-first group tended to do the
+        anagrams later in the session, which the regression's slot term and the
+        slot 6–22 restriction are meant to handle. Not preregistered: a reanalysis
+        of existing public data, whose result the authors say they 'postdict'; Many
+        Labs 3's own registration didn't include this comparison. No test.design:
+        the df (2059 = 2062 − 2 predictors − 1) are a regression's, and the
+        regression_term design checks an F's pair of df, not a t's single df.
+
+  - id: vadillo2018.f2
+    label: Same comparison site by site, pooled across the 21 subsamples
+    sample: vadillo2018.s1
+    estimand:
+      outcome: {as_written: "time spent on the unsolvable anagram task, in seconds (capped at 240 s)", concept: persistence}
+      intervention: {as_written: "Stroop first (SF)", concept: stroop-task}
+      comparison: {as_written: "anagram first (AF)", concept: no-self-control-demand}
+    test:
+      kind: none
+      p: "0.811"
+      of: "the random-effects average of the 21 subsamples' condition coefficients (each from a regression on slot and condition), tested with z = −0.239"
+    design: {kind: randomised_experiment, preregistered: false}
+    also_reported: >-
+      Average b = −0.435 s (s.e. 1.822), 95% CI (−4.006, 3.136), with anagrams
+      first coded +1. The sign is opposite to vadillo2018.f1: averaged over
+      sites, the Stroop-first group persisted very slightly longer. Spread
+      between sites: Q20 = 23.326, p = 0.273, I2 = 19.07%. Only the University
+      of Virginia sample's coefficient was significant on its own (b = 15.736,
+      t114 = 2.625, p = 0.0098, Stroop first persisting less), and not after a
+      Bonferroni correction for 21 tests (alpha = 0.0024).
+    where: [{form: text, section: "3. Results"}, {form: figure, figure: 2}]
+    receipt:
+      quote: {exact: "we failed to detect a significant average effect of condition, b = −0.435, s.e.b = 1.822, 95% CI (−4.006, 3.136), z = −0.239, p = 0.811"}
+      note: No d is recorded because no standard deviation is printed to scale b by; z is not one of the test kinds here, so it is kept in test.of.
+
+  - id: vadillo2018.f3
+    label: Persistence when the anagrams came straight after the Stroop task vs before it
+    sample: vadillo2018.s1
+    estimand:
+      outcome: {as_written: "time spent on the unsolvable anagram task, in seconds (capped at 240 s)", concept: persistence}
+      intervention: {as_written: "SF-2: the anagrams came immediately after the Stroop task", concept: stroop-task}
+      comparison: {as_written: "anagram first (AF)", concept: no-self-control-demand}
+    test:
+      kind: t
+      statistic: "0.187"
+      df: [1300]
+      p: "0.852"
+      of: "the condition coefficient (AF = +1, SF-2 = −1) in a regression of persistence on slot and condition"
+    design: {kind: randomised_experiment, preregistered: false}
+    also_reported: >-
+      b = 0.421 s (s.e. 2.253): the SF-2 group persisted very slightly less. The
+      df imply 1303 people, so about 300 in SF-2 if all 1003 AF participants were
+      kept, but the paper prints the group sizes only in Figure 1. Pooled site by
+      site: b = −0.574, 95% CI (−4.857, 3.709), z = −0.262, p = 0.793.
+    where: [{form: text, section: "3. Results"}, {form: figure, figure: 1}]
+    receipt:
+      quote: {exact: "and b = 0.421, s.e.b = 2.253, t1300 = 0.187, p = 0.852, respectively"}
+      note: A subset of the same people as vadillo2018.f1, so it isn't independent of it.
+
+  # --- Is persistence sensitive to fatigue at all? ---
+  - id: vadillo2018.f4
+    label: Doing the anagrams later in the session lowered persistence slightly
+    sample: vadillo2018.s1
+    estimand:
+      outcome: {as_written: "time spent on the unsolvable anagram task, in seconds (capped at 240 s)", concept: persistence}
+      intervention: {as_written: "slot (6–22) at which the anagram task came in the session", concept: time-on-task}
+    test:
+      kind: t
+      statistic: "-2.025"
+      df: [2059]
+      p: "0.043"
+      of: "the slot coefficient in a regression of persistence on slot and condition"
+    design: {kind: randomised_experiment, preregistered: false}
+    also_reported: b = −0.667 s per slot (s.e. 0.329).
+    where: [{form: text, section: "3. Results"}]
+    receipt:
+      quote: {exact: "found a significant effect of slot, b = −0.667, s.e.b = 0.329, t2059 = −2.025, p = 0.043"}
+      note: Slot was set by Many Labs 3's random ordering of tasks.
+
+  - id: vadillo2018.f5
+    label: Persistence barely correlated with how far into the session the anagrams came
+    sample: vadillo2018.s1
+    estimand:
+      outcome: {as_written: persistence on the anagram-solving task, concept: persistence}
+      intervention: {as_written: block, concept: time-on-task}
+    test: {kind: r, statistic: "-0.0493", p: "0.025"}
+    estimate: {measure: correlation, value: "-0.0493"}
+    design: {kind: randomised_experiment, preregistered: false}
+    where: [{form: text, section: "4. Discussion"}]
+    receipt:
+      quote: {exact: "the correlation between persistence and block was close to zero (r = −0.0493, p = 0.025)"}
+      note: >-
+        The paper prints no df or n for this correlation, and doesn't define
+        "block". p = 0.025 fits the 2062 people of the main analysis (df 2060);
+        it wouldn't fit all 3433.
+
+conclusions:
+  - id: vadillo2018.c1
+    says: In more than 2000 Many Labs 3 participants, doing a short Stroop task before unsolvable anagrams did not make people give up on the anagrams any sooner.
+    scope: {intervention: stroop-task, outcome: persistence, population: adults}
+    where: [{form: text, section: Abstract}]
+    receipt:
+      quote: {exact: "persistence on an anagram-solving task (a typical measure of self-control) was not affected by previous completion of a Stroop task"}
+
+  - id: vadillo2018.c2
+    says: Ego depletion may not be a real effect.
+    hedged: true
+    scope: {intervention: self-control-exertion, outcome: self-control-performance, population: people}
+    where: [{form: text, section: "4. Discussion"}]
+    receipt:
+      quote: {exact: "the present results converge on the conclusion that ego depletion may not be a real effect"}
+      note: >-
+        The paper offers this alongside an alternative: that the Stroop doesn't
+        deplete, or that anagram persistence is an insensitive measure
+        (vadillo2018.c3). The power argument takes the meta-analytic effect
+        sizes for Stroop studies as its yardstick (vadillo2018.l5).
+
+  - id: vadillo2018.c3
+    says: Persistence on impossible anagrams or puzzles may not be a sensitive measure of ego depletion.
+    hedged: true
+    scope: {outcome: persistence, population: people}
+    where: [{form: text, section: "4. Discussion"}]
+    receipt:
+      quote: {exact: "suggests that persistence in impossible anagrams or puzzles might not provide a sensitive measure of ego depletion"}
+      note: >-
+        Two arguments: persistence hardly moved with general fatigue across the
+        session, and in Carter et al.'s anagram studies the significant effects
+        come mostly from small, imprecise studies (a funnel-plot pattern read as
+        publication bias).
+
+links:
+  - {id: vadillo2018.l1, from: vadillo2018.f1, to: vadillo2018.c1, role: supports}
+  - {id: vadillo2018.l2, from: vadillo2018.f2, to: vadillo2018.c1, role: supports}
+  - {id: vadillo2018.l3, from: vadillo2018.f3, to: vadillo2018.c1, role: supports}
+  - {id: vadillo2018.l4, from: vadillo2018.c1, to: vadillo2018.c2, role: supports, route: this-study}
+  - id: vadillo2018.l5
+    from: vadillo2018.c2
+    to: dang2018.f6
+    role: mentions
+    note: >-
+      Dang's Stroop estimate is the yardstick for the power calculation, not a
+      premise: had it been too high, the conclusion would stand, and this
+      study's own finding goes against it (vadillo2018.l14). Recorded first as
+      'assumes'; changed on review of the role.
+    receipt:
+      quote: {exact: "our analysis had 0.983 power to detect an effect at the lower bound of the 95% confidence interval reported by Dang [9]"}
+  - {id: vadillo2018.l6, from: hagger2016, to: vadillo2018.c2, role: supports, route: hagger2016, receipt: {quote: {exact: "ego depletion reached statistical significance in only two laboratories, yielding an average effect size indistinguishable from zero"}}}
+  - {id: vadillo2018.l7, from: carter2014.c2, to: vadillo2018.c2, role: supports, route: carter2014, receipt: {quote: {exact: "this literature might be strongly biased by the selective publication of statistically significant findings or by data dredging and significance chasing"}}}
+  - {id: vadillo2018.l8, from: carter2015, to: vadillo2018.c2, role: supports, route: carter2015, receipt: {quote: {exact: "a suspicion confirmed by an independent series of meta-analyses published shortly afterwards"}}}
+  - {id: vadillo2018.l9, from: vadillo2018.f4, to: vadillo2018.c3, role: supports, route: this-study}
+  - {id: vadillo2018.l10, from: vadillo2018.f5, to: vadillo2018.c3, role: supports, route: this-study}
+  - {id: vadillo2018.l11, from: carter2015, to: vadillo2018.c3, role: supports, route: carter2015, receipt: {quote: {exact: "In figure 3, we replot the effect sizes of those studies against their standard errors"}}}
+  - id: vadillo2018.l12
+    from: vadillo2018
+    to: ebersole2016
+    role: applies
+    note: All the data are Many Labs 3's (public at osf.io/tdgk9); this paper reanalyses them for a comparison Many Labs 3 didn't set out to make.
+    receipt:
+      quote: {exact: "by reanalysing a pre-existing dataset from a recent large-scale multi-site study: Many Labs 3 [15]"}
+  - id: vadillo2018.l13
+    from: vadillo2018.f1
+    to: hagger2010
+    role: contradicts
+    note: Hagger et al.'s meta-analysis found d = 0.40 for the 13 studies that used the Stroop as the first task; this study, with Stroop first and over 2000 people, found about zero.
+    receipt:
+      quote: {exact: "included 13 ego depletion studies that used the Stroop as the depleting task and they yielded an average effect size (Cohen's d) of 0.40"}
+  - id: vadillo2018.l14
+    from: vadillo2018.f1
+    to: dang2018.f6
+    role: contradicts
+    note: Dang's meta-analysis found g = 0.44 (95% CI 0.18 to 0.69) for six studies using the Stroop; the authors say they had 0.983 power to detect even the lower bound.
+    receipt:
+      quote: {exact: "the average effect among six studies using the Stroop was g = 0.44"}
+  - id: vadillo2018.l15
+    from: vadillo2018
+    to: baumeister2016
+    role: mentions
+    note: Baumeister and Vohs blamed the registered replication's null on a weak first task; the authors chose the Stroop and anagrams partly because they meet the conditions Baumeister and Vohs set out.
+    receipt:
+      quote: {exact: "These conveniently fulfil the conditions that Baumeister & Vohs [11] outline."}

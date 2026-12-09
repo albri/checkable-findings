@@ -1,0 +1,23 @@
+# Layer 0: a pointer to the paper as published, never the paper itself.
+# `groundwork fetch dang2018` downloads these files into .cache/ and
+# checks each fingerprint. A different fingerprint means a different version.
+id: dang2018
+kind: systematic_review
+doi: 10.1007/s00426-017-0862-x
+title: "An updated meta-analysis of the ego depletion effect"
+authors:
+  - Junhua Dang
+year: 2018
+journal: "Psychological Research 82(4): 645–651"
+version: published
+licence: CC BY 4.0
+files:
+  - name: article.xml
+    role: text
+    url: https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6013521/fullTextXML
+    sha256: 736785b08dfdd6f8b891d0027791d1cf6db5b643c726de5dbc5db2a596cd1be9
+    retrieved: 2026-12-09
+    note: >-
+      Europe PMC JATS XML (PMC6013521). Its permissions read "© The Author(s) 2017"
+      with a Creative Commons Attribution 4.0 International License. Published
+      online 8 April 2017; in the 2018 issue.

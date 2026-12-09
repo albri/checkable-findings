@@ -1,0 +1,36 @@
+# Layer 0: a pointer to the paper as published, never the paper itself.
+id: xu2014
+kind: paper
+doi: 10.1371/journal.pone.0109950
+title: "Failure to Replicate Depletion of Self-Control"
+authors:
+  - Xiaomeng Xu
+  - Kathryn E. Demos
+  - Tricia M. Leahey
+  - Chantelle N. Hart
+  - Jennifer Trautvetter
+  - Pamela Coward
+  - Kathryn R. Middleton
+  - Rena R. Wing
+year: 2014
+journal: "PLOS ONE 9(10): e109950"
+version: published
+licence: CC BY 4.0
+files:
+  - name: article.xml
+    role: text
+    url: https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0109950&type=manuscript
+    sha256: c891b50a1673e48032271bc84b2366c311d86b6529c68c0df93499de3e86f6a3
+    retrieved: 2026-12-09
+  - name: data-s1.xlsx
+    role: data
+    url: https://journals.plos.org/plosone/article/file?type=supplementary&id=10.1371/journal.pone.0109950.s001
+    sha256: a97081022b6570924eac81605a9115a0410a37c2a8d0ede0b4ac448e10070a98
+    retrieved: 2026-12-09
+    note: "Data S1: de-identified data, handgrip studies (one row per participant)."
+  - name: data-s2.xlsx
+    role: data
+    url: https://journals.plos.org/plosone/article/file?type=supplementary&id=10.1371/journal.pone.0109950.s002
+    sha256: 59dcf9fa2920909187580c3b0ccad13c93b6125266719f2e6e0463cc4f9f1d55
+    retrieved: 2026-12-09
+    note: "Data S2: de-identified data, Stroop studies (one row per participant)."

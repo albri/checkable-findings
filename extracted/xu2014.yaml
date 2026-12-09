@@ -1,0 +1,289 @@
+# Layer 1: what was pulled out of Xu et al. (2014), PLOS ONE, CC BY 4.0.
+# Four small experiments: letter-crossing depletion task, then handgrip persistence (two
+# samples) or a Stroop task (two samples), each measured before and after the manipulation.
+source: xu2014
+kind: paper
+year: 2014
+extracted:
+  by: claude-opus-5-5 (Anthropic), working by hand in a Claude Code session
+  date: 2026-12-09
+  checked_by_person: false
+  note: >-
+    Numbers come from the Results text. The paper prints no group sizes; they were counted from
+    its data files (Data S1 and S2), which also reproduce every printed change score and d. The
+    paper's d and mean difference are control minus depletion on pre-to-post change scores, so
+    a negative d means the depletion group changed less negatively than the control group.
+    Partial eta squared is an image in the XML and is left out of quotes. One result per sample
+    per outcome; the two "combined" analyses pool two samples and are filed under the first of
+    them so the lineup can't count those people twice.
+
+references:
+  hagger2010:
+    cite: "Hagger MS, Wood C, Stiff C, Chatzisarantis NLD (2010) Ego depletion and the strength model of self-control: A meta-analysis. Psychol Bull 136: 495–525."
+    doi: 10.1037/a0019486
+  baumeister1998:
+    cite: "Baumeister RF, Bratslavsky E, Muraven M, Tice DM (1998) Ego depletion: Is the active self a limited resource? J Pers Soc Psychol 74: 1252–65."
+    doi: 10.1037/0022-3514.74.5.1252
+  magen2007:
+    cite: "Magen E, Gross JJ (2007) Harnessing the need for immediate gratification: Cognitive reconstrual modulates the reward value of temptations. Emotion 2(7): 415–428."
+    doi: 10.1037/1528-3542.7.2.415
+  carter2013b:
+    cite: "Carter E, McCullough M (2013) Is ego depletion too incredible? Evidence for the overestimation of the depletion effect. Behav Brain Sci 36: 683–684."
+    doi: 10.1017/S0140525X13000952
+
+samples:
+  - id: xu2014.s1
+    n: 52
+    population:
+      as_written: community adults over 18 (mean age 41.6), recruited in a local hospital cafeteria and by word of mouth
+      concept: adults
+    place: US-RI
+    period: not reported (before April 2014)
+    lab: wing-miriam
+    receipt:
+      quote: {exact: "Fifty two community adults (18 men and 34 women)"}
+      note: Handgrip study. Depletion 24, control 28 (Data S1).
+
+  - id: xu2014.s2
+    n: 49
+    population:
+      as_written: young adults aged 18–25 (mean age 19.7), recruited in a university dining hall and by word of mouth
+      concept: young-adults
+    place: US-RI
+    period: not reported (before April 2014)
+    lab: wing-miriam
+    excluded: "1 of 50: no post-test handgrip time in Data S1 (the paper doesn't say; its df imply 49)"
+    receipt:
+      quote: {exact: "Fifty young adults (32 men and 18 women)"}
+      note: Handgrip study. Depletion 26, control 23 analysed (Data S1).
+
+  - id: xu2014.s3
+    n: 38
+    population:
+      as_written: community adults over 18 (mean age 43.6), recruited in a local hospital cafeteria and by word of mouth
+      concept: adults
+    place: US-RI
+    period: not reported (before April 2014)
+    lab: wing-miriam
+    receipt:
+      quote: {exact: "38 adults (11 men and 27 women)"}
+      note: Stroop study. Depletion 17, control 21 (Data S2).
+
+  - id: xu2014.s4
+    n: 46
+    population:
+      as_written: young adults aged 18–25 (mean age 21.2), recruited in a university dining hall and by word of mouth
+      concept: young-adults
+    place: US-RI
+    period: not reported (before April 2014)
+    lab: wing-miriam
+    receipt:
+      quote: {exact: "46 young adults (14 men and 32 women)"}
+      note: Stroop study. Depletion 24, control 22 (Data S2).
+
+findings:
+  # --- Handgrip persistence ---
+  - id: xu2014.f1
+    label: Handgrip persistence after the hard vs easy letter-crossing task, community adults
+    sample: xu2014.s1
+    estimand:
+      outcome: {as_written: "change in handgrip persistence, pre-test to post-test (seconds held at 70% of maximum grip)", concept: persistence}
+      intervention: {as_written: "cross out only the e's not next to or one letter away from another vowel, on faintly printed text, after 2 minutes of crossing out every e", concept: letter-crossing-task}
+      comparison: {as_written: "keep crossing out every e", concept: no-self-control-demand}
+    groups:
+      depletion: {n: 24, mean: "-2.52"}
+      control: {n: 28, mean: "-7.04"}
+    test: {kind: F, statistic: "1.178", df: [1, 50], p: ".283", design: {kind: mixed_interaction, groups: 2, levels: 2}}
+    estimate: {measure: cohens_d, value: "-.302", direction: intervention_higher}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: >-
+      Mean difference (control minus depletion) -4.52 seconds, 95% CI -12.88 to 3.84. The depletion
+      group's persistence fell less than the control group's, the opposite of depletion.
+      Persistence fell from pre- to post-test overall, F(1,50) = 5.28, p = .026.
+    where: [{form: text, section: "Results > Handgrip Persistence"}, {form: figure, figure: 1}]
+    receipt:
+      quote: {exact: "−2.52±2.63 and −7.04±3.12 seconds, respectively, F(1,50) = 1.178, p = .283"}
+      note: >-
+        The Condition by Time interaction. d = −.302 follows in the same bracket, after the
+        partial eta squared that the text conversion drops. Means are mean change in seconds
+        (the ± values are standard errors); group sizes are from Data S1.
+
+  - id: xu2014.f2
+    label: Handgrip persistence after the hard vs easy letter-crossing task, young adults
+    sample: xu2014.s2
+    estimand:
+      outcome: {as_written: "change in handgrip persistence, pre-test to post-test (seconds held at 70% of maximum grip)", concept: persistence}
+      intervention: {as_written: "cross out only the e's not next to or one letter away from another vowel, on faintly printed text, after 2 minutes of crossing out every e", concept: letter-crossing-task}
+      comparison: {as_written: "keep crossing out every e", concept: no-self-control-demand}
+    groups:
+      depletion: {n: 26, mean: "-2.77"}
+      control: {n: 23, mean: "-2.79"}
+    test: {kind: F, statistic: "0.001", df: [1, 47], p: ".993", design: {kind: mixed_interaction, groups: 2, levels: 2}}
+    estimate: {measure: cohens_d, value: "-.002", direction: intervention_higher}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: >-
+      Mean difference (control minus depletion) -0.02 seconds, 95% CI -5.64 to 5.59: no
+      difference at all. Persistence fell slightly from pre- to post-test overall, F(1, 47) = 3.96,
+      p = .052.
+    where: [{form: text, section: "Results > Handgrip Persistence"}, {form: figure, figure: 1}]
+    receipt:
+      quote: {exact: "DEPLETION = −2.77±2.10 s, and in CONTROL = −2.79±1.77 s, F(1,47) = 0.001, p = .993"}
+      note: >-
+        d = −.002 follows after the dropped partial eta squared. F = 0.001 is too large for
+        p = .993 (it gives about .97 to .98). Recomputed from Data S1, F is about 0.00007, which
+        does give p = .993, so the printed F is the slip, not p. Group sizes are from Data S1.
+
+  - id: xu2014.f3
+    label: "Handgrip persistence, both handgrip samples combined (community and young adults)"
+    sample: xu2014.s1
+    estimand:
+      outcome: {as_written: "change in handgrip persistence, pre-test to post-test (seconds held at 70% of maximum grip)", concept: persistence}
+      intervention: {as_written: "cross out only the e's not next to or one letter away from another vowel, on faintly printed text, after 2 minutes of crossing out every e", concept: letter-crossing-task}
+      comparison: {as_written: "keep crossing out every e", concept: no-self-control-demand}
+      population: {as_written: "community adults and young adults together (samples s1 and s2, 101 people)"}
+    groups:
+      depletion: {n: 50, mean: "-2.65"}
+      control: {n: 51, mean: "-5.12"}
+    test: {kind: F, statistic: ".963", df: [1, 99], p: ".329", design: {kind: mixed_interaction, groups: 2, levels: 2}}
+    estimate: {measure: cohens_d, value: "-.195", direction: intervention_higher}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: Mean difference (control minus depletion) -2.47 seconds, 95% CI -7.48 to 2.53. The paper's Discussion gives the combined handgrip sample as 102, the number recruited.
+    where: [{form: text, section: "Results > Handgrip Persistence"}, {form: figure, figure: 3}]
+    receipt:
+      quote: {exact: "DEPLETION = −2.65±1.65 s, CONTROL = −5.12±1.90 s, F(1,99) = .963, p = .329"}
+      note: >-
+        COMBINED ANALYSIS of s1 and s2, not a separate sample: filed under s1 so the lineup
+        refuses it as the same people as f1 rather than counting them twice. d = −.195 follows
+        after the dropped partial eta squared. Group sizes are from Data S1.
+
+  # --- Modified Stroop ---
+  - id: xu2014.f4
+    label: Stroop reaction time after the hard vs easy letter-crossing task, community adults
+    sample: xu2014.s3
+    estimand:
+      outcome: {as_written: "change in reaction time on correct trials of an all-incongruent Stroop task, pre-test (20 trials) to post-test (80 trials), ms", concept: stroop-interference}
+      intervention: {as_written: "cross out only the e's not next to or one letter away from another vowel, on faintly printed text, after 2 minutes of crossing out every e", concept: letter-crossing-task}
+      comparison: {as_written: "keep crossing out every e", concept: no-self-control-demand}
+    groups:
+      depletion: {n: 17, mean: "-130.12"}
+      control: {n: 21, mean: "-161.34"}
+    test: {kind: F, statistic: ".210", df: [1, 36], p: ".649", design: {kind: mixed_interaction, groups: 2, levels: 2}}
+    estimate: {measure: cohens_d, value: "-.149", direction: intervention_higher}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: >-
+      Mean difference (control minus depletion) -31.22 ms, 95% CI -169.35 to 106.91. Both groups
+      got faster; the depletion group got less faster, which is the direction depletion predicts
+      for reaction time, though the Discussion counts this result as going the opposite way.
+    where: [{form: text, section: "Results > Modified Stroop"}, {form: figure, figure: 2}]
+    receipt:
+      quote: {exact: "DEPLETION = −130.12±28.21 ms, mean ± SE change in RT CONTROL = −161.34±56.75 ms, F(1,36) = .210, p = .649"}
+      note: d = −.149 follows after the dropped partial eta squared. Group sizes are from Data S2.
+
+  - id: xu2014.f5
+    label: Stroop reaction time after the hard vs easy letter-crossing task, young adults
+    sample: xu2014.s4
+    estimand:
+      outcome: {as_written: "change in reaction time on correct trials of an all-incongruent Stroop task, pre-test (20 trials) to post-test (80 trials), ms", concept: stroop-interference}
+      intervention: {as_written: "cross out only the e's not next to or one letter away from another vowel, on faintly printed text, after 2 minutes of crossing out every e", concept: letter-crossing-task}
+      comparison: {as_written: "keep crossing out every e", concept: no-self-control-demand}
+    groups:
+      depletion: {n: 24, mean: "-82.56"}
+      control: {n: 22, mean: "-63.30"}
+    test: {kind: F, statistic: ".497", df: [1, 44], p: ".485", design: {kind: mixed_interaction, groups: 2, levels: 2}}
+    estimate: {measure: cohens_d, value: ".208", direction: intervention_lower}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: >-
+      Mean difference (control minus depletion) 19.25 ms, 95% CI -35.80 to 74.31. The depletion
+      group got faster than the control group, the opposite of depletion, though the Discussion
+      names this as the one result in the expected direction.
+    where: [{form: text, section: "Results > Modified Stroop"}, {form: figure, figure: 2}]
+    receipt:
+      quote: {exact: "DEPLETION = −82.56±20.22 ms, mean change in RT CONTROL = −63.30±18.08 ms; F(1,44) = .497, p = .485"}
+      note: d = .208 follows after the dropped partial eta squared. Group sizes are from Data S2.
+
+  - id: xu2014.f6
+    label: "Stroop reaction time, both Stroop samples combined (community and young adults)"
+    sample: xu2014.s3
+    estimand:
+      outcome: {as_written: "change in reaction time on correct trials of an all-incongruent Stroop task, pre-test (20 trials) to post-test (80 trials), ms", concept: stroop-interference}
+      intervention: {as_written: "cross out only the e's not next to or one letter away from another vowel, on faintly printed text, after 2 minutes of crossing out every e", concept: letter-crossing-task}
+      comparison: {as_written: "keep crossing out every e", concept: no-self-control-demand}
+      population: {as_written: "community adults and young adults together (samples s3 and s4, 84 people)"}
+    groups:
+      depletion: {n: 41, mean: "-102.28"}
+      control: {n: 43, mean: "-111.18"}
+    test: {kind: F, statistic: ".066", df: [1, 82], p: ".798", design: {kind: mixed_interaction, groups: 2, levels: 2}}
+    estimate: {measure: cohens_d, value: "-.056", direction: intervention_higher}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: >-
+      Mean difference (control minus depletion) -8.90 ms, 95% CI -77.92 to 60.11. Both groups'
+      ± values are printed as 107.79. No difference in accuracy or in any block of 20 trials.
+    where: [{form: text, section: "Results > Modified Stroop"}, {form: figure, figure: 3}]
+    receipt:
+      quote: {exact: "DEPLETION = −102.28±107.79 ms, mean change in RT CONTROL = −111.18±107.79 ms, F(1,82) = .066, p = .798"}
+      note: >-
+        COMBINED ANALYSIS of s3 and s4, not a separate sample: filed under s3 so the lineup
+        can't count those people twice. d = −.056 follows after the dropped partial eta squared.
+        Group sizes are from Data S2.
+
+conclusions:
+  - id: xu2014.c1
+    says: In four studies, a hard letter-crossing task did not lower later handgrip persistence or Stroop performance compared with an easy version, in community adults or young adults.
+    scope: {intervention: letter-crossing-task, outcome: self-control-performance, population: adults}
+    where: [{form: text, section: Abstract}]
+    receipt:
+      quote: {exact: "There was no evidence for significant depletion effects in any of these four studies."}
+
+  - id: xu2014.c2
+    says: Depletion may have more limited effects than published studies imply, perhaps partly because of publication bias.
+    hedged: true
+    scope: {intervention: self-control-exertion, outcome: self-control-performance, population: people}
+    where: [{form: text, section: Discussion}]
+    receipt:
+      quote: {exact: "we suggest that our data may indicate that depletion has more limited effects on self-control than implied by the publications in this field"}
+
+links:
+  - {id: xu2014.l1, from: xu2014.f1, to: xu2014.c1, role: supports}
+  - {id: xu2014.l2, from: xu2014.f2, to: xu2014.c1, role: supports}
+  - {id: xu2014.l3, from: xu2014.f3, to: xu2014.c1, role: supports}
+  - {id: xu2014.l4, from: xu2014.f4, to: xu2014.c1, role: supports}
+  - {id: xu2014.l5, from: xu2014.f5, to: xu2014.c1, role: supports}
+  - {id: xu2014.l6, from: xu2014.f6, to: xu2014.c1, role: supports}
+  - {id: xu2014.l7, from: xu2014.c1, to: xu2014.c2, role: supports, route: this-study}
+  - {id: xu2014.l8, from: carter2014.c2, to: xu2014.c2, role: supports, route: carter2014, receipt: {quote: {exact: "as Carter & McCullough [6], [27] have suggested"}}}
+  - {id: xu2014.l9, from: carter2013b, to: xu2014.c2, role: supports, route: carter2013b, receipt: {quote: {exact: "as Carter & McCullough [6], [27] have suggested"}}}
+  - id: xu2014.l10
+    from: xu2014.f3
+    to: hagger2010
+    role: contradicts
+    note: The tasks were chosen from Hagger et al.'s meta-analysis for their large effects (letter crossing d = 0.77, handgrip d = 0.64). Combined, the handgrip studies went the other way (d = .195 favouring the depletion group).
+    receipt:
+      quote: {exact: "as it was the most commonly used manipulation with a consistently large effect size (d = 0.77 across 20 studies)"}
+  - id: xu2014.l11
+    from: xu2014.f6
+    to: hagger2010
+    role: contradicts
+    note: As for d1, for the Stroop outcome (Hagger et al. d = 0.76 across 15 studies).
+    receipt:
+      quote: {exact: "a modified Stroop task (d = 0.76 across 15 studies)"}
+  - id: xu2014.l12
+    from: xu2014
+    to: baumeister1998
+    role: applies
+    note: The letter-crossing depletion task follows Baumeister et al.'s procedure.
+    receipt:
+      quote: {exact: "Following the procedures reported by Baumeister et al [2]"}
+  - id: xu2014.l13
+    from: xu2014
+    to: magen2007
+    role: applies
+    note: The handgrip protocol (hold at 70% of one's own maximum grip) follows Magen and Gross.
+    receipt:
+      quote: {exact: "Handgrip persistence was determined using a protocol described by Magen and Gross [10]"}
+  - id: xu2014.l14
+    from: xu2014
+    to: carter2013.c1
+    role: mentions
+    note: Cited as one of the few published null depletion findings.
+    receipt:
+      quote: {exact: "Currently there are few papers in the literature that presents null depletion findings [28], [29]"}

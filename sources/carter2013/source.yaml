@@ -1,0 +1,25 @@
+# Layer 0: a pointer to the paper as published, never the paper itself.
+id: carter2013
+kind: paper
+doi: 10.1186/2050-7283-1-22
+title: "After a pair of self-control-intensive tasks, sucrose swishing improves subsequent working memory performance"
+authors:
+  - Evan C Carter
+  - Michael E McCullough
+year: 2013
+journal: "BMC Psychology 1(1): 22"
+version: published
+licence: CC BY 2.0
+files:
+  - name: article.xml
+    role: text
+    url: https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4269986/fullTextXML
+    sha256: 662d5e103fed620a9da54f006945ad2d2084e5323c6c38a4c42678594b338200
+    retrieved: 2026-12-09
+    note: Europe PMC full text (PMC4269986). The first request returned a server error page; the second returned the article.
+  - name: table-s1.docx
+    role: supplement
+    url: https://static-content.springer.com/esm/art%3A10.1186%2F2050-7283-1-22/MediaObjects/40359_2013_19_MOESM3_ESM.docx
+    sha256: 2ffc901baf8ce8a8e9a610cf37f1039d4e548e4d1c3fdc23f28e11b818c5db01
+    retrieved: 2026-12-09
+    note: "Additional file 3 (Table S1): cell means, standard deviations and sample sizes for each combination of effort and rinse conditions."

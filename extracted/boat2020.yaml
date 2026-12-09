@@ -1,0 +1,363 @@
+# Layer 1: what was pulled out of Boat et al. (2020), Frontiers in
+# Neuroscience, CC BY 4.0. Within-subjects: 29 people each held a wall-sit
+# until they gave up, four times, after a 4-minute congruent Stroop task or an
+# incongruent one lasting 4, 8 or 16 minutes. Numbers are kept as printed text.
+source: boat2020
+kind: paper
+year: 2020
+extracted:
+  by: claude-opus-5-5 (Anthropic), working by hand in a Claude Code session
+  date: 2026-12-09
+  checked_by_person: false
+  note: >-
+    From the Frontiers full text (NLM XML). The ± values the paper prints are
+    standard errors (the figure captions say mean ± SEM), so no SDs are recorded.
+    Because everyone did every condition, results carry no groups (each
+    condition had all 29 people) and the paired df are checked against the
+    sample. No person has checked this file yet.
+
+references:
+  giboin2019:
+    cite: "Giboin L., Wolff W. (2019). The effect of ego-depeltion or mental fatigue on subsequent physical endurance performance: a meta-analysis. Perf. Enahnc. Health 7, 1–23."
+    doi: 10.1016/j.peh.2019.100150
+  wolff2019:
+    cite: "Wolff W., Sieber V., Bieleke M., Englert C. (2019). Task duration and task order do not matter: no effect on self-control performance. Psychol. Res."
+    doi: 10.31234/osf.io/ub4p5
+  boat2017:
+    cite: "Boat R., Taylor I. M. (2017). Prior self-control exertion and perceptions of pain during a physically demanding task. Psychol. Sport Exerc. 33, 1–6."
+    doi: 10.1016/j.psychsport.2017.07.005
+
+samples:
+  - id: boat2020.s1
+    n: 29
+    population:
+      as_written: 29 healthy participants (11 male, 18 female) aged 18–22, exercising on about 3 days a week
+      concept: young-adults
+    place: GB
+    period: not reported (submitted June 2020)
+    lab: boat-ntu
+    receipt:
+      quote: {exact: "The sample consisted of 29 participants (11 male, 18 female) aged 18–22 years old"}
+      note: Sport Science, Nottingham Trent University; ethics approval from its committee. Each person came four times, at least 48 h apart.
+
+findings:
+  # --- Wall-sit time (persistence) ---
+  - id: boat2020.f1
+    label: Wall-sit time differed across the four first-task conditions
+    sample: boat2020.s1
+    estimand:
+      outcome: {as_written: "wall-sit performance time (s), held until volitional exhaustion", concept: persistence}
+      intervention: {as_written: "first task: incongruent Stroop for 4, 8 or 16 min, or congruent Stroop for 4 min", concept: stroop-task}
+    test: {kind: F, statistic: "22.7", df: [3, 84], p: "<0.001", design: {kind: mixed_within, groups: 1, levels: 4}}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    where: [{form: text, section: "Results > Wall-Sit Performance Time"}, {form: figure, figure: 1}]
+    receipt:
+      quote: {exact: "main effect of trial, F(3,84) = 22.7, p < 0.001"}
+      note: >-
+        One-way repeated-measures ANOVA. Within-subjects, in counterbalanced
+        order ("The order of the sessions was counterbalanced to eliminate order
+        effects"); the paper doesn't say the orders were assigned at random. No
+        preregistration is mentioned anywhere in the paper.
+
+  - id: boat2020.f2
+    label: Wall-sit time after a 4-minute incongruent vs a 4-minute congruent Stroop task
+    sample: boat2020.s1
+    estimand:
+      outcome: {as_written: "wall-sit performance time (s), held until volitional exhaustion", concept: persistence}
+      intervention: {as_written: "self-control task: incongruent Stroop task for 4 min (short duration)", concept: stroop-task}
+      comparison: {as_written: "non-self-control task: congruent Stroop task for 4 min", concept: no-self-control-demand}
+    test: {kind: t, statistic: "2.8", df: [28], p: "0.008", design: {kind: paired}}
+    estimate: {measure: cohens_d, value: "0.38", direction: intervention_lower}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: >-
+      Mean ± SEM: 148 ± 9 s (range 74–263) after the incongruent task and
+      166 ± 9 s (range 98–305) after the congruent one. The SEMs imply SDs of
+      about 48 s, and 18 s / 48 s ≈ 0.37, so the printed d is the mean
+      difference over the SD (t/√n would give 0.52).
+    where: [{form: text, section: "Results > Wall-Sit Performance Time"}, {form: figure, figure: 1}]
+    receipt:
+      quote: {exact: "t(28) = 2.8, p = 0.008, d = 0.38"}
+      note: >-
+        The only contrast that matches the two first tasks for duration, so the
+        one that isolates self-control from time on task. The paper says post hoc
+        tests were Bonferroni-corrected, but p = 0.008 is roughly what t(28) = 2.8
+        gives uncorrected (about 0.009).
+
+  - id: boat2020.f3
+    label: Wall-sit time after an 8-minute incongruent vs a 4-minute congruent Stroop task
+    sample: boat2020.s1
+    estimand:
+      outcome: {as_written: "wall-sit performance time (s), held until volitional exhaustion", concept: persistence}
+      intervention: {as_written: "self-control task: incongruent Stroop task for 8 min (medium duration)", concept: stroop-task}
+      comparison: {as_written: "non-self-control task: congruent Stroop task for 4 min", concept: no-self-control-demand}
+    test: {kind: t, statistic: "3.9", df: [28], p: "0.001", design: {kind: paired}}
+    estimate: {measure: cohens_d, value: "0.53", direction: intervention_lower}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    authors_caveat: >-
+      The authors note they used the 4-min congruent task "as the reference
+      performance for all self-control depleting conditions" and suggest future
+      studies compare tasks of the same duration (for example 8-min congruent vs
+      8-min incongruent). So this contrast mixes self-control with twice the time
+      on the first task.
+    also_reported: Mean ± SEM 140 ± 9 s (range 71–295) against 166 ± 9 s.
+    where: [{form: text, section: "Results > Wall-Sit Performance Time"}, {form: figure, figure: 1}]
+    receipt:
+      quote: {exact: "t(28) = 3.9, p = 0.001, d = 0.53"}
+
+  - id: boat2020.f4
+    label: Wall-sit time after a 16-minute incongruent vs a 4-minute congruent Stroop task
+    sample: boat2020.s1
+    estimand:
+      outcome: {as_written: "wall-sit performance time (s), held until volitional exhaustion", concept: persistence}
+      intervention: {as_written: "self-control task: incongruent Stroop task for 16 min (long duration)", concept: stroop-task}
+      comparison: {as_written: "non-self-control task: congruent Stroop task for 4 min", concept: no-self-control-demand}
+    test: {kind: t, statistic: "9.4", df: [28], p: "<0.001", design: {kind: paired}}
+    estimate: {measure: cohens_d, value: "1.13", direction: intervention_lower}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    authors_caveat: >-
+      The authors note they used the 4-min congruent task "as the reference
+      performance for all self-control depleting conditions" and suggest future
+      studies compare tasks of the same duration. So this contrast mixes
+      self-control with four times the time on the first task.
+    also_reported: Mean ± SEM 116 ± 8 s (range 70–234) against 166 ± 9 s.
+    where: [{form: text, section: "Results > Wall-Sit Performance Time"}, {form: figure, figure: 1}]
+    receipt:
+      quote: {exact: "t(28) = 9.4, p < 0.001, d = 1.13"}
+
+  - id: boat2020.f5
+    label: Wall-sit time after 16 vs 4 minutes of the incongruent Stroop task
+    sample: boat2020.s1
+    estimand:
+      outcome: {as_written: "wall-sit performance time (s), held until volitional exhaustion", concept: persistence}
+      intervention: {as_written: "incongruent Stroop task for 16 min (long duration)", concept: time-on-task}
+      comparison: {as_written: "incongruent Stroop task for 4 min (short duration)", concept: stroop-task}
+    test: {kind: t, statistic: "5.1", df: [28], p: "<0.001", design: {kind: paired}}
+    estimate: {measure: cohens_d, value: "0.71", direction: intervention_lower}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: Mean ± SEM 116 ± 8 s against 148 ± 9 s; the authors put it as 32 s, or 28%, longer after the short task.
+    where: [{form: text, section: "Results > Wall-Sit Performance Time"}, {form: figure, figure: 1}]
+    receipt:
+      quote: {exact: "t(28) = 5.1, p < 0.001, d = 0.71"}
+
+  - id: boat2020.f6
+    label: Wall-sit time after 16 vs 8 minutes of the incongruent Stroop task
+    sample: boat2020.s1
+    estimand:
+      outcome: {as_written: "wall-sit performance time (s), held until volitional exhaustion", concept: persistence}
+      intervention: {as_written: "incongruent Stroop task for 16 min (long duration)", concept: time-on-task}
+      comparison: {as_written: "incongruent Stroop task for 8 min (medium duration)", concept: stroop-task}
+    test: {kind: t, statistic: "4.6", df: [28], p: "<0.001", design: {kind: paired}}
+    estimate: {measure: cohens_d, value: "0.53", direction: intervention_lower}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: Mean ± SEM 116 ± 8 s against 140 ± 9 s.
+    where: [{form: text, section: "Results > Wall-Sit Performance Time"}, {form: figure, figure: 1}]
+    receipt:
+      quote: {exact: "t(28) = 4.6, p < 0.001, d = 0.53"}
+
+  - id: boat2020.f7
+    label: Wall-sit time after 8 vs 4 minutes of the incongruent Stroop task
+    sample: boat2020.s1
+    estimand:
+      outcome: {as_written: "wall-sit performance time (s), held until volitional exhaustion", concept: persistence}
+      intervention: {as_written: "incongruent Stroop task for 8 min (medium duration)", concept: time-on-task}
+      comparison: {as_written: "incongruent Stroop task for 4 min (short duration)", concept: stroop-task}
+    test: {kind: none, p: "0.270"}
+    estimate: {measure: cohens_d, value: "0.16", direction: intervention_lower}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: Mean ± SEM 140 ± 9 s against 148 ± 9 s. No t is printed.
+    where: [{form: text, section: "Results > Wall-Sit Performance Time"}, {form: figure, figure: 1}]
+    receipt:
+      quote: {exact: "there was no difference in wall-sit performance time between the short duration and medium duration self-control exertion trials (p = 0.270, d = 0.16)"}
+
+  # --- Did the first tasks differ in effort? ---
+  - id: boat2020.f8
+    label: Mental exertion rose with each step from congruent to longer incongruent Stroop
+    sample: boat2020.s1
+    estimand:
+      outcome: {as_written: "perceived mental exertion during the Stroop task (Borg CR-10, 0 to 10)", concept: self-reported-effort}
+      intervention: {as_written: "first task: incongruent Stroop for 4, 8 or 16 min, or congruent Stroop for 4 min", concept: stroop-task}
+    test: {kind: F, statistic: "77.1", df: [3, 84], p: "<0.001", design: {kind: mixed_within, groups: 1, levels: 4}}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: Mean ± SEM 0.8 ± 0.1 (congruent), 2.5 ± 0.2 (4 min), 3.9 ± 0.3 (8 min), 5.5 ± 0.4 (16 min); every pair differed, p < 0.001. Stress and fatigue before the tasks didn't differ (p = 0.734 and 0.388).
+    where: [{form: text, section: "Results > Pre-trial Manipulation Checks"}]
+    receipt:
+      quote: {exact: "the manipulation of self-control did affect mental exertion [main effect of trial, F(3,84) = 77.1, p < 0.001]"}
+
+  # --- Pain and motivation during the wall-sit ---
+  - id: boat2020.f9
+    label: Pain 30 s into the wall-sit differed across conditions
+    sample: boat2020.s1
+    estimand:
+      outcome: {as_written: "perceived pain 30 s into the wall-sit (10 cm visual analogue scale)", concept: self-reported-pain}
+      intervention: {as_written: "first task: incongruent Stroop for 4, 8 or 16 min, or congruent Stroop for 4 min", concept: stroop-task}
+    test: {kind: t, statistic: "3.3", df: [86], p: "0.001", of: "the trial term in a linear mixed model with a random intercept for each participant"}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    where: [{form: text, section: "Results > Initial Perceptions of Pain"}, {form: figure, figure: 2}]
+    receipt:
+      quote: {exact: "When considering initial (30 s) perceived pain, there was a significant difference between the trials [main effect of trial, t(86) = 3.3, p = 0.001"}
+
+  - id: boat2020.f10
+    label: More pain 30 s into the wall-sit after 16 minutes of incongruent Stroop than after the congruent task
+    sample: boat2020.s1
+    estimand:
+      outcome: {as_written: "perceived pain 30 s into the wall-sit (10 cm visual analogue scale)", concept: self-reported-pain}
+      intervention: {as_written: "incongruent Stroop task for 16 min (long duration)", concept: stroop-task}
+      comparison: {as_written: "congruent Stroop task for 4 min", concept: no-self-control-demand}
+    test: {kind: t, statistic: "3.1", df: [84], p: "0.003", of: "the long-duration term in a linear mixed model with trial as a factor and a random intercept for each participant"}
+    estimate: {measure: mean_difference, value: "1.19", interval: ["0.44", "1.94"], direction: intervention_higher}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    authors_caveat: The 4-min congruent task was "the reference performance for all self-control depleting conditions", so this contrast also mixes self-control with time on the first task.
+    also_reported: >-
+      Mean ± SEM 4.8 ± 0.3 against 3.6 ± 0.3. After the duration-matched 4-min
+      incongruent task, initial pain did not differ from the congruent task
+      (Table 1: 0.40, 95% CI −0.35 to 1.15, t = 1.04, p = 0.303).
+    where: [{form: table, table: 1, section: "Results > Initial Perceptions of Pain"}, {form: figure, figure: 2}]
+    receipt:
+      quote: {exact: "t(84) = 3.1, p = 0.003"}
+      note: The estimate and interval are Table 1, block "Initial pain", non-self-control against long duration.
+
+  - id: boat2020.f11
+    label: Motivation 30 s into the wall-sit differed across conditions
+    sample: boat2020.s1
+    estimand:
+      outcome: {as_written: "motivation to continue 30 s into the wall-sit (10 cm visual analogue scale)", concept: self-reported-motivation}
+      intervention: {as_written: "first task: incongruent Stroop for 4, 8 or 16 min, or congruent Stroop for 4 min", concept: stroop-task}
+    test: {kind: t, statistic: "-4.7", df: [86], p: "<0.001", of: "the trial term in a linear mixed model with a random intercept for each participant"}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    where: [{form: text, section: "Results > Initial Perceptions of Motivation"}, {form: figure, figure: 3}]
+    receipt:
+      quote: {exact: "When considering initial (30 s) motivation, there was a significant difference between the trials [main effect of trial, t(86) = −4.7, p < 0.001"}
+
+  - id: boat2020.f12
+    label: Less motivation 30 s into the wall-sit after a 4-minute incongruent vs congruent Stroop task
+    sample: boat2020.s1
+    estimand:
+      outcome: {as_written: "motivation to continue 30 s into the wall-sit (10 cm visual analogue scale)", concept: self-reported-motivation}
+      intervention: {as_written: "incongruent Stroop task for 4 min (short duration)", concept: stroop-task}
+      comparison: {as_written: "congruent Stroop task for 4 min", concept: no-self-control-demand}
+    test: {kind: t, statistic: "-3.3", df: [84], p: "0.001", of: "the short-duration term in a linear mixed model with trial as a factor and a random intercept for each participant"}
+    estimate: {measure: mean_difference, value: "-1.53", interval: ["-2.44", "-0.63"], direction: intervention_lower}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: Mean ± SEM 5.0 ± 0.3 against 6.5 ± 0.3.
+    where: [{form: table, table: 2, section: "Results > Initial Perceptions of Motivation"}, {form: figure, figure: 3}]
+    receipt:
+      quote: {prefix: "short duration self-control exertion, 5.0 ± 0.3, ", exact: "t(84) = −3.3, p = 0.001"}
+      note: >-
+        The estimate is from Table 2, whose third block is headed "Initial pain"
+        but holds the initial motivation models (its numbers match the text on
+        initial motivation, and Table 1 already has initial pain). Table 2 prints
+        the interval high end first (−0.63, −2.44); it is stored low to high.
+
+  - id: boat2020.f13
+    label: Less motivation 30 s into the wall-sit after 16 minutes of incongruent Stroop than after the congruent task
+    sample: boat2020.s1
+    estimand:
+      outcome: {as_written: "motivation to continue 30 s into the wall-sit (10 cm visual analogue scale)", concept: self-reported-motivation}
+      intervention: {as_written: "incongruent Stroop task for 16 min (long duration)", concept: stroop-task}
+      comparison: {as_written: "congruent Stroop task for 4 min", concept: no-self-control-demand}
+    test: {kind: t, statistic: "-5.0", df: [84], p: "<0.001", of: "the long-duration term in a linear mixed model with trial as a factor and a random intercept for each participant"}
+    estimate: {measure: mean_difference, value: "-2.33", interval: ["-3.24", "-1.43"], direction: intervention_lower}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    authors_caveat: The 4-min congruent task was "the reference performance for all self-control depleting conditions", so this contrast also mixes self-control with time on the first task.
+    also_reported: Mean ± SEM 4.2 ± 0.4 against 6.5 ± 0.3.
+    where: [{form: table, table: 2, section: "Results > Initial Perceptions of Motivation"}, {form: figure, figure: 3}]
+    receipt:
+      quote: {exact: "t(84) = −5.0, p < 0.001"}
+      note: Estimate from Table 2's third block (headed "Initial pain" but holding initial motivation; see boat2020.f12), interval stored low to high.
+
+  - id: boat2020.f14
+    label: Motivation fell faster during the wall-sit after 16 minutes of incongruent Stroop than after the congruent task
+    sample: boat2020.s1
+    estimand:
+      outcome: {as_written: "change in motivation to continue across the wall-sit, rated every 30 s", concept: self-reported-motivation}
+      intervention: {as_written: "incongruent Stroop task for 16 min (long duration)", concept: stroop-task}
+      comparison: {as_written: "congruent Stroop task for 4 min", concept: no-self-control-demand}
+    test: {kind: t, statistic: "-2.3", df: [470], p: "0.022", of: "the trial × time interaction in a linear mixed model with a random intercept for each participant"}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    authors_caveat: The 4-min congruent task was "the reference performance for all self-control depleting conditions", so this contrast also mixes self-control with time on the first task.
+    also_reported: The long condition's decline was also steeper than after 4 min (t(470) = −2.3, p = 0.023) or 8 min (t(470) = −2.1, p = 0.039) of incongruent Stroop. The other conditions' declines did not differ (all p > 0.05), and the course of pain over time did not differ between any conditions.
+    where: [{form: table, table: 2, section: "Results > Motivation"}]
+    receipt:
+      quote: {exact: "non-self-control exertion, t(470) = −2.3, p = 0.022"}
+
+  - id: boat2020.f15
+    label: People who felt more pain early in the wall-sit gave up sooner
+    sample: boat2020.s1
+    estimand:
+      outcome: {as_written: "wall-sit performance time (s)", concept: persistence}
+      exposure: {as_written: "perceived pain 30 s into the wall-sit", concept: self-reported-pain}
+    test: {kind: none, p: "<0.001", of: "initial pain's term in a linear mixed model of wall-sit time with trial, initial pain and initial motivation (model 4)"}
+    design: {kind: observational, preregistered: unclear}
+    also_reported: >-
+      In the same model initial motivation's p = 0.256 (0.139 without pain, in
+      model 3). Adding both lowered the AIC from 1134.4 (trial only) to 1111.6;
+      adding pain alone gave 1113.6 and motivation alone 1131.7. The direction of
+      the pain term isn't printed.
+    where: [{form: table, table: 3, section: "Results > Factors Affecting Wall-Sit Performance Time"}]
+    receipt:
+      quote: {exact: "the addition of initial pain and initial motivation to the same model (model 4) reduced the AIC and BIC further"}
+      note: The p values are Table 3. Pain was measured, not manipulated, so this is observational within the experiment.
+
+conclusions:
+  - id: boat2020.c1
+    says: A 4-minute self-control task (incongruent Stroop) made people give up a wall-sit sooner than a 4-minute congruent Stroop task did.
+    scope: {intervention: stroop-task, outcome: persistence, population: young-adults}
+    where: [{form: text, section: Discussion}]
+    receipt:
+      quote: {exact: "A key finding of the present study was that a relatively brief (4 min) self-control exertion task led to impaired performance on a subsequent physical (wall-sit) task."}
+
+  - id: boat2020.c2
+    says: The longer people spent on the self-control task, the sooner they gave up the wall-sit afterwards.
+    scope: {intervention: time-on-task, outcome: persistence, population: young-adults}
+    where: [{form: text, section: Abstract}]
+    receipt:
+      quote: {exact: "spending longer on the initial self-control task led to greater detrimental effects on subsequent wall-sit performance time"}
+      note: >-
+        The gradient rests on the 16-minute condition: 8 minutes did no worse
+        than 4 (boat2020.f7, p = 0.270).
+
+  - id: boat2020.c3
+    says: More pain and less motivation early in the wall-sit, after self-control exertion, may explain why people gave up sooner.
+    hedged: true
+    scope: {intervention: stroop-task, population: young-adults}
+    where: [{form: text, section: Abstract}]
+    receipt:
+      quote: {exact: "These attentional and motivational shifts may explain performance decrements following the exertion of self-control."}
+      note: >-
+        In the model with both (Table 3, model 4), only initial pain had a
+        significant term; initial motivation's was p = 0.256.
+
+links:
+  - {id: boat2020.l1, from: boat2020.f2, to: boat2020.c1, role: supports}
+  - {id: boat2020.l2, from: boat2020.c1, to: boat2020.f8, role: assumes}
+  - {id: boat2020.l3, from: boat2020.f1, to: boat2020.c2, role: supports}
+  - {id: boat2020.l4, from: boat2020.f5, to: boat2020.c2, role: supports}
+  - {id: boat2020.l5, from: boat2020.f6, to: boat2020.c2, role: supports}
+  - {id: boat2020.l6, from: boat2020.f9, to: boat2020.c3, role: supports}
+  - {id: boat2020.l7, from: boat2020.f10, to: boat2020.c3, role: supports}
+  - {id: boat2020.l8, from: boat2020.f11, to: boat2020.c3, role: supports}
+  - {id: boat2020.l9, from: boat2020.f12, to: boat2020.c3, role: supports}
+  - {id: boat2020.l10, from: boat2020.f13, to: boat2020.c3, role: supports}
+  - {id: boat2020.l11, from: boat2020.f14, to: boat2020.c3, role: supports}
+  - {id: boat2020.l12, from: boat2020.f15, to: boat2020.c3, role: supports}
+  - id: boat2020.l13
+    from: boat2020.f5
+    to: giboin2019
+    role: contradicts
+    note: Giboin and Wolff's meta-analysis found the first task's duration unrelated to how much it impaired later physical endurance; here 16 minutes impaired it more than 4.
+    receipt:
+      quote: {exact: "recent research has suggested that the initial task duration is not associated with the magnitude of performance impairment for physical (Giboin and Wolff, 2019) or cognitive (Wolff et al., 2019) performance"}
+  - id: boat2020.l14
+    from: boat2020.f5
+    to: wolff2019
+    role: mentions
+    note: Wolff et al. found different durations of the first task made no difference to later cognitive performance. A different kind of outcome, so not recorded as a contradiction.
+    receipt:
+      quote: {exact: "While recent research has demonstrated that different durations of the initial self-control task did not affect subsequent cognitive performance (Wolff et al., 2019)"}
+  - id: boat2020.l15
+    from: boat2020
+    to: boat2017
+    role: applies
+    note: Same wall-sit task and 4-minute Stroop as Boat and Taylor (2017), from the same first author.
+    receipt:
+      quote: {exact: "This procedure has been used successfully in similar self-control research (e.g., Boat and Taylor, 2017; Boat et al., 2018)."}

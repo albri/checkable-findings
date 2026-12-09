@@ -1,0 +1,219 @@
+# Layer 1: what was pulled out of Carter & McCullough (2013), BMC Psychology, CC BY 2.0.
+# One experiment: 2 (effort: two high-effort or two low-effort first tasks) x 3 (rinse:
+# sucrose, sucralose or unsweetened drink, swished and spat out), then a working memory task.
+source: carter2013
+kind: paper
+year: 2013
+extracted:
+  by: claude-opus-5-5 (Anthropic), working by hand in a Claude Code session
+  date: 2026-12-09
+  checked_by_person: false
+  note: >-
+    Test statistics come from the text and Tables 1 and 2. Cell sizes, means and SDs come from
+    Additional file 3 (Table S1, table-s1.docx in the source), which the quote check can't
+    search, so each receipt quotes the main text and says what came from Table S1.
+    Table S1's cell sizes (sucrose 45 + 48 = 93, sucralose 45 + 47 = 92) agree with Table 2's
+    df; the Participants section prints the two the other way round.
+
+# The XML gives references as fields, not printed text; they are written out here in the
+# order the fields come, with a full stop after the authors.
+references:
+  hagger2010:
+    cite: "Hagger MS, Wood C, Stiff C, Chatzisarantis NLD. Ego depletion and the strength model of self-control: A meta-analysis. Psychol Bull 2010, 136(4):495–525."
+    doi: 10.1037/a0019486
+  schmeichel2007:
+    cite: "Schmeichel BJ. Attention control, memory updating, and emotion regulation temporarily reduce the capacity for executive control. J Exp Psychol Gen 2007, 136(2):241–255."
+    doi: 10.1037/0096-3445.136.2.241
+  carter2013b:
+    cite: "Carter EC, McCullough ME. Is ego depletion too incredible? Evidence for the overestimation of the depletion effect. Behav Brain Sci 2013a."
+    doi: 10.1017/S0140525X13000952
+
+samples:
+  - id: carter2013.s1
+    n: 235
+    population:
+      as_written: participants taking part for $10 and partial fulfilment of a course requirement, University of Miami
+      concept: undergraduates
+    place: US-FL
+    period: one semester (dates not reported)
+    lab: mccullough-miami
+    excluded: "22 of 257: 17 did not follow instructions (for example, did not fast) and 5 lost their outcome data to experimenter error"
+    receipt:
+      quote: {exact: "Therefore, the final sample included 235 participants (110 males)."}
+      note: >-
+        Mean age about 18.4 to 19.0 by cell (Table S1). The text gives the rinse groups as
+        sucrose 92, sucralose 93 and unsweetened 50; Table S1 and Table 2's df say 93 and 92.
+
+findings:
+  # --- The depletion test in each rinse condition (Table 2, column 3) ---
+  - id: carter2013.f1
+    label: Working memory after two high-effort vs two low-effort tasks, unsweetened drink
+    sample: carter2013.s1
+    estimand:
+      outcome: {as_written: "OSPAN component score (first principal component of four OSPAN measures)", concept: working-memory-span}
+      intervention: {as_written: "high-effort condition: watch a video while avoiding reading the words on screen, then write an essay without the letters a and n", concept: multiple-self-control-tasks}
+      comparison: {as_written: "low-effort condition: watch the video normally, then write the essay with no restriction", concept: no-self-control-demand}
+      population: {as_written: participants who swished the unsweetened drink}
+    groups:
+      high-effort: {n: 26, mean: "0.25", sd: "1.00"}
+      low-effort: {n: 24, mean: "-0.25", sd: "1.02"}
+    test: {kind: t, statistic: "-1.76", df: [48], p: ".09", design: {kind: independent}}
+    estimate: {measure: cohens_d, value: ".50", direction: intervention_higher}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    authors_caveat: >-
+      The authors ran no power analysis; they say the test had 80% power only for d of 0.47 or
+      more, and that a smaller true effect would be missed. They also looked at the data during
+      collection and then stopped assigning people to this condition.
+    also_reported: >-
+      Bayes factor 1.22 in favour of no difference ("anecdotal"). The high-effort group did
+      better, the opposite of depletion. Table 2 prints t as negative although the high-effort
+      group scored higher (Table S1 means 0.25 and -0.25).
+    where: [{form: table, table: 2, section: "Results > OSPAN ratings and performance"}]
+    receipt:
+      quote: {exact: "hi-lo(48) = -1.76, p = .09. d = .50"}
+      note: Group sizes, means and SDs are from Table S1 (OSPAN component score).
+
+  - id: carter2013.f2
+    label: Working memory after two high-effort vs two low-effort tasks, sucralose drink
+    sample: carter2013.s1
+    estimand:
+      outcome: {as_written: "OSPAN component score (first principal component of four OSPAN measures)", concept: working-memory-span}
+      intervention: {as_written: "high-effort condition: watch a video while avoiding reading the words on screen, then write an essay without the letters a and n", concept: multiple-self-control-tasks}
+      comparison: {as_written: "low-effort condition: watch the video normally, then write the essay with no restriction", concept: no-self-control-demand}
+      population: {as_written: participants who swished the sucralose-sweetened drink}
+    groups:
+      high-effort: {n: 45, mean: "-0.11", sd: "1.12"}
+      low-effort: {n: 47, mean: "0.02", sd: "0.91"}
+    test: {kind: t, statistic: "-.59", df: [90], p: ".56", design: {kind: independent}}
+    estimate: {measure: cohens_d, value: "-.12", direction: intervention_lower}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    authors_caveat: >-
+      As for f1: no power analysis, 80% power only for d of 0.47 or more, and the data were
+      looked at during collection.
+    also_reported: Bayes factor 5.31 in favour of no difference ("substantial evidence").
+    where: [{form: table, table: 2, section: "Results > OSPAN ratings and performance"}]
+    receipt:
+      quote: {exact: "hi-lo(90) = -.59, p = .56, d = -.12"}
+      note: Group sizes, means and SDs are from Table S1 (OSPAN component score).
+
+  - id: carter2013.f3
+    label: Working memory after two high-effort vs two low-effort tasks, sucrose drink
+    sample: carter2013.s1
+    estimand:
+      outcome: {as_written: "OSPAN component score (first principal component of four OSPAN measures)", concept: working-memory-span}
+      intervention: {as_written: "high-effort condition: watch a video while avoiding reading the words on screen, then write an essay without the letters a and n", concept: multiple-self-control-tasks}
+      comparison: {as_written: "low-effort condition: watch the video normally, then write the essay with no restriction", concept: no-self-control-demand}
+      population: {as_written: participants who swished the sucrose-sweetened drink}
+    groups:
+      high-effort: {n: 45, mean: "0.31", sd: "1.05"}
+      low-effort: {n: 48, mean: "-0.29", sd: "0.84"}
+    test: {kind: t, statistic: "-3.05", df: [91], p: ".003", design: {kind: independent}}
+    estimate: {measure: cohens_d, value: ".63", direction: intervention_higher}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    authors_caveat: >-
+      "we offer this interpretation post hoc, and the experiment reported here was exploratory,
+      so we caution against overconfidence in this explanation"
+    also_reported: >-
+      Bayes factor .096 (favouring a difference). Significant at the Bonferroni-corrected alpha
+      of .008. As in f1, t is printed negative although the high-effort group scored higher.
+    where: [{form: table, table: 2, section: "Results > OSPAN ratings and performance"}, {form: figure, figure: 1}]
+    receipt:
+      quote: {exact: "hi-lo (91) = -3.05, p = .003, d = .63"}
+      note: Group sizes, means and SDs are from Table S1 (OSPAN component score).
+
+  # --- The ANOVA terms (Table 1) ---
+  - id: carter2013.f4
+    label: Overall, two high-effort tasks were followed by better working memory, not worse
+    sample: carter2013.s1
+    estimand:
+      outcome: {as_written: OSPAN component score, concept: working-memory-span}
+      intervention: {as_written: "high-effort condition (main effect of effort, all rinse conditions)", concept: multiple-self-control-tasks}
+      comparison: {as_written: low-effort condition, concept: no-self-control-demand}
+    test: {kind: F, statistic: "5.86", df: [1, 229], p: "<.05", design: {kind: regression_term, predictors: 5}}
+    estimate: {measure: cohens_d, value: "-0.30", direction: intervention_higher}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: The paper's d is signed low minus high effort; the low-effort group did worse.
+    where: [{form: table, table: 1, section: "Results > OSPAN ratings and performance"}]
+    receipt:
+      quote: {exact: "Overall, participants in the low-effort condition had worse (not better) working memory performance than did participants in the high-effort condition (d = -0.30)"}
+      note: "Table 1 prints F(1, 229) = 5.86 with one star (p < .05). The 2 x 3 between-subjects ANOVA is recorded as a regression with 5 terms, which gives the same df."
+
+  - id: carter2013.f5
+    label: The effect of effort depended on which drink people swished
+    sample: carter2013.s1
+    estimand:
+      outcome: {as_written: OSPAN component score, concept: working-memory-span}
+      intervention: {as_written: effort condition by rinse condition, concept: multiple-self-control-tasks}
+    test: {kind: F, statistic: "3.54", df: [2, 229], p: "<.05"}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    where: [{form: table, table: 1, section: "Results > OSPAN ratings and performance"}]
+    receipt:
+      quote: {exact: "F(2, 229) = 3.54"}
+      note: Table 1, OSPAN performance row, effort by rinse column; one star (p < .05).
+
+  # --- Did the manipulation take? ---
+  - id: carter2013.f6
+    label: People in the high-effort condition found the essay much harder
+    sample: carter2013.s1
+    estimand:
+      outcome: {as_written: rated difficulty of the essay task, concept: self-reported-difficulty}
+      intervention: {as_written: "high-effort condition (write the essay without the letters a and n)", concept: multiple-self-control-tasks}
+      comparison: {as_written: low-effort condition, concept: no-self-control-demand}
+    test: {kind: F, statistic: "412.00", df: [1, 229], p: "<.001", design: {kind: regression_term, predictors: 5}}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: >-
+      The video task was not rated harder in the high-effort condition, F(1, 229) = 1.32 (Table 1),
+      so only the essay half of the manipulation shows up in the difficulty ratings. Cell means
+      in Table S1: essay difficulty 8.36 to 8.69 (high effort) against 3.53 to 3.96 (low effort).
+    where: [{form: table, table: 1, section: "Results > Rinse, initial task, and mood ratings"}]
+    receipt:
+      quote: {exact: "F(1, 229) = 412.00"}
+      note: Table 1, essay difficulty row, effort column; three stars (p < .001).
+
+conclusions:
+  - id: carter2013.c1
+    says: For people who swished a control drink (unsweetened or sucralose-sweetened), doing two self-control tasks first did not lower their later working memory performance.
+    scope: {intervention: multiple-self-control-tasks, outcome: working-memory-span, population: undergraduates}
+    where: [{form: text, section: Abstract}]
+    receipt:
+      quote: {exact: "For participants who swished control drinks, we found no evidence of ego depletion."}
+
+  - id: carter2013.c2
+    says: After two self-control tasks, swishing a sucrose drink was followed by better working memory than after two easier tasks, which the authors treat as an exploratory finding.
+    hedged: true
+    scope: {intervention: multiple-self-control-tasks, outcome: working-memory-span, population: undergraduates}
+    where: [{form: text, section: Discussion}]
+    receipt:
+      quote: {exact: "but instead may enhance performance following high mental effort"}
+
+  - id: carter2013.c3
+    says: The depletion effect, as tested by the sequential task paradigm, may not be robust, or may be much smaller than previously reported.
+    hedged: true
+    scope: {intervention: self-control-exertion, outcome: self-control-performance, population: people}
+    where: [{form: text, section: Discussion}]
+    receipt:
+      quote: {exact: "we believe that the balance of the evidence supports the conclusion that the depletion effect is either not a robust phenomenon or that it is considerably smaller than has been previously reported"}
+
+links:
+  - {id: carter2013.l1, from: carter2013.f1, to: carter2013.c1, role: supports}
+  - {id: carter2013.l2, from: carter2013.f2, to: carter2013.c1, role: supports}
+  - {id: carter2013.l3, from: carter2013.c1, to: carter2013.f6, role: assumes}
+  - {id: carter2013.l4, from: carter2013.f3, to: carter2013.c2, role: supports}
+  - {id: carter2013.l5, from: carter2013.f5, to: carter2013.c2, role: supports}
+  - {id: carter2013.l6, from: carter2013.c1, to: carter2013.c3, role: supports, route: this-study}
+  - {id: carter2013.l7, from: carter2014.c1, to: carter2013.c3, role: supports, route: carter2014, receipt: {quote: {exact: "as well as our re-analysis of Hagger et al.’s (2010) work"}}}
+  - {id: carter2013.l8, from: carter2013b, to: carter2013.c3, role: supports, route: carter2013b, receipt: {quote: {exact: "as well as our other work in this area (Carter & McCullough 2013a, 2013b)"}}}
+  - id: carter2013.l9
+    from: carter2013.f1
+    to: schmeichel2007
+    role: contradicts
+    note: Schmeichel (2007) found working memory (OSPAN) fell after self-control tasks, including the same video task. The control-drink conditions here found no fall (f2 likewise).
+    receipt:
+      quote: {exact: "Schmeichel (2007) reported that OSPAN performance, as measured by each of the above variables, generally decreased for participants who had previously exercised self-control"}
+  - id: carter2013.l10
+    from: carter2013.f1
+    to: hagger2010
+    role: contradicts
+    note: Hagger et al.'s meta-analytic estimates for similar experiments put the depletion effect at d = 0.47 or more, which this study was powered to detect.
+    receipt:
+      quote: {exact: "the depletion effect is at least this large"}

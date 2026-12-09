@@ -1,0 +1,207 @@
+# Layer 1: what was pulled out of Vohs et al. (2021), Psychological Science.
+# NOT openly licensed (© The Author(s) 2021; PMC names the Association for
+# Psychological Science as copyright holder; no licence stated). Only numbers
+# and short quotes (each under 25 words) are kept; descriptions are our own words.
+# The paper codes d so that a positive value is the depletion effect: worse
+# performance on the outcome task after the depleting task.
+source: vohs2021
+kind: paper
+year: 2021
+extracted:
+  by: claude-opus-5-5 (Anthropic), working by hand in a Claude Code session
+  date: 2026-12-09
+  checked_by_person: false
+  note: >-
+    Numbers come from the PMC article page (text, Tables 2 to 4). The
+    Supplemental Material (exploratory full-sample analyses, per-lab results)
+    was not read. Group sizes per condition after exclusions are not reported,
+    so no result lists groups. No person has checked this file yet.
+
+references:
+  hagger2016:
+    cite: "Hagger M. S., Chatzisarantis N. L. D., Alberts H., Anggono C. O., Batailler C., Birt A. R., Brand R., Brandt M. J., Brewer G., Bruyneel S., Calvillo D. P., Campbell W. K., Cannon P. R., Carlucci M., Carruth N. P., Cheung T., Crowell A., De Ridder D. T. D., Dewitte S., . . . Zwienenberg M. (2016). A multilab preregistered replication of the ego-depletion effect. Perspectives on Psychological Science, 11(4), 546–573."
+    doi: 10.1177/1745691616652873
+  dang2021:
+    cite: "Dang J., Barker P., Baumert A., Bentvelzen M., Berkman E., Buchholz N., Buczny J., Chen Z., De Cristofaro V., de Vries L., Dewitte S., Giacomantonio M., Gong R., Homan M., Imhoff R., Ismail I., Jia L., Kubiak T., Lange F., . . . Zinkernagel A. (2021). A multilab replication of the ego depletion effect. Social Psychological and Personality Science, 12(1), 14–24."
+    doi: 10.1177/1948550619887702
+
+samples:
+  - id: vohs2021.s1
+    n: 1216
+    population:
+      as_written: participants in the 20 laboratories that ran the E-task protocol, after the preregistered exclusions
+      concept: young-adults
+    lab: paradigmatic-ego-depletion
+    excluded: >-
+      636 of 1,852, worked out as 1,852 − 1,216: the preregistered exclusions plus
+      missing data. The paper gives exclusions only by criterion (Table 2).
+    receipt:
+      quote: {exact: "20 laboratories chose the E-task protocol (n = 1,852)"}
+      note: n after exclusions is Table 4's 1,216 for the overall figure-tracing score.
+
+  - id: vohs2021.s2
+    n: 1245
+    population:
+      as_written: participants in the 16 laboratories that ran the writing-task protocol, after the preregistered exclusions
+      concept: young-adults
+    lab: paradigmatic-ego-depletion
+    excluded: 434 of 1,679, worked out as 1,679 − 1,245; the preregistered exclusions plus missing data.
+    receipt:
+      quote: {exact: "Sixteen laboratories chose to use the writing-task protocol (n = 1,679)"}
+      note: n after exclusions is Table 4's 1,245 for the Cognitive Estimation Test.
+
+  - id: vohs2021.s3
+    n: 2461
+    population:
+      as_written: "everyone analysed in the 36 laboratories (both protocols; mean age 20.92 years, SD 5.19)"
+      concept: young-adults
+    place: [US, DE, CA, NL, AU, IT]
+    lab: paradigmatic-ego-depletion
+    excluded: >-
+      1,068 of 3,531 by the preregistered rules (30.25%), leaving 2,463; 2 more
+      lack an outcome score. 1,762 were assigned to depletion and 1,769 to the
+      comparison condition before exclusions.
+    receipt:
+      quote: {exact: "Overall depletion effect 2,461 0.06"}
+
+findings:
+  # --- Both protocols together: the preregistered main test (Table 4) ---
+  - id: vohs2021.f1
+    label: Across 36 labs, a depleting first task barely changed later self-control performance
+    sample: vohs2021.s3
+    estimand:
+      intervention: {as_written: "depletion condition of either protocol (E-task or writing task)", concept: self-control-exertion}
+      comparison: {as_written: nondepletion condition of the same protocol, concept: no-self-control-demand}
+      outcome: {as_written: "performance on the protocol's outcome task (figure-tracing score or Cognitive Estimation Test), standardised; positive d means worse after depletion", concept: self-control-performance}
+    estimate: {measure: cohens_d, value: "0.06", interval: ["-0.02", "0.14"], direction: intervention_lower}
+    design: {kind: randomised_experiment, preregistered: true}
+    also_reported: >-
+      Random effects over 36 labs; I² = 2.54%; fixed effects the same. Protocol
+      did not moderate it (b = −0.10 [−0.26, 0.06]). Model-averaged Bayes factor:
+      4.4 for no effect against an informed prior (δ = 0.30, SD = 0.15); posterior
+      median 0.08 [0.01, 0.16]. Exploratory, not preregistered: d = 0.08 on everyone
+      without exclusions, statistically significant (Supplemental Material).
+    where: [{form: table, table: 4, section: "Results > Performance on the outcome tasks: hypothesis-test analyses"}, {form: figure, figure: 1}]
+    receipt:
+      quote: {exact: "not statistically significant, d = 0.06, 95% CI = [−0.02, 0.14]"}
+
+  # --- The E-task protocol: crossing out e's, then persistence at unsolvable figure tracing ---
+  - id: vohs2021.f2
+    label: Crossing out e's by new rules barely lowered persistence at unsolvable figure tracing
+    sample: vohs2021.s1
+    estimand:
+      intervention: {as_written: "E-task, depletion condition: after a page crossing out every e, a page crossing out e's only by vowel rules", concept: letter-crossing-task}
+      comparison: {as_written: "E-task, nondepletion condition: kept crossing out every e", concept: no-self-control-demand}
+      outcome: {as_written: "figure-tracing score: time spent and sheets attempted on figures (two unsolvable), each standardised, added; positive d means less after depletion", concept: persistence}
+    estimate: {measure: cohens_d, value: "0.12", interval: ["-0.01", "0.24"], direction: intervention_lower}
+    design: {kind: randomised_experiment, preregistered: true}
+    also_reported: Random effects over 20 labs; I² = 15.16%. Fixed effects d = 0.11 [−0.00, 0.22].
+    where: [{form: table, table: 4, section: "Results > Potential moderators"}]
+    receipt:
+      quote: {exact: "Overall figure-tracing performance 1,216 0.12 [−0.01, 0.24]"}
+
+  - id: vohs2021.f3
+    label: People gave up figure tracing slightly sooner after the depleting E-task
+    sample: vohs2021.s1
+    estimand:
+      intervention: {as_written: "E-task, depletion condition", concept: letter-crossing-task}
+      comparison: {as_written: "E-task, nondepletion condition", concept: no-self-control-demand}
+      outcome: {as_written: "figure-tracing duration (seconds until quitting, up to 20 min); positive d means shorter after depletion", concept: persistence}
+    estimate: {measure: cohens_d, value: "0.15", interval: ["0.02", "0.29"], direction: intervention_lower}
+    design: {kind: randomised_experiment, preregistered: true}
+    also_reported: >-
+      Fixed effects d = 0.13 [0.02, 0.25]; I² = 28.46%. Unstandardised means:
+      depletion 985.10 s (SD 283.52), nondepletion 1,012.20 s (SD 266.30), about
+      27 s less. Group sizes aren't reported, so the means are kept here, not under
+      groups. Duration and attempts correlated only r = .39.
+    where: [{form: table, table: 4, section: "Results > Potential moderators"}]
+    receipt:
+      quote: {exact: "random-effects model: d = 0.15, 95% CI = [0.02, 0.29]"}
+
+  - id: vohs2021.f4
+    label: The depleting E-task didn't change how many figure-tracing sheets people tried
+    sample: vohs2021.s1
+    estimand:
+      intervention: {as_written: "E-task, depletion condition", concept: letter-crossing-task}
+      comparison: {as_written: "E-task, nondepletion condition", concept: no-self-control-demand}
+      outcome: {as_written: "figure-tracing attempts (sheets used); positive d means fewer after depletion", concept: persistence}
+    estimate: {measure: cohens_d, value: "0.05", interval: ["-0.06", "0.17"], direction: intervention_lower}
+    design: {kind: randomised_experiment, preregistered: true}
+    also_reported: >-
+      n = 1,217 in this analysis. Fixed effects d = 0.05 [−0.06, 0.17]; I² = 0%.
+      Unstandardised means: depletion 19.36 (SD 10.41), nondepletion 19.87 (SD 9.92).
+    where: [{form: table, table: 4, section: "Results > Potential moderators"}]
+    receipt:
+      quote: {exact: "Figure-tracing attempts 1,217 0.05 [−0.06, 0.17]"}
+
+  # --- The writing-task protocol ---
+  - id: vohs2021.f5
+    label: Writing without the letters A and N didn't change Cognitive Estimation Test scores
+    sample: vohs2021.s2
+    estimand:
+      intervention: {as_written: "writing task, depletion condition: a 5-min story about a recent trip without words containing A or N", concept: letter-avoidance-writing-task}
+      comparison: {as_written: "writing task, nondepletion condition: the same story with no restriction", concept: no-self-control-demand}
+      outcome: {as_written: "Cognitive Estimation Test score, standardised; positive d means worse after depletion", concept: cognitive-estimation}
+    estimate: {measure: cohens_d, value: "0.01", interval: ["-0.10", "0.12"], direction: intervention_lower}
+    design: {kind: randomised_experiment, preregistered: true}
+    also_reported: Random effects over 16 labs; I² = 0%. Fixed effects d = 0.01 [−0.10, 0.12].
+    where: [{form: table, table: 4, section: "Results > Performance on the outcome tasks"}]
+    receipt:
+      quote: {exact: "Cognitive Estimation Test 1,245 0.01 [−0.10, 0.12]"}
+
+  # --- Manipulation checks: how effortful the first task felt, by protocol ---
+  - id: vohs2021.f6
+    label: The depleting E-task felt only moderately more effortful than its comparison
+    sample: vohs2021.s1
+    estimand:
+      intervention: {as_written: "E-task, depletion condition", concept: letter-crossing-task}
+      comparison: {as_written: "E-task, nondepletion condition", concept: no-self-control-demand}
+      outcome: {as_written: "effort index: rated difficulty and effort of the first task, 1 to 7, averaged", concept: self-reported-effort}
+    estimate: {measure: cohens_d, value: "0.46", interval: ["0.34", "0.57"], direction: intervention_higher}
+    design: {kind: randomised_experiment, preregistered: true}
+    authors_caveat: The authors conclude that one protocol was more effortful than the other; the writing task's gap was far larger (f7).
+    also_reported: >-
+      I² = 0%. A planned contrast, run because protocol moderated the effort index
+      (b = 2.61 [2.41, 2.81]). The manipulation-check n per protocol isn't reported.
+    where: [{form: text, section: "Results > Manipulation checks > Frequentist analyses"}]
+    receipt:
+      quote: {exact: "E-task protocol (d = 0.46, 95% CI = [0.34, 0.57]"}
+
+  - id: vohs2021.f7
+    label: The depleting writing task felt far more effortful than its comparison
+    sample: vohs2021.s2
+    estimand:
+      intervention: {as_written: "writing task, depletion condition", concept: letter-avoidance-writing-task}
+      comparison: {as_written: "writing task, nondepletion condition", concept: no-self-control-demand}
+      outcome: {as_written: "effort index: rated difficulty and effort of the first task, 1 to 7, averaged", concept: self-reported-effort}
+    estimate: {measure: cohens_d, value: "3.09", interval: ["2.87", "3.30"], direction: intervention_higher}
+    design: {kind: randomised_experiment, preregistered: true}
+    also_reported: I² = 39.29%. Planned contrast, as for f6.
+    where: [{form: text, section: "Results > Manipulation checks > Frequentist analyses"}]
+    receipt:
+      quote: {exact: "writing-task protocol (d = 3.09, 95% CI = [2.87, 3.30]"}
+
+conclusions:
+  - id: vohs2021.c1
+    says: >-
+      In the preregistered tests, using self-control on a first task did not worsen
+      self-control on a later task, so ego depletion is not as reliable or robust as
+      previously assumed.
+    scope: {intervention: self-control-exertion, outcome: self-control-performance, population: young-adults}
+    where: [{form: text, section: Discussion}]
+    receipt:
+      quote: {exact: "The results lead us to conclude that depletion is not as reliable or robust as previously assumed"}
+      note: Footnote 7 says this wording is the conclusion the preregistration set for a nonsignificant result.
+
+  - id: vohs2021.c2
+    says: Taken with two other multilab tests, the ego depletion effect is likely small, and may be zero.
+    hedged: true
+    scope: {intervention: self-control-exertion, outcome: self-control-performance}
+    where: [{form: text, section: "Discussion > Interpretations, implications, and integrations"}]
+    receipt:
+      quote: {exact: "the depletion effect is likely small (including zero)"}
+links:
+  - {id: vohs2021.l1, from: vohs2021.f1, to: vohs2021.c1, role: supports}
+  - {id: vohs2021.l2, from: vohs2021.f1, to: vohs2021.c2, role: supports, route: this-study}
+  - {id: vohs2021.l3, from: hagger2016, to: vohs2021.c2, role: supports, route: hagger2016}
+  - {id: vohs2021.l4, from: dang2021, to: vohs2021.c2, role: supports, route: dang2021}

@@ -1,5 +1,5 @@
 # Layer 2: shared concepts. A paper's own words stay in layer 1 (as_written);
-# results point here so that papers using different words line up. The list
+# findings point here so that papers using different words line up. The list
 # grows where questions are asked. Wikidata ids are added only once checked.
 concepts:
   # What people were asked to do first
@@ -15,6 +15,12 @@ concepts:
   - id: stroop-task
     label: naming the ink colour of colour words that don't match
     description: The Stroop task used as a first task, usually with many mismatched (incongruent) trials.
+  - id: letter-avoidance-writing-task
+    label: writing a story without using certain letters
+    description: For example, a trip story with no words containing A or N. Used as a first task in Vohs et al. (2021).
+  - id: multiple-self-control-tasks
+    label: using self-control on two first tasks in a row
+    description: Two depleting tasks back to back, such as the video task then a letter-avoidance essay (Carter and McCullough 2013).
   - id: no-self-control-demand
     label: a comparison task meant to need little self-control
   - id: memory-load
@@ -32,6 +38,9 @@ concepts:
     label: how much mismatched colour words slow people down or trip them up
   - id: working-memory-span
     label: how many items someone can hold and recall in order while doing something else
+  - id: cognitive-estimation
+    label: giving sensible estimates to questions with no ready answer
+    description: The Biber Cognitive Estimation Test, scored for implausible answers.
   - id: recognition-memory
     label: telling seen items from new ones
   - id: self-reported-motivation
@@ -40,6 +49,10 @@ concepts:
     label: how much effort people say they put in
   - id: self-reported-strategy
     label: what people say they tried to do
+  - id: self-reported-difficulty
+    label: how hard people say a task was
+  - id: self-reported-pain
+    label: how much pain people say they feel
 
   # Who
   - id: people

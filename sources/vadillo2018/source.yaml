@@ -1,0 +1,22 @@
+# Layer 0: a pointer to the paper as published, never the paper itself.
+# `groundwork fetch vadillo2018` downloads the file into .cache/ and checks its
+# fingerprint. A different fingerprint means a different version.
+id: vadillo2018
+kind: paper
+doi: 10.1098/rsos.180390
+title: "Searching for the bottom of the ego well: failure to uncover ego depletion in Many Labs 3"
+authors:
+  - Miguel A. Vadillo
+  - Natalie Gold
+  - Magda Osman
+year: 2018
+journal: "Royal Society Open Science 5(8): 180390"
+version: published
+licence: CC BY 4.0
+files:
+  - name: article.xml
+    role: text
+    url: https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6124090/fullTextXML
+    sha256: 678d0c21630335f3f39a056041ad7c507a0f737304502080c697ff4ea30f14f6
+    retrieved: 2026-12-09
+    note: Europe PMC full text (JATS XML), PMC6124090.

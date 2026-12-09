@@ -113,14 +113,14 @@ def load_question(root: Path | str, name: str | None) -> dict:
     return data
 
 
-def _concept(corpus: Corpus, result: dict, dim: str) -> str | None:
-    concept = (result["estimand"].get(dim) or {}).get("concept")
+def _concept(corpus: Corpus, finding: dict, dim: str) -> str | None:
+    concept = (finding["estimand"].get(dim) or {}).get("concept")
     if concept is None and dim == "population":
-        concept = corpus.samples.get(result["sample"], {}).get("population", {}).get("concept")
+        concept = corpus.samples.get(finding["sample"], {}).get("population", {}).get("concept")
     return concept
 
 
-def _fits(corpus: Corpus, vocab: Vocab, question: dict, result: dict,
+def _fits(corpus: Corpus, vocab: Vocab, question: dict, finding: dict,
           broader_ok: bool = False) -> tuple[str | None, list[str]]:
     """(why it doesn't line up, or None; notes on how it does). broader_ok: a broader concept is noted, not refused
     (for meta-analyses, which are shown beside the pool for context and never pooled)."""
@@ -129,8 +129,8 @@ def _fits(corpus: Corpus, vocab: Vocab, question: dict, result: dict,
         wanted = question["estimand"].get(dim)
         if not wanted:
             continue
-        have = _concept(corpus, result, dim)
-        words = (result["estimand"].get(dim) or {}).get("as_written")
+        have = _concept(corpus, finding, dim)
+        words = (finding["estimand"].get(dim) or {}).get("as_written")
         if not have:
             if words:
                 return f"its {dim} ({words}) isn't mapped to a shared concept yet", notes
@@ -149,18 +149,19 @@ def _fits(corpus: Corpus, vocab: Vocab, question: dict, result: dict,
     return None, notes
 
 
-def _effect(corpus: Corpus, question: dict, result: dict) -> tuple[float, float, list[str]] | str:
+def _effect(corpus: Corpus, question: dict, finding: dict) -> tuple[float, float, list[str]] | str:
     """(signed d, its standard error, notes), or why it can't be worked out."""
-    est = result.get("estimate") or {}
-    if est.get("measure") not in SMD:
-        what = est.get("measure", "no estimate").replace("_", " ")
-        return f"it reports a {what}, not a standardised mean difference"
+    est = finding.get("estimate") or {}
+    if "measure" not in est:
+        return "it reports no effect size, only a test"
+    if est["measure"] not in SMD:
+        return f"it reports a {est['measure'].replace('_', ' ')}, not a standardised mean difference"
     if "direction" not in est:
         return "its estimate has no direction recorded, so it can't be signed"
     magnitude = abs(Reported.parse(est["value"]).value)
     sign = 1 if est["direction"] == question["hypothesis"] else -1
     notes = []
-    test = result.get("test") or {}
+    test = finding.get("test") or {}
     p = Reported.parse(test["p"]) if test.get("p") else None
     paired = (test.get("design") or {}).get("kind") == "paired"
     if "interval" in est:
@@ -171,11 +172,11 @@ def _effect(corpus: Corpus, question: dict, result: dict) -> tuple[float, float,
         se = magnitude / NormalDist().inv_cdf(1 - p.value / 2)
         notes.append(f"within-subjects; standard error from the paired test (p = {test['p']})")
     else:
-        groups = list((result.get("groups") or {}).values())
+        groups = list((finding.get("groups") or {}).values())
         if len(groups) == 2:
             n1, n2 = groups[0]["n"], groups[1]["n"]
         else:
-            n = corpus.samples[result["sample"]]["n"]
+            n = corpus.samples[finding["sample"]]["n"]
             n1, n2 = n // 2, n - n // 2
             notes.append("group sizes not given; assumed equal")
         se = stats.se_of_d(magnitude, n1, n2)
@@ -188,40 +189,40 @@ def line_up(corpus: Corpus, question: dict, as_of: int | None = None, preregiste
     vocab = Vocab(corpus)
     entries, beside, refused = [], [], []
     used_samples: dict[str, str] = {}
-    for rid, result in corpus.findings.items():
-        why, notes = _fits(corpus, vocab, question, result, broader_ok=result["design"]["kind"] == "meta_analysis")
+    for fid, finding in corpus.findings.items():
+        why, notes = _fits(corpus, vocab, question, finding, broader_ok=finding["design"]["kind"] == "meta_analysis")
         if why:
-            refused.append((rid, why))
+            refused.append((fid, why))
             continue
-        effect = _effect(corpus, question, result)
+        effect = _effect(corpus, question, finding)
         if isinstance(effect, str):
-            refused.append((rid, effect))
+            refused.append((fid, effect))
             continue
         d, se, more = effect
-        source = corpus.extracted[source_of(rid)]
-        design = result["design"]
-        entry = Entry(rid, source["year"], _n(corpus, result), d, se, design["preregistered"], design["kind"],
+        source = corpus.extracted[source_of(fid)]
+        design = finding["design"]
+        entry = Entry(fid, source["year"], _n(corpus, finding), d, se, design["preregistered"], design["kind"],
                       notes + more)
         if design["kind"] == "meta_analysis":
             beside.append(entry)
             continue
         if preregistered_only and design["preregistered"] is not True:
-            refused.append((rid, "not preregistered (only preregistered findings asked for)"))
+            refused.append((fid, "not preregistered (only preregistered findings asked for)"))
             continue
-        if result["sample"] in used_samples:
-            refused.append((rid, (f"same people as {used_samples[result['sample']]}, already lined up; "
+        if finding["sample"] in used_samples:
+            refused.append((fid, (f"same people as {used_samples[finding['sample']]}, already lined up; "
                                  "one finding per sample")))
             continue
-        used_samples[result["sample"]] = rid
+        used_samples[finding["sample"]] = fid
         entries.append(entry)
     entries.sort(key=lambda e: (e.year, e.id))
-    result_pool = pool([e.d for e in entries], [e.se for e in entries]) if entries else None
-    return Lineup(question, as_of, preregistered_only, entries, beside, refused, sorted(corpus.left_out), result_pool)
+    pooled = pool([e.d for e in entries], [e.se for e in entries]) if entries else None
+    return Lineup(question, as_of, preregistered_only, entries, beside, refused, sorted(corpus.left_out), pooled)
 
 
-def _n(corpus: Corpus, result: dict) -> int:
-    groups = result.get("groups") or {}
-    return sum(g["n"] for g in groups.values()) if groups else corpus.samples[result["sample"]]["n"]
+def _n(corpus: Corpus, finding: dict) -> int:
+    groups = finding.get("groups") or {}
+    return sum(g["n"] for g in groups.values()) if groups else corpus.samples[finding["sample"]]["n"]
 
 
 # --- words -----------------------------------------------------------------------

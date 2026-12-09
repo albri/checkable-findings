@@ -1,0 +1,294 @@
+# Layer 1: what was pulled out of Carter & McCullough (2014), Frontiers in Psychology, CC BY 3.0.
+# A re-analysis of the 198 published tests of the depletion effect in Hagger et al.'s (2010)
+# meta-analysis, correcting for small-study effects such as publication bias.
+source: carter2014
+kind: systematic_review
+year: 2014
+extracted:
+  by: claude-opus-5-5 (Anthropic), working by hand in a Claude Code session
+  date: 2026-12-09
+  checked_by_person: false
+  note: >-
+    Numbers come from Tables 1 to 3. Effect sizes are Hagger et al.'s coded d, signed so that a
+    positive value is the depletion effect (the depletion group did worse on the second task).
+    Footnote 1 (not in the quote text) says the original effect sizes were used, not Hagger et
+    al.'s three modified outliers; footnote 2 says 6 experiments fit no "sphere" subsample, so
+    the subsamples cover 192 of the 198. The persistence outcome is not a subsample here: Table 3
+    splits by Hagger et al.'s "sphere of self-control" of the second task.
+
+references:
+  hagger2010:
+    cite: "Hagger, M. S., Wood, C., Stiff, C., and Chatzisarantis, N. L. D. (2010). Ego depletion and the strength model of self-control: a meta-analysis. Psychol. Bull. 136, 495–525."
+    doi: 10.1037/a0019486
+  stanley2013:
+    cite: "Stanley, T. D., and Doucouliagos, H. (2013). Meta-regression approximations to reduce publication selection bias. Res. Synth. Methods 5, 60–78."
+    doi: 10.1002/jrsm.1095
+  carter2013b:
+    cite: "Carter, E. C., and McCullough, M. E. (2013b). Is ego depletion too incredible? Evidence for the overestimation of the depletion effect. Behav. Brain Sci. 36, 683–684."
+    doi: 10.1017/S0140525X13000952
+
+samples:
+  - id: carter2014.s1
+    n: 198
+    population:
+      as_written: participants in the 198 published tests of the depletion effect in Hagger et al.'s (2010) meta-analysis
+      concept: people
+    lab: mccullough-miami
+    dataset: hagger2010
+    receipt:
+      quote: {exact: "Hagger et al. (2010) reported a meta-analysis of the 198 published tests of the depletion effect"}
+
+  - id: carter2014.s2
+    n: 104
+    population:
+      as_written: "experiments whose second task taps \"controlling impulses\" (resisting temptation or overriding habits)"
+      concept: people
+    lab: mccullough-miami
+    dataset: hagger2010
+    receipt:
+      quote: {exact: "tasks that required participants to resist temptation or override habits; k = 104"}
+
+  - id: carter2014.s3
+    n: 47
+    population:
+      as_written: "experiments whose second task taps \"cognitive processing\" (keeping up a high level of cognitive effort)"
+      concept: people
+    lab: mccullough-miami
+    dataset: hagger2010
+    receipt:
+      quote: {exact: "tasks that required the maintenance of a high level of cognitive effort; k = 47"}
+
+  - id: carter2014.s4
+    n: 8
+    population:
+      as_written: "experiments whose second task taps \"choice and volition\" (actively making choices)"
+      concept: people
+    lab: mccullough-miami
+    dataset: hagger2010
+    receipt:
+      quote: {exact: "tasks that required participants to actively make choices; k = 8"}
+
+  - id: carter2014.s5
+    n: 33
+    population:
+      as_written: "experiments whose second task taps \"social processing\" (responding appropriately in social contexts)"
+      concept: people
+    lab: mccullough-miami
+    dataset: hagger2010
+    receipt:
+      quote: {exact: "tasks that required participants to respond appropriately in social contexts; k = 33"}
+
+findings:
+  # --- The full sample of 198 effects ---
+  - id: carter2014.f1
+    label: Depletion effect corrected for small-study effects (PET), all 198 tests
+    sample: carter2014.s1
+    estimand:
+      outcome: {as_written: performance on a second task that requires self-control, concept: self-control-performance}
+      intervention: {as_written: "depletion condition: a first task designed to be self-control-intensive", concept: self-control-exertion}
+      comparison: {as_written: "control condition: a version designed to require relatively little self-control", concept: no-self-control-demand}
+    estimate: {measure: cohens_d, value: "-0.10", interval: ["-0.23", "0.02"], direction: intervention_higher}
+    design: {kind: meta_analysis, preregistered: unclear}
+    authors_caveat: >-
+      "The claim that the depletion effect is indistinguishable from zero is dependent on the
+      validity of PET-PEESE, which, although promising, is still a relatively new method."
+    also_reported: >-
+      PET is the intercept of a weighted regression of effect size on standard error: the effect
+      a perfectly precise study would find. Because it is not significant, PET-PEESE takes PET,
+      not PEESE (f2), as the best estimate. A negative value points (not significantly) towards
+      the depletion group doing better.
+    where: [{form: table, table: 3, section: Results}]
+    receipt:
+      quote: {exact: "Full −0.10 (−0.23, 0.02)"}
+      note: "Table 3, PET b0 for the full sample. No p is printed; the text says PET b0 was not significant in any sample."
+
+  - id: carter2014.f2
+    label: Depletion effect corrected for small-study effects (PEESE), all 198 tests
+    sample: carter2014.s1
+    estimand:
+      outcome: {as_written: performance on a second task that requires self-control, concept: self-control-performance}
+      intervention: {as_written: "depletion condition: a first task designed to be self-control-intensive", concept: self-control-exertion}
+      comparison: {as_written: "control condition: a version designed to require relatively little self-control", concept: no-self-control-demand}
+    estimate: {measure: cohens_d, value: "0.25", interval: ["0.18", "0.32"], direction: intervention_lower}
+    design: {kind: meta_analysis, preregistered: unclear}
+    authors_caveat: Because PET's estimate was not significant, the authors read PEESE as an overestimate of the true effect.
+    also_reported: PEESE regresses effect size on the variance instead of the standard error. If d = 0.25 were right, 80% power would need 252 people per condition.
+    where: [{form: table, table: 3, section: Results}]
+    receipt:
+      quote: {exact: "0.25 (0.18, 0.32)"}
+      note: Table 3, PEESE b0 for the full sample.
+
+  - id: carter2014.f3
+    label: Depletion effect after trim and fill, all 198 tests
+    sample: carter2014.s1
+    estimand:
+      outcome: {as_written: performance on a second task that requires self-control, concept: self-control-performance}
+      intervention: {as_written: "depletion condition: a first task designed to be self-control-intensive", concept: self-control-exertion}
+      comparison: {as_written: "control condition: a version designed to require relatively little self-control", concept: no-self-control-demand}
+    test: {kind: none, p: "<0.001"}
+    estimate: {measure: cohens_d, value: "0.50", interval: ["0.44", "0.56"], direction: intervention_lower}
+    design: {kind: meta_analysis, preregistered: unclear}
+    authors_caveat: The authors note that trim and fill tends to under-correct for publication bias.
+    also_reported: Random-effects model after 73 studies were "filled" in; the fixed-effect version gives 0.48 (0.44, 0.51).
+    where: [{form: table, table: 2, section: Results}]
+    receipt:
+      quote: {exact: "Full 73 0.48 (0.44, 0.51) 0.50 (0.44, 0.56)"}
+      note: Table 2, full sample, random-effects column. The table note says all overall effects are significant, p < 0.001.
+
+  - id: carter2014.f4
+    label: Depletion effect before any correction (random effects), all 198 tests
+    sample: carter2014.s1
+    estimand:
+      outcome: {as_written: performance on a second task that requires self-control, concept: self-control-performance}
+      intervention: {as_written: "depletion condition: a first task designed to be self-control-intensive", concept: self-control-exertion}
+      comparison: {as_written: "control condition: a version designed to require relatively little self-control", concept: no-self-control-demand}
+    test: {kind: none, p: "<0.001"}
+    estimate: {measure: cohens_d, value: "0.68", interval: ["0.63", "0.74"], direction: intervention_lower}
+    design: {kind: meta_analysis, preregistered: unclear}
+    also_reported: "Fixed effect: 0.62 (0.58, 0.66), the same as Hagger et al.'s d = 0.62. Heterogeneity Q = 320.68, I² = 38.6%."
+    where: [{form: table, table: 1, section: Results}]
+    receipt:
+      quote: {exact: "Full 0.62 (0.58, 0.66) 0.68 (0.63, 0.74)"}
+      note: Table 1, full sample; the table note says the overall effects have p < 0.001.
+
+  - id: carter2014.f5
+    label: Smaller studies report bigger depletion effects (funnel plot asymmetry), all 198 tests
+    sample: carter2014.s1
+    estimand:
+      outcome: {as_written: "relationship between effect size and its standard error (PET slope, b1)"}
+      intervention: {as_written: "depletion condition: a first task designed to be self-control-intensive", concept: self-control-exertion}
+    test: {kind: none, p: "<0.001"}
+    design: {kind: meta_analysis, preregistered: unclear}
+    also_reported: "PET slope b1 = 2.72 (p < 0.001); PEESE slope 4.74 (p < 0.001). Every subsample's slope was also significant at the paper's p < 0.10 cut-off for asymmetry."
+    where: [{form: table, table: 3, section: Results}]
+    receipt:
+      quote: {exact: "all samples showed clear evidence for funnel plot asymmetry"}
+
+  - id: carter2014.f6
+    label: More significant results than the studies' power allows, all 198 tests
+    sample: carter2014.s1
+    estimand:
+      outcome: {as_written: "number of tests with p < 0.05 (151) against the number expected from average power"}
+      intervention: {as_written: "depletion condition: a first task designed to be self-control-intensive", concept: self-control-exertion}
+    test: {kind: none, p: "5.63e-05"}
+    design: {kind: meta_analysis, preregistered: unclear}
+    also_reported: >-
+      One-tailed binomial test with average power 0.63 from the studies' own effect sizes. With
+      power from the fixed-effect estimate: 0.55 (p = 3.72e-10); from the random-effects estimate:
+      0.62 (p = 8.32e-06).
+    where: [{form: table, table: 1, section: Results}]
+    receipt:
+      quote: {exact: "151 0.63 (5.63e-05)"}
+
+  # --- The four "sphere of self-control" subsamples (PET, Table 3) ---
+  - id: carter2014.f7
+    label: Depletion effect corrected for small-study effects (PET), "controlling impulses" subsample
+    sample: carter2014.s2
+    estimand:
+      outcome: {as_written: "performance on a second task that taps controlling impulses", concept: self-control-performance}
+      intervention: {as_written: "depletion condition: a first task designed to be self-control-intensive", concept: self-control-exertion}
+      comparison: {as_written: "control condition: a version designed to require relatively little self-control", concept: no-self-control-demand}
+    estimate: {measure: cohens_d, value: "-0.24", interval: ["-0.50", "0.02"], direction: intervention_higher}
+    design: {kind: meta_analysis, preregistered: unclear}
+    also_reported: "PEESE: 0.26 (0.13, 0.40). Uncorrected fixed effect 0.71, random effects 0.75; trim and fill (random effects) 0.56."
+    where: [{form: table, table: 3, section: Results}]
+    receipt:
+      quote: {exact: "CI −0.24 (−0.50, 0.02)"}
+      note: Table 3, PET b0. Not significant, as the text says of every sample.
+
+  - id: carter2014.f8
+    label: Depletion effect corrected for small-study effects (PET), "cognitive processing" subsample
+    sample: carter2014.s3
+    estimand:
+      outcome: {as_written: "performance on a second task that taps cognitive processing", concept: self-control-performance}
+      intervention: {as_written: "depletion condition: a first task designed to be self-control-intensive", concept: self-control-exertion}
+      comparison: {as_written: "control condition: a version designed to require relatively little self-control", concept: no-self-control-demand}
+    estimate: {measure: cohens_d, value: "0.02", interval: ["-0.35", "0.39"], direction: intervention_lower}
+    design: {kind: meta_analysis, preregistered: unclear}
+    also_reported: "PEESE: 0.33 (0.14, 0.51). Uncorrected fixed effect 0.60; trim and fill (random effects) 0.51."
+    where: [{form: table, table: 3, section: Results}]
+    receipt:
+      quote: {exact: "CP 0.02 (−0.35, 0.39)"}
+      note: Table 3, PET b0.
+
+  - id: carter2014.f9
+    label: Depletion effect corrected for small-study effects (PET), "choice and volition" subsample
+    sample: carter2014.s4
+    estimand:
+      outcome: {as_written: "performance on a second task that taps choice and volition", concept: self-control-performance}
+      intervention: {as_written: "depletion condition: a first task designed to be self-control-intensive", concept: self-control-exertion}
+      comparison: {as_written: "control condition: a version designed to require relatively little self-control", concept: no-self-control-demand}
+    estimate: {measure: cohens_d, value: "0.06", interval: ["-0.14", "0.27"], direction: intervention_lower}
+    design: {kind: meta_analysis, preregistered: unclear}
+    authors_caveat: Fewer than 10 experiments, so the authors say its PET-PEESE results should be treated with caution.
+    also_reported: "PEESE: 0.16 (0.06, 0.26). Uncorrected fixed effect 0.24; trim and fill 0.22."
+    where: [{form: table, table: 3, section: Results}]
+    receipt:
+      quote: {exact: "CV 0.06 (−0.14, 0.27)"}
+      note: Table 3, PET b0.
+
+  - id: carter2014.f10
+    label: Depletion effect corrected for small-study effects (PET), "social processing" subsample
+    sample: carter2014.s5
+    estimand:
+      outcome: {as_written: "performance on a second task that taps social processing", concept: self-control-performance}
+      intervention: {as_written: "depletion condition: a first task designed to be self-control-intensive", concept: self-control-exertion}
+      comparison: {as_written: "control condition: a version designed to require relatively little self-control", concept: no-self-control-demand}
+    estimate: {measure: cohens_d, value: "0.18", interval: ["-0.10", "0.47"], direction: intervention_lower}
+    design: {kind: meta_analysis, preregistered: unclear}
+    also_reported: "PEESE: 0.45 (0.30, 0.60). Uncorrected fixed effect 0.69; trim and fill (random effects) 0.57."
+    where: [{form: table, table: 3, section: Results}]
+    receipt:
+      quote: {exact: "SP 0.18 (−0.10, 0.47)"}
+      note: Table 3, PET b0.
+
+conclusions:
+  - id: carter2014.c1
+    says: Once small-study effects such as publication bias are corrected for, the published tests of ego depletion in Hagger et al.'s meta-analysis show no effect distinguishable from zero.
+    scope: {intervention: self-control-exertion, outcome: self-control-performance, population: people}
+    where: [{form: text, section: Discussion}]
+    receipt:
+      quote: {exact: "after controlling for the influence of small-study effects, our results do not support the claim that the depletion effect is meaningfully different from zero"}
+
+  - id: carter2014.c2
+    says: The published studies overstate the depletion effect, most likely because of publication bias.
+    hedged: true
+    scope: {intervention: self-control-exertion, outcome: self-control-performance, population: people}
+    where: [{form: text, section: Discussion}]
+    receipt:
+      quote: {exact: "the published literature on the depletion effect is clearly influenced by small-study effects, and as a result, overestimates the strength of the phenomenon"}
+
+links:
+  - {id: carter2014.l1, from: carter2014.f1, to: carter2014.c1, role: supports}
+  - {id: carter2014.l2, from: carter2014.c1, to: hagger2010, role: assumes, receipt: {quote: {exact: "Data were obtained from Martin Hagger"}}}
+  - {id: carter2014.l3, from: carter2014.c1, to: stanley2013, role: assumes, receipt: {quote: {exact: "if one cannot reject the null hypothesis that b0 = 0 using PET, then b0 from PET should be used as the best estimate"}}}
+  - {id: carter2014.l4, from: carter2014.f7, to: carter2014.c1, role: supports, route: subsamples}
+  - {id: carter2014.l5, from: carter2014.f8, to: carter2014.c1, role: supports, route: subsamples}
+  - {id: carter2014.l6, from: carter2014.f9, to: carter2014.c1, role: supports, route: subsamples}
+  - {id: carter2014.l7, from: carter2014.f10, to: carter2014.c1, role: supports, route: subsamples}
+  - {id: carter2014.l8, from: carter2014.f5, to: carter2014.c2, role: supports}
+  - {id: carter2014.l9, from: carter2014.f6, to: carter2014.c2, role: supports}
+  - {id: carter2014.l10, from: carter2014.f3, to: carter2014.c2, role: supports}
+  - {id: carter2014.l11, from: carter2014.f4, to: carter2014.c2, role: supports}
+  - {id: carter2014.l12, from: carter2014.c2, to: hagger2010, role: assumes, receipt: {quote: {exact: "Data were obtained from Martin Hagger"}}}
+  - id: carter2014.l13
+    from: carter2014.f1
+    to: hagger2010
+    role: contradicts
+    note: Hagger et al. concluded from these same 198 tests that the effect is robust, d = 0.62. Corrected for small-study effects, the same data give an effect not distinguishable from zero.
+    receipt:
+      quote: {exact: "Results from a previous meta-analysis concluded that the depletion effect is robust and medium in magnitude (d = 0.62)"}
+  - id: carter2014.l14
+    from: carter2014
+    to: carter2013b
+    role: extends
+    note: The earlier commentary reported PET and the binomial test on the full sample (with Hagger et al.'s modified outliers); this paper adds trim and fill, contour-enhanced funnel plots and the subsample analyses.
+    receipt:
+      quote: {exact: "The current paper details our follow-up to that initial statistical inquiry"}
+  - id: carter2014.l15
+    from: carter2014
+    to: carter2013.c1
+    role: mentions
+    note: The authors' own failure to produce the depletion effect, given as the reason they looked again at Hagger et al.'s meta-analysis.
+    receipt:
+      quote: {exact: "our attempts at using the sequential task paradigm to generate novel experimental work were met with failure"}

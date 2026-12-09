@@ -1,0 +1,25 @@
+# Layer 0: a pointer to the paper as published, never the paper itself.
+# `groundwork fetch boat2020` downloads the file into .cache/ and checks its
+# fingerprint. A different fingerprint means a different version.
+id: boat2020
+kind: paper
+doi: 10.3389/fnins.2020.571312
+title: "Manipulation of the Duration of the Initial Self-Control Task Within the Sequential-Task Paradigm: Effect on Exercise Performance"
+authors:
+  - Ruth Boat
+  - Raymon Hunte
+  - Emily Welsh
+  - Anna Dunn
+  - Ellen Treadwell
+  - Simon B. Cooper
+year: 2020
+journal: "Frontiers in Neuroscience 14: 571312"
+version: published
+licence: CC BY 4.0
+files:
+  - name: article.xml
+    role: text
+    url: https://www.frontiersin.org/journals/neuroscience/articles/10.3389/fnins.2020.571312/xml/nlm
+    sha256: 031e9de7e093c63129dbaba21861ee8de898a1a7fca59c2bbcaa8844bf94b2b6
+    retrieved: 2026-12-09
+    note: Frontiers full text (NLM/JATS XML). The licence element links to CC BY 4.0; its text says "Creative Commons Attribution License (CC BY)".

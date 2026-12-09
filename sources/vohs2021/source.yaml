@@ -1,0 +1,161 @@
+# Layer 0: a pointer to the paper as published, never the paper itself.
+# `groundwork fetch vohs2021` downloads these files into .cache/ and
+# checks each fingerprint. A different fingerprint means a different version.
+# Not openly licensed: the extraction keeps only numbers and short quotes.
+id: vohs2021
+kind: paper
+doi: 10.1177/0956797621989733
+title: "A Multisite Preregistered Paradigmatic Test of the Ego-Depletion Effect"
+authors:
+  - "Kathleen D. Vohs"
+  - "Brandon J. Schmeichel"
+  - "Sophie Lohmann"
+  - "Quentin F. Gronau"
+  - "Anna J. Finley"
+  - "Sarah E. Ainsworth"
+  - "Jessica L. Alquist"
+  - "Michael D. Baker"
+  - "Ambra Brizi"
+  - "Angelica Bunyi"
+  - "Grant J. Butschek"
+  - "Collier Campbell"
+  - "Jonathan Capaldi"
+  - "Chuting Cau"
+  - "Heather Chambers"
+  - "Nikos L. D. Chatzisarantis"
+  - "Weston J. Christensen"
+  - "Samuel L. Clay"
+  - "Jessica Curtis"
+  - "Valeria De Cristofaro"
+  - "Kareena del Rosario"
+  - "Katharina Diel"
+  - "Yasemin Doğruol"
+  - "Megan Doi"
+  - "Tina L. Donaldson"
+  - "Andreas B. Eder"
+  - "Mia Ersoff"
+  - "Julie R. Eyink"
+  - "Angelica Falkenstein"
+  - "Bob M. Fennis"
+  - "Matthew B. Findley"
+  - "Eli J. Finkel"
+  - "Victoria Forgea"
+  - "Malte Friese"
+  - "Paul Fuglestad"
+  - "Natasha E. Garcia-Willingham"
+  - "Lea F. Geraedts"
+  - "Will M. Gervais"
+  - "Mauro Giacomantonio"
+  - "Bryan Gibson"
+  - "Karolin Gieseler"
+  - "Justina Gineikiene"
+  - "Elana M. Gloger"
+  - "Carina M. Gobes"
+  - "Maria Grande"
+  - "Martin S. Hagger"
+  - "Bethany Hartsell"
+  - "Anthony D. Hermann"
+  - "Jasper J. Hidding"
+  - "Edward R. Hirt"
+  - "Josh Hodge"
+  - "Wilhelm Hofmann"
+  - "Jennifer L. Howell"
+  - "Robert D. Hutton"
+  - "Michael Inzlicht"
+  - "Lily James"
+  - "Emily Johnson"
+  - "Hannah L. Johnson"
+  - "Sarah M. Joyce"
+  - "Yannick Joye"
+  - "Jan Helge Kaben"
+  - "Lara K. Kammrath"
+  - "Caitlin N. Kelly"
+  - "Brian L. Kissell"
+  - "Sander L. Koole"
+  - "Anand Krishna"
+  - "Christine Lam"
+  - "Kelemen T. Lee"
+  - "Nick Lee"
+  - "Dana C. Leighton"
+  - "David D. Loschelder"
+  - "Heather M. Maranges"
+  - "E. J. Masicampo"
+  - "Kennedy Mazara"
+  - "Samantha McCarthy"
+  - "Ian McGregor"
+  - "Nicole L. Mead"
+  - "Wendy B. Mendes"
+  - "Carine Meslot"
+  - "Nicholas M. Michalak"
+  - "Marina Milyavskaya"
+  - "Akira Miyake"
+  - "Mehrad Moeini-Jazani"
+  - "Mark Muraven"
+  - "Erin Nakahara"
+  - "Krishna Patel"
+  - "John V. Petrocelli"
+  - "Katja M. Pollak"
+  - "Mindi M. Price"
+  - "Haley J. Ramsey"
+  - "Maximilian Rath"
+  - "Jacob A. Robertson"
+  - "Rachael Rockwell"
+  - "Isabella F. Russ"
+  - "Marco Salvati"
+  - "Blair Saunders"
+  - "Anne Scherer"
+  - "Astrid Schütz"
+  - "Kristin N. Schmitt"
+  - "Suzanne C. Segerstrom"
+  - "Benjamin Serenka"
+  - "Konstantyn Sharpinskyi"
+  - "Meaghan Shaw"
+  - "Janelle Sherman"
+  - "Yu Song"
+  - "Nicholas Sosa"
+  - "Kaitlyn Spillane"
+  - "Julia Stapels"
+  - "Alec J. Stinnett"
+  - "Hannah R. Strawser"
+  - "Kate Sweeny"
+  - "Dominic Theodore"
+  - "Karine Tonnu"
+  - "Yasmijn van Oldenbeuving"
+  - "Michelle R. vanDellen"
+  - "Raiza C. Vergara"
+  - "Jasmine S. Walker"
+  - "Christian E. Waugh"
+  - "Feline Weise"
+  - "Kaitlyn M. Werner"
+  - "Craig Wheeler"
+  - "Rachel A. White"
+  - "Aaron L. Wichman"
+  - "Bradford J. Wiggins"
+  - "Julian A. Wills"
+  - "Janie H. Wilson"
+  - "Eric-Jan Wagenmakers"
+  - "Dolores Albarracín"
+year: 2021
+journal: "Psychological Science 32(10): 1566–1581"
+version: published
+licence: >-
+  © The Author(s) 2021, with a link to the "PMC Copyright notice"; no licence
+  is stated. PMC's front matter (OAI pmc_fm) names the copyright holder as
+  Association for Psychological Science and has no license element. Free to
+  read at PubMed Central (PMC12422598); not openly licensed.
+preregistration: https://osf.io/952mv
+files:
+  - name: article.html
+    role: text
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12422598/
+    fingerprint: text
+    sha256: a4a1938152b0556395d207be96210064aa7bcaba3eef024673ac2213887c5e8d
+    retrieved: 2026-12-09
+    note: >-
+      The PMC article page; no full-text XML is offered (Europe PMC returns an
+      error and NCBI efetch says the publisher does not allow it). The page is
+      not byte-stable: each download carries its own ncbi_phid and
+      csrfmiddlewaretoken. Two downloads on 2026-12-09 differed only in those
+      two lines, so the fingerprint is of the page's text, which doesn't
+      change. The copy text.txt was made from had sha256
+      c415410e46579bc09c04ab54c8567bbedf9cabdb37771eb61463b79e8eeb920e.

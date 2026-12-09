@@ -44,11 +44,9 @@ def test_known_findings_in_lurquin2016(check_results):
         ("lurquin2016.f2", "df from sample"),
         ("lurquin2016.f3", "df from sample"),
     ]
-    assert by_status(check_results, "flag") == [
-        ("lurquin2016.c2", "scope: intervention"),
-        ("lurquin2016.c2", "scope: outcome"),
-        ("lurquin2016.c2", "scope: population"),
-    ]
+    # Its general claim (c2) used to be flagged as broader than its evidence. Carter and McCullough's
+    # meta-analysis (carter2014.c1) is now in the corpus and is as broad as the claim, so the flags go.
+    assert by_status(check_results, "flag") == []
 
 
 def test_figure_1_error_bars_are_standard_errors(check_results):
@@ -59,11 +57,15 @@ def test_figure_1_error_bars_are_standard_errors(check_results):
 def test_confidence_for_lurquin2016(corpus, check_results):
     j = confidence.judge(corpus, load_rules(ROOT, "v0"), check_results)
     assert j.conclusions["lurquin2016.c1"].confidence == pytest.approx(0.80)
-    assert j.conclusions["lurquin2016.c2"].confidence == pytest.approx(0.80)
-    assert (j.conclusions["lurquin2016.c2"].read, j.conclusions["lurquin2016.c2"].total) == (1, 5)
+    # c2 rests on its own study and on three papers now in the corpus; only Carter et al. (2015) is missing.
+    # Carter 2013 and Carter 2014 share a lab, so they count once (the higher, 0.70):
+    # 1 - (1 - 0.80)(1 - 0.70)(1 - 0.50) = 0.97.
+    assert j.conclusions["lurquin2016.c2"].confidence == pytest.approx(0.97)
+    assert (j.conclusions["lurquin2016.c2"].read, j.conclusions["lurquin2016.c2"].total) == (4, 5)
     assert j.conclusions["lurquin2016.c3"].confidence == pytest.approx(0.50)
     assert j.conclusions["lurquin2016.c4"].confidence is None
-    assert len(j.pending) == 2  # the two contradictions wait for Schmeichel (2007) and Healey et al. (2011)
+    waiting = [p for p in j.pending if p.startswith("lurquin2016.")]
+    assert len(waiting) == 2  # the two contradictions wait for Schmeichel (2007) and Healey et al. (2011)
 
 
 @pytest.mark.skipif(not (CACHE / "text.txt").exists(), reason="run `groundwork fetch lurquin2016` first")
@@ -86,3 +88,14 @@ def test_figure_rows_can_be_measured_again(corpus):
         rows = [row for _, row in chart.rows]
         assert [b["mean"] for b in bars] == [r["mean"] for r in rows]
         assert [b["error_half"] for b in bars] == [r["error_half"] for r in rows]
+
+
+def test_short_cite_reads_every_author_style():
+    from groundwork.corpus import short_cite
+    assert short_cite("stanley2013", "Stanley, T. D., and Doucouliagos, H. (2013). Meta-regression.") == \
+        "Stanley and Doucouliagos (2013)"
+    assert short_cite("boat2017", "Boat R., Taylor I. M. (2017). Prior self-control.") == "Boat and Taylor (2017)"
+    assert short_cite("dang2021", "Dang J., Barker P., Baumert A. (2021). A multilab.") == "Dang et al. (2021)"
+    assert short_cite("carter2014", "Carter EC, McCullough ME. Publication bias.") == "Carter and McCullough (2014)"
+    assert short_cite("xu2014", "Xu X, Demos KE, Leahey TM, et al. Failure.") == "Xu et al. (2014)"
+    assert short_cite("vb2016", "von Bastian CC, Oberauer K. Distinct.") == "von Bastian and Oberauer (2016)"

@@ -1,0 +1,18 @@
+# Layer 0: a pointer to the paper as published, never the paper itself.
+id: carter2014
+kind: systematic_review
+doi: 10.3389/fpsyg.2014.00823
+title: "Publication bias and the limited strength model of self-control: has the evidence for ego depletion been overestimated?"
+authors:
+  - Evan C. Carter
+  - Michael E. McCullough
+year: 2014
+journal: "Frontiers in Psychology 5: 823"
+version: published
+licence: CC BY 3.0
+files:
+  - name: article.xml
+    role: text
+    url: https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2014.00823/xml/nlm
+    sha256: ef10dbd47d37aa4049442e9921f856817d408bfc8d24ddf42d3a06224c55351d
+    retrieved: 2026-12-09
