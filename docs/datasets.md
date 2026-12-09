@@ -124,6 +124,10 @@ link is mapped onto shared concepts.
 
 ## What a linkfinder export should add
 
+Done: linkfinder's export of 9 December fills all five of these (checked on
+its 206 findings; forecasts have no interval for r and no candidate count,
+which is right for them). The list stays as a record of why each is needed.
+
 The example was written by hand from linkfinder's receipt. A few things could
 not be filled in from that receipt alone:
 
@@ -203,6 +207,12 @@ vocabulary has no mappings, so nothing changes there.
 Nothing changes in `sources/<dataset>/source.yaml`, receipts, `panel` or
 `test`. Optional new fields an exporter may fill: `declared` (data and code
 availability, funding, conflicts), and `design.risk_of_bias`.
+
+**Done (9 December, late evening):** linkfinder's exporter now writes this
+shape directly, and its re-export loads with no problems and gives the same
+997 check results. The one optional block it doesn't fill yet is `declared`.
+Filling it (the data are public downloads; the code isn't published yet) would
+shorten each finding's "not known" list.
 
 ## What changed after linkfinder's first export (9 December 2026)
 

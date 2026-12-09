@@ -173,8 +173,8 @@ contradict each other can't loop.
   nobody in the corpus could cite it and it cites none of them.
 - Do independent routes add up too fast? Lurquin et al.'s "ego depletion may
   not be a reliable effect" reaches 0.97 from its own study (0.80), a
-  bias-corrected review (0.70) and two small studies (0.60 and 0.50). Each
-  route alone is moderate. Their absences of an effect are also not quite
+  bias-corrected review (0.70, counted once with a small study from the same
+  lab) and another small study (0.50). Each route alone is moderate. Their absences of an effect are also not quite
   independent, since all of them depend on the tasks used to cause and measure
   depletion.
 - Should two conclusions that say opposite things about the same question be
