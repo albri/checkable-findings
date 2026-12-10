@@ -166,8 +166,20 @@ the freeze record still matches the rules, the code and this plan.
 - **A constant.** Every finding gets 0.36, the share of significant results
   that replicated in the Open Science Collaboration's 2015 project. The figure
   comes from an earlier sample, so it can't have peeked at this one.
-- **Sample size alone.** The original study's n, as a ranking (AUC only).
-- **p-value alone.** The original study's p, as a ranking (AUC only).
+- **Sample size alone.** The original study's n as FReD records it (`n_o`),
+  as a ranking, larger first (AUC only).
+- **p-value alone.** The original study's p, as a ranking, smaller first (AUC
+  only). It is the p the draw used to decide the original was significant:
+  worked out from the effect size as r and `n_o`, as FReD's `significance_r`
+  criterion does. FReD's printed p (`pval_value_o`) isn't used. For 34 of the
+  61 findings readable on 10 December it is only a bound, such as p < .001,
+  and 2 are blank, so it can't rank them.
+
+Both come from the original study's columns, which the draw already reads, so
+no replication column is opened for them. `cfx cases` writes them into
+`validation/sample.csv`, and `cfx predict` copies them beside each confidence,
+so all three rankings are written down before any outcome is read. In every
+AUC, ties count half.
 
 ### What counts as a pass
 
@@ -179,9 +191,11 @@ v0 passes only if **both** of these hold:
    of each paper drawn. Findings from one paper aren't independent (decided by
    Alex, 10 December 2026).
 2. **AUC.** Its AUC is above 0.5 and above both the sample-size and p-value
-   rankings.
+   rankings, on the same cases. Equal is not above.
 
 Anything else is a fail. It gets reported the same way, with the same table.
+`cfx score` prints both criteria and the verdict. The code that decides is in
+`validation.py`, which the freeze pins.
 
 ## What we expect
 
@@ -256,9 +270,9 @@ tested here either.
    Cases extracted from originals that arrive by 17 December join the review
    if they are uncertain or not readable. The random ten aren't redrawn.
 3. `cfx cases --fred .cache/fred/2026.11.2/fred.csv` writes
-   `validation/sample.csv`: each readable case's finding and its replication's
-   year (FReD's `year_r`, read only to date the prediction). Rerun it after the
-   last extraction.
+   `validation/sample.csv`: each readable case's finding, its replication's
+   year (FReD's `year_r`, read only to date the prediction), and the original's
+   n and p for the comparisons. Rerun it after the last extraction.
 4. **Freeze**, after collection closes on 17 December 2026:
    `cfx freeze --rules v0 --confirm --by "Alex Bristow"`.
 5. `cfx --root validation/corpus predict --sample validation/sample.csv --out validation/predictions-v0.csv`

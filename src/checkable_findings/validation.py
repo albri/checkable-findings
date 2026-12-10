@@ -8,10 +8,10 @@ The order matters, and this module enforces it:
 2. **Predict.** For each sampled case (an original finding and its
    replication), load the literature as it stood the year before the
    replication, without it, and record the original finding's confidence. Predictions carry the fingerprint of the rules
-   they used. They never look at outcomes.
-3. **Score.** Compare predictions with replication outcomes. Refused unless a
-   freeze exists, still matches the rules, code and plan, and every prediction
-   was made under it.
+   they used, and the original's n and p for the two rankings they're compared with. They never look at outcomes.
+3. **Score.** Compare predictions and the two rankings with replication outcomes,
+   and decide the pass test. Refused unless a freeze exists, still matches the
+   rules, code and plan, and every prediction was made under it.
 
 validation/PLAN.md says what is scored and what counts as a pass.
 """
@@ -22,7 +22,7 @@ import csv
 import hashlib
 import math
 import random
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
 
@@ -36,6 +36,9 @@ CODE_DIR = Path(__file__).resolve().parent
 # here, so it can't change once outcomes are seen). fred.py reads FReD for the draw.
 CODE_FILES = ("confidence.py", "checks.py", "stats.py", "vocab.py", "corpus.py", "validation.py", "fred.py")
 PLAN = SCHEMA_DIR.parent / "validation" / "PLAN.md"
+# The original's n and p from FReD, which `cfx cases` writes into the sample: the two rankings PLAN.md compares the
+# rules with. `predict` copies them beside each confidence, so all three are written down before any outcome is.
+COMPARISONS = ("original_n", "original_p")
 
 
 def _sha(path: Path) -> str:
@@ -115,8 +118,13 @@ def write_csv(path: Path | str, rows: list[dict]) -> None:
 
 def predict(root: Path | str, sample: list[dict], rules_name: str) -> list[dict]:
     """sample rows: case (the FReD pair's label), finding (the original finding's id), replication_year,
-    replication (its source id, if in the corpus). Each prediction uses the literature as of the year before the
-    replication, without it."""
+    replication (its source id, if in the corpus), original_n and original_p (the comparisons). Each prediction
+    uses the literature as of the year before the replication, without it."""
+    missing = [row.get("case", "?") for row in sample if not all(row.get(c) for c in COMPARISONS)]
+    if missing:
+        # Refused here rather than at scoring, so the gap can't first show up once outcomes exist.
+        raise ValueError(f"{len(missing)} sample row{'s' if len(missing) != 1 else ''} lack the original's n or p "
+                         f"({', '.join(missing[:5])}). Rerun `cfx cases --fred <fred.csv>`, then predict.")
     rules = load_rules(root, rules_name)
     rules_sha = fingerprints(root, rules_name)["rules_sha256"]
     out = []
@@ -130,7 +138,8 @@ def predict(root: Path | str, sample: list[dict], rules_name: str) -> list[dict]
             judgement = confidence.judge(corpus, rules, checks.run(corpus))
             value, note = f"{judgement.findings[row['finding']].final:.4f}", ""
         out.append({"case": row["case"], "finding": row["finding"], "as_of": as_of, "confidence": value,
-                    "rules": rules_name, "rules_sha256": rules_sha, "note": note})
+                    "original_n": row["original_n"], "original_p": row["original_p"], "rules": rules_name,
+                    "rules_sha256": rules_sha, "note": note})
     return out
 
 
@@ -148,6 +157,27 @@ class Score:
     brier_gain_interval: tuple[float, float]  # bootstrap 95% interval for brier_constant - brier, resampling papers
     calibration: list[tuple[float, float, float, float, int]]  # (low, high, mean prediction, share replicated, n)
     papers: int = 0  # the papers the findings come from: the bootstrap's unit
+    auc_sample_size: float = math.nan  # a comparison, on the same cases: the original's n alone, larger first
+    auc_p_value: float = math.nan  # the other: the original's p alone, smaller first
+    dropped: list[tuple[str, str]] = field(default_factory=list)  # (case, why it wasn't scored)
+
+    # The pass test in validation/PLAN.md. It lives here so the freeze pins it with the code that scores.
+
+    @property
+    def brier_passes(self) -> bool:
+        """Criterion 1: the Brier score beats the constant's, and the interval for the improvement lies above zero."""
+        return self.brier < self.brier_constant and self.brier_gain_interval[0] > 0
+
+    @property
+    def auc_passes(self) -> bool:
+        """Criterion 2: the AUC is above 0.5 and above both comparisons. Equal isn't above, and an AUC that can't be
+        worked out (every case had the same outcome) is NaN, which is above nothing."""
+        return self.auc > 0.5 and self.auc > self.auc_sample_size and self.auc > self.auc_p_value
+
+    @property
+    def passes(self) -> bool:
+        """Both criteria hold. Anything else is a fail."""
+        return self.brier_passes and self.auc_passes
 
 
 def brier(p: list[float], y: list[int]) -> float:
@@ -189,16 +219,30 @@ def score(root: Path | str, predictions: list[dict], outcomes: list[dict], rules
         problems.append(f"{len(stale)} predictions were made under different rules ({', '.join(stale[:5])})")
     if problems:
         raise PermissionError("Scoring refused: " + "; ".join(problems))
-    by_case = {row["case"]: row["outcome"] for row in outcomes if row["outcome"] in ("success", "failure")}
-    used = [row for row in predictions if row["confidence"] and row["case"] in by_case]
+    by_case = {row["case"]: row["outcome"] for row in outcomes}
+    used, dropped = [], []
+    for row in predictions:
+        outcome = by_case.get(row["case"])
+        if not row["confidence"]:
+            dropped.append((row["case"], row.get("note") or "no prediction"))
+        elif outcome not in ("success", "failure"):  # PLAN.md: dropped, and listed with the value
+            dropped.append((row["case"], "no outcome" if outcome is None else f"outcome {outcome!r}"))
+        else:
+            used.append(row)
     if not used:
         raise ValueError("no prediction has a usable outcome")
+    lacking = [row["case"] for row in used if not all(row.get(c) for c in COMPARISONS)]
+    if lacking:
+        raise ValueError(f"criterion 2 can't be judged: {len(lacking)} predictions lack the original's n or p "
+                         f"({', '.join(lacking[:5])}). They should have come from `cfx cases`, through `cfx predict`.")
     p = [float(row["confidence"]) for row in used]
     y = [1 if by_case[row["case"]] == "success" else 0 for row in used]
     papers = [source_of(row["finding"]) for row in used]
     interval = brier_gain_interval(p, y, papers, constant, seed, draws)
+    by_n = auc([float(row["original_n"]) for row in used], y)  # larger samples rank higher
+    by_p = auc([-float(row["original_p"]) for row in used], y)  # smaller p-values rank higher
     return Score(len(p), sum(y) / len(y), brier(p, y), brier([constant] * len(p), y), log_loss(p, y), auc(p, y),
-                 interval, calibration(p, y), len(set(papers)))
+                 interval, calibration(p, y), len(set(papers)), by_n, by_p, dropped)
 
 
 def brier_gain_interval(p: list[float], y: list[int], papers: list[str], constant: float, seed: int = 1,
