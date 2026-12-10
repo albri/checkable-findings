@@ -346,6 +346,18 @@ def cmd_freeze(args) -> int:
     return 0
 
 
+def cmd_cases(args) -> int:
+    from . import fred
+
+    cases = validation.read_csv(args.cases)
+    rows, problems = fred.sample_rows(fred.read(args.fred), cases)
+    for problem in problems:
+        print(problem, file=sys.stderr)
+    validation.write_csv(args.out, rows)
+    print(f"Wrote {len(rows)} readable cases to {args.out}" + (f"; {len(problems)} without a year" if problems else ""))
+    return 1 if problems else 0
+
+
 def cmd_draw(args) -> int:
     import hashlib
     import platform
@@ -502,6 +514,12 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--confirm", action="store_true", help="record the freeze (a person's decision)")
     p.add_argument("--by", help="who agreed to the freeze")
     p.set_defaults(run=cmd_freeze)
+
+    p = sub.add_parser("cases", help="write the CSV predict reads: each readable case's finding and replication year")
+    p.add_argument("--fred", required=True, help="the pinned release's fred.csv")
+    p.add_argument("--cases", default="validation/corpus/cases.csv")
+    p.add_argument("--out", default="validation/sample.csv")
+    p.set_defaults(run=cmd_cases)
 
     p = sub.add_parser("draw", help="draw the validation sample from FReD, without reading replication outcomes")
     p.add_argument("--fred", required=True, help="the pinned release's fred.csv")

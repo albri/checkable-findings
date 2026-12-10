@@ -394,8 +394,9 @@ Following the design doc's milestones:
    they point at, most often Hagger et al. (2010) and Schmeichel (2007).
 3. A clickable graph showing confidence before and after 2016.
 4. The real test: 100 to 200 findings from FReD, with confidence frozen before
-   each replication, compared with what the replication found. First, a person
-   picks the rules to freeze: version 0, or the proposed version 1.
+   each replication, compared with what the replication found. Version 0 is
+   the rule set to be frozen, once collection closes on 17 December 2026; the
+   plan says why, and what we expect, before any prediction.
 
 ## Licences
 

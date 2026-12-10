@@ -14,6 +14,8 @@ but kept apart, so adding them moves none of its numbers.
 - `cases.csv`: each sampled FReD case (original-side columns only), the finding
   that records it, and a status: `extracted`, `not readable` (with the reason),
   or `not extracted` (no copy yet). `status_note` marks uncertain matches.
+- `review.csv`: the 18 cases a person reviews before the freeze, and why
+  each was picked ([../PLAN.md](../PLAN.md), step 2).
 
 Check it with:
 

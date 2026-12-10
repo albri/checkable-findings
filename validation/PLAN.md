@@ -1,11 +1,13 @@
 # Testing the rules against replications: the plan
 
-Status: **a draft, not frozen.** Nothing has been scored. This plan and the
-rules are frozen together, by a person, with
-`groundwork freeze --rules v0 --confirm --by NAME` (or `--rules v1`, the
-proposed revision; see RULES.md). After that, neither can
-change without starting again under a new name, and scoring is allowed. Until
-then, `groundwork score` refuses to run.
+Status: **written before any prediction was made or any outcome read.** This
+plan is frozen together with rules v0 (not the proposed v1) once collection
+closes on 17 December 2026, when Alex Bristow runs
+`groundwork freeze --rules v0 --confirm --by "Alex Bristow"`. That writes
+`rules/v0.freeze.yaml`, which records the date and fingerprints this file, the
+rules and the code. While that record exists and still matches, nothing here
+can change without starting again under a new name. Until it exists,
+`groundwork score` refuses to run.
 
 ## The question
 
@@ -34,6 +36,50 @@ psychology with replications of them, with both effect sizes and sample sizes.
     effect is big enough that the original study had a fair chance of
     detecting it
 
+**Exactly how the outcomes are computed.** These commands run only after the
+predictions are written (step 5 below). They use the FReD R package (version
+0.2.0) at commit `b8e12bd5f977e209afe18943f3edb5f777d9689c` of
+github.com/forrtproject/FReD, the code `src/groundwork/fred.py` was ported
+from. They follow its `load_fred_data()` step by step, except that they read
+only the pinned file. `load_fred_data()` falls back to the data bundled with
+the package if the file can't be read, and a different release must not slip
+in that way. From the repository root, in R 4.3 or later:
+
+```r
+remotes::install_github("forrtproject/FReD@b8e12bd5f977e209afe18943f3edb5f777d9689c")
+stopifnot(file.exists("validation/predictions-v0.csv"))  # predictions come first
+fred_file <- ".cache/fred/2026.11.2/fred.csv"
+stopifnot(unname(tools::md5sum(fred_file)) == "f62b5d9047e17d9d25972db233b0fa3c")  # the pinned release
+fred <- FReD:::read_fred_file(fred_file)
+fred <- FReD:::normalize_fred_data(fred, retain_es_as_character = TRUE)
+fred <- FReD:::clean_variables(fred)
+fred <- FReD:::add_common_effect_sizes(fred)
+fred <- FReD:::align_effect_direction(fred)
+fred <- FReD:::add_uncertainty(fred)
+fred <- FReD:::add_replication_power(fred)
+fred <- FReD:::code_replication_outcomes(fred)
+sample <- read.csv("validation/sample.csv", colClasses = "character")
+rows <- fred[match(sample$effect_uid, fred$effect_uid), ]
+stopifnot(identical(rows$effect_uid, sample$effect_uid))
+judge <- function(criterion, ...) {
+  FReD::assess_replication_outcome(rows$es_o, rows$n_o, rows$es_r, rows$n_r, criterion, ...)$outcome
+}
+outcomes <- data.frame(
+  case = sample$case,
+  outcome = judge("significance_r"),
+  small_telescopes = judge("small_telescopes"),
+  reported_success = judge("reported_success", reported_success = rows$reported_success, result = rows$result)
+)
+write.csv(outcomes, "validation/outcomes.csv", row.names = FALSE)
+```
+
+- `outcome` is the main outcome: `success` or `failure`, exactly as FReD
+  returns it.
+- A case whose `outcome` comes back as anything else is dropped from scoring
+  and listed with the value. That would be "OS not significant", where the R
+  package disagrees with the port about the original, or a missing value,
+  where the replication's effect can't be converted to r.
+
 ## Which findings
 
 1. **Eligible.** A FReD row is eligible when all of these hold:
@@ -49,6 +95,12 @@ psychology with replications of them, with both effect sizes and sample sizes.
    anything is extracted. If fewer than 100 can be extracted, we report that
    instead of topping up from a second draw. Every row dropped after the draw
    is listed with its reason before scoring.
+4. **Collection closes on 17 December 2026.** Originals that arrive by then
+   are extracted, the same way and blind, before the freeze. Nothing is added
+   after the freeze, even if more originals turn up. A copy counts as readable
+   only if it prints the result FReD lists, so its numbers can be checked
+   against the paper's words; `validation/corpus/cases.csv` gives each case's
+   status and reason.
 
 **How the draw was done (10 December 2026).** `groundwork draw` drew from FReD
 2026.11.2 (Zenodo record 24475962). `validation/sample.yaml` records the file's
@@ -90,7 +142,10 @@ sha256, the counts at each step and the 150 findings.
 - One gap can't be closed: a language model may have read about a famous
   replication during training. To see how much that matters, the scores below
   are also reported separately for findings whose replication appeared after
-  the extracting model's training cut-off.
+  the extracting model's training cut-off. (For the 61 findings readable on
+  10 December 2026 that subset is empty: the extracting model, Claude Opus 5.5,
+  has a June 2026 cut-off, and the latest replication is from 2025. See "What
+  we expect".)
 
 ## How it is scored
 
@@ -128,11 +183,46 @@ v0 passes only if **both** of these hold:
 
 Anything else is a fail. It gets reported the same way, with the same table.
 
+## What we expect
+
+Written on 10 December 2026, after the originals were extracted and before any
+prediction was made or any outcome read. No confidence has been computed for
+any sampled finding; these follow from the rules and from what the extraction
+recorded about the designs.
+
+- **v0's numbers on these findings come down mostly to sample-size bands.**
+  Each prediction is a single lab study's own confidence. That is its starting
+  value (0.80 for an experiment, 0.60 if correlational), minus 0.20 under 50
+  people or 0.10 under 100, minus 0.10 when preregistration isn't stated, and
+  minus 0.20 if a printed p doesn't recompute and changes the conclusion. Of
+  the 61 readable findings, 53 are coded as randomised experiments. None has a
+  p that fails to recompute, and none is contradicted by another finding in
+  the corpus. So the predictions will sit on a few values, set almost entirely
+  by n. Criterion 2, beating "sample size alone" on AUC, may well fail: that
+  ranking uses the same n, more finely.
+- **n is counted in people, which may rank well-powered designs backwards.**
+  At least 11 of the 61 compare conditions within the same people, and 19
+  have fewer than 50 people. A within-person experiment with 15 people can be
+  well powered, yet v0 marks it as the weakest evidence. If such designs
+  replicate more often, v0's AUC could fall below 0.5 for a reason the rules
+  can't see.
+- **Preregistration is rarely stated: 57 of the 61 don't say.** The
+  preregistration step therefore barely separates findings.
+- **The training cut-off split will be empty.** Every replication of the 61
+  is dated before the extracting model's cut-off, so the scores can't be
+  checked separately for findings the model couldn't have read about.
+- **Rules v1 would predict almost the same numbers.** Its changes act on
+  conclusions, on findings that contradict each other, and on meta-analyses.
+  Only one of the 61 is a meta-analysis. That is why v0, the rule set written
+  before the draw, is the one frozen.
+
 ## What happens afterwards
 
-The scores are published whatever they are. New rules (v1) may be shaped by
-what we learn, but they must be tested on a fresh draw, never on these
-findings.
+The scores are published whatever they are. Rules that take account of design
+(a v2: within-person comparisons, n in the right unit, starting points for lab
+work rather than clinical trials) may be shaped by what we learn. They are
+tested on a fresh FReD draw later, never on this sample. The proposed v1 isn't
+tested here either.
 
 ## Steps
 
@@ -152,10 +242,26 @@ findings.
    (`groundwork review`). *Extracted 10 December 2026, into
    `validation/corpus/` (its own corpus). 61 of the 66 findings collected are
    readable; `validation/corpus/cases.csv` gives each case's finding, or why
-   there is none. Not yet reviewed by a person.*
-3. **Freeze**: a person picks v0 or v1 and runs
-   `groundwork freeze --rules v0 --confirm --by NAME` (or `--rules v1`).
-4. `groundwork predict --sample validation/sample.csv`
-5. Only now fetch FReD's outcomes for the sample, into
-   `validation/outcomes.csv`.
-6. `groundwork score --outcomes validation/outcomes.csv --constant 0.36`
+   there is none.*
+
+   **Review by a person.** Alex Bristow reviews 18 cases before the freeze
+   (`groundwork --root validation/corpus review <source> --by AB`), listed in
+   `validation/corpus/review.csv`:
+   - the 8 cases that are uncertain matches or not readable: P1-014, P1-016,
+     P1-025, P1-072, P1-135, P1-136, P1-142, P1-145;
+   - 10 more drawn at random from the other 58 readable cases, sorted by case
+     id, with Python's `random.Random(20261210).sample(cases, 10)`: P1-032,
+     P1-047, P1-066, P1-081, P1-091, P1-101, P1-120, P1-143, P1-144, P1-146.
+
+   Cases extracted from originals that arrive by 17 December join the review
+   if they are uncertain or not readable. The random ten aren't redrawn.
+3. `groundwork cases --fred .cache/fred/2026.11.2/fred.csv` writes
+   `validation/sample.csv`: each readable case's finding and its replication's
+   year (FReD's `year_r`, read only to date the prediction). Rerun it after the
+   last extraction.
+4. **Freeze**, after collection closes on 17 December 2026:
+   `groundwork freeze --rules v0 --confirm --by "Alex Bristow"`.
+5. `groundwork --root validation/corpus predict --sample validation/sample.csv --out validation/predictions-v0.csv`
+6. Only now compute the outcomes, with the R commands under "Where the
+   outcomes come from", into `validation/outcomes.csv`.
+7. `groundwork score --outcomes validation/outcomes.csv --predictions validation/predictions-v0.csv --constant 0.36`

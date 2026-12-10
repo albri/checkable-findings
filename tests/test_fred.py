@@ -88,3 +88,14 @@ def test_reading_drops_every_outcome_column(tmp_path: Path):
     (row,) = fred.read(path)
     assert set(row) == set(fred.COLUMNS)
     assert not {"pval_value_r", "reported_success", "reported_success_quote", "ref_r"} & set(row)
+
+
+def test_the_sample_csv_has_each_readable_case_and_its_replication_year():
+    rows = [_row(effect_uid="fe1", year_r="2016"), _row(effect_uid="fe2", year_r="NA")]
+    cases = [{"case": "P1-001", "fred_effect_uid": "fe1", "finding": "a2010.f1", "status": "extracted"},
+             {"case": "P1-002", "fred_effect_uid": "fe2", "finding": "b2011.f2", "status": "extracted"},
+             {"case": "P1-003", "fred_effect_uid": "fe1", "finding": "", "status": "not readable"}]
+    out, problems = fred.sample_rows(rows, cases)
+    assert out == [{"case": "P1-001", "effect_uid": "fe1", "finding": "a2010.f1", "replication_year": "2016",
+                    "replication": ""}]
+    assert problems == ["P1-002: no replication year for fe2"]

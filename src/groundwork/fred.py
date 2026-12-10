@@ -226,3 +226,24 @@ def draw(rows: list[dict], size: int, seed: int) -> tuple[list[dict], dict]:
     counts = {"rows": len(rows), "findings": len(findings), "later_replications_dropped": len(rows) - len(findings),
               "not_eligible": dict(sorted(reasons.items(), key=lambda kv: -kv[1])), "eligible": len(eligible)}
     return drawn, counts
+
+
+# --- what predict reads ------------------------------------------------------------------------------
+
+def sample_rows(rows: list[dict], cases: list[dict]) -> tuple[list[dict], list[str]]:
+    """(rows for validation/sample.csv, problems). One row per readable case: its finding, and the year of the
+    replication FReD pairs it with (year_r, read only to date the prediction). The replication isn't in the
+    corpus, so `replication` is empty. No outcome column is read."""
+    by_uid = {row["effect_uid"]: row for row in rows}
+    out, problems = [], []
+    for case in cases:
+        if case.get("status") != "extracted":
+            continue
+        row = by_uid.get(case["fred_effect_uid"])
+        year = number(row["year_r"]) if row else None
+        if year is None:
+            problems.append(f"{case['case']}: no replication year for {case['fred_effect_uid']}")
+            continue
+        out.append({"case": case["case"], "effect_uid": case["fred_effect_uid"], "finding": case["finding"],
+                    "replication_year": str(int(year)), "replication": ""})
+    return out, problems
