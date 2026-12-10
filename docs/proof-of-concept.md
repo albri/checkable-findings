@@ -111,8 +111,9 @@ person to decide rather than tuned here:
   changes no conclusion. Two papers can measure the same thing and still never
   affect each other's numbers; only the pooled estimate brings them together.
 
-**Rules v1 (proposed, not frozen).** A second rule set answers both, and fixes
-three smaller problems the corpus turned up. [RULES.md](../RULES.md#version-1-proposed-10-december-2026)
+**Rules v1 (proposed, not frozen).** A second rule set answers both, fixes
+three smaller problems the corpus turned up, and one that a test on four other
+fields turned up. [RULES.md](../RULES.md#version-1-proposed-10-december-2026)
 has each change and why. In short:
 
 - A route whose evidence is narrower than its conclusion steps down (GRADE's
@@ -125,6 +126,12 @@ has each change and why. In short:
   now moves it when it enters (0.49 to 0.35).
 - A meta-analysis is judged by its interval, not by counting its effects as
   people, so six review findings go from 0.50 to 0.70.
+- A contradicting finding counts at its confidence after its own
+  contradictions, so a rebuttal helps what it defends. No number in this
+  corpus moves. In a minimum-wage test corpus kept outside this repository,
+  Card and Krueger's conclusion goes from 0.24 to 0.38 once Card and Krueger's
+  reply weakens the payroll finding that contradicts it. Findings that
+  contradict each other in a loop still count at their starting confidence.
 
 Version 0 is unchanged and still the default; add `--rules v1` to `confidence`,
 `why` or `enters` to see version 1. Its outputs are in `judged/v1/`.

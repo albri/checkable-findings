@@ -1,5 +1,7 @@
-# Rule set v1: v0 with five revisions, proposed on 2026-12-10 after running v0
-# on eight ego-depletion papers. Nothing has been frozen and no replication
+# Rule set v1: v0 with six revisions, proposed on 2026-12-10 after running v0
+# on eight ego-depletion papers (the sixth after a test on four other fields:
+# minimum wage, ocean acidification, ivermectin and LK-99). Nothing has been
+# frozen and no replication
 # outcome has been looked at. Until a person freezes it (`groundwork freeze
 # --rules v1 --confirm`), it can still be edited; after that, only a new file.
 # Every number v0 has is kept; the changes are the blocks marked "New in v1".
@@ -72,6 +74,13 @@ declared: {}
 # A replication whose authors say the original didn't hold counts as a
 # contradiction of it.
 replication_not_held: true
+
+# New in v1 (6): a contradicting finding counts at its confidence after its own
+# contradictions, not its starting one. In v0 a rebuttal never helped what it
+# defended: a finding that was itself contradicted still pushed down what it
+# contradicted at full strength. Findings that contradict each other in a loop
+# count at their starting confidence, as in v0, so nothing goes round in circles.
+contradicting_findings_count_at: current
 
 # 2 and 3. How strong each kind of step from premise to conclusion is, unless a
 # judged step below says otherwise.

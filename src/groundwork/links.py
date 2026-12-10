@@ -114,6 +114,21 @@ def _judge(corpus: Corpus, rules: dict) -> confidence.Judgement:
     return confidence.judge(corpus, rules, checks.run(corpus))
 
 
+def _counts_at(judgement, other: str, value: float) -> str:
+    if other in judgement.contradictors_started_at:
+        return f"confidence {value:.2f} after its own contradiction"
+    return f"starting confidence {value:.2f}"
+
+
+def _contradictors_moved(was, now, source: str) -> list[str]:
+    """Contradictors from other sources that count for a different amount now: under rules v1, a rebuttal of a
+    contradicting finding reaches what that finding contradicts."""
+    old = dict(was.contradicted_by)
+    return [f"{other}, which contradicts it, went from {old[other]:.2f} to {value:.2f}"
+            for other, value in now.contradicted_by
+            if source_of(other) != source and other in old and abs(old[other] - value) > 1e-9]
+
+
 def enters(root: Path | str, source: str, rules_name: str = "v0") -> tuple[list[Change], list[Change], list[str]]:
     """Confidence with and without one source: (findings that moved, conclusions that moved, line-up lines)."""
     after_corpus = load(root)
@@ -129,8 +144,9 @@ def enters(root: Path | str, source: str, rules_name: str = "v0") -> tuple[list[
             continue
         was = before.findings[fid]
         if abs(was.final - now.final) > 1e-9:
-            why = [f"contradicted by {other} (starting confidence {base:.2f}): × (1 − {base:.2f})"
+            why = [f"contradicted by {other} ({_counts_at(now, other, base)}): × (1 − {base:.2f})"
                    for other, base in now.contradicted_by if source_of(other) == source]
+            why += _contradictors_moved(was, now, source)
             findings.append(Change(fid, after_corpus.findings[fid]["label"], was.final, now.final, why))
 
     conclusions = []
@@ -151,7 +167,8 @@ def enters(root: Path | str, source: str, rules_name: str = "v0") -> tuple[list[
                     why.append(f"its premise {p.id} went from {old[p.id]:.2f} to {p.value:.2f}")
         for other, base in now.contradicted_by:
             if source_of(other) == source:
-                why.append(f"contradicted by {other} (starting confidence {base:.2f})")
+                why.append(f"contradicted by {other} ({_counts_at(now, other, base)})")
+        why += _contradictors_moved(was, now, source)
         q, old_q = now.question, was.question
         if q is not None and q.certainty is not None and (
                 old_q is None or old_q.certainty is None or (q.k, q.shows, q.certainty) != (old_q.k, old_q.shows, old_q.certainty)):

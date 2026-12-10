@@ -13,12 +13,13 @@ Rules (version 0, see RULES.md):
    (1 - its own base); a retraction sets the base near zero. Everything
    downstream is then recomputed.
 
-Rules v1 add five things, each switched on by its own key in the rule file
+Rules v1 add six things, each switched on by its own key in the rule file
 (so v0's numbers never move): a meta-analysis judged by its interval, not its
 count of effects; Hedges' g intervals judged too; indirectness scored per
-route; a limit on how far routes add up; and question-level evidence, where
+route; a limit on how far routes add up; question-level evidence, where
 the pooled findings that answer a question support or contradict the
-conclusions that say they answer it.
+conclusions that say they answer it; and a contradicting finding counted at its
+confidence after its own contradictions, so a rebuttal helps what it defends.
 
 Every number also says what it couldn't take into account (its coverage):
 premises not read yet, and things about the evidence nobody has recorded.
@@ -87,6 +88,8 @@ class FindingJudgement:
     final: float = 0.0
     flags: list[str] = field(default_factory=list)
     coverage: list[str] = field(default_factory=list)  # what wasn't known
+    # contradicting findings that count below their starting confidence (v1), and where they started
+    contradictors_started_at: dict[str, float] = field(default_factory=dict)
 
 
 @dataclass
@@ -141,6 +144,7 @@ class ConclusionJudgement:
     capped_at: float | None = None  # set when routes would have added up to more than the rules allow
     question: QuestionJudgement | None = None
     stance: str | None = None  # what the conclusion says about its question
+    contradictors_started_at: dict[str, float] = field(default_factory=dict)
 
 
 @dataclass
@@ -445,18 +449,66 @@ def _indirect(vocab: Vocab, scope: dict, evidence: list[dict]) -> list[str]:
     return out
 
 
+def _contradiction_order(findings: dict, contradictions: dict[str, list[str]]) -> list[set[str]]:
+    """The findings in groups, each group after the findings that contradict it.
+
+    A group of more than one is a loop: findings that contradict each other, directly or through others
+    (a strongly connected component, found with Tarjan's algorithm).
+    """
+    index: dict[str, int] = {}
+    low: dict[str, int] = {}
+    stack: list[str] = []
+    on_stack: set[str] = set()
+    order: list[set[str]] = []
+
+    def visit(fid: str) -> None:
+        index[fid] = low[fid] = len(index)
+        stack.append(fid)
+        on_stack.add(fid)
+        for source in contradictions.get(fid, []):
+            if source not in index:
+                visit(source)
+                low[fid] = min(low[fid], low[source])
+            elif source in on_stack:
+                low[fid] = min(low[fid], index[source])
+        if low[fid] == index[fid]:
+            group: set[str] = set()
+            while True:
+                member = stack.pop()
+                on_stack.discard(member)
+                group.add(member)
+                if member == fid:
+                    break
+            order.append(group)
+
+    for fid in findings:
+        if fid not in index:
+            visit(fid)
+    return order
+
+
 def judge(corpus: Corpus, rules: dict, check_results: list[CheckResult]) -> Judgement:
     retracted = _retracted(corpus)
     findings = {fid: _base(corpus, rules, f, check_results, retracted) for fid, f in corpus.findings.items()}
     contradictions, pending = _contradictions(corpus, rules)
 
-    for fid, judgement in findings.items():
-        value = judgement.base
-        for source in contradictions.get(fid, []):
-            other = findings[source].base
-            judgement.contradicted_by.append((source, other))
-            value *= 1 - other
-        judgement.final = value
+    at_current = rules.get("contradicting_findings_count_at", "start") == "current"
+    for group in _contradiction_order(findings, contradictions) if at_current else [{fid} for fid in findings]:
+        for fid in group:
+            judgement = findings[fid]
+            value = judgement.base
+            for source in contradictions.get(fid, []):
+                # A contradictor outside this loop is already settled; inside it, it counts at its start.
+                other = findings[source].final if at_current and source not in group else findings[source].base
+                if other != findings[source].base:
+                    judgement.contradictors_started_at[source] = findings[source].base
+                judgement.contradicted_by.append((source, other))
+                value *= 1 - other
+            judgement.final = value
+            if len(group) > 1:
+                others = ", ".join(sorted(group - {fid}))
+                judgement.flags.append(f"It and {others} contradict each other in a loop, so each counts at its "
+                                       "starting confidence against the others.")
 
     conclusions: dict[str, ConclusionJudgement] = {}
     visiting: set[str] = set()
@@ -541,10 +593,12 @@ def judge(corpus: Corpus, rules: dict, check_results: list[CheckResult]) -> Judg
             ceiling = round(max(r.value for r in live) + limit, 10)
             if confidence > ceiling:
                 confidence = capped_at = ceiling
-        contradicted = []
+        contradicted, started_at = [], {}
         if confidence is not None:
             for source in contradictions.get(cid, []):
-                other = findings[source].base
+                other = findings[source].final if at_current else findings[source].base
+                if other != findings[source].base:
+                    started_at[source] = findings[source].base
                 contradicted.append((source, other))
                 confidence *= 1 - other
             if asked is not None and asked.certainty is not None and not agrees:
@@ -556,7 +610,7 @@ def judge(corpus: Corpus, rules: dict, check_results: list[CheckResult]) -> Judg
         visiting.discard(cid)
         conclusions[cid] = ConclusionJudgement(
             cid, confidence, routes, [[r.name for r in c] for c in clusters], contradicted, read, total, flags,
-            coverage, combined, capped_at, asked, answers["stance"] if asked is not None else None,
+            coverage, combined, capped_at, asked, answers["stance"] if asked is not None else None, started_at,
         )
         return conclusions[cid]
 
@@ -607,6 +661,8 @@ def explain_finding(corpus: Corpus, j: FindingJudgement, indent: str) -> list[st
         sums = " × ".join(f"(1 − {b:.2f})" for _, b in j.contradicted_by)
         who = ", ".join(corpus.label(s) + f" [{s}]" for s, _ in j.contradicted_by)
         lines.append(f"{indent}contradicted by {who}: {j.base:.2f} × {sums} = {j.final:.2f}")
+        lines += [f"{indent}  {s} counts at {b:.2f}, after its own contradiction (it started at "
+                  f"{j.contradictors_started_at[s]:.2f})" for s, b in j.contradicted_by if s in j.contradictors_started_at]
     return lines
 
 
@@ -680,7 +736,11 @@ def explain(
         lines.append(f"{pad}but routes add at most {j.capped_at - strongest:.2f} above the strongest "
                      f"({strongest:.2f}): {j.capped_at:.2f}")
     for source, base in j.contradicted_by:
-        lines.append(f"{pad}contradicted by {source} (base {base:.2f}): × (1 − {base:.2f})")
+        if source in j.contradictors_started_at:
+            lines.append(f"{pad}contradicted by {source} ({base:.2f} after its own contradiction; it started at "
+                         f"{j.contradictors_started_at[source]:.2f}): × (1 − {base:.2f})")
+        else:
+            lines.append(f"{pad}contradicted by {source} (base {base:.2f}): × (1 − {base:.2f})")
     q = j.question
     if q is not None and q.certainty is not None and q.shows != j.stance:
         lines.append(f"{pad}it says {_STANCE[j.stance]}, but the findings that answer the question show "

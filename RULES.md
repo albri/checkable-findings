@@ -138,7 +138,8 @@ hold (`replicates` with `verdict: did_not_hold`). One that held, or gave mixed
 results, is recorded but moves nothing in version 0.
 
 The contradicting finding's *starting* confidence is used, so two findings that
-contradict each other can't loop.
+contradict each other can't loop. (Version 1 changes this; see change 6
+below.)
 
 ## What version 0 deliberately doesn't do
 
@@ -160,9 +161,10 @@ contradict each other can't loop.
 ## Version 1 (proposed, 10 December 2026)
 
 Running version 0 on eight ego-depletion papers showed five things wrong with
-it. Version 1 (`rules/v1.yaml`) keeps every version 0 number and adds five
-changes, one for each. Nothing is frozen and no replication outcome has been
-looked at. Version 0 stays as it was, so the two can be compared side by side:
+it, and a test on four other fields (minimum wage, ocean acidification,
+ivermectin, LK-99) showed a sixth. Version 1 (`rules/v1.yaml`) keeps every
+version 0 number and adds six changes, one for each. Nothing is frozen and no
+replication outcome has been looked at. Version 0 stays as it was, so the two can be compared side by side:
 
 ```bash
 uv run groundwork confidence --rules v1
@@ -171,10 +173,11 @@ uv run groundwork enters vohs2021 --rules v1
 ```
 
 **Which changes the replication test would see.** The test scores findings,
-not conclusions (see [validation/PLAN.md](validation/PLAN.md)). Only changes 1
-and 2 change a finding's number. Changes 3 to 5 are about conclusions, so
-freezing version 0 or version 1 makes little difference to the test, and a
-lot to what a reader sees.
+not conclusions (see [validation/PLAN.md](validation/PLAN.md)). Changes 1
+and 2 change a finding's number. Change 6 can too, but only when a finding that
+contradicts another is itself contradicted, which no finding in the corpus is.
+Changes 3 to 5 are about conclusions, so freezing version 0 or version 1 makes
+little difference to the test, and a lot to what a reader sees.
 
 ### 1. A meta-analysis is judged by its interval, not its count of effects
 
@@ -240,6 +243,31 @@ into a pool, never conclusions, so a study built on a conclusion can't count
 twice for it. Which conclusions answer a question, and which way, is a
 judgement made during extraction; seven are tagged so far.
 
+### 6. A rebuttal helps what it defends
+
+In version 0 a contradicting finding counts at its *starting* confidence,
+whatever has happened to it since. So a rebuttal never helps what it defends.
+In the minimum-wage test, Neumark and Wascher's payroll finding contradicts
+Card and Krueger's conclusion (0.60 → 0.24). Card and Krueger's 1998 reply then
+contradicts the payroll finding, which drops to 0.36, yet it still counts
+against Card and Krueger at 0.60. Card and Krueger ended up below Neumark and
+Wascher, the reverse of where that exchange landed.
+
+Version 1 counts a contradicting finding at its confidence *after* its own
+contradictions. Card and Krueger's conclusion goes from 0.24 to 0.38. `why`
+shows both numbers ("0.36 after its own contradiction; it started at 0.60"),
+and `enters` says which contradictor moved.
+
+Version 0 used starting values so that findings contradicting each other
+can't loop. Version 1 keeps that rule for loops only. Findings that contradict
+each other, directly or through others, count at their starting confidence
+against each other, and each gets a note saying so. Everything else counts at
+its current value, settled in order: a finding is settled only after every
+finding that contradicts it. That order doesn't depend on the order the files
+are read in. Iterating round a loop to a fixed point would converge for two
+findings but can swing back and forth for longer loops, so it isn't used. No
+corpus here has a loop.
+
 ### What version 1 does to the corpus
 
 | Conclusion | v0 | v1 | Why |
@@ -263,6 +291,10 @@ from evidence about undergraduates) starts at 0.50 instead of 0.60 and ends at
 0.80, because its two routes (0.60 and 0.50) can add up only to 0.70; it still
 ends at 0.56. linkfinder's links and the county-floods example don't change.
 
+Change 6 moves no number in this corpus or the toy one: no finding that
+contradicts something is itself contradicted. Of the four test fields, it
+moves one number, the minimum-wage conclusion above.
+
 ### Still open in version 1
 
 - **Meta-analyses are left out of a question's pool**, because they contain
@@ -277,6 +309,11 @@ ends at 0.56. linkfinder's links and the county-floods example don't change.
   compared separate groups.
 - **The pool's thresholds** (half the weight, I² of 50%, 0.2 as the smallest
   effect that matters) are common conventions, not tested ones.
+- **A rebuttal of a conclusion doesn't reach back.** Change 6 passes on what
+  happens to a contradicting *finding*. When a reply disputes another paper's
+  conclusion rather than its numbers (Clements et al. 2023 on Munday et al.
+  2022, in the ocean-acidification test), the finding under that conclusion
+  still counts in full against whatever it contradicts.
 
 ## Open questions
 

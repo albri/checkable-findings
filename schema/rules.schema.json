@@ -247,6 +247,10 @@
       },
       "additionalProperties": false
     },
+    "contradicting_findings_count_at": {
+      "description": "Which confidence a contradicting finding counts at: 'start', its starting confidence (v0's rule, and the default), or 'current', after its own contradictions (v1). Findings that contradict each other in a loop count at their starting confidence either way.",
+      "enum": ["start", "current"]
+    },
     "routes_add_up_to": {
       "description": "How far independent routes together can raise a conclusion above its strongest route (v1). Without this key they add up without limit.",
       "type": "number",

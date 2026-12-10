@@ -1,4 +1,4 @@
-"""Rules v1: each of the five revisions, and that v0's numbers don't move."""
+"""Rules v1: each of the six revisions, and that v0's numbers don't move."""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from groundwork import checks, confidence
+from groundwork import checks, confidence, links
 from groundwork.corpus import load, load_rules
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -156,6 +156,63 @@ def test_an_answer_to_a_question_that_does_not_exist_is_a_problem(tmp_path):
     path.write_text(path.read_text(encoding="utf-8").replace("question: persistence", "question: nowhere"),
                     encoding="utf-8")
     assert load(root).problems == ["a2008.c1: answers question nowhere, which isn't in questions/"]
+
+
+# --- 6: a rebuttal counts -----------------------------------------------------------------------
+
+
+def _toy_with(tmp_path: Path, *contradictions: tuple[str, str]) -> Path:
+    """The toy corpus with more contradiction links, each written in the file of the finding it comes from."""
+    shutil.copytree(TOY, tmp_path, dirs_exist_ok=True)
+    for n, (source, target) in enumerate(contradictions, start=1):
+        path = tmp_path / "extracted" / f"{source.split('.')[0]}.yaml"
+        path.write_text(path.read_text(encoding="utf-8") + (
+            f"  - {{id: {source.split('.')[0]}.l{90 + n}, from: {source}, to: {target}, role: contradicts}}\n"),
+            encoding="utf-8")
+    return tmp_path
+
+
+def test_a_contradicting_finding_that_is_itself_contradicted_counts_for_less(tmp_path):
+    """The replication (0.80) contradicts Hart's finding (0.60); a later study (0.50) contradicts the replication.
+    v0 still counts the replication at 0.80, so Hart stays at 0.12 whatever happens to the replication."""
+    root = _toy_with(tmp_path, ("studyr2017.f1", "rep2016.f1"))
+    _, v0 = judge(root, "v0")
+    corpus, v1 = judge(root, "v1")
+    assert v0.findings["rep2016.f1"].final == pytest.approx(0.40)
+    assert v0.findings["hart2007.f1"].final == pytest.approx(0.12)
+    assert v1.findings["hart2007.f1"].final == pytest.approx(0.60 * (1 - 0.40))
+    assert v1.findings["hart2007.f1"].contradictors_started_at == {"rep2016.f1": pytest.approx(0.80)}
+    text = "\n".join(confidence.explain(corpus, v1, "hart2007.c1"))
+    assert "rep2016.f1 counts at 0.40, after its own contradiction (it started at 0.80)" in text
+
+
+def test_entering_says_which_contradictor_moved(tmp_path):
+    root = _toy_with(tmp_path, ("studyr2017.f1", "rep2016.f1"))
+    findings, _, _ = links.enters(root, "studyr2017", "v1")
+    hart = next(c for c in findings if c.id == "hart2007.f1")
+    assert (hart.before, hart.after) == (pytest.approx(0.12), pytest.approx(0.36))
+    assert hart.why == ["rep2016.f1, which contradicts it, went from 0.80 to 0.40"]
+
+
+def test_findings_that_contradict_each_other_count_at_their_start(tmp_path):
+    """Hart and the replication contradict each other: each counts at its starting confidence, as in v0."""
+    root = _toy_with(tmp_path, ("hart2007.f1", "rep2016.f1"))
+    _, v0 = judge(root, "v0")
+    _, v1 = judge(root, "v1")
+    for fid, value in (("hart2007.f1", 0.60 * (1 - 0.80)), ("rep2016.f1", 0.80 * (1 - 0.60))):
+        assert v0.findings[fid].final == pytest.approx(value)
+        assert v1.findings[fid].final == pytest.approx(value)
+    assert "It and hart2007.f1 contradict each other in a loop" in v1.findings["rep2016.f1"].flags[0]
+    assert v0.findings["rep2016.f1"].flags == []
+
+
+def test_a_finding_outside_a_loop_still_counts_at_its_current_value(tmp_path):
+    """The later study (0.50) contradicts the replication from outside the loop: it counts in full, while Hart,
+    inside the loop, counts at its start."""
+    root = _toy_with(tmp_path, ("hart2007.f1", "rep2016.f1"), ("studyr2017.f1", "rep2016.f1"))
+    _, v1 = judge(root, "v1")
+    assert v1.findings["rep2016.f1"].final == pytest.approx(0.80 * (1 - 0.60) * (1 - 0.50))
+    assert v1.findings["hart2007.f1"].final == pytest.approx(0.60 * (1 - 0.80))
 
 
 # --- v0 stays as it was -----------------------------------------------------------------------------
