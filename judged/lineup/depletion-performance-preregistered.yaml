@@ -1,0 +1,231 @@
+question: depletion-performance
+as_of: null
+preregistered_only: true
+pooled:
+  method: random effects, DerSimonian-Laird
+  k: 2
+  d: -0.047
+  interval:
+  - -0.3137
+  - 0.2196
+  p: 0.73
+  tau: 0.1682
+  i2: 0.7221
+  prediction: null
+lined_up:
+- finding: lurquin2016.f1
+  year: 2016
+  n: 200
+  d: -0.22
+  se: 0.1418
+  weight: 0.3823
+  preregistered: true
+  notes:
+  - 'intervention: watching a video while ignoring words on screen counts as using self-control on a first
+    task through a mapping held at 0.70'
+  - 'outcome: how many items someone can hold and recall in order while doing something else counts as
+    how well someone does on a later task that needs self-control through a mapping held at 0.60'
+  - 'population: university undergraduates counts as people in general through a mapping held at 0.90'
+- finding: vohs2021.f1
+  year: 2021
+  n: 2461
+  d: 0.06
+  se: 0.0408
+  weight: 0.6177
+  preregistered: true
+  notes: []
+by_year:
+- year: 2016
+  k: 1
+  d: -0.22
+  interval:
+  - -0.498
+  - 0.058
+- year: 2021
+  k: 2
+  d: -0.047
+  interval:
+  - -0.3137
+  - 0.2196
+beside:
+- finding: carter2014.f1
+  d: -0.1
+  se: 0.0638
+- finding: carter2014.f2
+  d: 0.25
+  se: 0.0357
+- finding: carter2014.f3
+  d: 0.5
+  se: 0.0306
+- finding: carter2014.f4
+  d: 0.68
+  se: 0.0281
+- finding: carter2014.f7
+  d: -0.24
+  se: 0.1327
+- finding: carter2014.f8
+  d: 0.02
+  se: 0.1888
+- finding: carter2014.f9
+  d: 0.06
+  se: 0.1046
+- finding: carter2014.f10
+  d: 0.18
+  se: 0.1454
+- finding: dang2018.f1
+  d: 0.38
+  se: 0.0357
+- finding: dang2018.f2
+  d: 0.24
+  se: 0.0408
+- finding: dang2018.f3
+  d: 0.42
+  se: 0.0485
+- finding: dang2018.f4
+  d: 0.21
+  se: 0.0638
+- finding: dang2018.f5
+  d: 0.13
+  se: 0.0765
+- finding: dang2018.f6
+  d: 0.44
+  se: 0.1301
+not_lined_up:
+- finding: boat2020.f1
+  why: it reports no effect size, only a test
+- finding: boat2020.f2
+  why: not preregistered (only preregistered findings asked for)
+- finding: boat2020.f3
+  why: not preregistered (only preregistered findings asked for)
+- finding: boat2020.f4
+  why: not preregistered (only preregistered findings asked for)
+- finding: boat2020.f5
+  why: its intervention is how long someone has been doing a task, not using self-control on a first task
+- finding: boat2020.f6
+  why: its intervention is how long someone has been doing a task, not using self-control on a first task
+- finding: boat2020.f7
+  why: its intervention is how long someone has been doing a task, not using self-control on a first task
+- finding: boat2020.f8
+  why: its outcome is how much effort people say they put in, not how well someone does on a later task
+    that needs self-control
+- finding: boat2020.f9
+  why: its outcome is how much pain people say they feel, not how well someone does on a later task that
+    needs self-control
+- finding: boat2020.f10
+  why: its outcome is how much pain people say they feel, not how well someone does on a later task that
+    needs self-control
+- finding: boat2020.f11
+  why: its outcome is how motivated people say they were, not how well someone does on a later task that
+    needs self-control
+- finding: boat2020.f12
+  why: its outcome is how motivated people say they were, not how well someone does on a later task that
+    needs self-control
+- finding: boat2020.f13
+  why: its outcome is how motivated people say they were, not how well someone does on a later task that
+    needs self-control
+- finding: boat2020.f14
+  why: its outcome is how motivated people say they were, not how well someone does on a later task that
+    needs self-control
+- finding: boat2020.f15
+  why: it doesn't say what its intervention is
+- finding: carter2013.f1
+  why: not preregistered (only preregistered findings asked for)
+- finding: carter2013.f2
+  why: not preregistered (only preregistered findings asked for)
+- finding: carter2013.f3
+  why: not preregistered (only preregistered findings asked for)
+- finding: carter2013.f4
+  why: not preregistered (only preregistered findings asked for)
+- finding: carter2013.f5
+  why: it reports no effect size, only a test
+- finding: carter2013.f6
+  why: its outcome is how hard people say a task was, not how well someone does on a later task that needs
+    self-control
+- finding: carter2014.f5
+  why: its outcome (relationship between effect size and its standard error (PET slope, b1)) isn't mapped
+    to a shared concept yet
+- finding: carter2014.f6
+  why: its outcome (number of tests with p < 0.05 (151) against the number expected from average power)
+    isn't mapped to a shared concept yet
+- finding: lurquin2016.f2
+  why: its intervention is how many items must be held in mind at once, not using self-control on a first
+    task
+- finding: lurquin2016.f3
+  why: its intervention is how many items must be held in mind at once, not using self-control on a first
+    task
+- finding: lurquin2016.f4
+  why: it reports a partial eta squared, not a standardised mean difference
+- finding: lurquin2016.f5
+  why: it reports no effect size, only a test
+- finding: lurquin2016.f6
+  why: it reports a partial eta squared, not a standardised mean difference
+- finding: lurquin2016.f7
+  why: its intervention is how long someone has been doing a task, not using self-control on a first task
+- finding: lurquin2016.f8
+  why: it reports a partial eta squared, not a standardised mean difference
+- finding: lurquin2016.f9
+  why: its outcome is how motivated people say they were, not how well someone does on a later task that
+    needs self-control
+- finding: lurquin2016.f10
+  why: its outcome is how much effort people say they put in, not how well someone does on a later task
+    that needs self-control
+- finding: lurquin2016.f11
+  why: its outcome is how motivated people say they were, not how well someone does on a later task that
+    needs self-control
+- finding: lurquin2016.f12
+  why: its outcome is how much effort people say they put in, not how well someone does on a later task
+    that needs self-control
+- finding: lurquin2016.f13
+  why: it reports no effect size, only a test
+- finding: lurquin2016.f14
+  why: its outcome is telling seen items from new ones, not how well someone does on a later task that
+    needs self-control
+- finding: lurquin2016.f15
+  why: its outcome is what people say they tried to do, not how well someone does on a later task that
+    needs self-control
+- finding: lurquin2016.f16
+  why: its outcome is what people say they tried to do, not how well someone does on a later task that
+    needs self-control
+- finding: lurquin2016.f17
+  why: it reports a partial eta squared, not a standardised mean difference
+- finding: lurquin2016.f18
+  why: it reports a partial eta squared, not a standardised mean difference
+- finding: lurquin2016.f19
+  why: it doesn't say what its intervention is
+- finding: vadillo2018.f1
+  why: not preregistered (only preregistered findings asked for)
+- finding: vadillo2018.f2
+  why: it reports no effect size, only a test
+- finding: vadillo2018.f3
+  why: it reports no effect size, only a test
+- finding: vadillo2018.f4
+  why: its intervention is how long someone has been doing a task, not using self-control on a first task
+- finding: vadillo2018.f5
+  why: its intervention is how long someone has been doing a task, not using self-control on a first task
+- finding: vohs2021.f2
+  why: same people as vohs2021.f1, already lined up; one finding per sample
+- finding: vohs2021.f3
+  why: same people as vohs2021.f1, already lined up; one finding per sample
+- finding: vohs2021.f4
+  why: same people as vohs2021.f1, already lined up; one finding per sample
+- finding: vohs2021.f5
+  why: same people as vohs2021.f1, already lined up; one finding per sample
+- finding: vohs2021.f6
+  why: its outcome is how much effort people say they put in, not how well someone does on a later task
+    that needs self-control
+- finding: vohs2021.f7
+  why: its outcome is how much effort people say they put in, not how well someone does on a later task
+    that needs self-control
+- finding: xu2014.f1
+  why: not preregistered (only preregistered findings asked for)
+- finding: xu2014.f2
+  why: not preregistered (only preregistered findings asked for)
+- finding: xu2014.f3
+  why: not preregistered (only preregistered findings asked for)
+- finding: xu2014.f4
+  why: not preregistered (only preregistered findings asked for)
+- finding: xu2014.f5
+  why: not preregistered (only preregistered findings asked for)
+- finding: xu2014.f6
+  why: not preregistered (only preregistered findings asked for)
+left_out: []

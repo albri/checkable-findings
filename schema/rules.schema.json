@@ -77,6 +77,21 @@
             }
           },
           "additionalProperties": false
+        },
+        "pooled_by_interval": {
+          "description": "A meta-analysis's n counts effects, not people, so judge its imprecision by its interval alone (v1). Without an interval, imprecision isn't judged and the finding says so.",
+          "type": "boolean"
+        },
+        "measures": {
+          "description": "Effect sizes whose 95% interval is judged for imprecision. v0 judges Cohen's d only; v1 adds Hedges' g.",
+          "type": "array",
+          "items": {
+            "enum": [
+              "cohens_d",
+              "hedges_g"
+            ]
+          },
+          "uniqueItems": true
         }
       },
       "additionalProperties": false
@@ -212,6 +227,131 @@
     "replication_not_held": {
       "description": "Whether a replication that didn't hold counts as a contradiction (it always does in v0).",
       "type": "boolean"
+    },
+    "indirectness": {
+      "description": "GRADE indirectness for a conclusion (v1): a route whose evidence is narrower than the conclusion's scope steps down, once for one dimension (population, intervention, exposure or outcome), more for two or more. Without this key, scope is only flagged.",
+      "type": "object",
+      "required": [
+        "one",
+        "two_or_more"
+      ],
+      "properties": {
+        "one": {
+          "type": "number",
+          "minimum": 0
+        },
+        "two_or_more": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "routes_add_up_to": {
+      "description": "How far independent routes together can raise a conclusion above its strongest route (v1). Without this key they add up without limit.",
+      "type": "number",
+      "minimum": 0
+    },
+    "questions": {
+      "description": "Question-level evidence (v1): the findings that answer a question are pooled (`groundwork lineup`), the pool gets a certainty the GRADE way, and a conclusion that says it answers the question is supported or contradicted by it. Without this key, questions move no number.",
+      "type": "object",
+      "required": [
+        "not_preregistered_share",
+        "inconsistency",
+        "imprecision",
+        "indirect_share",
+        "not_systematic"
+      ],
+      "properties": {
+        "not_preregistered_share": {
+          "description": "Risk of bias: step down when more than this share of the pool's weight comes from findings not preregistered.",
+          "type": "object",
+          "required": [
+            "over",
+            "step"
+          ],
+          "properties": {
+            "over": {
+              "type": "number"
+            },
+            "step": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "additionalProperties": false
+        },
+        "inconsistency": {
+          "description": "Step down when I² (the share of the spread that is real differences between studies) is above this.",
+          "type": "object",
+          "required": [
+            "i2_over",
+            "step"
+          ],
+          "properties": {
+            "i2_over": {
+              "type": "number"
+            },
+            "step": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "additionalProperties": false
+        },
+        "imprecision": {
+          "description": "Step down when the pooled 95% interval is wider than `wider_than`; a smaller step when it takes in both zero and the smallest effect that matters.",
+          "type": "object",
+          "required": [
+            "wider_than",
+            "wide_step",
+            "smallest_effect",
+            "crosses_step"
+          ],
+          "properties": {
+            "wider_than": {
+              "type": "number"
+            },
+            "wide_step": {
+              "type": "number",
+              "minimum": 0
+            },
+            "smallest_effect": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "crosses_step": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "additionalProperties": false
+        },
+        "indirect_share": {
+          "description": "Indirectness: step down when more than this share of the weight lines up only through a mapping held below 1.",
+          "type": "object",
+          "required": [
+            "over",
+            "step"
+          ],
+          "properties": {
+            "over": {
+              "type": "number"
+            },
+            "step": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "additionalProperties": false
+        },
+        "not_systematic": {
+          "description": "Publication bias: a step down unless the question says its findings were gathered by a systematic search. A corpus of chosen papers may leave out what didn't get chosen.",
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
     }
   },
   "additionalProperties": false

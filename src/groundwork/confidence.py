@@ -13,6 +13,13 @@ Rules (version 0, see RULES.md):
    (1 - its own base); a retraction sets the base near zero. Everything
    downstream is then recomputed.
 
+Rules v1 add five things, each switched on by its own key in the rule file
+(so v0's numbers never move): a meta-analysis judged by its interval, not its
+count of effects; Hedges' g intervals judged too; indirectness scored per
+route; a limit on how far routes add up; and question-level evidence, where
+the pooled findings that answer a question support or contradict the
+conclusions that say they answer it.
+
 Every number also says what it couldn't take into account (its coverage):
 premises not read yet, and things about the evidence nobody has recorded.
 """
@@ -22,10 +29,12 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass, field
 
-from . import stats
-from .checks import CheckResult, forecast_beats_baseline
+from . import lineup, stats
+from .checks import DIMENSIONS as SCOPE_DIMENSIONS
+from .checks import SCOPE_ROLES, CheckResult, evidence_scope, forecast_beats_baseline
 from .corpus import Corpus, source_of
 from .stats import Reported
+from .vocab import Vocab
 
 DESIGN_WORDS = {
     "randomised_experiment": "randomised experiment",
@@ -96,6 +105,25 @@ class Route:
     premises: list[Premise]
     value: float | None
     samples: set[str]
+    raw: float | None = None  # before the indirectness step
+    indirect: list[str] = field(default_factory=list)  # dimensions where its evidence is narrower than the conclusion
+    indirect_step: float = 0.0
+    question: str | None = None  # set when the route is a question's pooled findings
+
+
+@dataclass
+class QuestionJudgement:
+    """The findings that answer a question, pooled, with a certainty the GRADE way."""
+    id: str
+    asks: str
+    k: int
+    d: float | None
+    interval: tuple[float, float] | None
+    shows: str | None  # effect or no_reliable_effect
+    steps: list[Step]
+    certainty: float | None
+    samples: set[str]
+    findings: list[str]
 
 
 @dataclass
@@ -109,6 +137,10 @@ class ConclusionJudgement:
     total: int
     flags: list[str] = field(default_factory=list)
     coverage: list[str] = field(default_factory=list)  # premises not read
+    combined: float | None = None  # after routes add up, before any limit or contradiction
+    capped_at: float | None = None  # set when routes would have added up to more than the rules allow
+    question: QuestionJudgement | None = None
+    stance: str | None = None  # what the conclusion says about its question
 
 
 @dataclass
@@ -117,6 +149,7 @@ class Judgement:
     findings: dict[str, FindingJudgement]
     conclusions: dict[str, ConclusionJudgement]
     pending: list[str]  # links waiting for a source not in the corpus, or for an item id
+    questions: dict[str, QuestionJudgement] = field(default_factory=dict)
 
 
 def _total_n(corpus: Corpus, finding: dict) -> int:
@@ -124,9 +157,9 @@ def _total_n(corpus: Corpus, finding: dict) -> int:
     return sum(g["n"] for g in groups.values()) if groups else corpus.samples[finding["sample"]]["n"]
 
 
-def _interval_width(finding: dict) -> float | None:
+def _interval_width(finding: dict, measures=("cohens_d",)) -> float | None:
     est = finding.get("estimate") or {}
-    if est.get("measure") != "cohens_d":
+    if est.get("measure") not in measures:
         return None
     if "interval" in est:
         lo, hi = (Reported.parse(v).value for v in est["interval"])
@@ -152,20 +185,26 @@ def _base(corpus: Corpus, rules: dict, finding: dict, check_results: list[CheckR
     start = rules["start_by_design"][kind]
     steps = [Step(DESIGN_WORDS[kind], start, "start")]
     flags: list[str] = []
-    n, width = _total_n(corpus, finding), _interval_width(finding)
-    unit = "places" if finding.get("panel") else "people"
     imprecise = rules["imprecision"]
-    for level in ("very_small", "small"):
+    n, width = _total_n(corpus, finding), _interval_width(finding, imprecise.get("measures", ("cohens_d",)))
+    # v1: a meta-analysis's n counts effects, so only its interval says how precise it is.
+    by_interval = kind == "meta_analysis" and imprecise.get("pooled_by_interval", False)
+    unit = "effects" if by_interval else "places" if finding.get("panel") else "people"
+    unjudged = by_interval and width is None
+    if unjudged:
+        steps.append(Step(f"{n} {unit} but no interval, so precision isn't judged", 0.0, "imprecision"))
+    for level in ("very_small", "small") if not unjudged else ():
         rule = imprecise[level]
-        too_few = n < rule["n_below"]
+        too_few = n < rule["n_below"] and not by_interval
         too_wide = width is not None and width > rule["interval_wider_than"]
         if too_few or too_wide:
             why = f"{n} {unit}" if too_few else f"95% interval {width:.2f} wide"
             steps.append(Step(f"imprecise ({why})", -rule["step"], "imprecision"))
             break
     else:
-        steps.append(Step(f"{n} {unit}" + (f", interval {width:.2f} wide" if width else "") + ": precise enough",
-                          0.0, "imprecision"))
+        if not unjudged:
+            steps.append(Step(f"{n} {unit}" + (f", interval {width:.2f} wide" if width else "") + ": precise enough",
+                              0.0, "imprecision"))
     if prereg is True:
         steps.append(Step("preregistered", 0.0, "risk_of_bias"))
     else:
@@ -189,7 +228,10 @@ def _base(corpus: Corpus, rules: dict, finding: dict, check_results: list[CheckR
         base = rules["retracted"]
     if finding.get("authors_caveat"):
         flags.append(f"The authors themselves doubt it: {finding['authors_caveat']}")
-    return FindingJudgement(fid, steps, base, flags=flags, coverage=_coverage(corpus, finding))
+    coverage = _coverage(corpus, finding)
+    if unjudged:
+        coverage.insert(0, "imprecision: no interval to judge it by")
+    return FindingJudgement(fid, steps, base, flags=flags, coverage=coverage)
 
 
 def _risk_of_bias_steps(rules: dict, design: dict) -> list[Step]:
@@ -337,6 +379,72 @@ def _contradictions(corpus: Corpus, rules: dict) -> tuple[dict[str, list[str]], 
     return out, pending
 
 
+def _shows(interval: tuple[float, float]) -> str:
+    """What a pooled interval shows about the question: an effect the way the hypothesis predicts, or not."""
+    return "effect" if interval[0] > 0 else "no_reliable_effect"
+
+
+def _question(corpus: Corpus, rules: dict, qid: str) -> QuestionJudgement:
+    """Pool the findings that answer a question and rate the pool, the way GRADE rates a body of evidence:
+    start where its findings' design starts, then step down for each reason that applies."""
+    question = lineup.load_question(corpus.root, qid)
+    found = lineup.line_up(corpus, question)
+    if not found.pool:
+        return QuestionJudgement(qid, question["asks"], 0, None, None, None, [], None, set(), [])
+    cfg, pool, entries = rules["questions"], found.pool, found.entries
+    weights = pool.weights
+    lowest = min(entries, key=lambda e: rules["start_by_design"][e.design]).design
+    steps = [Step(f"{pool.k} findings pooled, the weakest design a {DESIGN_WORDS[lowest]}",
+                  rules["start_by_design"][lowest], "start")]
+    loose = sum(w for e, w in zip(entries, weights, strict=True) if e.preregistered is not True)
+    rule = cfg["not_preregistered_share"]
+    steps.append(Step(f"{loose:.0%} of the weight not preregistered", -rule["step"] if loose > rule["over"] else 0.0,
+                      "risk_of_bias"))
+    rule = cfg["inconsistency"]
+    if pool.k > 1:
+        steps.append(Step(f"I² = {pool.i2:.0%}", -rule["step"] if pool.i2 > rule["i2_over"] else 0.0, "inconsistency"))
+    rule = cfg["indirect_share"]
+    mapped = sum(w for e, w in zip(entries, weights, strict=True) if e.mapped < 1)
+    steps.append(Step(f"{mapped:.0%} of the weight lines up only through a mapping held below 1",
+                      -rule["step"] if mapped > rule["over"] else 0.0, "indirectness"))
+    rule = cfg["imprecision"]
+    lo, hi = pool.interval
+    small = rule["smallest_effect"]
+    if hi - lo > rule["wider_than"]:
+        steps.append(Step(f"pooled interval {hi - lo:.2f} wide", -rule["wide_step"], "imprecision"))
+    elif -small < lo and hi < small:
+        steps.append(Step(f"pooled interval {lo:+.2f} to {hi:+.2f} rules out an effect of {small} either way", 0.0,
+                          "imprecision"))
+    elif lo >= small or hi <= -small:
+        steps.append(Step(f"pooled interval {lo:+.2f} to {hi:+.2f} is beyond {small} throughout", 0.0, "imprecision"))
+    else:
+        steps.append(Step(f"pooled interval {lo:+.2f} to {hi:+.2f} takes in both a trivial effect and one of {small}",
+                          -rule["crosses_step"], "imprecision"))
+    if (question.get("search") or {}).get("kind") == "systematic":
+        steps.append(Step("gathered by a systematic search", 0.0, "publication_bias"))
+    else:
+        steps.append(Step("papers chosen by hand, not by a systematic search", -cfg["not_systematic"],
+                          "publication_bias"))
+    certainty = max(rules["floor"], round(sum(st.change for st in steps), 10))
+    samples = set().union(*(_sample_keys(corpus, e.id) for e in entries))
+    return QuestionJudgement(qid, question["asks"], pool.k, pool.estimate, pool.interval, _shows(pool.interval),
+                             steps, certainty, samples, [e.id for e in entries])
+
+
+def _indirect(vocab: Vocab, scope: dict, evidence: list[dict]) -> list[str]:
+    """The dimensions where none of a route's evidence is as broad as the conclusion: 'population (narrower)',
+    or '(not linked)' when the vocabulary has no link between the two."""
+    out = []
+    for dim in SCOPE_DIMENSIONS:
+        measured = [e[dim] for e in evidence if dim in e]
+        if dim not in scope or not measured:
+            continue
+        relations = [vocab.relate(scope[dim], m).kind for m in measured]
+        if not any(kind in ("same", "narrower") for kind in relations):
+            out.append(f"{dim} ({'narrower' if 'broader' in relations else 'not linked'})")
+    return out
+
+
 def judge(corpus: Corpus, rules: dict, check_results: list[CheckResult]) -> Judgement:
     retracted = _retracted(corpus)
     findings = {fid: _base(corpus, rules, f, check_results, retracted) for fid, f in corpus.findings.items()}
@@ -352,6 +460,13 @@ def judge(corpus: Corpus, rules: dict, check_results: list[CheckResult]) -> Judg
 
     conclusions: dict[str, ConclusionJudgement] = {}
     visiting: set[str] = set()
+    vocab = Vocab(corpus)
+    questions: dict[str, QuestionJudgement] = {}
+
+    def question(qid: str) -> QuestionJudgement:
+        if qid not in questions:
+            questions[qid] = _question(corpus, rules, qid)
+        return questions[qid]
 
     def conclusion(cid: str) -> ConclusionJudgement:
         if cid in conclusions:
@@ -389,11 +504,27 @@ def judge(corpus: Corpus, rules: dict, check_results: list[CheckResult]) -> Judg
                 step = min(rules["step_by_role"][r] for r in roles)
                 reason = "default for " + " and ".join(roles)
             known = [p.value for p in premises if p.value is not None]
-            value = min([step, *known]) if known else None
-            routes.append(Route(name, step, reason, premises, value, samples))
+            raw = min([step, *known]) if known else None
+            indirect, indirect_step = [], 0.0
+            scope = corpus.conclusions[cid].get("scope") or {}
+            if "indirectness" in rules and raw is not None and scope:
+                evidence = [evidence_scope(corpus, e.id) for e in entries if e.role in SCOPE_ROLES]
+                indirect = _indirect(vocab, scope, evidence)
+                if indirect:
+                    indirect_step = rules["indirectness"]["one" if len(indirect) == 1 else "two_or_more"]
+            value = raw
+            if indirect_step:  # the floor only stops this step going below it; it never lifts a lower value
+                value = min(raw, max(rules["floor"], round(raw - indirect_step, 10)))
+            routes.append(Route(name, step, reason, premises, value, samples, raw, indirect, indirect_step))
         if unread:
             flags.append(f"{len(unread)} of {total} premises can't be read yet (papers not in the corpus, "
                          "or conclusions with nothing under them); the number uses only what can be read.")
+        answers = corpus.conclusions[cid].get("answers")
+        asked = question(answers["question"]) if answers and "questions" in rules else None
+        agrees = asked is not None and asked.certainty is not None and asked.shows == answers["stance"]
+        if agrees:
+            routes.append(Route(f"question {asked.id}", 1.0, "the pooled findings that answer it agree", [],
+                                asked.certainty, set(asked.samples), asked.certainty, question=asked.id))
 
         live = [r for r in routes if r.value is not None]
         clusters: list[list[Route]] = []
@@ -402,19 +533,30 @@ def judge(corpus: Corpus, rules: dict, check_results: list[CheckResult]) -> Judg
             merged = [route] + [r for c in joined for r in c]
             clusters = [c for c in clusters if c not in joined] + [merged]
         confidence = 1 - math.prod(1 - max(r.value for r in c) for c in clusters) if live else None
+        combined, capped_at = confidence, None
         if len(live) > len(clusters):
             flags.append("Some routes share a sample, lab or dataset, so they count once.")
+        limit = rules.get("routes_add_up_to")
+        if confidence is not None and limit is not None:
+            ceiling = round(max(r.value for r in live) + limit, 10)
+            if confidence > ceiling:
+                confidence = capped_at = ceiling
         contradicted = []
         if confidence is not None:
             for source in contradictions.get(cid, []):
                 other = findings[source].base
                 contradicted.append((source, other))
                 confidence *= 1 - other
+            if asked is not None and asked.certainty is not None and not agrees:
+                confidence *= 1 - asked.certainty
+        coverage = [f"not read yet: {corpus.label(u)} [{u}]" if corpus.label(u) != u else f"not read yet: {u}"
+                    for u in unread]
+        if asked is not None and asked.certainty is None:
+            coverage.append(f"question {asked.id}: no findings line up yet")
         visiting.discard(cid)
         conclusions[cid] = ConclusionJudgement(
             cid, confidence, routes, [[r.name for r in c] for c in clusters], contradicted, read, total, flags,
-            [f"not read yet: {corpus.label(u)} [{u}]" if corpus.label(u) != u else f"not read yet: {u}"
-             for u in unread],
+            coverage, combined, capped_at, asked, answers["stance"] if asked is not None else None,
         )
         return conclusions[cid]
 
@@ -425,7 +567,7 @@ def judge(corpus: Corpus, rules: dict, check_results: list[CheckResult]) -> Judg
             if premise.kind == "source" and corpus.known_source(premise.id):
                 pending.append(f"{cid}: rests on {premise.id} as a whole, which is in the corpus now; "
                                f"point link {premise.link} at one of its conclusions or findings so it counts.")
-    return Judgement(rules, findings, conclusions, pending)
+    return Judgement(rules, findings, conclusions, pending, questions)
 
 
 # --- explaining ----------------------------------------------------------------
@@ -468,6 +610,21 @@ def explain_finding(corpus: Corpus, j: FindingJudgement, indent: str) -> list[st
     return lines
 
 
+_STANCE = {"effect": "the effect is real", "no_reliable_effect": "no reliable effect"}
+
+
+def _explain_question(q: QuestionJudgement, pad: str, title: str | None) -> list[str]:
+    """The pooled findings that answer a question, and how sure the pool is."""
+    lo, hi = q.interval
+    lines = [f"{pad}{title}: the question it answers, \"{q.asks}\"" if title else f"{pad}question: \"{q.asks}\""]
+    lines.append(f"{pad}  {q.k} findings pool to d = {q.d:+.2f} [{lo:+.2f}, {hi:+.2f}]: {_STANCE[q.shows]} "
+                 f"(`groundwork lineup --question {q.id}`)")
+    parts = [f"{q.steps[0].reason} {q.steps[0].change:.2f}"]
+    parts += [st.reason if st.change == 0 else f"{st.reason} {st.change:+.2f}" for st in q.steps[1:]]
+    lines.append(f"{pad}  certainty {q.certainty:.2f}: " + "; ".join(parts))
+    return lines
+
+
 def explain(
     corpus: Corpus,
     judgement: Judgement,
@@ -487,6 +644,9 @@ def explain(
     many = len(j.routes) > 1
     for route in j.routes:
         title = f"route '{route.name}'" if many else "it rests on"
+        if route.question:
+            lines += _explain_question(j.question, pad, title)
+            continue
         lines.append(f"{pad}{title} (step {route.step:.2f}, {route.step_reason}):")
         for p in route.premises:
             name = corpus.label(p.id)
@@ -500,15 +660,35 @@ def explain(
         known = [p.value for p in route.premises if p.value is not None]
         if known:
             inner = ", ".join(f"{v:.2f}" for v in known)
-            lines.append(f"{pad}  = lowest of step and premises: min({route.step:.2f}, {inner}) = {route.value:.2f}")
-    if len([r for r in j.routes if r.value is not None]) > 1:
+            raw = route.value if route.raw is None else route.raw
+            lines.append(f"{pad}  = lowest of step and premises: min({route.step:.2f}, {inner}) = {raw:.2f}")
+        if route.indirect:
+            lines.append(f"{pad}  indirect: its evidence doesn't cover the conclusion's {', '.join(route.indirect)}: "
+                         f"−{route.indirect_step:.2f} = {route.value:.2f}")
+    live = [r for r in j.routes if r.value is not None]
+    if len(live) > 1 and len(j.clusters) == 1:
+        lines.append(f"{pad}the routes share samples, labs or datasets, so they count once: the strongest, "
+                     f"{_n(j.combined)}")
+    elif len(live) > 1:
         values = " × ".join(
             f"(1 − {max(r.value for r in j.routes if r.name in names and r.value is not None):.2f})"
             for names in j.clusters
         )
-        lines.append(f"{pad}independent routes add up: 1 − {values} = {_n(j.confidence)}")
+        lines.append(f"{pad}independent routes add up: 1 − {values} = {_n(j.combined)}")
+    if j.capped_at is not None:
+        strongest = max(r.value for r in live)
+        lines.append(f"{pad}but routes add at most {j.capped_at - strongest:.2f} above the strongest "
+                     f"({strongest:.2f}): {j.capped_at:.2f}")
     for source, base in j.contradicted_by:
         lines.append(f"{pad}contradicted by {source} (base {base:.2f}): × (1 − {base:.2f})")
+    q = j.question
+    if q is not None and q.certainty is not None and q.shows != j.stance:
+        lines.append(f"{pad}it says {_STANCE[j.stance]}, but the findings that answer the question show "
+                     f"{_STANCE[q.shows]}:")
+        lines += _explain_question(q, pad + "  ", None)
+        lines.append(f"{pad}  × (1 − {q.certainty:.2f})")
+    if j.contradicted_by or (q is not None and q.certainty is not None and q.shows != j.stance):
+        lines.append(f"{pad}= {_n(j.confidence)}")
     if depth == 0:
         lines.append("")
         for r in check_results or []:

@@ -250,6 +250,7 @@ conclusions:
   - id: carter2014.c1
     says: Once small-study effects such as publication bias are corrected for, the published tests of ego depletion in Hagger et al.'s meta-analysis show no effect distinguishable from zero.
     scope: {intervention: self-control-exertion, outcome: self-control-performance, population: people}
+    answers: {question: depletion-performance, stance: no_reliable_effect, note: "About the published tests once corrected for small-study effects."}
     where: [{form: text, section: Discussion}]
     receipt:
       quote: {exact: "after controlling for the influence of small-study effects, our results do not support the claim that the depletion effect is meaningfully different from zero"}

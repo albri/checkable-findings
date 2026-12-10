@@ -60,7 +60,7 @@ findings:
       depletion: {n: 100, mean: ".39", sd: ".14"}
       control: {n: 100, mean: ".36", sd: ".13"}
     test: {kind: t, statistic: "1.46", df: [198], p: ".146", design: {kind: independent}}
-    estimate: {measure: cohens_d, value: "0.22"}
+    estimate: {measure: cohens_d, value: "0.22", direction: intervention_higher}
     design: {kind: randomised_experiment, preregistered: true}
     also_reported: The depletion group did slightly better, the opposite of the prediction. A Bayes factor of 2.40 favoured no difference (not preregistered).
     where:
@@ -375,6 +375,7 @@ conclusions:
     says: Ego depletion may not be a reliable effect.
     hedged: true
     scope: {intervention: self-control-exertion, outcome: self-control-performance, population: people}
+    answers: {question: depletion-performance, stance: no_reliable_effect}
     where: [{form: text, section: Abstract}]
     receipt:
       quote: {exact: "These findings add to a growing body of evidence suggesting ego-depletion is not a reliable phenomenon"}

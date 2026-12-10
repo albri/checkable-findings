@@ -40,6 +40,8 @@ def test_a_replication_entering_the_real_corpus():
     moved, conclusions, pooled = links.enters(ROOT, "vohs2021")
     assert moved == conclusions == []
     assert pooled == [
+        "depletion-performance: d = -0.03 [-0.21, +0.15] from 8 → d = +0.01 [-0.10, +0.12] from 9",
+        "depletion-performance (preregistered only): d = -0.22 [-0.50, +0.06] from 1 → d = -0.05 [-0.31, +0.22] from 2",
         "depletion-persistence: d = +0.07 [-0.18, +0.32] from 4 → d = +0.09 [-0.05, +0.23] from 5",
         "depletion-persistence (preregistered only): nothing lined up → d = +0.12 [-0.00, +0.24] from 1",
     ]
@@ -51,8 +53,8 @@ def test_a_source_that_is_read_but_moves_nothing():
     assert links.readers(corpus, "carter2013") == ["lurquin2016.c2"]
     moved, conclusions, pooled = links.enters(ROOT, "carter2013")
     lines = links.describe_enters("carter2013", "v0", moved, conclusions, pooled, links.readers(corpus, "carter2013"))
-    assert lines[2] == "Nothing else changes."
-    assert lines[3].startswith("Read by lurquin2016.c2, but that number doesn't move")
+    assert lines[2].startswith("Read by lurquin2016.c2, but that number doesn't move")
+    assert lines[4] == "Line-ups"  # Carter 2013's finding does line up for the broader question
 
 
 def test_a_meta_analysis_entering_the_real_corpus():

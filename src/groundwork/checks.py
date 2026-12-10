@@ -574,7 +574,7 @@ def check_scope(corpus: Corpus, vocab: Vocab, conclusion: dict) -> list[CheckRes
         out.append(CheckResult(
             conclusion["id"], f"scope: {dim}", "flag",
             f"The conclusion is about {claim_label}; its evidence is about {evidence_label}, {detail}. "
-            "Version 0 flags this rather than lowering the number.",
+            "Rules v0 only flag this; v1 also lower the number (indirectness).",
         ))
     return out
 

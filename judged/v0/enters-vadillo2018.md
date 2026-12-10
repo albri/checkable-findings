@@ -8,5 +8,6 @@ Findings
       contradicted by vadillo2018.f1 (starting confidence 0.70): × (1 − 0.70)
 
 Line-ups
+  depletion-performance: d = -0.01 [-0.19, +0.17] from 8 → d = +0.01 [-0.10, +0.12] from 9
   depletion-persistence: d = +0.13 [-0.09, +0.35] from 4 → d = +0.09 [-0.05, +0.23] from 5
 ```

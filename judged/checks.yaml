@@ -67,14 +67,14 @@ checks:
   check: 'scope: population'
   status: flag
   message: The conclusion is about people in general; its evidence is about adults, which is narrower
-    (the link holds with confidence 1.00). Version 0 flags this rather than lowering the number.
+    (the link holds with confidence 1.00). Rules v0 only flag this; v1 also lower the number (indirectness).
 - item: xu2014.c1
   check: 'scope: outcome'
   status: flag
   message: The conclusion is about how well someone does on a later task that needs self-control; its
     evidence is about how long or how many times someone keeps trying at a hard task before giving up,
-    which is narrower (the link holds with confidence 0.80). Version 0 flags this rather than lowering
-    the number.
+    which is narrower (the link holds with confidence 0.80). Rules v0 only flag this; v1 also lower the
+    number (indirectness).
 - item: lurquin2016.f15
   check: bar vs text
   status: note
@@ -274,6 +274,10 @@ checks:
   check: d from means
   status: ok
   message: means and SDs give d = .14 to .31; the paper prints d = 0.22.
+- item: lurquin2016.f1
+  check: direction
+  status: ok
+  message: 'depletion (.39) against control (.36): intervention higher.'
 - item: lurquin2016.f1
   check: bar vs text
   status: ok

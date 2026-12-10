@@ -39,6 +39,7 @@ class Entry:
     preregistered: bool | str
     design: str
     notes: list[str] = field(default_factory=list)
+    mapped: float = 1.0  # the weakest concept mapping it lines up through (1.0: its concepts are the question's)
 
     @property
     def interval(self) -> tuple[float, float]:
@@ -121,10 +122,10 @@ def _concept(corpus: Corpus, finding: dict, dim: str) -> str | None:
 
 
 def _fits(corpus: Corpus, vocab: Vocab, question: dict, finding: dict,
-          broader_ok: bool = False) -> tuple[str | None, list[str]]:
-    """(why it doesn't line up, or None; notes on how it does). broader_ok: a broader concept is noted, not refused
-    (for meta-analyses, which are shown beside the pool for context and never pooled)."""
-    notes = []
+          broader_ok: bool = False) -> tuple[str | None, list[str], float]:
+    """(why it doesn't line up, or None; notes on how it does; the weakest mapping it relies on). broader_ok: a
+    broader concept is noted, not refused (for meta-analyses, which are shown beside the pool and never pooled)."""
+    notes, mapped = [], 1.0
     for dim in DIMENSIONS:
         wanted = question["estimand"].get(dim)
         if not wanted:
@@ -133,20 +134,21 @@ def _fits(corpus: Corpus, vocab: Vocab, question: dict, finding: dict,
         words = (finding["estimand"].get(dim) or {}).get("as_written")
         if not have:
             if words:
-                return f"its {dim} ({words}) isn't mapped to a shared concept yet", notes
-            return f"it doesn't say what its {dim} is", notes
+                return f"its {dim} ({words}) isn't mapped to a shared concept yet", notes, mapped
+            return f"it doesn't say what its {dim} is", notes, mapped
         relation = vocab.relate(have, wanted)
         label, wanted_label = vocab.label(have), vocab.label(wanted)
         if relation.kind == "unrelated":
-            return f"its {dim} is {label}, not {wanted_label}", notes
+            return f"its {dim} is {label}, not {wanted_label}", notes, mapped
         if relation.kind == "broader":
             if broader_ok:
                 notes.append(f"{dim}: {label}, broader than {wanted_label}, so it covers more than the question asks")
                 continue
-            return f"its {dim} ({label}) is broader than the question's ({wanted_label})", notes
+            return f"its {dim} ({label}) is broader than the question's ({wanted_label})", notes, mapped
         if relation.confidence < 1:
             notes.append(f"{dim}: {label} counts as {wanted_label} through a mapping held at {relation.confidence:.2f}")
-    return None, notes
+            mapped = min(mapped, relation.confidence)
+    return None, notes, mapped
 
 
 def _effect(corpus: Corpus, question: dict, finding: dict) -> tuple[float, float, list[str]] | str:
@@ -190,7 +192,8 @@ def line_up(corpus: Corpus, question: dict, as_of: int | None = None, preregiste
     entries, beside, refused = [], [], []
     used_people: dict[str, str] = {}  # a sample whose people are already lined up -> the finding that has them
     for fid, finding in corpus.findings.items():
-        why, notes = _fits(corpus, vocab, question, finding, broader_ok=finding["design"]["kind"] == "meta_analysis")
+        why, notes, mapped = _fits(corpus, vocab, question, finding,
+                                   broader_ok=finding["design"]["kind"] == "meta_analysis")
         if why:
             refused.append((fid, why))
             continue
@@ -202,7 +205,7 @@ def line_up(corpus: Corpus, question: dict, as_of: int | None = None, preregiste
         source = corpus.extracted[source_of(fid)]
         design = finding["design"]
         entry = Entry(fid, source["year"], _n(corpus, finding), d, se, design["preregistered"], design["kind"],
-                      notes + more)
+                      notes + more, mapped)
         if design["kind"] == "meta_analysis":
             beside.append(entry)
             continue

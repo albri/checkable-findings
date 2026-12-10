@@ -189,6 +189,7 @@ conclusions:
       self-control on a later task, so ego depletion is not as reliable or robust as
       previously assumed.
     scope: {intervention: self-control-exertion, outcome: self-control-performance, population: young-adults}
+    answers: {question: depletion-performance, stance: no_reliable_effect}
     where: [{form: text, section: Discussion}]
     receipt:
       quote: {exact: "The results lead us to conclude that depletion is not as reliable or robust as previously assumed"}
@@ -198,6 +199,7 @@ conclusions:
     says: Taken with two other multilab tests, the ego depletion effect is likely small, and may be zero.
     hedged: true
     scope: {intervention: self-control-exertion, outcome: self-control-performance}
+    answers: {question: depletion-performance, stance: no_reliable_effect, note: "Likely small and may be zero: not shown to be real."}
     where: [{form: text, section: "Discussion > Interpretations, implications, and integrations"}]
     receipt:
       quote: {exact: "the depletion effect is likely small (including zero)"}

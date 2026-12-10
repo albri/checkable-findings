@@ -141,6 +141,13 @@ plain sentence in `says`.
 - Set `hedged` if the source words it as a suggestion, and give its `scope` in
   concepts.
 - What it rests on is written as links, below.
+- If it gives a general answer to a question in `questions/`, say so:
+  `answers: {question: depletion-performance, stance: effect}`, or
+  `stance: no_reliable_effect` for "may not be real", "not reliable" or "may be
+  zero". Only for a general answer, not one about the source's own studies, and
+  not for claims about something else (that published studies overstate an
+  effect, say). Under rules v1, the pooled findings that answer the question
+  support or contradict it.
 
 **Links.** Each link is a sentence: `<from> <role> <to>`.
 - **What a conclusion rests on**, as its own authors say:

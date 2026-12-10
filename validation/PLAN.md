@@ -2,7 +2,8 @@
 
 Status: **a draft, not frozen.** Nothing has been scored. This plan and the
 rules are frozen together, by a person, with
-`groundwork freeze --rules v0 --confirm --by NAME`. After that, neither can
+`groundwork freeze --rules v0 --confirm --by NAME` (or `--rules v1`, the
+proposed revision; see RULES.md). After that, neither can
 change without starting again under a new name, and scoring is allowed. Until
 then, `groundwork score` refuses to run.
 
@@ -113,7 +114,8 @@ findings.
    `validation/sample.yaml` with the release, its sha256 and the seed.
 2. Extract the original papers into the corpus, then review them
    (`groundwork review`).
-3. **Freeze**: a person runs `groundwork freeze --rules v0 --confirm --by NAME`.
+3. **Freeze**: a person picks v0 or v1 and runs
+   `groundwork freeze --rules v0 --confirm --by NAME` (or `--rules v1`).
 4. `groundwork predict --sample validation/sample.csv`
 5. Only now fetch FReD's outcomes for the sample, into
    `validation/outcomes.csv`.

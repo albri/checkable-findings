@@ -59,7 +59,8 @@ al. 2018) and a preregistered test run in 36 labs (Vohs et al. 2021). From
 them it recorded 74 findings and 21 conclusions.
 
 - **All 165 quotes** were found word for word in the published texts, and
-  **117 checks passed**.
+  **118 checks passed**. (117 until 10 December, when Lurquin's main finding
+  got the direction it was missing: the depletion group did slightly better.)
 - **Six numbers don't add up**: Lurquin's five, and one of Xu et al.'s p-values
   (.993, where the F statistic gives .97 to .98).
 - **Small slips the extraction caught**: Dang's Table 2 says 39 effects where
@@ -77,6 +78,13 @@ that falls to between −0.10 and
 findings were left out, each with the reason (a different outcome, the same
 people counted twice, or no effect size).
 
+A second question is the one most of these papers' general conclusions are
+about: **does using self-control lower performance on any later task that
+needs it**, not only persistence? Nine findings answer it (working memory,
+persistence and Stroop tasks, through the vocabulary's mappings). They pool to
+d = +0.01, 95% interval −0.10 to +0.12, which rules out even a small effect
+either way. Its pool is `groundwork lineup --question depletion-performance`.
+
 **When a replication enters** (`groundwork enters`):
 - *Vadillo et al. (2018)* reanalyse the 20-lab replication, which used the
   Stroop colour-naming task, and set their null result against Dang's estimate
@@ -91,7 +99,7 @@ people counted twice, or no effect size).
   papers that rest on it, for example Xu et al.'s "depletion may have more
   limited effects than published studies imply", from 0.50 to 0.85.
 
-The results are in `judged/lineup/` and `judged/v0/enters-*.md`.
+The results are in `judged/lineup/` and `judged/v0/enters-*.md` (`judged/v1/` for the rules below).
 
 **What this shows about the rules.** Two things look wrong, and are left for a
 person to decide rather than tuned here:
@@ -102,6 +110,24 @@ person to decide rather than tuned here:
 - **Evidence flows only along stated links.** The largest study in the corpus
   changes no conclusion. Two papers can measure the same thing and still never
   affect each other's numbers; only the pooled estimate brings them together.
+
+**Rules v1 (proposed, not frozen).** A second rule set answers both, and fixes
+three smaller problems the corpus turned up. [RULES.md](../RULES.md#version-1-proposed-10-december-2026)
+has each change and why. In short:
+
+- A route whose evidence is narrower than its conclusion steps down (GRADE's
+  indirectness), and routes add up to at most 0.10 above the strongest.
+  Lurquin's general claim goes from 0.97 to 0.70.
+- The pooled findings that answer a question get a certainty the GRADE way,
+  and count for or against every conclusion that says it answers that
+  question. They pool to no reliable effect, with certainty 0.50. Dang's review,
+  which says the effect is real, goes from 0.70 to 0.35, and the 36-lab test
+  now moves it when it enters (0.49 to 0.35).
+- A meta-analysis is judged by its interval, not by counting its effects as
+  people, so six review findings go from 0.50 to 0.70.
+
+Version 0 is unchanged and still the default; add `--rules v1` to `confidence`,
+`why` or `enters` to see version 1. Its outputs are in `judged/v1/`.
 
 ## What it records: four things
 
@@ -176,18 +202,19 @@ uv run groundwork fetch lurquin2016      # download a source, check its fingerpr
 uv run groundwork check                  # recompute what the sources report
 uv run groundwork confidence             # a confidence for every finding and conclusion
 uv run groundwork why lurquin2016.c2     # the chain behind one number
-uv run groundwork lineup --by-year       # pool the findings that answer the same question
+uv run groundwork lineup --by-year       # pool the findings that answer each question
 uv run groundwork links                  # which sources build on, or go against, which
 uv run groundwork enters <source>        # what changes when one source enters the corpus
 uv run groundwork review <source>        # a person confirms or corrects each record
 uv run groundwork export                 # each finding and conclusion as a nanopublication
 uv run groundwork upgrade                # move records written in the first format to this one
+uv run groundwork confidence --rules v1  # the same under the proposed version 1 rules (why and enters take --rules too)
 uv run pytest
 ```
 
 Each command is explained below.
 
-- **`lineup`** takes a question from `questions/` and gathers every finding
+- **`lineup`** takes each question in `questions/` (or one, with `--question`) and gathers every finding
   that measures the same thing in the same direction. It pools them into one
   estimate, using the standard way of combining studies that may differ
   (random effects). It says why each other finding was left out. `--as-of 2015`
@@ -255,7 +282,7 @@ uv run groundwork why studyr2017.c1 --root tests/fixtures/toy
 | `extracted/` | Layer 1: one YAML file per source, holding its samples, findings, conclusions and links. |
 | `vocab/` | Layer 2: concepts and how they relate, each relation with a confidence and a reason. |
 | `rules/`, `RULES.md` | Layer 3's rules, dated. |
-| `judged/` | Layer 3's output: `checks.yaml`; `v0/` with every confidence, a readable `REPORT.md` and what changes as each source enters; `lineup/` with the pooled estimates. Written by the commands; don't edit by hand. |
+| `judged/` | Layer 3's output: `checks.yaml`; `v0/` with every confidence, a readable `REPORT.md` and what changes as each source enters; `v1/` the same under the proposed version 1 rules; `lineup/` with the pooled estimates. Written by the commands; don't edit by hand. |
 | `schema/` | JSON Schema for every kind of record. |
 | `extract/` | Tools for extraction; so far a bar-chart reader. |
 | `src/groundwork/` | The checker and the rules engine. |
@@ -311,7 +338,8 @@ Following the design doc's milestones:
    they point at, most often Hagger et al. (2010) and Schmeichel (2007).
 3. A clickable graph showing confidence before and after 2016.
 4. The real test: 100 to 200 findings from FReD, with confidence frozen before
-   each replication, compared with what the replication found.
+   each replication, compared with what the replication found. First, a person
+   picks the rules to freeze: version 0, or the proposed version 1.
 
 ## Licences
 

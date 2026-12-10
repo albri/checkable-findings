@@ -212,6 +212,7 @@ conclusions:
     says: Ego depletion may not be a real effect.
     hedged: true
     scope: {intervention: self-control-exertion, outcome: self-control-performance, population: people}
+    answers: {question: depletion-performance, stance: no_reliable_effect}
     where: [{form: text, section: "4. Discussion"}]
     receipt:
       quote: {exact: "the present results converge on the conclusion that ego depletion may not be a real effect"}

@@ -379,6 +379,10 @@ def _check_links(corpus: Corpus) -> None:
     for conclusion in corpus.conclusions.values():
         for concept in conclusion.get("scope", {}).values():
             _concept_known(corpus, concept, conclusion["id"])
+        answers = conclusion.get("answers")
+        if answers and not (corpus.root / "questions" / f"{answers['question']}.yaml").exists():
+            corpus.problems.append(f"{conclusion['id']}: answers question {answers['question']}, "
+                                   "which isn't in questions/")
     for link in corpus.links:
         exists(link["from"], link["id"])
         exists(link["to"], link["id"])

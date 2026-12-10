@@ -224,21 +224,26 @@ def cmd_lineup(args) -> int:
     corpus = _load(args)
     if _fail_on_problems(corpus):
         return 1
+    folder = Path(args.root) / "questions"
+    names = [args.question] if args.question else sorted(p.stem for p in folder.glob("*.yaml")) if folder.exists() else []
     try:
-        question = lineup.load_question(args.root, args.question)
+        questions = [lineup.load_question(args.root, name) for name in names] or [lineup.load_question(args.root, None)]
     except ValueError as error:
         print(error, file=sys.stderr)
         return 1
-    found = lineup.line_up(corpus, question, args.as_of, args.preregistered_only)
-    print("\n".join(lineup.describe(corpus, found, by_year=args.by_year)))
-    if args.write:
-        name = question["id"] + (f"-as-of-{args.as_of}" if args.as_of else "") + (
-            "-preregistered" if args.preregistered_only else "")
-        out = Path(args.root) / "judged" / "lineup" / f"{name}.yaml"
-        out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(yaml.safe_dump(lineup.as_data(found), sort_keys=False, allow_unicode=True, width=100),
-                       encoding="utf-8")
-        print(f"\nWrote {out.relative_to(args.root)}")
+    for i, question in enumerate(questions):
+        if i:
+            print("\n" + "─" * 80 + "\n")
+        found = lineup.line_up(corpus, question, args.as_of, args.preregistered_only)
+        print("\n".join(lineup.describe(corpus, found, by_year=args.by_year)))
+        if args.write:
+            name = question["id"] + (f"-as-of-{args.as_of}" if args.as_of else "") + (
+                "-preregistered" if args.preregistered_only else "")
+            out = Path(args.root) / "judged" / "lineup" / f"{name}.yaml"
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_text(yaml.safe_dump(lineup.as_data(found), sort_keys=False, allow_unicode=True, width=100),
+                           encoding="utf-8")
+            print(f"\nWrote {out.relative_to(args.root)}")
     return 0
 
 
@@ -399,7 +404,7 @@ def main(argv: list[str] | None = None) -> int:
         p.set_defaults(run=run)
 
     p = sub.add_parser("lineup", help="pool findings that estimate the same thing (random effects)")
-    p.add_argument("--question", help="which file in questions/ (needed when there is more than one)")
+    p.add_argument("--question", help="which file in questions/ (default: every one, in turn)")
     p.add_argument("--as-of", type=int, help="only sources published up to this year")
     p.add_argument("--leave-out", help="comma-separated source ids to leave out")
     p.add_argument("--preregistered-only", action="store_true", help="pool only preregistered findings")

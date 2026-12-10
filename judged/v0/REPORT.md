@@ -272,12 +272,12 @@ route 'carter2014' (step 1.00, default for supports):
         base 0.50: meta-analysis 0.80; imprecise (33 people) -0.20; unclear if preregistered -0.10
         note: The paper doesn't say whether this analysis was planned; counted as not preregistered.
       = lowest of step and premises: min(1.00, 0.70, 0.50, 0.50, 0.50) = 0.50
-    independent routes add up: 1 − (1 − 0.70) = 0.70
+    the routes share samples, labs or datasets, so they count once: the strongest, 0.70
   = lowest of step and premises: min(1.00, 0.70) = 0.70
 route 'carter2013b' (step 1.00, default for supports):
   supports source carter2013b "Carter and McCullough (2013)": unknown
     not in the corpus yet, so it can't be counted
-independent routes add up: 1 − (1 − 0.70) = 0.70
+the routes share samples, labs or datasets, so they count once: the strongest, 0.70
 
 Note: 1 of 3 premises can't be read yet (papers not in the corpus, or conclusions with nothing under them); the number uses only what can be read.
 Note: Some routes share a sample, lab or dataset, so they count once.
@@ -313,7 +313,7 @@ route 'subsamples' (step 1.00, default for supports):
     base 0.50: meta-analysis 0.80; imprecise (33 people) -0.20; unclear if preregistered -0.10
     note: The paper doesn't say whether this analysis was planned; counted as not preregistered.
   = lowest of step and premises: min(1.00, 0.70, 0.50, 0.50, 0.50) = 0.50
-independent routes add up: 1 − (1 − 0.70) = 0.70
+the routes share samples, labs or datasets, so they count once: the strongest, 0.70
 
 Note: 2 of 7 premises can't be read yet (papers not in the corpus, or conclusions with nothing under them); the number uses only what can be read.
 Note: Some routes share a sample, lab or dataset, so they count once.
@@ -496,7 +496,7 @@ route 'carter2014' (step 1.00, default for supports):
         base 0.50: meta-analysis 0.80; imprecise (33 people) -0.20; unclear if preregistered -0.10
         note: The paper doesn't say whether this analysis was planned; counted as not preregistered.
       = lowest of step and premises: min(1.00, 0.70, 0.50, 0.50, 0.50) = 0.50
-    independent routes add up: 1 − (1 − 0.70) = 0.70
+    the routes share samples, labs or datasets, so they count once: the strongest, 0.70
   = lowest of step and premises: min(1.00, 0.70) = 0.70
 route 'carter2015' (step 1.00, default for supports):
   supports source carter2015 "Carter et al. (2015)": unknown
@@ -624,7 +624,7 @@ route 'carter2015' (step 1.00, default for supports):
   supports source carter2015 "Carter et al. (2015)": unknown
     not in the corpus yet, so it can't be counted
 
-Flag (scope: population): The conclusion is about people in general; its evidence is about adults, which is narrower (the link holds with confidence 1.00). Version 0 flags this rather than lowering the number.
+Flag (scope: population): The conclusion is about people in general; its evidence is about adults, which is narrower (the link holds with confidence 1.00). Rules v0 only flag this; v1 also lower the number (indirectness).
 Note: 1 of 3 premises can't be read yet (papers not in the corpus, or conclusions with nothing under them); the number uses only what can be read.
 Coverage: not read yet: Carter et al. (2015) [carter2015].
 ```
@@ -684,7 +684,7 @@ it rests on (step 1.00, default for supports):
     note: The paper doesn't say whether this analysis was planned; counted as not preregistered.
   = lowest of step and premises: min(1.00, 0.60, 0.50, 0.70, 0.50, 0.50, 0.60) = 0.50
 
-Flag (scope: outcome): The conclusion is about how well someone does on a later task that needs self-control; its evidence is about how long or how many times someone keeps trying at a hard task before giving up, which is narrower (the link holds with confidence 0.80). Version 0 flags this rather than lowering the number.
+Flag (scope: outcome): The conclusion is about how well someone does on a later task that needs self-control; its evidence is about how long or how many times someone keeps trying at a hard task before giving up, which is narrower (the link holds with confidence 0.80). Rules v0 only flag this; v1 also lower the number (indirectness).
 ```
 
 ```text

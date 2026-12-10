@@ -157,6 +157,127 @@ contradict each other can't loop.
 - **No authority.** Citation counts, journals and prestige never enter. They're
   a baseline to beat, not an input.
 
+## Version 1 (proposed, 10 December 2026)
+
+Running version 0 on eight ego-depletion papers showed five things wrong with
+it. Version 1 (`rules/v1.yaml`) keeps every version 0 number and adds five
+changes, one for each. Nothing is frozen and no replication outcome has been
+looked at. Version 0 stays as it was, so the two can be compared side by side:
+
+```bash
+uv run groundwork confidence --rules v1
+uv run groundwork why lurquin2016.c2 --rules v1
+uv run groundwork enters vohs2021 --rules v1
+```
+
+**Which changes the replication test would see.** The test scores findings,
+not conclusions (see [validation/PLAN.md](validation/PLAN.md)). Only changes 1
+and 2 change a finding's number. Changes 3 to 5 are about conclusions, so
+freezing version 0 or version 1 makes little difference to the test, and a
+lot to what a reader sees.
+
+### 1. A meta-analysis is judged by its interval, not its count of effects
+
+A meta-analysis's sample is the number of effects it pools, not people.
+Version 0 treated that as people, so a review pooling 39 effects with an
+interval 0.19 wide lost 0.20 as "imprecise (39 people)". Version 1 judges a
+meta-analysis by the width of its interval alone, with the same thresholds as
+any other finding. A meta-analysis with no interval isn't judged for
+imprecision, and its "not known" list says so.
+
+### 2. Hedges' g intervals count too
+
+Version 0 judged the interval of Cohen's d only. Hedges' g is the same kind of
+number (d with a small-sample correction), so version 1 judges its interval
+too.
+
+### 3. A route narrower than its conclusion steps down
+
+This is GRADE's indirectness. Version 0 flagged a conclusion broader than its
+evidence, and only when none of its evidence matched it. Version 1 looks at
+each route on its own. Where none of the route's evidence is as broad as the
+conclusion on a dimension (population, intervention, exposure or outcome),
+because it is narrower or the vocabulary doesn't link the two, the route
+steps down: 0.10 for one dimension, 0.20 for two or more. Lurquin's general
+claim, through its own study of undergraduates, one task and one memory test,
+goes from 0.80 to 0.60.
+
+### 4. Routes add up, but at most one step above the strongest
+
+Separate routes still add up (`1 − (1 − A) × (1 − B)`), but together they can
+raise a conclusion at most 0.10 above its strongest route. In version 0 a few
+moderate routes took a general claim to 0.97. GRADE doesn't raise the
+certainty of a body of evidence for having more studies in it; this keeps a
+little of that, and no more.
+
+### 5. The findings that answer a question count for or against what's said about it
+
+A question in `questions/` fixes what is being estimated, and `groundwork
+lineup` pools the findings that estimate it. Version 1 gives the pool a
+certainty, the way GRADE rates a body of evidence:
+
+| Step | Version 1 |
+| --- | ---: |
+| Start: the weakest design among the pooled findings | 0.80 for randomised experiments |
+| More than half the weight from findings not preregistered (risk of bias) | −0.10 |
+| I² above 50%: the findings disagree more than chance allows (inconsistency) | −0.10 |
+| More than half the weight lines up only through a concept mapping held below 1 (indirectness) | −0.10 |
+| Pooled interval wider than 0.8 (imprecision) | −0.20 |
+| Pooled interval takes in both a trivial effect and one of 0.2 (imprecision) | −0.10 |
+| Papers chosen by hand, not by a systematic search (publication bias) | −0.10 |
+
+The pool shows an effect when its 95% interval is above zero, and no reliable
+effect otherwise. A conclusion that says it answers the question
+(`answers: {question, stance}` in its record) is then:
+
+- **supported** when it agrees: the pool joins as one more route. The pool
+  shares studies with most other routes, so it usually counts once with them.
+- **contradicted** when it doesn't: its confidence is multiplied by
+  (1 − the pool's certainty), the same rule as a contradicting finding.
+
+This is how evidence counts when no paper cites the other. Only findings go
+into a pool, never conclusions, so a study built on a conclusion can't count
+twice for it. Which conclusions answer a question, and which way, is a
+judgement made during extraction; seven are tagged so far.
+
+### What version 1 does to the corpus
+
+| Conclusion | v0 | v1 | Why |
+| --- | ---: | ---: | --- |
+| Lurquin: ego depletion may not be a reliable effect | 0.97 | 0.70 | Its narrow routes step down; the routes and the pool share studies, so they count once, at the strongest (Carter and McCullough's review) |
+| Dang: the effect is real, small to medium | 0.70 | 0.35 | The nine findings that answer the question pool to d = +0.01 (−0.10 to +0.12), certainty 0.50, which goes against it |
+| Vadillo: ego depletion may not be a real effect | 0.91 | 0.70 | As for Lurquin |
+| Vadillo: impossible anagrams may not be a sensitive measure | 0.70 | 0.60 | Indirect |
+| Xu: the hard task didn't lower persistence or Stroop performance | 0.50 | 0.40 | Its outcome is broader than handgrip and Stroop |
+| Xu: depletion may have more limited effects than published studies imply | 0.85 | 0.76 | Indirect routes |
+| Dang: the attention video task doesn't reliably deplete | 0.50 | 0.70 | Change 1: its subgroups were marked imprecise for having few effects |
+
+Six meta-analysis findings rise from 0.50 to 0.70 (change 1); Dang's Stroop
+estimate, contradicted by Vadillo, goes from 0.15 to 0.21. Under version 1 the
+36-lab test (Vohs et al. 2021) is no longer inert: when it enters, Dang's
+review goes from 0.49 to 0.35.
+
+In the field guide's toy literature, the scheduling advice (about employees,
+from evidence about undergraduates) starts at 0.50 instead of 0.60 and ends at
+0.05 instead of 0.12. "Fatigue lowers diligence" starts at 0.70 instead of
+0.80, because its two routes (0.60 and 0.50) can add up only to 0.70; it still
+ends at 0.56. linkfinder's links and the county-floods example don't change.
+
+### Still open in version 1
+
+- **Meta-analyses are left out of a question's pool**, because they contain
+  the same studies. So Dang's review of 142 effects counts for nothing against
+  nine studies chosen by hand; the "chosen by hand" step is a blunt answer to
+  that. How a review could count without counting its studies twice is open.
+- **Should a finding feel the pool?** A study far from the pooled estimate may
+  be less likely to replicate. That would reach the replication test, so it
+  isn't in version 1.
+- **The pool mixes designs.** Boat et al. (2020) tested the same 29 people
+  under both conditions, and its d comes from the paired test; the others
+  compared separate groups.
+- **The pool's thresholds** (half the weight, I² of 50%, 0.2 as the smallest
+  effect that matters) are common conventions, not tested ones.
+
 ## Open questions
 
 - Should 40 places count like 40 people? Each place adds many months of data,
@@ -169,19 +290,23 @@ contradict each other can't loop.
 - Should later evidence that supports a conclusion count towards it, or only
   what its own authors cited? Counting it risks double-counting a study that
   was itself built on the conclusion. In the ego-depletion corpus, the 36-lab
-  preregistered test (Vohs et al. 2021) moves no conclusion at all, because
-  nobody in the corpus could cite it and it cites none of them.
+  preregistered test (Vohs et al. 2021) moves no conclusion at all under
+  version 0, because nobody in the corpus could cite it and it cites none of
+  them. *Version 1's answer: later findings count through a question's pool;
+  later conclusions don't.*
 - Do independent routes add up too fast? Lurquin et al.'s "ego depletion may
   not be a reliable effect" reaches 0.97 from its own study (0.80), a
   bias-corrected review (0.70, counted once with a small study from the same
-  lab) and another small study (0.50). Each route alone is moderate. Their absences of an effect are also not quite
-  independent, since all of them depend on the tasks used to cause and measure
-  depletion.
+  lab) and another small study (0.50). Each route alone is moderate. Their
+  absences of an effect are also not quite independent, since all of them
+  depend on the tasks used to cause and measure depletion. *Version 1's answer:
+  indirect routes step down, and routes add at most 0.10 above the strongest.*
 - Should two conclusions that say opposite things about the same question be
   set against each other when no paper links them? Dang's review ("the effect
   exists, small to medium", 0.70) and Lurquin's general claim (0.97) are both
   high. A lineup already knows which findings answer the same question; a rule
-  could use it.
+  could use it. *Version 1's answer: both are set against the pooled findings
+  that answer the question, rather than against each other.*
 - Should undeclared funding, a declared conflict, or unavailable data lower a
   finding? The fields are there so the test can say.
 - How should a person contest a score, and how is that recorded?

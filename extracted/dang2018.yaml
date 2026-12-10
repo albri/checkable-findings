@@ -182,6 +182,7 @@ conclusions:
       the effect exists.
     hedged: true
     scope: {intervention: self-control-exertion, outcome: self-control-performance, population: people}
+    answers: {question: depletion-performance, stance: effect, note: "It says the effect is small to medium, while adding that the analyses aren't strong enough for a firm conclusion."}
     where: [{form: text, section: "Discussion > Does ego depletion exist?"}]
     receipt:
       quote: {exact: "Both analyses found a small-to-medium level of effect size after bias correction by using the trim and fill method (g = 0.24)"}

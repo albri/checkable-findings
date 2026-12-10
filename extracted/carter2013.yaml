@@ -190,6 +190,7 @@ conclusions:
     says: The depletion effect, as tested by the sequential task paradigm, may not be robust, or may be much smaller than previously reported.
     hedged: true
     scope: {intervention: self-control-exertion, outcome: self-control-performance, population: people}
+    answers: {question: depletion-performance, stance: no_reliable_effect, note: "May not be robust, or much smaller than reported."}
     where: [{form: text, section: Discussion}]
     receipt:
       quote: {exact: "we believe that the balance of the evidence supports the conclusion that the depletion effect is either not a robust phenomenon or that it is considerably smaller than has been previously reported"}

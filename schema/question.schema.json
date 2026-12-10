@@ -57,6 +57,25 @@
     },
     "notes": {
       "type": "string"
+    },
+    "search": {
+      "description": "How the findings that answer it were gathered. Leave it out (or not_systematic) for papers chosen by hand; systematic needs a note saying how the search was run.",
+      "type": "object",
+      "required": [
+        "kind"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "systematic",
+            "not_systematic"
+          ]
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
     }
   },
   "additionalProperties": false

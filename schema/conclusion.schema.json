@@ -40,6 +40,30 @@
       },
       "additionalProperties": false
     },
+    "answers": {
+      "description": "The question in questions/ this conclusion gives a general answer to, and which way. Only for a conclusion that answers it in general, not one about its own studies. Under rules with a `questions` block, the pooled findings that answer the question support or contradict it.",
+      "type": "object",
+      "required": [
+        "question",
+        "stance"
+      ],
+      "properties": {
+        "question": {
+          "$ref": "common.schema.json#/$defs/concept_id"
+        },
+        "stance": {
+          "description": "effect: the effect the question asks about is real. no_reliable_effect: it isn't shown, may be zero, or is not reliable.",
+          "enum": [
+            "effect",
+            "no_reliable_effect"
+          ]
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
     "where": {
       "$ref": "common.schema.json#/$defs/where"
     },

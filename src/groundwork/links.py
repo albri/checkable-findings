@@ -152,6 +152,14 @@ def enters(root: Path | str, source: str, rules_name: str = "v0") -> tuple[list[
         for other, base in now.contradicted_by:
             if source_of(other) == source:
                 why.append(f"contradicted by {other} (starting confidence {base:.2f})")
+        q, old_q = now.question, was.question
+        if q is not None and q.certainty is not None and (
+                old_q is None or old_q.certainty is None or (q.k, q.shows, q.certainty) != (old_q.k, old_q.shows, old_q.certainty)):
+            earlier = "nothing lined up" if old_q is None or old_q.certainty is None else (
+                f"{old_q.k} findings, {old_q.shows.replace('_', ' ')}, certainty {old_q.certainty:.2f}")
+            way = "for" if q.shows == now.stance else "against"
+            why.append(f"the findings that answer {q.id} ({way} it): {earlier} → {q.k} findings, "
+                       f"{q.shows.replace('_', ' ')}, certainty {q.certainty:.2f}")
         conclusions.append(Change(cid, after_corpus.conclusions[cid]["says"], was.confidence, now.confidence, why))
 
     def text(found):
