@@ -7,8 +7,8 @@ from pathlib import Path
 
 import pytest
 
-from groundwork import checks, confidence
-from groundwork.corpus import load, load_rules
+from checkable_findings import checks, confidence
+from checkable_findings.corpus import load, load_rules
 
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = ROOT / ".cache" / "sources" / "lurquin2016"
@@ -68,13 +68,13 @@ def test_confidence_for_lurquin2016(corpus, check_results):
     assert len(waiting) == 2  # the two contradictions wait for Schmeichel (2007) and Healey et al. (2011)
 
 
-@pytest.mark.skipif(not (CACHE / "text.txt").exists(), reason="run `groundwork fetch lurquin2016` first")
+@pytest.mark.skipif(not (CACHE / "text.txt").exists(), reason="run `cfx fetch lurquin2016` first")
 def test_every_quote_is_in_the_source(corpus):
     found, total, available = checks.check_quotes(corpus, "lurquin2016")
     assert available and found == total and total > 30
 
 
-@pytest.mark.skipif(not (CACHE / "figure-4.png").exists(), reason="run `groundwork fetch lurquin2016` first")
+@pytest.mark.skipif(not (CACHE / "figure-4.png").exists(), reason="run `cfx fetch lurquin2016` first")
 def test_figure_rows_can_be_measured_again(corpus):
     for chart in corpus.charts():
         measured = chart.chart["measured"]
@@ -91,7 +91,7 @@ def test_figure_rows_can_be_measured_again(corpus):
 
 
 def test_short_cite_reads_every_author_style():
-    from groundwork.corpus import short_cite
+    from checkable_findings.corpus import short_cite
     assert short_cite("stanley2013", "Stanley, T. D., and Doucouliagos, H. (2013). Meta-regression.") == \
         "Stanley and Doucouliagos (2013)"
     assert short_cite("boat2017", "Boat R., Taylor I. M. (2017). Prior self-control.") == "Boat and Taylor (2017)"

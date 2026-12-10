@@ -2,8 +2,8 @@ from pathlib import Path
 
 import pytest
 
-from groundwork import checks, confidence
-from groundwork.corpus import load, load_rules
+from checkable_findings import checks, confidence
+from checkable_findings.corpus import load, load_rules
 
 TOY = Path(__file__).parent / "fixtures" / "toy"
 

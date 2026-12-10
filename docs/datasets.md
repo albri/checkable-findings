@@ -57,11 +57,11 @@ link in this format.
 Run it yourself:
 
 ```bash
-uv run groundwork --root examples/county-floods check --all
+uv run cfx --root examples/county-floods check --all
 ```
 
 ```bash
-uv run groundwork --root examples/county-floods why linkfinder-r2-us-county.c1
+uv run cfx --root examples/county-floods why linkfinder-r2-us-county.c1
 ```
 
 The check redoes the link's arithmetic. It confirms:
@@ -167,7 +167,7 @@ repository's folder. An export doesn't need its own rules: the repository's
 are used.
 
 ```bash
-uv run groundwork --root /path/to/export check --all
+uv run cfx --root /path/to/export check --all
 ```
 
 ## What changed: four objects (9 December 2026, evening)
@@ -182,7 +182,7 @@ conclusions, apart from the renamed ids.
 the exporter to write what it produces:**
 
 ```bash
-uv run groundwork --root /path/to/export upgrade
+uv run cfx --root /path/to/export upgrade
 ```
 
 What changes in `extracted/<run>.yaml`:

@@ -1,9 +1,9 @@
 # What changes when xu2014 enters the corpus (rules v1)
 
-Written by `groundwork enters`. Don't edit by hand.
+Written by `cfx enters`. Don't edit by hand.
 
 ```text
-Read by lurquin2016.c2, but that number doesn't move: something at least as strong already holds it up (`groundwork why` shows the chain).
+Read by lurquin2016.c2, but that number doesn't move: something at least as strong already holds it up (`cfx why` shows the chain).
 
 Conclusions
   dang2018.c1: 0.42 → 0.35 (-0.07)  Exerting self-control lowers performance on a later self-control task by a small to medium amount, even after trim-and-fill correction for small-study bias, though these analyses are not strong enough for a firm conclusion that the effect exists.

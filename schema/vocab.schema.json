@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://groundwork.invalid/schema/vocab.schema.json",
+  "$id": "https://raw.githubusercontent.com/albri/checkable-findings/main/schema/vocab.schema.json",
   "title": "Vocabulary (layer 2)",
   "type": "object",
   "properties": {

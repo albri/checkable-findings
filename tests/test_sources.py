@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from groundwork.sources import html_to_text
+from checkable_findings.sources import html_to_text
 
 
 def test_an_article_page_becomes_plain_text(tmp_path):

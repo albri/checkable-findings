@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://groundwork.invalid/schema/extraction.schema.json",
+  "$id": "https://raw.githubusercontent.com/albri/checkable-findings/main/schema/extraction.schema.json",
   "title": "What was taken from one source (layer 1)",
   "description": "Everything taken from one source: who was measured (samples), what was found (findings), what it is said to mean (conclusions) and how these bear on each other and on other sources (links). Each item points back to where it came from.",
   "type": "object",

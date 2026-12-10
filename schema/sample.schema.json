@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://groundwork.invalid/schema/sample.schema.json",
+  "$id": "https://raw.githubusercontent.com/albri/checkable-findings/main/schema/sample.schema.json",
   "title": "Sample",
   "description": "Who (or what) was measured, together: the 'on whom' of a finding, with where and when. Findings that share a sample, a lab or a dataset are not independent support for each other.",
   "type": "object",

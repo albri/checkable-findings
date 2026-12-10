@@ -3,11 +3,11 @@
 Status: **written before any prediction was made or any outcome read.** This
 plan is frozen together with rules v0 (not the proposed v1) once collection
 closes on 17 December 2026, when Alex Bristow runs
-`groundwork freeze --rules v0 --confirm --by "Alex Bristow"`. That writes
+`cfx freeze --rules v0 --confirm --by "Alex Bristow"`. That writes
 `rules/v0.freeze.yaml`, which records the date and fingerprints this file, the
 rules and the code. While that record exists and still matches, nothing here
 can change without starting again under a new name. Until it exists,
-`groundwork score` refuses to run.
+`cfx score` refuses to run.
 
 ## The question
 
@@ -39,7 +39,7 @@ psychology with replications of them, with both effect sizes and sample sizes.
 **Exactly how the outcomes are computed.** These commands run only after the
 predictions are written (step 5 below). They use the FReD R package (version
 0.2.0) at commit `b8e12bd5f977e209afe18943f3edb5f777d9689c` of
-github.com/forrtproject/FReD, the code `src/groundwork/fred.py` was ported
+github.com/forrtproject/FReD, the code `src/checkable_findings/fred.py` was ported
 from. They follow its `load_fred_data()` step by step, except that they read
 only the pinned file. `load_fred_data()` falls back to the data bundled with
 the package if the file can't be read, and a different release must not slip
@@ -102,7 +102,7 @@ write.csv(outcomes, "validation/outcomes.csv", row.names = FALSE)
    against the paper's words; `validation/corpus/cases.csv` gives each case's
    status and reason.
 
-**How the draw was done (10 December 2026).** `groundwork draw` drew from FReD
+**How the draw was done (10 December 2026).** `cfx draw` drew from FReD
 2026.11.2 (Zenodo record 24475962). `validation/sample.yaml` records the file's
 sha256, the counts at each step and the 150 findings.
 
@@ -115,7 +115,7 @@ sha256, the counts at each step and the 150 findings.
 - **"Significant" means what FReD's own outcome code needs.** Its
   `significance_r` criterion, as the FReD Explorer calls it, tests p < .05
   from the original's effect size converted to r and its n.
-  `src/groundwork/fred.py` ports that conversion from the FReD R package.
+  `src/checkable_findings/fred.py` ports that conversion from the FReD R package.
   - 736 originals are out because FReD can't convert their effect size to r
     (standardised betas and partial eta squared, for example), so it can't
     score them either.
@@ -132,7 +132,7 @@ sha256, the counts at each step and the 150 findings.
 - **Its prediction is the finding's confidence under the frozen rules**, after
   contradictions. The literature is taken as of the year before the
   replication was published (`--as-of`), with the replication itself left out.
-- `groundwork predict` writes these predictions to a file, and stamps each one
+- `cfx predict` writes these predictions to a file, and stamps each one
   with the fingerprint of the rules it used. It never reads outcomes.
 
 ## Keeping the predictions blind
@@ -149,7 +149,7 @@ sha256, the counts at each step and the 150 findings.
 
 ## How it is scored
 
-All of these are computed by `groundwork score`, which refuses to run unless
+All of these are computed by `cfx score`, which refuses to run unless
 the freeze record still matches the rules, the code and this plan.
 
 - **Brier score.** The average squared gap between the confidence and what
@@ -239,13 +239,13 @@ tested here either.
    2026). Under 100 readable findings means reporting that, not topping up from a
    second draw (see "The draw" above).*
 2. Extract the original papers into the corpus, then review them
-   (`groundwork review`). *Extracted 10 December 2026, into
+   (`cfx review`). *Extracted 10 December 2026, into
    `validation/corpus/` (its own corpus). 61 of the 66 findings collected are
    readable; `validation/corpus/cases.csv` gives each case's finding, or why
    there is none.*
 
    **Review by a person.** Alex Bristow reviews 18 cases before the freeze
-   (`groundwork --root validation/corpus review <source> --by AB`), listed in
+   (`cfx --root validation/corpus review <source> --by AB`), listed in
    `validation/corpus/review.csv`:
    - the 8 cases that are uncertain matches or not readable: P1-014, P1-016,
      P1-025, P1-072, P1-135, P1-136, P1-142, P1-145;
@@ -255,13 +255,13 @@ tested here either.
 
    Cases extracted from originals that arrive by 17 December join the review
    if they are uncertain or not readable. The random ten aren't redrawn.
-3. `groundwork cases --fred .cache/fred/2026.11.2/fred.csv` writes
+3. `cfx cases --fred .cache/fred/2026.11.2/fred.csv` writes
    `validation/sample.csv`: each readable case's finding and its replication's
    year (FReD's `year_r`, read only to date the prediction). Rerun it after the
    last extraction.
 4. **Freeze**, after collection closes on 17 December 2026:
-   `groundwork freeze --rules v0 --confirm --by "Alex Bristow"`.
-5. `groundwork --root validation/corpus predict --sample validation/sample.csv --out validation/predictions-v0.csv`
+   `cfx freeze --rules v0 --confirm --by "Alex Bristow"`.
+5. `cfx --root validation/corpus predict --sample validation/sample.csv --out validation/predictions-v0.csv`
 6. Only now compute the outcomes, with the R commands under "Where the
    outcomes come from", into `validation/outcomes.csv`.
-7. `groundwork score --outcomes validation/outcomes.csv --predictions validation/predictions-v0.csv --constant 0.36`
+7. `cfx score --outcomes validation/outcomes.csv --predictions validation/predictions-v0.csv --constant 0.36`

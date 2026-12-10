@@ -8,8 +8,8 @@ import io
 import urllib.error
 from pathlib import Path
 
-from groundwork import sources
-from groundwork.corpus import _validators, load
+from checkable_findings import sources
+from checkable_findings.corpus import _validators, load
 
 REPO = Path(__file__).resolve().parents[1]
 BODY = b"<html><body><p>The effect was small.</p></body></html>"

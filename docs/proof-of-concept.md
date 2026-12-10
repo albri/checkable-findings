@@ -67,7 +67,7 @@ them it recorded 74 findings and 21 conclusions.
   Table 1 adds up to 40; Xu et al. give their combined samples as 102 and 83
   people, where 101 and 84 were analysed.
 
-**Pooling the findings that answer the question** (`groundwork lineup`): five
+**Pooling the findings that answer the question** (`cfx lineup`): five
 findings measure persistence after a self-control task. Together they give
 d = +0.09, 95% interval −0.05 to +0.23: close to zero. The 36-lab study, the
 only preregistered one, gives d = +0.12 (−0.00 to +0.24) on its own. Beside the
@@ -83,9 +83,9 @@ about: **does using self-control lower performance on any later task that
 needs it**, not only persistence? Nine findings answer it (working memory,
 persistence and Stroop tasks, through the vocabulary's mappings). They pool to
 d = +0.01, 95% interval −0.10 to +0.12, which rules out even a small effect
-either way. Its pool is `groundwork lineup --question depletion-performance`.
+either way. Its pool is `cfx lineup --question depletion-performance`.
 
-**When a replication enters** (`groundwork enters`):
+**When a replication enters** (`cfx enters`):
 - *Vadillo et al. (2018)* reanalyse the 20-lab replication, which used the
   Stroop colour-naming task, and set their null result against Dang's estimate
   for Stroop studies: they had the power to detect even its low end. When
@@ -203,22 +203,22 @@ come in. Judgement can be redone under different rules, side by side.
 
 ## Try it
 
-You need [uv](https://docs.astral.sh/uv/). The command is called `groundwork`,
-the project's working name.
+The project is the Checkable Findings Exchange, CFX for short. You need
+[uv](https://docs.astral.sh/uv/), and the command is `cfx`.
 
 ```bash
 uv sync
-uv run groundwork fetch lurquin2016      # download a source, check its fingerprints
-uv run groundwork check                  # recompute what the sources report
-uv run groundwork confidence             # a confidence for every finding and conclusion
-uv run groundwork why lurquin2016.c2     # the chain behind one number
-uv run groundwork lineup --by-year       # pool the findings that answer each question
-uv run groundwork links                  # which sources build on, or go against, which
-uv run groundwork enters <source>        # what changes when one source enters the corpus
-uv run groundwork review <source>        # a person confirms or corrects each record
-uv run groundwork export                 # each finding and conclusion as a nanopublication
-uv run groundwork upgrade                # move records written in the first format to this one
-uv run groundwork confidence --rules v1  # the same under the proposed version 1 rules (why and enters take --rules too)
+uv run cfx fetch lurquin2016      # download a source, check its fingerprints
+uv run cfx check                  # recompute what the sources report
+uv run cfx confidence             # a confidence for every finding and conclusion
+uv run cfx why lurquin2016.c2     # the chain behind one number
+uv run cfx lineup --by-year       # pool the findings that answer each question
+uv run cfx links                  # which sources build on, or go against, which
+uv run cfx enters <source>        # what changes when one source enters the corpus
+uv run cfx review <source>        # a person confirms or corrects each record
+uv run cfx export                 # each finding and conclusion as a nanopublication
+uv run cfx upgrade                # move records written in the first format to this one
+uv run cfx confidence --rules v1  # the same under the proposed version 1 rules (why and enters take --rules too)
 uv run pytest
 ```
 
@@ -252,9 +252,9 @@ Each command is explained below.
 The invented literature from the field guide is in `tests/fixtures/toy`:
 
 ```bash
-uv run groundwork confidence --root tests/fixtures/toy --leave-out rep2016   # before the replication
-uv run groundwork confidence --root tests/fixtures/toy                       # after it
-uv run groundwork why studyr2017.c1 --root tests/fixtures/toy
+uv run cfx confidence --root tests/fixtures/toy --leave-out rep2016   # before the replication
+uv run cfx confidence --root tests/fixtures/toy                       # after it
+uv run cfx why studyr2017.c1 --root tests/fixtures/toy
 ```
 
 ## Words used here
@@ -295,7 +295,7 @@ uv run groundwork why studyr2017.c1 --root tests/fixtures/toy
 | `judged/` | Layer 3's output: `checks.yaml`; `v0/` with every confidence, a readable `REPORT.md` and what changes as each source enters; `v1/` the same under the proposed version 1 rules; `lineup/` with the pooled estimates. Written by the commands; don't edit by hand. |
 | `schema/` | JSON Schema for every kind of record. |
 | `extract/` | Tools for extraction; so far a bar-chart reader. |
-| `src/groundwork/` | The checker and the rules engine. |
+| `src/checkable_findings/` | The checker and the rules engine. |
 | `tests/` | Tests, and the field guide's toy literature as a fixture. |
 | `examples/county-floods/` | A link linkfinder found in US county data, in the same format, as a small corpus of its own. |
 | `docs/` | How to add a paper (`extracting.md`), how datasets are recorded (`datasets.md`), and the standards followed (`standards.md`). |
@@ -303,7 +303,7 @@ uv run groundwork why studyr2017.c1 --root tests/fixtures/toy
 | `reviews/` | What people decided about each record in `review`, with who and when. |
 | `validation/` | The plan for testing the rules against replications, and later its predictions and scores. |
 
-`export/`, written by `groundwork export`, isn't kept in the repository.
+`export/`, written by `cfx export`, isn't kept in the repository.
 
 ## Choices made where the design doc was silent
 
@@ -338,7 +338,7 @@ uv run groundwork why studyr2017.c1 --root tests/fixtures/toy
   mutual contradictions can't loop.
 - **Receipts use a `date` field, not `on`:** YAML reads a bare `on` as "true".
 
-**The replication test's sample (drawn 10 December 2026).** `groundwork draw`
+**The replication test's sample (drawn 10 December 2026).** `cfx draw`
 took 150 findings from FReD 2026.11.2 without reading any replication
 outcome; [validation/PLAN.md](../validation/PLAN.md) says how. 867 of FReD's
 1,866 original findings were eligible. Most of the rest are originals whose

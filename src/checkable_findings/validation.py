@@ -4,7 +4,7 @@ The order matters, and this module enforces it:
 
 1. **Freeze.** Record fingerprints of the rule file, the code that applies it
    and the scoring plan, with a date and who agreed. Only a person can do this
-   (`groundwork freeze --confirm --by NAME`).
+   (`cfx freeze --confirm --by NAME`).
 2. **Predict.** For each sampled case (an original finding and its
    replication), load the literature as it stood the year before the
    replication, without it, and record the original finding's confidence. Predictions carry the fingerprint of the rules
@@ -72,7 +72,7 @@ def write_freeze(root: Path | str, rules_name: str, by: str) -> Path:
     record = {"rules": rules_name, **fingerprints(root, rules_name), "frozen": date.today().isoformat(), "frozen_by": by,
               "statement": ("These rules, this code and this plan were fixed before any replication outcome "
                             "in the sample was looked at.")}
-    path.write_text("# Written by `groundwork freeze --confirm`. Never edit; a changed rule set needs a new name.\n"
+    path.write_text("# Written by `cfx freeze --confirm`. Never edit; a changed rule set needs a new name.\n"
                     + yaml.safe_dump(record, sort_keys=False, allow_unicode=True, width=100), encoding="utf-8")
     return path
 
@@ -82,7 +82,7 @@ def check_freeze(root: Path | str, rules_name: str) -> list[str]:
     path = freeze_path(root, rules_name)
     if not path.exists():
         return [(f"rules {rules_name} aren't frozen (no rules/{path.name}). A person must run "
-                f"`groundwork freeze --rules {rules_name} --confirm --by NAME` first.")]
+                f"`cfx freeze --rules {rules_name} --confirm --by NAME` first.")]
     record = yaml.safe_load(path.read_text(encoding="utf-8"))
     now = fingerprints(root, rules_name)
     problems = []

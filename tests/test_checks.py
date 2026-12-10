@@ -1,7 +1,7 @@
 from pathlib import Path
 
-from groundwork import checks
-from groundwork.corpus import Corpus
+from checkable_findings import checks
+from checkable_findings.corpus import Corpus
 
 
 def finding(**overrides):

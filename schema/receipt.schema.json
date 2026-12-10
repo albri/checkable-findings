@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://groundwork.invalid/schema/receipt.schema.json",
+  "$id": "https://raw.githubusercontent.com/albri/checkable-findings/main/schema/receipt.schema.json",
   "title": "Receipt",
   "description": "Where an item came from, so it can be checked and redone. For a paper: the exact words, in the style of the W3C Web Annotation TextQuoteSelector, so the item points into the original instead of rewriting it. For an analysis: the command that produced it and fingerprints of the data and code it ran on.",
   "type": "object",

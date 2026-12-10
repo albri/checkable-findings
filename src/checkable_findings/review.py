@@ -235,5 +235,5 @@ def _save(y: YAML, data, path: Path, log: list, log_path: Path) -> None:
     y.dump(data, buffer)
     path.write_text(buffer.getvalue(), encoding="utf-8")
     log_path.parent.mkdir(parents=True, exist_ok=True)
-    header = "# Written by `groundwork review`: every decision a person made about an extracted card.\n"
+    header = "# Written by `cfx review`: every decision a person made about an extracted card.\n"
     log_path.write_text(header + yaml.safe_dump(log, sort_keys=False, allow_unicode=True, width=100), encoding="utf-8")

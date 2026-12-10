@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://groundwork.invalid/schema/question.schema.json",
+  "$id": "https://raw.githubusercontent.com/albri/checkable-findings/main/schema/question.schema.json",
   "title": "Question",
-  "description": "A question the corpus is gathered around. It fixes the estimand, so `groundwork lineup` knows which findings estimate the same thing and can be pooled.",
+  "description": "A question the corpus is gathered around. It fixes the estimand, so `cfx lineup` knows which findings estimate the same thing and can be pooled.",
   "type": "object",
   "required": [
     "id",

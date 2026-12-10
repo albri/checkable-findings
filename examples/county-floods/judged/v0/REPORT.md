@@ -1,6 +1,6 @@
 # Confidence under rules v0 (2026-12-09)
 
-Written by `groundwork confidence`. Don't edit by hand.
+Written by `cfx confidence`. Don't edit by hand.
 
 Each finding's steps are filed under GRADE's reasons for marking evidence down (risk of bias, inconsistency, indirectness, imprecision, publication bias). Each number also says what it couldn't take into account.
 

@@ -1,9 +1,9 @@
 # What changes when carter2014 enters the corpus (rules v1)
 
-Written by `groundwork enters`. Don't edit by hand.
+Written by `cfx enters`. Don't edit by hand.
 
 ```text
-Read by lurquin2016.c2, vadillo2018.c2, but those numbers don't move: something at least as strong already holds it up (`groundwork why` shows the chain).
+Read by lurquin2016.c2, vadillo2018.c2, but those numbers don't move: something at least as strong already holds it up (`cfx why` shows the chain).
 
 Conclusions
   carter2013.c3: 0.60 → 0.70 (+0.10)  The depletion effect, as tested by the sequential task paradigm, may not be robust, or may be much smaller than previously reported.

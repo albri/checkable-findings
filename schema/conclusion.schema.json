@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://groundwork.invalid/schema/conclusion.schema.json",
+  "$id": "https://raw.githubusercontent.com/albri/checkable-findings/main/schema/conclusion.schema.json",
   "title": "Conclusion",
   "description": "What someone asserts the findings mean, with its scope. What it rests on is recorded as links (supports, assumes, extends, applies). Its confidence is computed from those, never asserted.",
   "type": "object",

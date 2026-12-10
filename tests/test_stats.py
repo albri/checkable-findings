@@ -2,8 +2,8 @@ import math
 
 import pytest
 
-from groundwork import stats
-from groundwork.stats import Reported
+from checkable_findings import stats
+from checkable_findings.stats import Reported
 
 scipy_stats = pytest.importorskip("scipy.stats")
 

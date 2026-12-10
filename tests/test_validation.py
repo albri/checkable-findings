@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from groundwork import cli, validation
+from checkable_findings import cli, validation
 
 TOY = Path(__file__).parent / "fixtures" / "toy"
 REPO = Path(__file__).resolve().parents[1]

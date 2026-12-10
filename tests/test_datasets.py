@@ -7,8 +7,8 @@ from pathlib import Path
 
 import pytest
 
-from groundwork import checks, cli, confidence
-from groundwork.corpus import _validators, load, load_rules
+from checkable_findings import checks, cli, confidence
+from checkable_findings.corpus import _validators, load, load_rules
 
 EXAMPLE = Path(__file__).resolve().parents[1] / "examples" / "county-floods"
 STUDY = "linkfinder-r2-us-county"
@@ -128,7 +128,7 @@ def test_links_to_datasets_must_exist(tmp_path):
 
 def test_scope_flags_cover_exposure(corpus):
     corpus.conclusions[C1]["scope"]["exposure"] = "precipitation"
-    from groundwork.vocab import Vocab
+    from checkable_findings.vocab import Vocab
 
     found = checks.check_scope(corpus, Vocab(corpus), corpus.conclusions[C1])
     assert [f.check for f in found] == ["scope: exposure"]
@@ -197,7 +197,7 @@ def test_a_receipt_needs_a_quote_or_a_run(validators):
 
 def test_fetch_explains_datasets(capsys):
     assert cli.main(["--root", str(EXAMPLE), "fetch", "fema-nfip-claims-us-county"]) == 0
-    assert "groundwork doesn't download datasets" in capsys.readouterr().out
+    assert "cfx doesn't download datasets" in capsys.readouterr().out
 
 
 # --- the gaps linkfinder listed ----------------------------------------------------

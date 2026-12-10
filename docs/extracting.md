@@ -53,18 +53,18 @@ Write `sources/<id>/source.yaml`.
     poppler). PDF text layers often drop "=", "<", "η" and minus signs, so read
     every test value off the page image, and quote the words around symbols.
 - **The fingerprint.** Download the file with the User-Agent
-  `groundwork-research/0.1`, take its sha256, and write that and today's date
-  into the file entry. Some pages differ on every download (a session token, a
-  tracking id) though their text doesn't. For those, add `fingerprint: text`
+  `cfx/0.1 (+https://github.com/albri/checkable-findings)`, take its sha256,
+  and write that and today's date into the file entry. Some pages differ on
+  every download (a session token, a tracking id) though their text doesn't. For those, add `fingerprint: text`
   and take the sha256 of the converted text instead. Then run:
 
   ```bash
-  uv run groundwork fetch <id>
+  uv run cfx fetch <id>
   ```
 
   It downloads the file again, confirms the fingerprint, and writes
   `.cache/sources/<id>/text.txt`. Quotes are checked against that text.
-- **What a script may fetch.** `groundwork fetch` reads the site's robots.txt
+- **What a script may fetch.** `cfx fetch` reads the site's robots.txt
   first and stops if it says no. A robots.txt it can't read (403, an error, no
   answer) counts as a no; only a missing one (404 or 410) sets no rules. Never
   get around a no or a bot check. Two ways are left:
@@ -79,7 +79,7 @@ Write `sources/<id>/source.yaml`.
   `https://web.archive.org/web/20210701000000id_/https://...`, never the
   undated `/web/<url>` form, which moves to the newest capture. Add
   `archived: {original_url, captured}`.
-- **Who fetched it:** `retrieved_by` is `script` (`groundwork fetch`), `agent`
+- **Who fetched it:** `retrieved_by` is `script` (`cfx fetch`), `agent`
   (a model working for the project) or `person`. The project's own agents may
   fetch items routed to people, under the same rules; record `retrieved_by:
   agent`.
@@ -211,7 +211,7 @@ plain sentence in `says`.
 ## 4. Check it
 
 ```bash
-uv run groundwork check --all
+uv run cfx check --all
 ```
 
 - **Your files should cause no problems**, and every quote should be found.
@@ -225,7 +225,7 @@ uv run groundwork check --all
 ## 5. Have a person review it
 
 ```bash
-uv run groundwork review <id> --by <initials>
+uv run cfx review <id> --by <initials>
 ```
 
 ## Records in the first format
@@ -234,7 +234,7 @@ Records written before the four-object format (with `study:`, `results:`,
 `claims:`, `figures:` and `dependencies:`) are refused with a pointer to:
 
 ```bash
-uv run groundwork upgrade
+uv run cfx upgrade
 ```
 
 It rewrites them in place, keeping comments, and changes no check or number.

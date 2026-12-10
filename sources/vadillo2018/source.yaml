@@ -1,5 +1,5 @@
 # Layer 0: a pointer to the paper as published, never the paper itself.
-# `groundwork fetch vadillo2018` downloads the file into .cache/ and checks its
+# `cfx fetch vadillo2018` downloads the file into .cache/ and checks its
 # fingerprint. A different fingerprint means a different version.
 id: vadillo2018
 kind: paper

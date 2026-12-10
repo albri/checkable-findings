@@ -1,6 +1,6 @@
 # What changes when boat2020 enters the corpus (rules v0)
 
-Written by `groundwork enters`. Don't edit by hand.
+Written by `cfx enters`. Don't edit by hand.
 
 ```text
 Line-ups

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://groundwork.invalid/schema/link.schema.json",
+  "$id": "https://raw.githubusercontent.com/albri/checkable-findings/main/schema/link.schema.json",
   "title": "Link",
   "description": "How one item bears on another. Read it as a sentence: <from> <role> <to>. supports: evidence for a conclusion (from a finding or conclusion, to a conclusion). assumes, extends, applies: a conclusion leaning on something (from the conclusion, to what it leans on). Together these are a conclusion's premises, when they are recorded in the conclusion's own source. contradicts: a finding that goes against another finding or conclusion; it lowers that one's confidence. replicates: a finding that repeats another's study; its verdict says whether it held. retracts, corrects, raises_concern: a notice about a source or finding. mentions: cited in passing; never moves a number.",
   "type": "object",

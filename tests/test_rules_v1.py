@@ -7,8 +7,8 @@ from pathlib import Path
 
 import pytest
 
-from groundwork import checks, confidence, links
-from groundwork.corpus import load, load_rules
+from checkable_findings import checks, confidence, links
+from checkable_findings.corpus import load, load_rules
 
 ROOT = Path(__file__).resolve().parents[1]
 TOY = Path(__file__).parent / "fixtures" / "toy"

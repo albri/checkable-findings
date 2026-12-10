@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://groundwork.invalid/schema/rules.schema.json",
+  "$id": "https://raw.githubusercontent.com/albri/checkable-findings/main/schema/rules.schema.json",
   "title": "Rule set (layer 3)",
   "description": "The numbers the judgement layer uses. Rule sets are named and dated, and several can sit side by side.",
   "type": "object",
@@ -257,7 +257,7 @@
       "minimum": 0
     },
     "questions": {
-      "description": "Question-level evidence (v1): the findings that answer a question are pooled (`groundwork lineup`), the pool gets a certainty the GRADE way, and a conclusion that says it answers the question is supported or contradicted by it. Without this key, questions move no number.",
+      "description": "Question-level evidence (v1): the findings that answer a question are pooled (`cfx lineup`), the pool gets a certainty the GRADE way, and a conclusion that says it answers the question is supported or contradicted by it. Without this key, questions move no number.",
       "type": "object",
       "required": [
         "not_preregistered_share",

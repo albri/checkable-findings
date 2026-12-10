@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://groundwork.invalid/schema/mapping.schema.json",
+  "$id": "https://raw.githubusercontent.com/albri/checkable-findings/main/schema/mapping.schema.json",
   "title": "Concept mapping",
   "description": "A link between two concepts, named as in SKOS. subject exactMatch object: the same idea. closeMatch: close enough to use in place of each other here. broadMatch: the object is the broader idea (persistence broadMatch self-control-performance). narrowMatch: the object is the narrower idea. Each has a confidence and a reason.",
   "type": "object",

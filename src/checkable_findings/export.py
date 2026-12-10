@@ -17,7 +17,7 @@ from pathlib import Path
 
 from .corpus import PREMISE_ROLES, Corpus, source_of
 
-BASE = "https://checkable-science.invalid/"
+BASE = "https://checkable-findings.invalid/"
 CC_BY = "https://creativecommons.org/licenses/by/4.0/"
 CONTEXT = {
     "np": "http://www.nanopub.org/nschema#",
@@ -27,7 +27,7 @@ CONTEXT = {
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
     "skos": "http://www.w3.org/2004/02/skos/core#",
     "xsd": "http://www.w3.org/2001/XMLSchema#",
-    "cs": BASE + "terms#",
+    "cfx": BASE + "terms#",
     "item": BASE + "item/",
     "concept": BASE + "concept/",
 }
@@ -55,41 +55,41 @@ def _concept(corpus: Corpus, concept_id: str) -> dict:
 
 
 def _finding(corpus: Corpus, finding: dict) -> list[dict]:
-    node: dict = {"@id": "item:" + finding["id"], "@type": "cs:Finding", "rdfs:label": finding["label"]}
+    node: dict = {"@id": "item:" + finding["id"], "@type": "cfx:Finding", "rdfs:label": finding["label"]}
     for part, words in finding["estimand"].items():  # PICO
-        entry: dict = {"cs:asWritten": words["as_written"]}
+        entry: dict = {"cfx:asWritten": words["as_written"]}
         if words.get("concept"):
-            entry["cs:concept"] = _concept(corpus, words["concept"])
-        node["cs:" + part] = entry
+            entry["cfx:concept"] = _concept(corpus, words["concept"])
+        node["cfx:" + part] = entry
     sample = corpus.samples[finding["sample"]]
-    node["cs:sampleSize"] = {"@value": sample["n"], "@type": "xsd:integer"}
-    node["cs:design"] = finding["design"]["kind"]
-    node["cs:preregistered"] = str(finding["design"]["preregistered"]).lower()
+    node["cfx:sampleSize"] = {"@value": sample["n"], "@type": "xsd:integer"}
+    node["cfx:design"] = finding["design"]["kind"]
+    node["cfx:preregistered"] = str(finding["design"]["preregistered"]).lower()
     est = finding.get("estimate")
     if est:
-        estimate = {"cs:measure": est["measure"], "cs:valueAsPrinted": est["value"]}
+        estimate = {"cfx:measure": est["measure"], "cfx:valueAsPrinted": est["value"]}
         if "interval" in est:
-            estimate["cs:intervalAsPrinted"] = " to ".join(est["interval"])
+            estimate["cfx:intervalAsPrinted"] = " to ".join(est["interval"])
         if "direction" in est:
-            estimate["cs:direction"] = est["direction"]
-        node["cs:estimate"] = estimate
+            estimate["cfx:direction"] = est["direction"]
+        node["cfx:estimate"] = estimate
     test = finding.get("test")
     if test and test.get("kind") != "none":
-        node["cs:test"] = {"cs:kind": test["kind"], "cs:pAsPrinted": test["p"],
-                           **({"cs:statisticAsPrinted": test["statistic"]} if "statistic" in test else {})}
+        node["cfx:test"] = {"cfx:kind": test["kind"], "cfx:pAsPrinted": test["p"],
+                           **({"cfx:statisticAsPrinted": test["statistic"]} if "statistic" in test else {})}
     return [node]
 
 
 def _conclusion(corpus: Corpus, conclusion: dict) -> list[dict]:
-    node: dict = {"@id": "item:" + conclusion["id"], "@type": "cs:Conclusion", "rdfs:label": conclusion["says"]}
+    node: dict = {"@id": "item:" + conclusion["id"], "@type": "cfx:Conclusion", "rdfs:label": conclusion["says"]}
     if conclusion.get("hedged"):
-        node["cs:hedged"] = True
+        node["cfx:hedged"] = True
     for part, concept_id in (conclusion.get("scope") or {}).items():
-        node["cs:scope" + part.capitalize()] = _concept(corpus, concept_id)
+        node["cfx:scope" + part.capitalize()] = _concept(corpus, concept_id)
     premises = [p for p in corpus.premises(conclusion["id"]) if p.role in PREMISE_ROLES]
     for p in premises:
         target = "item:" + p.id if "." in p.id else _source_iri(corpus, p.id)
-        node.setdefault("cs:" + ("supportedBy" if p.role == "supports" else p.role), []).append(_ref(target))
+        node.setdefault("cfx:" + ("supportedBy" if p.role == "supports" else p.role), []).append(_ref(target))
     return [node]
 
 
@@ -106,9 +106,9 @@ def _provenance(corpus: Corpus, item: dict) -> list[dict]:
         run = receipt["run"]
         node["prov:wasGeneratedBy"] = {
             "@type": "prov:Activity", "rdfs:label": run["command"],
-            "prov:used": [{"@id": BASE + "source/" + d["source"], **({"cs:sha256": d["sha256"]} if d.get("sha256") else {})}
+            "prov:used": [{"@id": BASE + "source/" + d["source"], **({"cfx:sha256": d["sha256"]} if d.get("sha256") else {})}
                           for d in run["data"]]}
-    node["cs:checkedByPerson"] = bool(receipt.get("checked_by_person", data["extracted"]["checked_by_person"]))
+    node["cfx:checkedByPerson"] = bool(receipt.get("checked_by_person", data["extracted"]["checked_by_person"]))
     return [node]
 
 

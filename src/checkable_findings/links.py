@@ -229,7 +229,7 @@ def describe_enters(source: str, rules_name: str, findings: list[Change], conclu
         lines.append("Nothing else changes.")
     if unmoved:
         lines.append(f"Read by {', '.join(unmoved)}, but {'that number doesn' if len(unmoved) == 1 else 'those numbers don'}'t "
-                     "move: something at least as strong already holds it up (`groundwork why` shows the chain).")
+                     "move: something at least as strong already holds it up (`cfx why` shows the chain).")
         lines.append("")
     for title, changes in (("Findings", findings), ("Conclusions", conclusions)):
         if not changes:

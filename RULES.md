@@ -167,9 +167,9 @@ version 0 number and adds six changes, one for each. Nothing is frozen and no
 replication outcome has been looked at. Version 0 stays as it was, so the two can be compared side by side:
 
 ```bash
-uv run groundwork confidence --rules v1
-uv run groundwork why lurquin2016.c2 --rules v1
-uv run groundwork enters vohs2021 --rules v1
+uv run cfx confidence --rules v1
+uv run cfx why lurquin2016.c2 --rules v1
+uv run cfx enters vohs2021 --rules v1
 ```
 
 **Which changes the replication test would see.** The test scores findings,
@@ -237,7 +237,7 @@ little of that, and no more.
 
 ### 5. The findings that answer a question count for or against what's said about it
 
-A question in `questions/` fixes what is being estimated, and `groundwork
+A question in `questions/` fixes what is being estimated, and `cfx
 lineup` pools the findings that estimate it. Version 1 gives the pool a
 certainty, the way GRADE rates a body of evidence:
 

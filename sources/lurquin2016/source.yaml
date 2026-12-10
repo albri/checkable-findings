@@ -1,5 +1,5 @@
 # Layer 0: a pointer to the paper as published, never the paper itself.
-# `groundwork fetch lurquin2016` downloads these files into .cache/ and
+# `cfx fetch lurquin2016` downloads these files into .cache/ and
 # checks each fingerprint. A different fingerprint means a different version.
 id: lurquin2016
 kind: paper

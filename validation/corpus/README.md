@@ -20,7 +20,7 @@ but kept apart, so adding them moves none of its numbers.
 Check it with:
 
 ```bash
-uv run groundwork --root validation/corpus check --all
+uv run cfx --root validation/corpus check --all
 ```
 
 Until the rules are frozen, nothing else is run on this corpus: no

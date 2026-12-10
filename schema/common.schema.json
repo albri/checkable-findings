@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://groundwork.invalid/schema/common.schema.json",
+  "$id": "https://raw.githubusercontent.com/albri/checkable-findings/main/schema/common.schema.json",
   "title": "Shared pieces",
   "$defs": {
     "item_id": {

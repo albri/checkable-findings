@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from groundwork import fred
+from checkable_findings import fred
 
 
 @pytest.mark.parametrize(("value", "kind", "r"), [

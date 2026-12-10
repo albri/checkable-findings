@@ -9,9 +9,9 @@ from pathlib import Path
 import pytest
 from scipy import stats as sp
 
-from groundwork import checks, cli, lineup
-from groundwork.corpus import load
-from groundwork.stats import t_quantile
+from checkable_findings import checks, cli, lineup
+from checkable_findings.corpus import load
+from checkable_findings.stats import t_quantile
 
 FIXTURE = Path(__file__).parent / "fixtures" / "lineup"
 

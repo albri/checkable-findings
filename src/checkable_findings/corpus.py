@@ -263,7 +263,7 @@ def load(root: Path | str, as_of: int | None = None, leave_out: set[str] | froze
         where = str(path.relative_to(root))
         if _old_shape(data):
             corpus.problems.append(f"{where}: written in the first shape (results and claims); "
-                                   "run `groundwork upgrade` to move it to findings, conclusions and links")
+                                   "run `cfx upgrade` to move it to findings, conclusions and links")
             continue
         if not _validate(validators["extraction"], data, where, corpus.problems):
             continue

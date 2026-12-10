@@ -2,7 +2,7 @@
 # on eight ego-depletion papers (the sixth after a test on four other fields:
 # minimum wage, ocean acidification, ivermectin and LK-99). Nothing has been
 # frozen and no replication
-# outcome has been looked at. Until a person freezes it (`groundwork freeze
+# outcome has been looked at. Until a person freezes it (`cfx freeze
 # --rules v1 --confirm`), it can still be edited; after that, only a new file.
 # Every number v0 has is kept; the changes are the blocks marked "New in v1".
 # RULES.md explains each, with what it does to the corpus.
@@ -112,7 +112,7 @@ indirectness:
 routes_add_up_to: 0.10
 
 # New in v1 (5): question-level evidence. The findings that answer a question
-# are pooled (`groundwork lineup`) and the pool gets a certainty the GRADE way:
+# are pooled (`cfx lineup`) and the pool gets a certainty the GRADE way:
 # it starts where its findings' design starts, then steps down for each of
 # GRADE's reasons. A conclusion that says it answers the question (`answers:`)
 # is then supported by the pool when they agree, as one more route, or

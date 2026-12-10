@@ -1,7 +1,7 @@
 [project]
-name = "groundwork"
+name = "checkable-findings"
 version = "0.1.0"
-description = "A proof of concept for checkable science: findings with receipts, and confidence that travels."
+description = "The Checkable Findings Exchange (CFX), a proof of concept: findings with receipts, and confidence that travels."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
@@ -13,7 +13,7 @@ dependencies = [
 ]
 
 [project.scripts]
-groundwork = "groundwork.cli:main"
+cfx = "checkable_findings.cli:main"
 
 [dependency-groups]
 dev = ["pytest>=8", "scipy>=1.11"]
@@ -23,7 +23,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/groundwork"]
+packages = ["src/checkable_findings"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

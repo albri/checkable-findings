@@ -8,8 +8,8 @@ from pathlib import Path
 import pytest
 import yaml
 
-from groundwork import cli, review
-from groundwork.corpus import load
+from checkable_findings import cli, review
+from checkable_findings.corpus import load
 
 TOY = Path(__file__).parent / "fixtures" / "toy"
 REPO = Path(__file__).resolve().parents[1]

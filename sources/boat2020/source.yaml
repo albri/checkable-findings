@@ -1,5 +1,5 @@
 # Layer 0: a pointer to the paper as published, never the paper itself.
-# `groundwork fetch boat2020` downloads the file into .cache/ and checks its
+# `cfx fetch boat2020` downloads the file into .cache/ and checks its
 # fingerprint. A different fingerprint means a different version.
 id: boat2020
 kind: paper

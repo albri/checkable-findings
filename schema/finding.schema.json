@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://groundwork.invalid/schema/finding.schema.json",
+  "$id": "https://raw.githubusercontent.com/albri/checkable-findings/main/schema/finding.schema.json",
   "title": "Finding",
   "description": "Something measured: what (the estimand), on whom (the sample), how (the design), how precisely (groups, test, estimate) and where in the source the evidence is. Its confidence is computed under the rules, never asserted.",
   "type": "object",

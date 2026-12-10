@@ -1,5 +1,5 @@
 # Layer 0: a pointer to the paper as published, never the paper itself.
-# `groundwork fetch vohs2021` downloads these files into .cache/ and
+# `cfx fetch vohs2021` downloads these files into .cache/ and
 # checks each fingerprint. A different fingerprint means a different version.
 # Not openly licensed: the extraction keeps only numbers and short quotes.
 id: vohs2021

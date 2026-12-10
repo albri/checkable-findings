@@ -10,11 +10,11 @@ as a paper's records. It's laid out like a small corpus:
   conclusion, joined by a link record (`f1 supports c1`), with a receipt naming
   the command and the files it read.
 - `vocab/` holds the four shared concepts the link is mapped to.
-- `judged/` holds what `groundwork check --write` and
-  `groundwork confidence --write` produced.
+- `judged/` holds what `cfx check --write` and
+  `cfx confidence --write` produced.
 
 [`docs/datasets.md`](../../docs/datasets.md) explains it in full.
 
 ```bash
-uv run groundwork --root examples/county-floods check --all
+uv run cfx --root examples/county-floods check --all
 ```

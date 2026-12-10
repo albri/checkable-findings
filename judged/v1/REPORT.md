@@ -1,6 +1,6 @@
 # Confidence under rules v1 (2026-12-10)
 
-Written by `groundwork confidence`. Don't edit by hand.
+Written by `cfx confidence`. Don't edit by hand.
 
 Each finding's steps are filed under GRADE's reasons for marking evidence down (risk of bias, inconsistency, indirectness, imprecision, publication bias). Each number also says what it couldn't take into account.
 
@@ -274,7 +274,7 @@ route 'carter2014' (step 1.00, default for supports):
         note: The paper doesn't say whether this analysis was planned; counted as not preregistered.
       = lowest of step and premises: min(1.00, 0.70, 0.70, 0.70, 0.70) = 0.70
     route 'question depletion-performance': the question it answers, "Does exerting self-control lower performance on a later task that needs self-control?"
-      9 findings pool to d = +0.01 [-0.10, +0.12]: no reliable effect (`groundwork lineup --question depletion-performance`)
+      9 findings pool to d = +0.01 [-0.10, +0.12]: no reliable effect (`cfx lineup --question depletion-performance`)
       certainty 0.50: 9 findings pooled, the weakest design a randomised experiment 0.80; 58% of the weight not preregistered -0.10; I² = 48%; 70% of the weight lines up only through a mapping held below 1 -0.10; pooled interval -0.10 to +0.12 rules out an effect of 0.2 either way; papers chosen by hand, not by a systematic search -0.10
     the routes share samples, labs or datasets, so they count once: the strongest, 0.70
   = lowest of step and premises: min(1.00, 0.70) = 0.70
@@ -282,7 +282,7 @@ route 'carter2013b' (step 1.00, default for supports):
   supports source carter2013b "Carter and McCullough (2013)": unknown
     not in the corpus yet, so it can't be counted
 route 'question depletion-performance': the question it answers, "Does exerting self-control lower performance on a later task that needs self-control?"
-  9 findings pool to d = +0.01 [-0.10, +0.12]: no reliable effect (`groundwork lineup --question depletion-performance`)
+  9 findings pool to d = +0.01 [-0.10, +0.12]: no reliable effect (`cfx lineup --question depletion-performance`)
   certainty 0.50: 9 findings pooled, the weakest design a randomised experiment 0.80; 58% of the weight not preregistered -0.10; I² = 48%; 70% of the weight lines up only through a mapping held below 1 -0.10; pooled interval -0.10 to +0.12 rules out an effect of 0.2 either way; papers chosen by hand, not by a systematic search -0.10
 the routes share samples, labs or datasets, so they count once: the strongest, 0.70
 
@@ -321,7 +321,7 @@ route 'subsamples' (step 1.00, default for supports):
     note: The paper doesn't say whether this analysis was planned; counted as not preregistered.
   = lowest of step and premises: min(1.00, 0.70, 0.70, 0.70, 0.70) = 0.70
 route 'question depletion-performance': the question it answers, "Does exerting self-control lower performance on a later task that needs self-control?"
-  9 findings pool to d = +0.01 [-0.10, +0.12]: no reliable effect (`groundwork lineup --question depletion-performance`)
+  9 findings pool to d = +0.01 [-0.10, +0.12]: no reliable effect (`cfx lineup --question depletion-performance`)
   certainty 0.50: 9 findings pooled, the weakest design a randomised experiment 0.80; 58% of the weight not preregistered -0.10; I² = 48%; 70% of the weight lines up only through a mapping held below 1 -0.10; pooled interval -0.10 to +0.12 rules out an effect of 0.2 either way; papers chosen by hand, not by a systematic search -0.10
 the routes share samples, labs or datasets, so they count once: the strongest, 0.70
 
@@ -371,7 +371,7 @@ it rests on (step 1.00, default for supports):
   = lowest of step and premises: min(1.00, 0.70, 0.70) = 0.70
 it says the effect is real, but the findings that answer the question show no reliable effect:
   question: "Does exerting self-control lower performance on a later task that needs self-control?"
-    9 findings pool to d = +0.01 [-0.10, +0.12]: no reliable effect (`groundwork lineup --question depletion-performance`)
+    9 findings pool to d = +0.01 [-0.10, +0.12]: no reliable effect (`cfx lineup --question depletion-performance`)
     certainty 0.50: 9 findings pooled, the weakest design a randomised experiment 0.80; 58% of the weight not preregistered -0.10; I² = 48%; 70% of the weight lines up only through a mapping held below 1 -0.10; pooled interval -0.10 to +0.12 rules out an effect of 0.2 either way; papers chosen by hand, not by a systematic search -0.10
   × (1 − 0.50)
 = 0.35
@@ -517,7 +517,7 @@ route 'carter2014' (step 1.00, default for supports):
         note: The paper doesn't say whether this analysis was planned; counted as not preregistered.
       = lowest of step and premises: min(1.00, 0.70, 0.70, 0.70, 0.70) = 0.70
     route 'question depletion-performance': the question it answers, "Does exerting self-control lower performance on a later task that needs self-control?"
-      9 findings pool to d = +0.01 [-0.10, +0.12]: no reliable effect (`groundwork lineup --question depletion-performance`)
+      9 findings pool to d = +0.01 [-0.10, +0.12]: no reliable effect (`cfx lineup --question depletion-performance`)
       certainty 0.50: 9 findings pooled, the weakest design a randomised experiment 0.80; 58% of the weight not preregistered -0.10; I² = 48%; 70% of the weight lines up only through a mapping held below 1 -0.10; pooled interval -0.10 to +0.12 rules out an effect of 0.2 either way; papers chosen by hand, not by a systematic search -0.10
     the routes share samples, labs or datasets, so they count once: the strongest, 0.70
   = lowest of step and premises: min(1.00, 0.70) = 0.70
@@ -525,7 +525,7 @@ route 'carter2015' (step 1.00, default for supports):
   supports source carter2015 "Carter et al. (2015)": unknown
     not in the corpus yet, so it can't be counted
 route 'question depletion-performance': the question it answers, "Does exerting self-control lower performance on a later task that needs self-control?"
-  9 findings pool to d = +0.01 [-0.10, +0.12]: no reliable effect (`groundwork lineup --question depletion-performance`)
+  9 findings pool to d = +0.01 [-0.10, +0.12]: no reliable effect (`cfx lineup --question depletion-performance`)
   certainty 0.50: 9 findings pooled, the weakest design a randomised experiment 0.80; 58% of the weight not preregistered -0.10; I² = 48%; 70% of the weight lines up only through a mapping held below 1 -0.10; pooled interval -0.10 to +0.12 rules out an effect of 0.2 either way; papers chosen by hand, not by a systematic search -0.10
 the routes share samples, labs or datasets, so they count once: the strongest, 0.80
 
@@ -632,7 +632,7 @@ route 'carter2015' (step 1.00, default for supports):
   supports source carter2015 "Carter et al. (2015)": unknown
     not in the corpus yet, so it can't be counted
 route 'question depletion-performance': the question it answers, "Does exerting self-control lower performance on a later task that needs self-control?"
-  9 findings pool to d = +0.01 [-0.10, +0.12]: no reliable effect (`groundwork lineup --question depletion-performance`)
+  9 findings pool to d = +0.01 [-0.10, +0.12]: no reliable effect (`cfx lineup --question depletion-performance`)
   certainty 0.50: 9 findings pooled, the weakest design a randomised experiment 0.80; 58% of the weight not preregistered -0.10; I² = 48%; 70% of the weight lines up only through a mapping held below 1 -0.10; pooled interval -0.10 to +0.12 rules out an effect of 0.2 either way; papers chosen by hand, not by a systematic search -0.10
 the routes share samples, labs or datasets, so they count once: the strongest, 0.70
 
@@ -670,7 +670,7 @@ route 'main' (step 1.00, default for supports):
     base 0.80: randomised experiment 0.80; 2461 people, interval 0.16 wide: precise enough; preregistered
   = lowest of step and premises: min(1.00, 0.80) = 0.80
 route 'question depletion-performance': the question it answers, "Does exerting self-control lower performance on a later task that needs self-control?"
-  9 findings pool to d = +0.01 [-0.10, +0.12]: no reliable effect (`groundwork lineup --question depletion-performance`)
+  9 findings pool to d = +0.01 [-0.10, +0.12]: no reliable effect (`cfx lineup --question depletion-performance`)
   certainty 0.50: 9 findings pooled, the weakest design a randomised experiment 0.80; 58% of the weight not preregistered -0.10; I² = 48%; 70% of the weight lines up only through a mapping held below 1 -0.10; pooled interval -0.10 to +0.12 rules out an effect of 0.2 either way; papers chosen by hand, not by a systematic search -0.10
 the routes share samples, labs or datasets, so they count once: the strongest, 0.80
 
@@ -692,7 +692,7 @@ route 'dang2021' (step 1.00, default for supports):
   supports source dang2021 "Dang et al. (2021)": unknown
     not in the corpus yet, so it can't be counted
 route 'question depletion-performance': the question it answers, "Does exerting self-control lower performance on a later task that needs self-control?"
-  9 findings pool to d = +0.01 [-0.10, +0.12]: no reliable effect (`groundwork lineup --question depletion-performance`)
+  9 findings pool to d = +0.01 [-0.10, +0.12]: no reliable effect (`cfx lineup --question depletion-performance`)
   certainty 0.50: 9 findings pooled, the weakest design a randomised experiment 0.80; 58% of the weight not preregistered -0.10; I² = 48%; 70% of the weight lines up only through a mapping held below 1 -0.10; pooled interval -0.10 to +0.12 rules out an effect of 0.2 either way; papers chosen by hand, not by a systematic search -0.10
 the routes share samples, labs or datasets, so they count once: the strongest, 0.80
 
