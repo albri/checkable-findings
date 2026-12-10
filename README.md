@@ -8,7 +8,7 @@ What I'd like is for every finding to be written down in the same shape: what wa
 
 The reason I think this matters now is AI. Models reason well, but most of what they know about how strong a finding is comes from how confident the writing sounded. I'd also hypothesise that having it all in one consistent shape would help them find things nobody has connected yet.
 
-This repo is a small, working version: a record format, a checker, scoring rules, and eight real papers on one question worked through end to end. It started with a different problem though. I've been building a tool that looks for links between public datasets, and two datasets would often be about exactly the same thing and call it something completely different. One labels places by county name, the other by a five-digit FIPS code, and nothing says they're the same places. I think that's most of the problem here too.
+This repo is a small, working version: a record format, a checker, scoring rules, and eight real papers on one question worked through end to end.
 
 ## How a finding gets stronger without new evidence
 
@@ -63,7 +63,9 @@ A real finding from the repo, trimmed a bit:
     quote: {exact: "t(198) = 1.46, p = .146, d = 0.22"}
 ```
 
-The paper's own wording sits next to a shared concept (`as_written` next to `concept`), so two papers that describe the same measure differently can still be lined up. The quote is checked word for word against the published text, and the numbers are checked against each other. This one actually gets flagged: t = 1.46 with 100 people in each group gives d = 0.21, not 0.22 (d is the size of a difference in units of how much people vary; 0.2 is small, 0.5 medium). It's probably just calculated a slightly different way and changes nothing, but it's the kind of thing nobody checks by hand.
+The paper's own wording sits next to a shared concept (`as_written` next to `concept`), so two papers that describe the same measure differently can still be lined up. That's actually where this started. I've been building a tool that looks for links between public datasets, and two datasets would often be about exactly the same thing and call it something completely different. One labels places by county name, the other by a five-digit FIPS code, and nothing says they're the same places. I think that's most of the problem here too.
+
+The quote is checked word for word against the published text, and the numbers are checked against each other. This one actually gets flagged: t = 1.46 with 100 people in each group gives d = 0.21, not 0.22 (d is the size of a difference in units of how much people vary; 0.2 is small, 0.5 medium). It's probably just calculated a slightly different way and changes nothing, but it's the kind of thing nobody checks by hand.
 
 Each finding starts with a score based on how it was done: 0.80 for a randomised experiment, 0.60 for an observational study, then 0.10 off for fewer than 100 people and 0.10 off for not being preregistered ([RULES.md](RULES.md) has the rest). So a small experiment like Paper A, with 72 students and no preregistration, starts at 0.60. Then there are two rules for how scores combine:
 
