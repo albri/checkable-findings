@@ -70,9 +70,8 @@ sha256, the counts at each step and the 150 findings.
   - 182 are out because FReD codes them "OS not significant".
   - 867 findings were eligible.
 - **The 150 findings come from 123 papers.** Twenty papers give more than one
-  finding, up to four. Findings from one paper aren't independent. The
-  bootstrap above resamples findings, so it may give too narrow an interval.
-  Resampling papers instead is a choice to settle before the freeze.
+  finding, up to four. Findings from one paper aren't independent, so the
+  bootstrap resamples papers (see "What counts as a pass").
 
 ## What is predicted
 
@@ -121,6 +120,9 @@ v0 passes only if **both** of these hold:
 
 1. **Brier.** Its Brier score beats the constant 0.36. The 95% bootstrap
    interval for the improvement (2,000 resamples, seed 1) must lie above zero.
+   Each resample draws whole papers, with replacement, and takes every finding
+   of each paper drawn. Findings from one paper aren't independent (decided by
+   Alex, 10 December 2026).
 2. **AUC.** Its AUC is above 0.5 and above both the sample-size and p-value
    rankings.
 
@@ -142,7 +144,9 @@ findings.
    123 papers. Alex's agents then collected 25 more, each checked the same
    way, which makes 56 papers and 66 of the 150 findings. The other 67 papers
    (84 findings) are listed for people to find in `validation/not-found.csv`.
-   Under 100 readable findings means reporting that, not topping up from a
+   Alex's own agents may fetch those too, under the same robots.txt and
+   licence rules, with `collected_by` saying so (decided by Alex, 10 December
+   2026). Under 100 readable findings means reporting that, not topping up from a
    second draw (see "The draw" above).*
 2. Extract the original papers into the corpus, then review them
    (`groundwork review`).

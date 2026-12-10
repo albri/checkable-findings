@@ -172,6 +172,7 @@ findings:
 
 conclusions:
   - id: carter2013.c1
+    denies: true
     says: For people who swished a control drink (unsweetened or sucralose-sweetened), doing two self-control tasks first did not lower their later working memory performance.
     scope: {intervention: multiple-self-control-tasks, outcome: working-memory-span, population: undergraduates}
     where: [{form: text, section: Abstract}]

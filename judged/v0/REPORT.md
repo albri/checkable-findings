@@ -127,7 +127,7 @@ Each finding's steps are filed under GRADE's reasons for marking evidence down (
 boat2020.c1: A 4-minute self-control task (incongruent Stroop) made people give up a wall-sit sooner than a 4-minute congruent Stroop task did.
 Confidence 0.50 under rules v0
 
-it rests on (step 1.00, default for supports and assumes):
+it rests on (step 1.00, default for assumes and supports):
   supports finding boat2020.f2 "Wall-sit time after a 4-minute incongruent vs a 4-minute congruent Stroop task": 0.50
     base 0.50: randomised experiment 0.80; imprecise (29 people) -0.20; unclear if preregistered -0.10
     note: The paper doesn't say whether this analysis was planned; counted as not preregistered.
@@ -193,7 +193,7 @@ it rests on (step 1.00, default for supports):
 carter2013.c1: For people who swished a control drink (unsweetened or sucralose-sweetened), doing two self-control tasks first did not lower their later working memory performance.
 Confidence 0.60 under rules v0
 
-it rests on (step 1.00, default for supports and assumes):
+it rests on (step 1.00, default for assumes and supports):
   supports finding carter2013.f1 "Working memory after two high-effort vs two low-effort tasks, unsweetened drink": 0.60
     base 0.60: randomised experiment 0.80; imprecise (50 people) -0.10; unclear if preregistered -0.10
     note: The paper doesn't say whether this analysis was planned; counted as not preregistered.
@@ -231,7 +231,7 @@ Confidence 0.70 under rules v0
 
 route 'this-study' (step 1.00, default for supports):
   supports conclusion carter2013.c1 "For people who swished a control drink (unsweetened or sucralose-sweetened), doing two self-control tasks first did not lower their later working memory performance.": 0.60
-    it rests on (step 1.00, default for supports and assumes):
+    it rests on (step 1.00, default for assumes and supports):
       supports finding carter2013.f1 "Working memory after two high-effort vs two low-effort tasks, unsweetened drink": 0.60
         base 0.60: randomised experiment 0.80; imprecise (50 people) -0.10; unclear if preregistered -0.10
         note: The paper doesn't say whether this analysis was planned; counted as not preregistered.
@@ -247,7 +247,7 @@ route 'this-study' (step 1.00, default for supports):
   = lowest of step and premises: min(1.00, 0.60) = 0.60
 route 'carter2014' (step 1.00, default for supports):
   supports conclusion carter2014.c1 "Once small-study effects such as publication bias are corrected for, the published tests of ego depletion in Hagger et al.'s meta-analysis show no effect distinguishable from zero.": 0.70
-    route 'main' (step 1.00, default for supports and assumes):
+    route 'main' (step 1.00, default for assumes and supports):
       supports finding carter2014.f1 "Depletion effect corrected for small-study effects (PET), all 198 tests": 0.70
         base 0.70: meta-analysis 0.80; 198 people, interval 0.25 wide: precise enough; unclear if preregistered -0.10
         note: The paper doesn't say whether this analysis was planned; counted as not preregistered.
@@ -288,7 +288,7 @@ Coverage: not read yet: Carter and McCullough (2013) [carter2013b].
 carter2014.c1: Once small-study effects such as publication bias are corrected for, the published tests of ego depletion in Hagger et al.'s meta-analysis show no effect distinguishable from zero.
 Confidence 0.70 under rules v0
 
-route 'main' (step 1.00, default for supports and assumes):
+route 'main' (step 1.00, default for assumes and supports):
   supports finding carter2014.f1 "Depletion effect corrected for small-study effects (PET), all 198 tests": 0.70
     base 0.70: meta-analysis 0.80; 198 people, interval 0.25 wide: precise enough; unclear if preregistered -0.10
     note: The paper doesn't say whether this analysis was planned; counted as not preregistered.
@@ -324,7 +324,7 @@ Coverage: not read yet: Hagger et al. (2010) [hagger2010]; not read yet: Stanley
 carter2014.c2: The published studies overstate the depletion effect, most likely because of publication bias.
 Confidence 0.70 under rules v0
 
-it rests on (step 1.00, default for supports and assumes):
+it rests on (step 1.00, default for assumes and supports):
   supports finding carter2014.f5 "Smaller studies report bigger depletion effects (funnel plot asymmetry), all 198 tests": 0.70
     base 0.70: meta-analysis 0.80; 198 people: precise enough; unclear if preregistered -0.10
     note: The paper doesn't say whether this analysis was planned; counted as not preregistered.
@@ -378,7 +378,7 @@ it rests on (step 1.00, default for supports):
 lurquin2016.c1: People told to ignore on-screen words did no worse on a later working memory task than people who watched normally, even allowing for moderators.
 Confidence 0.80 under rules v0
 
-it rests on (step 1.00, default for supports and assumes):
+it rests on (step 1.00, default for assumes and supports):
   supports finding lurquin2016.f1 "Working memory after ignoring words vs watching normally": 0.80
     base 0.80: randomised experiment 0.80; 200 people, interval 0.56 wide: precise enough; preregistered
   supports finding lurquin2016.f4 "Whether the depletion effect depends on trial difficulty": 0.80
@@ -409,7 +409,7 @@ Confidence 0.97 under rules v0
 
 route 'this-study' (step 1.00, default for supports):
   supports conclusion lurquin2016.c1 "People told to ignore on-screen words did no worse on a later working memory task than people who watched normally, even allowing for moderators.": 0.80
-    it rests on (step 1.00, default for supports and assumes):
+    it rests on (step 1.00, default for assumes and supports):
       supports finding lurquin2016.f1 "Working memory after ignoring words vs watching normally": 0.80
         base 0.80: randomised experiment 0.80; 200 people, interval 0.56 wide: precise enough; preregistered
       supports finding lurquin2016.f4 "Whether the depletion effect depends on trial difficulty": 0.80
@@ -432,7 +432,7 @@ route 'this-study' (step 1.00, default for supports):
   = lowest of step and premises: min(1.00, 0.80) = 0.80
 route 'carter2013' (step 1.00, default for supports):
   supports conclusion carter2013.c1 "For people who swished a control drink (unsweetened or sucralose-sweetened), doing two self-control tasks first did not lower their later working memory performance.": 0.60
-    it rests on (step 1.00, default for supports and assumes):
+    it rests on (step 1.00, default for assumes and supports):
       supports finding carter2013.f1 "Working memory after two high-effort vs two low-effort tasks, unsweetened drink": 0.60
         base 0.60: randomised experiment 0.80; imprecise (50 people) -0.10; unclear if preregistered -0.10
         note: The paper doesn't say whether this analysis was planned; counted as not preregistered.
@@ -471,7 +471,7 @@ route 'xu2014' (step 1.00, default for supports):
   = lowest of step and premises: min(1.00, 0.50) = 0.50
 route 'carter2014' (step 1.00, default for supports):
   supports conclusion carter2014.c1 "Once small-study effects such as publication bias are corrected for, the published tests of ego depletion in Hagger et al.'s meta-analysis show no effect distinguishable from zero.": 0.70
-    route 'main' (step 1.00, default for supports and assumes):
+    route 'main' (step 1.00, default for assumes and supports):
       supports finding carter2014.f1 "Depletion effect corrected for small-study effects (PET), all 198 tests": 0.70
         base 0.70: meta-analysis 0.80; 198 people, interval 0.25 wide: precise enough; unclear if preregistered -0.10
         note: The paper doesn't say whether this analysis was planned; counted as not preregistered.
@@ -583,7 +583,7 @@ route 'hagger2016' (step 1.00, default for supports):
     not in the corpus yet, so it can't be counted
 route 'carter2014' (step 1.00, default for supports):
   supports conclusion carter2014.c2 "The published studies overstate the depletion effect, most likely because of publication bias.": 0.70
-    it rests on (step 1.00, default for supports and assumes):
+    it rests on (step 1.00, default for assumes and supports):
       supports finding carter2014.f5 "Smaller studies report bigger depletion effects (funnel plot asymmetry), all 198 tests": 0.70
         base 0.70: meta-analysis 0.80; 198 people: precise enough; unclear if preregistered -0.10
         note: The paper doesn't say whether this analysis was planned; counted as not preregistered.
@@ -624,7 +624,7 @@ route 'carter2015' (step 1.00, default for supports):
   supports source carter2015 "Carter et al. (2015)": unknown
     not in the corpus yet, so it can't be counted
 
-Flag (scope: population): The conclusion is about people in general; its evidence is about adults, which is narrower (the link holds with confidence 1.00). Rules v0 only flag this; v1 also lower the number (indirectness).
+Flag (scope: population): The conclusion is about people in general; its evidence is about adults, which is narrower (the link holds with confidence 1.00). Rules v0 only flag this; v1 also lower the number (indirectness), unless the conclusion denies something.
 Note: 1 of 3 premises can't be read yet (papers not in the corpus, or conclusions with nothing under them); the number uses only what can be read.
 Coverage: not read yet: Carter et al. (2015) [carter2015].
 ```
@@ -684,7 +684,7 @@ it rests on (step 1.00, default for supports):
     note: The paper doesn't say whether this analysis was planned; counted as not preregistered.
   = lowest of step and premises: min(1.00, 0.60, 0.50, 0.70, 0.50, 0.50, 0.60) = 0.50
 
-Flag (scope: outcome): The conclusion is about how well someone does on a later task that needs self-control; its evidence is about how long or how many times someone keeps trying at a hard task before giving up, which is narrower (the link holds with confidence 0.80). Rules v0 only flag this; v1 also lower the number (indirectness).
+Flag (scope: outcome): The conclusion is about how well someone does on a later task that needs self-control; its evidence is about how long or how many times someone keeps trying at a hard task before giving up, which is narrower (the link holds with confidence 0.80). Rules v0 only flag this; v1 also lower the number (indirectness), unless the conclusion denies something.
 ```
 
 ```text
@@ -716,7 +716,7 @@ route 'this-study' (step 1.00, default for supports):
   = lowest of step and premises: min(1.00, 0.50) = 0.50
 route 'carter2014' (step 1.00, default for supports):
   supports conclusion carter2014.c2 "The published studies overstate the depletion effect, most likely because of publication bias.": 0.70
-    it rests on (step 1.00, default for supports and assumes):
+    it rests on (step 1.00, default for assumes and supports):
       supports finding carter2014.f5 "Smaller studies report bigger depletion effects (funnel plot asymmetry), all 198 tests": 0.70
         base 0.70: meta-analysis 0.80; 198 people: precise enough; unclear if preregistered -0.10
         note: The paper doesn't say whether this analysis was planned; counted as not preregistered.

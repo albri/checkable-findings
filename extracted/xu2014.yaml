@@ -257,6 +257,7 @@ findings:
 
 conclusions:
   - id: xu2014.c1
+    denies: true
     says: In four studies, a hard letter-crossing task did not lower later handgrip persistence or Stroop performance compared with an easy version, in community adults or young adults.
     scope: {intervention: letter-crossing-task, outcome: self-control-performance, population: adults}
     where: [{form: text, section: Abstract}]

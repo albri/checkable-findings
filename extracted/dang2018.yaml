@@ -188,6 +188,7 @@ conclusions:
       quote: {exact: "Both analyses found a small-to-medium level of effect size after bias correction by using the trim and fill method (g = 0.24)"}
 
   - id: dang2018.c2
+    denies: true
     says: Watching a video while ignoring words on screen (the attention video task) does not reliably deplete self-control.
     hedged: true
     scope: {intervention: video-attention-control-task, outcome: self-control-performance, population: people}

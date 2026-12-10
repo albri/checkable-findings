@@ -569,12 +569,14 @@ def check_scope(corpus: Corpus, vocab: Vocab, conclusion: dict) -> list[CheckRes
         claim_label, evidence_label = vocab.label(scope[dim]), vocab.label(m)
         if r.kind == "broader":
             detail = (f"which is narrower (the link holds with confidence {r.confidence:.2f})")
+            rules_note = ("Rules v0 only flag this; v1 also lower the number (indirectness), unless the "
+                          "conclusion denies something.")
         else:
             detail = "and the vocabulary has no link between the two"
+            rules_note = "A mapping between the two is needed; until there is one, no rule set lowers the number."
         out.append(CheckResult(
             conclusion["id"], f"scope: {dim}", "flag",
-            f"The conclusion is about {claim_label}; its evidence is about {evidence_label}, {detail}. "
-            "Rules v0 only flag this; v1 also lower the number (indirectness).",
+            f"The conclusion is about {claim_label}; its evidence is about {evidence_label}, {detail}. {rules_note}",
         ))
     return out
 

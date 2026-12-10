@@ -52,20 +52,38 @@ def test_a_meta_analysis_without_an_interval_says_its_precision_is_not_judged(re
 
 
 def test_a_route_narrower_than_its_conclusion_steps_down(real):
-    """Lurquin's general claim, through its own study: undergraduates, one task, one memory test."""
-    route = next(r for r in real["v1"].conclusions["lurquin2016.c2"].routes if r.name == "this-study")
-    assert route.indirect == ["intervention (narrower)", "outcome (narrower)", "population (narrower)"]
-    assert (route.raw, route.indirect_step, route.value) == (pytest.approx(0.80), 0.20, pytest.approx(0.60))
-    direct = next(r for r in real["v1"].conclusions["lurquin2016.c2"].routes if r.name == "carter2014")
-    assert direct.indirect == [] and direct.value == pytest.approx(0.70)  # a review as broad as the claim
+    """Xu et al.'s general claim, through its own studies: one task, undergraduates. Two dimensions, two levels."""
+    route = next(r for r in real["v1"].conclusions["xu2014.c2"].routes if r.name == "this-study")
+    assert route.indirect == ["intervention (narrower)", "population (narrower)"]
+    assert (route.raw, route.indirect_step, route.value) == (pytest.approx(0.50), 0.20, pytest.approx(0.30))
 
 
-def test_evidence_with_no_link_to_the_conclusion_counts_as_indirect():
-    """The field guide's scheduling advice is about employees; its evidence is about undergraduates."""
+def test_a_conclusion_that_denies_is_not_charged_for_indirectness(real):
+    """Lurquin's "ego depletion may not be a reliable effect", through its own narrow study: known narrower, but a
+    denial isn't charged until the vocabulary can say which evidence is necessary for a claim."""
+    c = real["v1"].conclusions["lurquin2016.c2"]
+    route = next(r for r in c.routes if r.name == "this-study")
+    assert route.indirect == [] and route.indirect_step == 0
+    assert route.exempt == ["intervention (narrower)", "outcome (narrower)", "population (narrower)"]
+    assert route.value == pytest.approx(0.80)
+    text = "\n".join(confidence.explain(load(ROOT), real["v1"], "lurquin2016.c2"))
+    assert "the conclusion denies something, so indirectness isn't charged" in text
+
+
+def test_denies_comes_from_the_record_or_a_no_reliable_effect_answer():
+    assert confidence.denies({"denies": True})
+    assert confidence.denies({"answers": {"question": "q", "stance": "no_reliable_effect"}})
+    assert not confidence.denies({"answers": {"question": "q", "stance": "effect"}})
+    assert not confidence.denies({})
+
+
+def test_evidence_with_no_link_to_the_conclusion_is_flagged_not_charged():
+    """The field guide's scheduling advice is about employees; the vocabulary has no link to its evidence's
+    undergraduates. An unknown isn't known indirectness: it stays a flag, and the number is v0's."""
     _, j = judge(TOY, "v1")
     route = j.conclusions["studyq2015.c1"].routes[0]
-    assert route.indirect == ["population (not linked)"]
-    assert j.conclusions["studyq2015.c1"].confidence == pytest.approx(0.05)  # 0.12 - 0.10, held at the floor
+    assert route.indirect == [] and route.unlinked == ["population"]
+    assert j.conclusions["studyq2015.c1"].confidence == pytest.approx(0.12)
 
 
 def test_the_floor_never_lifts_a_route_without_an_indirectness_step(tmp_path):
@@ -115,13 +133,13 @@ def test_a_conclusion_the_pool_goes_against_is_contradicted(real):
 
 
 def test_a_conclusion_the_pool_agrees_with_gains_a_route_that_counts_once(real):
-    """Lurquin's general claim: 0.97 under v0. Under v1 its narrow routes step down, and the pool shares
-    studies with them, so everything counts once, at the strongest (Carter and McCullough's review)."""
+    """Lurquin's general claim: 0.97 under v0, where its routes add up. Under v1 the pool shares studies with
+    them, so everything counts once, at the strongest: its own study, 0.80 (a denial, so not stepped down)."""
     c = real["v1"].conclusions["lurquin2016.c2"]
     assert any(r.question == "depletion-performance" for r in c.routes)
     assert len(c.clusters) == 1
     assert real["v0"].conclusions["lurquin2016.c2"].confidence == pytest.approx(0.97)
-    assert c.confidence == pytest.approx(0.70)
+    assert c.confidence == pytest.approx(0.80)
 
 
 def _with_answer(tmp_path: Path, stance: str, search: str = "") -> Path:

@@ -112,6 +112,8 @@ class Route:
     indirect: list[str] = field(default_factory=list)  # dimensions where its evidence is narrower than the conclusion
     indirect_step: float = 0.0
     question: str | None = None  # set when the route is a question's pooled findings
+    unlinked: list[str] = field(default_factory=list)  # dimensions the vocabulary can't relate: flagged, not charged
+    exempt: list[str] = field(default_factory=list)  # narrower, but not charged because the conclusion denies
 
 
 @dataclass
@@ -435,18 +437,25 @@ def _question(corpus: Corpus, rules: dict, qid: str) -> QuestionJudgement:
                              steps, certainty, samples, [e.id for e in entries])
 
 
-def _indirect(vocab: Vocab, scope: dict, evidence: list[dict]) -> list[str]:
-    """The dimensions where none of a route's evidence is as broad as the conclusion: 'population (narrower)',
-    or '(not linked)' when the vocabulary has no link between the two."""
-    out = []
+def _indirect(vocab: Vocab, scope: dict, evidence: list[dict]) -> tuple[list[str], list[str]]:
+    """Where none of a route's evidence is as broad as the conclusion: (the dimensions where it is known to be
+    narrower, 'population (narrower)'; the dimensions the vocabulary has no link for, 'population').
+    Only the first are charged. A missing link is an unknown, not known indirectness: it stays a flag."""
+    narrower, unlinked = [], []
     for dim in SCOPE_DIMENSIONS:
         measured = [e[dim] for e in evidence if dim in e]
         if dim not in scope or not measured:
             continue
         relations = [vocab.relate(scope[dim], m).kind for m in measured]
         if not any(kind in ("same", "narrower") for kind in relations):
-            out.append(f"{dim} ({'narrower' if 'broader' in relations else 'not linked'})")
-    return out
+            (narrower if "broader" in relations else unlinked).append(
+                f"{dim} (narrower)" if "broader" in relations else dim)
+    return narrower, unlinked
+
+
+def denies(conclusion: dict) -> bool:
+    """Says something is not so: `denies: true`, or an answer to a question with no_reliable_effect."""
+    return bool(conclusion.get("denies")) or (conclusion.get("answers") or {}).get("stance") == "no_reliable_effect"
 
 
 def _contradiction_order(findings: dict, contradictions: dict[str, list[str]]) -> list[set[str]]:
@@ -552,22 +561,25 @@ def judge(corpus: Corpus, rules: dict, check_results: list[CheckResult]) -> Judg
             if override:
                 step, reason = override["strength"], f"judged: {override['reason']}"
             else:
-                roles = sorted({e.role for e in entries}, key=lambda r: rules["step_by_role"][r])
+                roles = sorted({e.role for e in entries}, key=lambda r: (rules["step_by_role"][r], r))
                 step = min(rules["step_by_role"][r] for r in roles)
                 reason = "default for " + " and ".join(roles)
             known = [p.value for p in premises if p.value is not None]
             raw = min([step, *known]) if known else None
-            indirect, indirect_step = [], 0.0
+            indirect, indirect_step, unlinked, exempt = [], 0.0, [], []
             scope = corpus.conclusions[cid].get("scope") or {}
             if "indirectness" in rules and raw is not None and scope:
                 evidence = [evidence_scope(corpus, e.id) for e in entries if e.role in SCOPE_ROLES]
-                indirect = _indirect(vocab, scope, evidence)
+                indirect, unlinked = _indirect(vocab, scope, evidence)
+                if indirect and denies(corpus.conclusions[cid]):
+                    indirect, exempt = [], indirect
                 if indirect:
                     indirect_step = rules["indirectness"]["one" if len(indirect) == 1 else "two_or_more"]
             value = raw
             if indirect_step:  # the floor only stops this step going below it; it never lifts a lower value
                 value = min(raw, max(rules["floor"], round(raw - indirect_step, 10)))
-            routes.append(Route(name, step, reason, premises, value, samples, raw, indirect, indirect_step))
+            routes.append(Route(name, step, reason, premises, value, samples, raw, indirect, indirect_step,
+                                unlinked=unlinked, exempt=exempt))
         if unread:
             flags.append(f"{len(unread)} of {total} premises can't be read yet (papers not in the corpus, "
                          "or conclusions with nothing under them); the number uses only what can be read.")
@@ -721,6 +733,12 @@ def explain(
         if route.indirect:
             lines.append(f"{pad}  indirect: its evidence doesn't cover the conclusion's {', '.join(route.indirect)}: "
                          f"−{route.indirect_step:.2f} = {route.value:.2f}")
+        if route.exempt:
+            lines.append(f"{pad}  its evidence is narrower ({', '.join(route.exempt)}), but the conclusion denies "
+                         "something, so indirectness isn't charged")
+        if route.unlinked:
+            lines.append(f"{pad}  the vocabulary has no link between the conclusion's {', '.join(route.unlinked)} and "
+                         "its evidence's: a flag, not a step")
     live = [r for r in j.routes if r.value is not None]
     if len(live) > 1 and len(j.clusters) == 1:
         lines.append(f"{pad}the routes share samples, labs or datasets, so they count once: the strongest, "

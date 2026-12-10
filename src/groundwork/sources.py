@@ -8,13 +8,24 @@ A fingerprint is normally the sha256 of the file as downloaded. Some web pages
 their bytes never match twice while the article doesn't change. For those the
 source file says `fingerprint: text`, and the sha256 is of the text made from
 the page instead.
+
+Fetching follows the host's robots.txt, read first with our User-Agent. A
+robots.txt that is missing (404 or 410) sets no rules. One that can't be read
+(401, 403, another error, no answer) counts as a no. A credential the publisher
+issued for scripts, recorded on the file entry, overrides robots.txt. The key is
+taken from the environment, never from the repository. An Internet Archive
+capture is fetched like any other URL, pinned to its timestamp.
 """
 
 from __future__ import annotations
 
 import hashlib
+import os
 import re
+import urllib.error
+import urllib.parse
 import urllib.request
+import urllib.robotparser
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from pathlib import Path
@@ -42,7 +53,42 @@ def fingerprint(path: Path, item: dict) -> str:
     return sha256(path)
 
 
-def fetch(root: Path, source: dict, log=print) -> list[str]:
+def robots_allows(url: str, opener=urllib.request.urlopen) -> tuple[bool, str]:
+    """(may we fetch url, why), from the host's robots.txt read with our User-Agent."""
+    parts = urllib.parse.urlsplit(url)
+    robots = f"{parts.scheme}://{parts.netloc}/robots.txt"
+    try:
+        with opener(urllib.request.Request(robots, headers={"User-Agent": USER_AGENT}), timeout=30) as response:
+            lines = response.read().decode("utf-8", "replace").splitlines()
+    except urllib.error.HTTPError as error:
+        if error.code in (404, 410):
+            return True, f"{robots} doesn't exist ({error.code}), so it sets no rules"
+        return False, f"{robots} answered {error.code}; an unreadable robots.txt counts as a no"
+    except (urllib.error.URLError, OSError) as error:
+        return False, f"{robots} couldn't be read ({error}); an unreadable robots.txt counts as a no"
+    parser = urllib.robotparser.RobotFileParser()
+    parser.parse(lines)
+    if parser.can_fetch(USER_AGENT, url):
+        return True, f"{robots} allows it"
+    return False, f"{robots} disallows it"
+
+
+def _request(item: dict) -> tuple[urllib.request.Request | None, str]:
+    """The request for a file entry, or (None, why not): robots.txt, unless a publisher credential overrides it."""
+    headers = {"User-Agent": USER_AGENT}
+    credential = item.get("credential")
+    if credential:
+        if credential.get("header") and credential.get("env"):
+            key = os.environ.get(credential["env"])
+            if not key:
+                return None, f"needs {credential['what']} from {credential['issued_by']} in ${credential['env']}"
+            headers[credential["header"]] = key
+        return urllib.request.Request(item["url"], headers=headers), (
+            f"robots.txt not consulted: {credential['what']} issued by {credential['issued_by']}")
+    return urllib.request.Request(item["url"], headers=headers), ""
+
+
+def fetch(root: Path, source: dict, log=print, opener=urllib.request.urlopen) -> list[str]:
     """Download each file the source lists, unless a copy with the right fingerprint is already there."""
     folder = cache_dir(root, source["id"])
     folder.mkdir(parents=True, exist_ok=True)
@@ -52,8 +98,19 @@ def fetch(root: Path, source: dict, log=print) -> list[str]:
         if target.exists() and fingerprint(target, item) == item["sha256"]:
             log(f"  {item['name']}: already here, fingerprint matches")
             continue
-        request = urllib.request.Request(item["url"], headers={"User-Agent": USER_AGENT})
-        with urllib.request.urlopen(request, timeout=60) as response:  # URLs come from our own source files
+        request, note = _request(item)
+        if request is None:
+            problems.append(f"{item['name']}: not fetched: {note}")
+            continue
+        if not item.get("credential"):
+            allowed, why = robots_allows(item["url"], opener)
+            if not allowed:
+                problems.append(f"{item['name']}: not fetched: {why}. Fetch it by hand (and record "
+                                "retrieved_by: person), or record a credential the publisher issued for scripts.")
+                continue
+        elif note:
+            log(f"  {item['name']}: {note}")
+        with opener(request, timeout=60) as response:  # URLs come from our own source files
             target.write_bytes(response.read())
         got = fingerprint(target, item)
         if got == item["sha256"]:

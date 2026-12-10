@@ -92,10 +92,16 @@ step_by_role:
 
 steps: {}
 
-# New in v1 (3): GRADE indirectness. A route whose evidence is narrower than
-# the conclusion (undergraduates for "people", one task for "self-control")
-# steps down: one GRADE level for one dimension, two for two or more. v0 only
-# flagged this, and only when no premise at all matched the conclusion.
+# New in v1 (3): GRADE indirectness. A route whose evidence is known to be
+# narrower than the conclusion (undergraduates for "people", one task for
+# "self-control") steps down: one GRADE level for one dimension, two for two or
+# more. v0 only flagged this, and only when no premise at all matched the
+# conclusion. Two exceptions (decided 2026-12-10), neither of which costs
+# anything:
+# - where the vocabulary has no link between the two, it stays a flag;
+# - a conclusion that denies something (`denies: true`, or an answer of
+#   no_reliable_effect) isn't charged, until the vocabulary can say which
+#   evidence is necessary for a claim.
 indirectness:
   one: 0.10
   two_or_more: 0.20

@@ -198,12 +198,34 @@ too.
 
 This is GRADE's indirectness. Version 0 flagged a conclusion broader than its
 evidence, and only when none of its evidence matched it. Version 1 looks at
-each route on its own. Where none of the route's evidence is as broad as the
-conclusion on a dimension (population, intervention, exposure or outcome),
-because it is narrower or the vocabulary doesn't link the two, the route
-steps down: 0.10 for one dimension, 0.20 for two or more. Lurquin's general
-claim, through its own study of undergraduates, one task and one memory test,
-goes from 0.80 to 0.60.
+each route on its own. Where all of the route's evidence is known to be
+narrower than the conclusion on a dimension (population, intervention,
+exposure or outcome), the route steps down: 0.10 for one dimension, 0.20 for
+two or more. Xu et al.'s general claim, through their own studies of
+undergraduates on one task, goes from 0.50 to 0.30.
+
+Two exceptions, decided by Alex on 10 December 2026 after the test on four
+other fields:
+
+- **A missing link is a flag, not a step.** Sometimes the vocabulary has no
+  link between the conclusion's concept and its evidence's. A review's
+  "published studies" and the people its conclusion is about are one example.
+  Then nobody knows whether the evidence is narrower, so the number isn't
+  lowered. The scope flag asks for a mapping instead. Charging an unknown as
+  if it were known indirectness is the same mistake as counting "unclear"
+  preregistration as "not preregistered".
+- **A conclusion that denies something isn't charged.** That covers "did not",
+  "no reliable effect" and "ruled out": a conclusion with `denies: true`, or
+  one that answers a question with `no_reliable_effect`. Showing that a
+  necessary property is missing settles a claim directly. Narrow evidence
+  then isn't indirect at all, as when the LK-99 samples were insulators with
+  no transition. The vocabulary can't yet say which evidence is necessary for
+  a claim, so for now no denial is charged.
+  - The cost is an asymmetry. Lurquin's "ego depletion may not be a reliable
+    effect" keeps its own narrow study at 0.80. Dang's "the effect is real"
+    would be stepped down for the same kind of evidence.
+  - A necessary-evidence relation in the vocabulary would let the rule
+    charge only denials that don't rest on one.
 
 ### 4. Routes add up, but at most one step above the strongest
 
@@ -272,12 +294,10 @@ corpus here has a loop.
 
 | Conclusion | v0 | v1 | Why |
 | --- | ---: | ---: | --- |
-| Lurquin: ego depletion may not be a reliable effect | 0.97 | 0.70 | Its narrow routes step down; the routes and the pool share studies, so they count once, at the strongest (Carter and McCullough's review) |
+| Lurquin: ego depletion may not be a reliable effect | 0.97 | 0.80 | Its routes and the pool share studies, so they count once, at the strongest: its own study (a denial, so not stepped down) |
 | Dang: the effect is real, small to medium | 0.70 | 0.35 | The nine findings that answer the question pool to d = +0.01 (−0.10 to +0.12), certainty 0.50, which goes against it |
-| Vadillo: ego depletion may not be a real effect | 0.91 | 0.70 | As for Lurquin |
-| Vadillo: impossible anagrams may not be a sensitive measure | 0.70 | 0.60 | Indirect |
-| Xu: the hard task didn't lower persistence or Stroop performance | 0.50 | 0.40 | Its outcome is broader than handgrip and Stroop |
-| Xu: depletion may have more limited effects than published studies imply | 0.85 | 0.76 | Indirect routes |
+| Vadillo: ego depletion may not be a real effect | 0.91 | 0.70 | Its routes share studies, so they count once, at the strongest |
+| Xu: depletion may have more limited effects than published studies imply | 0.85 | 0.79 | Its own studies are narrower than the claim (−0.20); with Carter and McCullough's review the routes add up to 0.79 |
 | Dang: the attention video task doesn't reliably deplete | 0.50 | 0.70 | Change 1: its subgroups were marked imprecise for having few effects |
 
 Six meta-analysis findings rise from 0.50 to 0.70 (change 1); Dang's Stroop
@@ -286,8 +306,9 @@ estimate, contradicted by Vadillo, goes from 0.15 to 0.21. Under version 1 the
 review goes from 0.49 to 0.35.
 
 In the field guide's toy literature, the scheduling advice (about employees,
-from evidence about undergraduates) starts at 0.50 instead of 0.60 and ends at
-0.05 instead of 0.12. "Fatigue lowers diligence" starts at 0.70 instead of
+from evidence about undergraduates) is unchanged: the vocabulary doesn't link
+employees and undergraduates, so that is a flag, not a step. It goes from 0.60
+to 0.12, as in version 0. "Fatigue lowers diligence" starts at 0.70 instead of
 0.80, because its two routes (0.60 and 0.50) can add up only to 0.70; it still
 ends at 0.56. linkfinder's links and the county-floods example don't change.
 
@@ -337,7 +358,9 @@ moves one number, the minimum-wage conclusion above.
   lab) and another small study (0.50). Each route alone is moderate. Their
   absences of an effect are also not quite independent, since all of them
   depend on the tasks used to cause and measure depletion. *Version 1's answer:
-  indirect routes step down, and routes add at most 0.10 above the strongest.*
+  routes that share studies count once; routes known to be narrower than the
+  conclusion step down, unless it denies something; and routes add at most
+  0.10 above the strongest. Lurquin's claim comes to 0.80.*
 - Should two conclusions that say opposite things about the same question be
   set against each other when no paper links them? Dang's review ("the effect
   exists, small to medium", 0.70) and Lurquin's general claim (0.97) are both

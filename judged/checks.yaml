@@ -67,14 +67,15 @@ checks:
   check: 'scope: population'
   status: flag
   message: The conclusion is about people in general; its evidence is about adults, which is narrower
-    (the link holds with confidence 1.00). Rules v0 only flag this; v1 also lower the number (indirectness).
+    (the link holds with confidence 1.00). Rules v0 only flag this; v1 also lower the number (indirectness),
+    unless the conclusion denies something.
 - item: xu2014.c1
   check: 'scope: outcome'
   status: flag
   message: The conclusion is about how well someone does on a later task that needs self-control; its
     evidence is about how long or how many times someone keeps trying at a hard task before giving up,
     which is narrower (the link holds with confidence 0.80). Rules v0 only flag this; v1 also lower the
-    number (indirectness).
+    number (indirectness), unless the conclusion denies something.
 - item: lurquin2016.f15
   check: bar vs text
   status: note

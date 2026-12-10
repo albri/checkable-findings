@@ -29,7 +29,7 @@ from pathlib import Path
 import yaml
 
 from . import checks, confidence
-from .corpus import SCHEMA_DIR, load, load_rules, rules_path
+from .corpus import SCHEMA_DIR, load, load_rules, rules_path, source_of
 
 CODE_DIR = Path(__file__).resolve().parent
 CODE_FILES = ("confidence.py", "checks.py", "stats.py", "vocab.py", "corpus.py")
@@ -143,8 +143,9 @@ class Score:
     brier_constant: float  # always predicting the base rate of an earlier sample (see PLAN.md)
     log_loss: float
     auc: float
-    brier_gain_interval: tuple[float, float]  # bootstrap 95% interval for brier_constant - brier
+    brier_gain_interval: tuple[float, float]  # bootstrap 95% interval for brier_constant - brier, resampling papers
     calibration: list[tuple[float, float, float, float, int]]  # (low, high, mean prediction, share replicated, n)
+    papers: int = 0  # the papers the findings come from: the bootstrap's unit
 
 
 def brier(p: list[float], y: list[int]) -> float:
@@ -187,18 +188,33 @@ def score(root: Path | str, predictions: list[dict], outcomes: list[dict], rules
     if problems:
         raise PermissionError("Scoring refused: " + "; ".join(problems))
     by_case = {row["case"]: row["outcome"] for row in outcomes if row["outcome"] in ("success", "failure")}
-    pairs = [(float(row["confidence"]), 1 if by_case[row["case"]] == "success" else 0)
-             for row in predictions if row["confidence"] and row["case"] in by_case]
-    if not pairs:
+    used = [row for row in predictions if row["confidence"] and row["case"] in by_case]
+    if not used:
         raise ValueError("no prediction has a usable outcome")
-    p, y = [a for a, _ in pairs], [b for _, b in pairs]
+    p = [float(row["confidence"]) for row in used]
+    y = [1 if by_case[row["case"]] == "success" else 0 for row in used]
+    papers = [source_of(row["finding"]) for row in used]
+    interval = brier_gain_interval(p, y, papers, constant, seed, draws)
+    return Score(len(p), sum(y) / len(y), brier(p, y), brier([constant] * len(p), y), log_loss(p, y), auc(p, y),
+                 interval, calibration(p, y), len(set(papers)))
+
+
+def brier_gain_interval(p: list[float], y: list[int], papers: list[str], constant: float, seed: int = 1,
+                        draws: int = 2000) -> tuple[float, float]:
+    """Bootstrap 95% interval for (Brier of the constant) - (Brier of the predictions).
+
+    Findings from one paper aren't independent, so each draw resamples whole papers, with replacement, and
+    takes every finding of each paper drawn (validation/PLAN.md).
+    """
+    by_paper: dict[str, list[int]] = {}
+    for i, paper in enumerate(papers):
+        by_paper.setdefault(paper, []).append(i)
+    keys = sorted(by_paper)
     rng = random.Random(seed)
     gains = []
     for _ in range(draws):
-        idx = [rng.randrange(len(p)) for _ in p]
+        idx = [i for _ in keys for i in by_paper[keys[rng.randrange(len(keys))]]]
         bp, by = [p[i] for i in idx], [y[i] for i in idx]
         gains.append(brier([constant] * len(bp), by) - brier(bp, by))
     gains.sort()
-    interval = (gains[int(0.025 * draws)], gains[int(0.975 * draws) - 1])
-    return Score(len(p), sum(y) / len(y), brier(p, y), brier([constant] * len(p), y), log_loss(p, y), auc(p, y),
-                 interval, calibration(p, y))
+    return gains[int(0.025 * draws)], gains[int(0.975 * draws) - 1]

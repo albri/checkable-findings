@@ -365,6 +365,7 @@ findings:
 
 conclusions:
   - id: lurquin2016.c1
+    denies: true
     says: People told to ignore on-screen words did no worse on a later working memory task than people who watched normally, even allowing for moderators.
     scope: {intervention: video-attention-control-task, outcome: working-memory-span, population: undergraduates}
     where: [{form: text, section: Abstract}]

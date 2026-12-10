@@ -35,9 +35,15 @@ Write `sources/<id>/source.yaml`.
     `policy_document`
   - `dataset`, described in [datasets.md](datasets.md)
 
-  Papers, preprints, systematic reviews and notices need a DOI.
+  Papers, preprints, systematic reviews and notices need a DOI, or, when the
+  version you read has none (a working paper, a report, an old journal
+  article), another identifier under `ids`. Never borrow the DOI of another
+  version, such as the later journal article: the fingerprint and the quotes
+  belong to the version you read.
 - **Other identifiers, when you have them:** `ids: {openalex, pmid, pmcid,
-  arxiv}`; an author as `{name, orcid}`; `institutions: [{name, ror}]`.
+  arxiv, ssrn, handle, isbn, jstor}`; a working paper as `working_paper:
+  {series, number, doi, url}`; anything else as `other: [{scheme, value}]`. An
+  author as `{name, orcid}`; `institutions: [{name, ror}]`.
 - **The file to point to**, best first:
   - the full text as JATS XML: PLOS's `...&type=manuscript` link, Frontiers'
     `/xml/nlm` link, or Europe PMC's
@@ -55,6 +61,25 @@ Write `sources/<id>/source.yaml`.
 
   It downloads the file again, confirms the fingerprint, and writes
   `.cache/sources/<id>/text.txt`. Quotes are checked against that text.
+- **What a script may fetch.** `groundwork fetch` reads the site's robots.txt
+  first and stops if it says no. A robots.txt it can't read (403, an error, no
+  answer) counts as a no; only a missing one (404 or 410) sets no rules. Never
+  get around a no or a bot check. Two ways are left:
+  - The publisher issued a key for scripts, such as a text-and-data-mining
+    key. Record it on the file entry as `credential: {issued_by, what, header,
+    env}`: the publisher's permission then stands in for robots.txt. The key
+    itself goes only in the environment variable that `env` names, never in a
+    file.
+  - Fetch it by hand and record `retrieved_by: person`.
+- **An archived copy.** If the page has gone or changed, an Internet Archive
+  capture will do. Point `url` at the capture with its 14-digit timestamp,
+  `https://web.archive.org/web/20210701000000id_/https://...`, never the
+  undated `/web/<url>` form, which moves to the newest capture. Add
+  `archived: {original_url, captured}`.
+- **Who fetched it:** `retrieved_by` is `script` (`groundwork fetch`), `agent`
+  (a model working for the project) or `person`. The project's own agents may
+  fetch items routed to people, under the same rules; record `retrieved_by:
+  agent`.
 
 ## 3. Write the records
 
@@ -140,6 +165,9 @@ its `where` entry so the checker can compare the picture with the text:
 plain sentence in `says`.
 - Set `hedged` if the source words it as a suggestion, and give its `scope` in
   concepts.
+- Set `denies: true` if it says something is not so: "did not", "no effect",
+  "does not reliably", "ruled out". A conclusion that answers a question with
+  `no_reliable_effect` counts as a denial without it.
 - What it rests on is written as links, below.
 - If it gives a general answer to a question in `questions/`, say so:
   `answers: {question: depletion-performance, stance: effect}`, or

@@ -1929,7 +1929,7 @@ conclusions:
     routes:
     - name: this-study
       step: 1.0
-      value: 0.4
+      value: 0.6
       premises:
       - carter2013.c1
     - name: carter2014
@@ -2047,23 +2047,23 @@ conclusions:
     not_read:
     - 'not read yet: The working memory task (OSPAN) is a fair measure of self-control. [lurquin2016.c4]'
   lurquin2016.c2:
-    confidence: 0.7
+    confidence: 0.8
     premises_read: 4
     premises: 5
     routes:
     - name: this-study
       step: 1.0
-      value: 0.6
+      value: 0.8
       premises:
       - lurquin2016.c1
     - name: carter2013
       step: 1.0
-      value: 0.4
+      value: 0.6
       premises:
       - carter2013.c1
     - name: xu2014
       step: 1.0
-      value: 0.2
+      value: 0.5
       premises:
       - xu2014.c1
     - name: carter2014
@@ -2149,7 +2149,7 @@ conclusions:
     routes:
     - name: this-study
       step: 1.0
-      value: 0.5
+      value: 0.7
       premises:
       - vadillo2018.c1
     - name: hagger2016
@@ -2179,13 +2179,13 @@ conclusions:
     - 'not read yet: Hagger et al. (2016) [hagger2016]'
     - 'not read yet: Carter et al. (2015) [carter2015]'
   vadillo2018.c3:
-    confidence: 0.6
+    confidence: 0.7
     premises_read: 2
     premises: 3
     routes:
     - name: this-study
       step: 1.0
-      value: 0.6
+      value: 0.7
       premises:
       - vadillo2018.f4
       - vadillo2018.f5
@@ -2248,13 +2248,13 @@ conclusions:
     - 'not read yet: Hagger et al. (2016) [hagger2016]'
     - 'not read yet: Dang et al. (2021) [dang2021]'
   xu2014.c1:
-    confidence: 0.4
+    confidence: 0.5
     premises_read: 6
     premises: 6
     routes:
     - name: main
       step: 1.0
-      value: 0.4
+      value: 0.5
       premises:
       - xu2014.f1
       - xu2014.f2
@@ -2265,13 +2265,13 @@ conclusions:
     flags: []
     not_read: []
   xu2014.c2:
-    confidence: 0.76
+    confidence: 0.79
     premises_read: 2
     premises: 3
     routes:
     - name: this-study
       step: 1.0
-      value: 0.2
+      value: 0.3
       premises:
       - xu2014.c1
     - name: carter2014

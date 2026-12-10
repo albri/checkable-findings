@@ -424,9 +424,10 @@ def cmd_score(args) -> int:
         print(error, file=sys.stderr)
         return 1
     lo, hi = s.brier_gain_interval
-    print(f"{s.n} case{'s' if s.n != 1 else ''}; {s.base_rate:.0%} replicated.")
+    print(f"{s.n} case{'s' if s.n != 1 else ''} from {s.papers} paper{'s' if s.papers != 1 else ''}; "
+          f"{s.base_rate:.0%} replicated.")
     print(f"Brier {s.brier:.3f} against {s.brier_constant:.3f} for the constant {args.constant}: "
-          f"improvement {s.brier_constant - s.brier:+.3f} (95% interval {lo:+.3f} to {hi:+.3f}).")
+          f"improvement {s.brier_constant - s.brier:+.3f} (95% interval {lo:+.3f} to {hi:+.3f}, resampling papers).")
     print(f"AUC {s.auc:.3f}; log loss {s.log_loss:.3f}.")
     print("Calibration (band: mean confidence, share replicated, n):")
     for band_lo, band_hi, mean_p, share, n in s.calibration:

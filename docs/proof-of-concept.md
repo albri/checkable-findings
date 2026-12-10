@@ -116,9 +116,12 @@ three smaller problems the corpus turned up, and one that a test on four other
 fields turned up. [RULES.md](../RULES.md#version-1-proposed-10-december-2026)
 has each change and why. In short:
 
-- A route whose evidence is narrower than its conclusion steps down (GRADE's
-  indirectness), and routes add up to at most 0.10 above the strongest.
-  Lurquin's general claim goes from 0.97 to 0.70.
+- A route whose evidence is known to be narrower than its conclusion steps
+  down (GRADE's indirectness), and routes add up to at most 0.10 above the
+  strongest. A missing link in the vocabulary is only flagged, and a
+  conclusion that denies something isn't charged. Lurquin's general claim, a
+  denial, goes from 0.97 to 0.80: its routes share studies, so they count
+  once.
 - The pooled findings that answer a question get a certainty the GRADE way,
   and count for or against every conclusion that says it answers that
   question. They pool to no reliable effect, with certainty 0.50. Dang's review,

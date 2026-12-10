@@ -76,6 +76,16 @@ def test_the_measures():
     assert bands[-1][2:] == pytest.approx((0.95, 1.0, 2))
 
 
+def test_the_bootstrap_resamples_whole_papers():
+    """Four findings from one paper: every draw takes that paper whole, so the interval has no width.
+    Resampling findings one by one would give a wide interval here."""
+    p, y = [0.9, 0.8, 0.2, 0.1], [1, 0, 1, 0]
+    one_paper = validation.brier_gain_interval(p, y, ["a2008"] * 4, 0.36, draws=500)
+    assert one_paper[0] == pytest.approx(one_paper[1])
+    four_papers = validation.brier_gain_interval(p, y, ["a", "b", "c", "d"], 0.36, draws=500)
+    assert four_papers[1] - four_papers[0] > 0.1
+
+
 def test_scoring_after_a_freeze(root):
     sample = [{"case": f"F{i}", "finding": "hart2007.f1", "replication_year": "2016", "replication": "rep2016"}
               for i in range(4)]
@@ -86,7 +96,7 @@ def test_scoring_after_a_freeze(root):
                 {"case": "F2", "outcome": "failure"}, {"case": "F3", "outcome": "failure"}]
     validation.write_freeze(root, "v0", "AB")
     s = validation.score(root, predictions, outcomes, "v0", 0.36, draws=200)
-    assert s.n == 4 and s.base_rate == 0.5 and s.auc == 1.0
+    assert s.n == 4 and s.papers == 1 and s.base_rate == 0.5 and s.auc == 1.0
     assert s.brier == pytest.approx(0.025)
     assert s.brier_constant == pytest.approx((2 * 0.64**2 + 2 * 0.36**2) / 4)
 
@@ -105,4 +115,4 @@ def test_commands(root, capsys):
     assert cli.main(["--root", str(root), "freeze", "--confirm"]) == 1  # needs --by
     assert cli.main(["--root", str(root), "freeze", "--confirm", "--by", "AB"]) == 0
     assert cli.main(["--root", str(root), "score", "--outcomes", str(outcomes)]) == 0
-    assert "1 case; 0% replicated." in capsys.readouterr().out
+    assert "1 case from 1 paper; 0% replicated." in capsys.readouterr().out

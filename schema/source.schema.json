@@ -141,9 +141,75 @@
             "bytes",
             "text"
           ]
+        },
+        "retrieved_by": {
+          "description": "Who downloaded it: `script` (groundwork fetch or another program), `agent` (an AI agent working for a person, which may fetch items a brief routed to people) or `person` (in a browser).",
+          "enum": [
+            "script",
+            "agent",
+            "person"
+          ]
+        },
+        "credential": {
+          "description": "A credential the publisher issued for scripts, such as a text-and-data-mining key. It overrides robots.txt for this file; without one, robots.txt wins. The key itself is never recorded: `env` names the environment variable that holds it, and `header` the HTTP header it is sent in.",
+          "type": "object",
+          "required": [
+            "issued_by",
+            "what"
+          ],
+          "properties": {
+            "issued_by": {
+              "type": "string"
+            },
+            "what": {
+              "type": "string"
+            },
+            "header": {
+              "type": "string"
+            },
+            "env": {
+              "type": "string",
+              "pattern": "^[A-Z][A-Z0-9_]*$"
+            }
+          },
+          "additionalProperties": false
+        },
+        "archived": {
+          "description": "The file is an Internet Archive (Wayback Machine) capture: `original_url` is where it was published, and `url` is the capture, pinned to its 14-digit timestamp (add id_ after it for the raw bytes).",
+          "type": "object",
+          "required": [
+            "original_url",
+            "captured"
+          ],
+          "properties": {
+            "original_url": {
+              "type": "string"
+            },
+            "captured": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          "additionalProperties": false
         }
       },
-      "additionalProperties": false
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "archived"
+            ]
+          },
+          "then": {
+            "properties": {
+              "url": {
+                "pattern": "^https://web\\.archive\\.org/web/[0-9]{14}(id_)?/\\S+$"
+              }
+            }
+          }
+        }
+      ]
     },
     "dataset": {
       "description": "A dataset of measurements by place and period, such as the panels linkfinder reads. Long format: place, period, series, value.",
@@ -322,7 +388,7 @@
         "doi": {
           "type": "string",
           "pattern": "^10\\.[0-9]{4,9}/\\S+$",
-          "description": "Required for papers, preprints, reviews and notices; optional for the rest."
+          "description": "The DOI of this version of the work. Papers, preprints, reviews and notices need a DOI, or, when they have none, another identifier in `ids`. Never borrow the DOI of another version (a working paper's for the published article): record that under ids.working_paper."
         },
         "title": {
           "type": "string"
@@ -378,7 +444,7 @@
           }
         },
         "ids": {
-          "description": "Other identifiers for the same work.",
+          "description": "Other identifiers for the same work, and the identifiers of a work that has no DOI.",
           "type": "object",
           "properties": {
             "openalex": {
@@ -395,9 +461,68 @@
             },
             "arxiv": {
               "type": "string"
+            },
+            "working_paper": {
+              "description": "The working-paper version, e.g. NBER Working Paper 4509, with its own DOI if it has one.",
+              "type": "object",
+              "required": [
+                "series",
+                "number"
+              ],
+              "properties": {
+                "series": {
+                  "type": "string"
+                },
+                "number": {
+                  "type": "string"
+                },
+                "doi": {
+                  "type": "string",
+                  "pattern": "^10\\.[0-9]{4,9}/\\S+$"
+                },
+                "url": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            },
+            "ssrn": {
+              "type": "string",
+              "pattern": "^[0-9]+$"
+            },
+            "handle": {
+              "description": "A Handle, e.g. 2066/130176.",
+              "type": "string"
+            },
+            "isbn": {
+              "type": "string"
+            },
+            "jstor": {
+              "type": "string"
+            },
+            "other": {
+              "description": "Any other identifier, with its scheme.",
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "scheme",
+                  "value"
+                ],
+                "properties": {
+                  "scheme": {
+                    "type": "string"
+                  },
+                  "value": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           },
-          "additionalProperties": false
+          "additionalProperties": false,
+          "minProperties": 1
         },
         "institutions": {
           "type": "array",
@@ -455,8 +580,17 @@
             }
           },
           "then": {
-            "required": [
-              "doi"
+            "anyOf": [
+              {
+                "required": [
+                  "doi"
+                ]
+              },
+              {
+                "required": [
+                  "ids"
+                ]
+              }
             ]
           }
         },

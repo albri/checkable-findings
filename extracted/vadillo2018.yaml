@@ -202,6 +202,7 @@ findings:
 
 conclusions:
   - id: vadillo2018.c1
+    denies: true
     says: In more than 2000 Many Labs 3 participants, doing a short Stroop task before unsolvable anagrams did not make people give up on the anagrams any sooner.
     scope: {intervention: stroop-task, outcome: persistence, population: adults}
     where: [{form: text, section: Abstract}]
@@ -223,6 +224,7 @@ conclusions:
         sizes for Stroop studies as its yardstick (vadillo2018.l5).
 
   - id: vadillo2018.c3
+    denies: true
     says: Persistence on impossible anagrams or puzzles may not be a sensitive measure of ego depletion.
     hedged: true
     scope: {outcome: persistence, population: people}

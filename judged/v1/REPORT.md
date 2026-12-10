@@ -19,16 +19,16 @@ Each finding's steps are filed under GRADE's reasons for marking evidence down (
 | dang2018.c1 | Exerting self-control lowers performance on a later self-control task by a small to medium amount, even after trim-and-fill correction for small-study bias, though these analyses are not strong enough for a firm conclusion that the effect exists. | 0.35 | 2 of 2 |  |
 | dang2018.c2 | Watching a video while ignoring words on screen (the attention video task) does not reliably deplete self-control. | 0.70 | 1 of 1 |  |
 | lurquin2016.c1 | People told to ignore on-screen words did no worse on a later working memory task than people who watched normally, even allowing for moderators. | 0.80 | 4 of 5 | unread premises |
-| lurquin2016.c2 | Ego depletion may not be a reliable effect. | 0.70 | 4 of 5 | unread premises |
+| lurquin2016.c2 | Ego depletion may not be a reliable effect. | 0.80 | 4 of 5 | unread premises |
 | lurquin2016.c3 | Many people told to ignore the words didn't fully, and many in the comparison group tried to ignore them anyway, which blurs the line between the two conditions. | 0.50 | 4 of 4 |  |
 | lurquin2016.c4 | The working memory task (OSPAN) is a fair measure of self-control. | unknown | 0 of 3 | unread premises |
 | vadillo2018.c1 | In more than 2000 Many Labs 3 participants, doing a short Stroop task before unsolvable anagrams did not make people give up on the anagrams any sooner. | 0.70 | 3 of 3 |  |
 | vadillo2018.c2 | Ego depletion may not be a real effect. | 0.70 | 2 of 4 | unread premises |
-| vadillo2018.c3 | Persistence on impossible anagrams or puzzles may not be a sensitive measure of ego depletion. | 0.60 | 2 of 3 | scope: population, unread premises |
+| vadillo2018.c3 | Persistence on impossible anagrams or puzzles may not be a sensitive measure of ego depletion. | 0.70 | 2 of 3 | scope: population, unread premises |
 | vohs2021.c1 | In the preregistered tests, using self-control on a first task did not worsen self-control on a later task, so ego depletion is not as reliable or robust as previously assumed. | 0.80 | 1 of 1 |  |
 | vohs2021.c2 | Taken with two other multilab tests, the ego depletion effect is likely small, and may be zero. | 0.80 | 1 of 3 | unread premises |
-| xu2014.c1 | In four studies, a hard letter-crossing task did not lower later handgrip persistence or Stroop performance compared with an easy version, in community adults or young adults. | 0.40 | 6 of 6 | scope: outcome |
-| xu2014.c2 | Depletion may have more limited effects than published studies imply, perhaps partly because of publication bias. | 0.76 | 2 of 3 | unread premises |
+| xu2014.c1 | In four studies, a hard letter-crossing task did not lower later handgrip persistence or Stroop performance compared with an easy version, in community adults or young adults. | 0.50 | 6 of 6 | scope: outcome |
+| xu2014.c2 | Depletion may have more limited effects than published studies imply, perhaps partly because of publication bias. | 0.79 | 2 of 3 | unread premises |
 
 ## Findings
 
@@ -245,7 +245,7 @@ route 'this-study' (step 1.00, default for supports):
         note: The paper doesn't say whether this analysis was planned; counted as not preregistered.
       = lowest of step and premises: min(1.00, 0.60, 0.60, 0.70) = 0.60
   = lowest of step and premises: min(1.00, 0.60) = 0.60
-  indirect: its evidence doesn't cover the conclusion's intervention (narrower), outcome (narrower), population (narrower): −0.20 = 0.40
+  its evidence is narrower (intervention (narrower), outcome (narrower), population (narrower)), but the conclusion denies something, so indirectness isn't charged
 route 'carter2014' (step 1.00, default for supports):
   supports conclusion carter2014.c1 "Once small-study effects such as publication bias are corrected for, the published tests of ego depletion in Hagger et al.'s meta-analysis show no effect distinguishable from zero.": 0.70
     route 'main' (step 1.00, default for assumes and supports):
@@ -421,7 +421,7 @@ Coverage: not read yet: The working memory task (OSPAN) is a fair measure of sel
 
 ```text
 lurquin2016.c2: Ego depletion may not be a reliable effect.
-Confidence 0.70 under rules v1
+Confidence 0.80 under rules v1
 
 route 'this-study' (step 1.00, default for supports):
   supports conclusion lurquin2016.c1 "People told to ignore on-screen words did no worse on a later working memory task than people who watched normally, even allowing for moderators.": 0.80
@@ -446,7 +446,7 @@ route 'this-study' (step 1.00, default for supports):
             not in the corpus yet, so it can't be counted
       = lowest of step and premises: min(1.00, 0.80, 0.80, 0.80, 0.80) = 0.80
   = lowest of step and premises: min(1.00, 0.80) = 0.80
-  indirect: its evidence doesn't cover the conclusion's intervention (narrower), outcome (narrower), population (narrower): −0.20 = 0.60
+  its evidence is narrower (intervention (narrower), outcome (narrower), population (narrower)), but the conclusion denies something, so indirectness isn't charged
 route 'carter2013' (step 1.00, default for supports):
   supports conclusion carter2013.c1 "For people who swished a control drink (unsweetened or sucralose-sweetened), doing two self-control tasks first did not lower their later working memory performance.": 0.60
     it rests on (step 1.00, default for assumes and supports):
@@ -463,9 +463,9 @@ route 'carter2013' (step 1.00, default for supports):
         note: The paper doesn't say whether this analysis was planned; counted as not preregistered.
       = lowest of step and premises: min(1.00, 0.60, 0.60, 0.70) = 0.60
   = lowest of step and premises: min(1.00, 0.60) = 0.60
-  indirect: its evidence doesn't cover the conclusion's intervention (narrower), outcome (narrower), population (narrower): −0.20 = 0.40
+  its evidence is narrower (intervention (narrower), outcome (narrower), population (narrower)), but the conclusion denies something, so indirectness isn't charged
 route 'xu2014' (step 1.00, default for supports):
-  supports conclusion xu2014.c1 "In four studies, a hard letter-crossing task did not lower later handgrip persistence or Stroop performance compared with an easy version, in community adults or young adults.": 0.40
+  supports conclusion xu2014.c1 "In four studies, a hard letter-crossing task did not lower later handgrip persistence or Stroop performance compared with an easy version, in community adults or young adults.": 0.50
     it rests on (step 1.00, default for supports):
       supports finding xu2014.f1 "Handgrip persistence after the hard vs easy letter-crossing task, community adults": 0.60
         base 0.60: randomised experiment 0.80; imprecise (52 people) -0.10; unclear if preregistered -0.10
@@ -486,9 +486,9 @@ route 'xu2014' (step 1.00, default for supports):
         base 0.60: randomised experiment 0.80; imprecise (84 people) -0.10; unclear if preregistered -0.10
         note: The paper doesn't say whether this analysis was planned; counted as not preregistered.
       = lowest of step and premises: min(1.00, 0.60, 0.50, 0.70, 0.50, 0.50, 0.60) = 0.50
-      indirect: its evidence doesn't cover the conclusion's outcome (narrower): −0.10 = 0.40
-  = lowest of step and premises: min(1.00, 0.40) = 0.40
-  indirect: its evidence doesn't cover the conclusion's intervention (narrower), population (narrower): −0.20 = 0.20
+      its evidence is narrower (outcome (narrower)), but the conclusion denies something, so indirectness isn't charged
+  = lowest of step and premises: min(1.00, 0.50) = 0.50
+  its evidence is narrower (intervention (narrower), population (narrower)), but the conclusion denies something, so indirectness isn't charged
 route 'carter2014' (step 1.00, default for supports):
   supports conclusion carter2014.c1 "Once small-study effects such as publication bias are corrected for, the published tests of ego depletion in Hagger et al.'s meta-analysis show no effect distinguishable from zero.": 0.70
     route 'main' (step 1.00, default for assumes and supports):
@@ -527,7 +527,7 @@ route 'carter2015' (step 1.00, default for supports):
 route 'question depletion-performance': the question it answers, "Does exerting self-control lower performance on a later task that needs self-control?"
   9 findings pool to d = +0.01 [-0.10, +0.12]: no reliable effect (`groundwork lineup --question depletion-performance`)
   certainty 0.50: 9 findings pooled, the weakest design a randomised experiment 0.80; 58% of the weight not preregistered -0.10; I² = 48%; 70% of the weight lines up only through a mapping held below 1 -0.10; pooled interval -0.10 to +0.12 rules out an effect of 0.2 either way; papers chosen by hand, not by a systematic search -0.10
-the routes share samples, labs or datasets, so they count once: the strongest, 0.70
+the routes share samples, labs or datasets, so they count once: the strongest, 0.80
 
 Note: 1 of 5 premises can't be read yet (papers not in the corpus, or conclusions with nothing under them); the number uses only what can be read.
 Note: Some routes share a sample, lab or dataset, so they count once.
@@ -604,7 +604,7 @@ route 'this-study' (step 1.00, default for supports):
         base 0.70: randomised experiment 0.80; 2062 people: precise enough; not preregistered -0.10
       = lowest of step and premises: min(1.00, 0.70, 0.70, 0.70) = 0.70
   = lowest of step and premises: min(1.00, 0.70) = 0.70
-  indirect: its evidence doesn't cover the conclusion's intervention (narrower), outcome (narrower), population (narrower): −0.20 = 0.50
+  its evidence is narrower (intervention (narrower), outcome (narrower), population (narrower)), but the conclusion denies something, so indirectness isn't charged
 route 'hagger2016' (step 1.00, default for supports):
   supports source hagger2016 "Hagger et al. (2016)": unknown
     not in the corpus yet, so it can't be counted
@@ -643,7 +643,7 @@ Coverage: not read yet: Hagger et al. (2016) [hagger2016]; not read yet: Carter 
 
 ```text
 vadillo2018.c3: Persistence on impossible anagrams or puzzles may not be a sensitive measure of ego depletion.
-Confidence 0.60 under rules v1
+Confidence 0.70 under rules v1
 
 route 'this-study' (step 1.00, default for supports):
   supports finding vadillo2018.f4 "Doing the anagrams later in the session lowered persistence slightly": 0.70
@@ -651,12 +651,12 @@ route 'this-study' (step 1.00, default for supports):
   supports finding vadillo2018.f5 "Persistence barely correlated with how far into the session the anagrams came": 0.70
     base 0.70: randomised experiment 0.80; 2062 people: precise enough; not preregistered -0.10
   = lowest of step and premises: min(1.00, 0.70, 0.70) = 0.70
-  indirect: its evidence doesn't cover the conclusion's population (narrower): −0.10 = 0.60
+  its evidence is narrower (population (narrower)), but the conclusion denies something, so indirectness isn't charged
 route 'carter2015' (step 1.00, default for supports):
   supports source carter2015 "Carter et al. (2015)": unknown
     not in the corpus yet, so it can't be counted
 
-Flag (scope: population): The conclusion is about people in general; its evidence is about adults, which is narrower (the link holds with confidence 1.00). Rules v0 only flag this; v1 also lower the number (indirectness).
+Flag (scope: population): The conclusion is about people in general; its evidence is about adults, which is narrower (the link holds with confidence 1.00). Rules v0 only flag this; v1 also lower the number (indirectness), unless the conclusion denies something.
 Note: 1 of 3 premises can't be read yet (papers not in the corpus, or conclusions with nothing under them); the number uses only what can be read.
 Coverage: not read yet: Carter et al. (2015) [carter2015].
 ```
@@ -703,7 +703,7 @@ Coverage: not read yet: Hagger et al. (2016) [hagger2016]; not read yet: Dang et
 
 ```text
 xu2014.c1: In four studies, a hard letter-crossing task did not lower later handgrip persistence or Stroop performance compared with an easy version, in community adults or young adults.
-Confidence 0.40 under rules v1
+Confidence 0.50 under rules v1
 
 it rests on (step 1.00, default for supports):
   supports finding xu2014.f1 "Handgrip persistence after the hard vs easy letter-crossing task, community adults": 0.60
@@ -725,17 +725,17 @@ it rests on (step 1.00, default for supports):
     base 0.60: randomised experiment 0.80; imprecise (84 people) -0.10; unclear if preregistered -0.10
     note: The paper doesn't say whether this analysis was planned; counted as not preregistered.
   = lowest of step and premises: min(1.00, 0.60, 0.50, 0.70, 0.50, 0.50, 0.60) = 0.50
-  indirect: its evidence doesn't cover the conclusion's outcome (narrower): −0.10 = 0.40
+  its evidence is narrower (outcome (narrower)), but the conclusion denies something, so indirectness isn't charged
 
-Flag (scope: outcome): The conclusion is about how well someone does on a later task that needs self-control; its evidence is about how long or how many times someone keeps trying at a hard task before giving up, which is narrower (the link holds with confidence 0.80). Rules v0 only flag this; v1 also lower the number (indirectness).
+Flag (scope: outcome): The conclusion is about how well someone does on a later task that needs self-control; its evidence is about how long or how many times someone keeps trying at a hard task before giving up, which is narrower (the link holds with confidence 0.80). Rules v0 only flag this; v1 also lower the number (indirectness), unless the conclusion denies something.
 ```
 
 ```text
 xu2014.c2: Depletion may have more limited effects than published studies imply, perhaps partly because of publication bias.
-Confidence 0.76 under rules v1
+Confidence 0.79 under rules v1
 
 route 'this-study' (step 1.00, default for supports):
-  supports conclusion xu2014.c1 "In four studies, a hard letter-crossing task did not lower later handgrip persistence or Stroop performance compared with an easy version, in community adults or young adults.": 0.40
+  supports conclusion xu2014.c1 "In four studies, a hard letter-crossing task did not lower later handgrip persistence or Stroop performance compared with an easy version, in community adults or young adults.": 0.50
     it rests on (step 1.00, default for supports):
       supports finding xu2014.f1 "Handgrip persistence after the hard vs easy letter-crossing task, community adults": 0.60
         base 0.60: randomised experiment 0.80; imprecise (52 people) -0.10; unclear if preregistered -0.10
@@ -756,9 +756,9 @@ route 'this-study' (step 1.00, default for supports):
         base 0.60: randomised experiment 0.80; imprecise (84 people) -0.10; unclear if preregistered -0.10
         note: The paper doesn't say whether this analysis was planned; counted as not preregistered.
       = lowest of step and premises: min(1.00, 0.60, 0.50, 0.70, 0.50, 0.50, 0.60) = 0.50
-      indirect: its evidence doesn't cover the conclusion's outcome (narrower): −0.10 = 0.40
-  = lowest of step and premises: min(1.00, 0.40) = 0.40
-  indirect: its evidence doesn't cover the conclusion's intervention (narrower), population (narrower): −0.20 = 0.20
+      its evidence is narrower (outcome (narrower)), but the conclusion denies something, so indirectness isn't charged
+  = lowest of step and premises: min(1.00, 0.50) = 0.50
+  indirect: its evidence doesn't cover the conclusion's intervention (narrower), population (narrower): −0.20 = 0.30
 route 'carter2014' (step 1.00, default for supports):
   supports conclusion carter2014.c2 "The published studies overstate the depletion effect, most likely because of publication bias.": 0.70
     it rests on (step 1.00, default for assumes and supports):
@@ -782,7 +782,7 @@ route 'carter2014' (step 1.00, default for supports):
 route 'carter2013b' (step 1.00, default for supports):
   supports source carter2013b "Carter and McCullough (2013)": unknown
     not in the corpus yet, so it can't be counted
-independent routes add up: 1 − (1 − 0.20) × (1 − 0.70) = 0.76
+independent routes add up: 1 − (1 − 0.30) × (1 − 0.70) = 0.79
 
 Note: 1 of 3 premises can't be read yet (papers not in the corpus, or conclusions with nothing under them); the number uses only what can be read.
 Coverage: not read yet: Carter and McCullough (2013) [carter2013b].
