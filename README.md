@@ -14,17 +14,7 @@ This repo is a small, working version: a record format, a checker, scoring rules
 
 The pattern looks something like this (the papers are made up):
 
-```text
-                                              how sure     what's
-                                              it sounds    underneath
-  Paper A    "these results suggest self-     [###.....]   72 students
-              control runs out with use"
-  Paper B    "earlier work shows self-        [######..]   the same 72
-  (cites A)   control runs out with use"
-  Paper C    "because willpower runs out,     [########]   still the
-  (cites B)   schedule hard decisions                      same 72
-              early in the day"
-```
+![Three made-up papers stacked like a tower on one small block of 72 students. Paper A says "these results suggest self-control runs out with use" and sounds a little sure. Paper B cites A and says "earlier work shows self-control runs out with use", and sounds fairly sure. Paper C cites B and says "because willpower runs out, schedule hard decisions early in the day", and sounds completely sure. What's underneath all three is still the same 72 students.](docs/figures/paper-chain.svg)
 
 I don't think anyone does anything wrong here. Each author summarises the one before slightly more confidently, which is just what people do, but the evidence underneath never changes, and by Paper C you can't see the 72 students any more.
 
@@ -38,34 +28,17 @@ AI loves proofs, mostly because a proof can be checked. In November Levent Alpö
 
 Science can't have that library, at least not the same one, because you can't prove a finding. You can only say how much you trust it, and why. So the closest thing is a library where every block says how much weight it can take:
 
-```text
-                 in Lean                    in science
-  status         proved, or not             a confidence from 0 to 1,
-                                            with its reasons
-  lifetime       true forever               measured on someone,
-                                            somewhere, at some point
-  dependencies   each theorem names         most citations are background;
-                 exactly what it uses       the real dependencies have to
-                                            be found
-```
+|              | In Lean                                 | In science                                                             |
+| ------------ | --------------------------------------- | ---------------------------------------------------------------------- |
+| Status       | proved, or not                          | a confidence from 0 to 1, with its reasons                             |
+| Lifetime     | true forever                            | measured on someone, somewhere, at some point                          |
+| Dependencies | each theorem names exactly what it uses | most citations are background; the real dependencies have to be found |
 
 ## The idea
 
 Read a source and write down what it says in the same shape every time. There are four kinds of record:
 
-```text
-  SOURCE      a paper, dataset, trial registration, retraction...
-   |
-   +-- FINDING     what was measured, on whom, how big, how precise,
-   |               plus the exact words it came from
-   |
-   +-- CONCLUSION  what the authors say it means, and about who
-
-  LINK        finding    --supports---->  conclusion
-              conclusion --assumes----->  another paper's conclusion
-              finding    --contradicts->  finding (from a replication)
-              source     --mentions---->  source (most citations)
-```
+![A SOURCE (a paper, dataset, trial registration, retraction...) holds FINDINGS and CONCLUSIONS. A FINDING is what was measured, on whom, how big, how precise, plus the exact words it came from. A CONCLUSION is what the authors say it means, and about who. Every arrow is a LINK record: a finding supports a conclusion; a conclusion assumes another paper's conclusion; a finding from a replication contradicts a finding; a source mentions another source, which is what most citations are.](docs/figures/record-kinds.svg)
 
 A real finding from the repo, trimmed a bit:
 
@@ -94,31 +67,13 @@ The paper's own wording sits next to a shared concept (`as_written` next to `con
 
 Each finding starts with a score based on how it was done: 0.80 for a randomised experiment, 0.60 for an observational study, then 0.10 off for fewer than 100 people and 0.10 off for not being preregistered ([RULES.md](RULES.md) has the rest). So a small experiment like Paper A, with 72 students and no preregistration, starts at 0.60. Then there are two rules for how scores combine:
 
-```text
-  a chain is only as strong as its weakest link
-      [0.90]---[0.12]---[0.80]                     ->  0.12
+![Two rules. A chain is only as strong as its weakest link: links scored 0.90, 0.12 and 0.80 give 0.12. Two separate chains are harder to break than one: with chain A at 0.12 and chain B at 0.50, both fail with 0.88 × 0.50 = 0.44, so at least one holds with 1 − 0.44 = 0.56.](docs/figures/scoring-rules.svg)
 
-  two separate chains are harder to break than one
-      chain A 0.12, chain B 0.50
-      both fail:  0.88 x 0.50 = 0.44
-      so at least one holds:  1 - 0.44             ->  0.56
-```
+And a failed replication lowers whatever it contradicts. In version 0 the contradicted score is multiplied by one minus the replication's own starting score, so a large preregistered replication starting at 0.80 takes a 0.60 finding down to 0.12, and everything built on it is recomputed. On a small, made-up web of conclusions, where each arrow points to a conclusion built on the one before:
 
-And a failed replication lowers whatever it contradicts. In version 0 the contradicted score is multiplied by one minus the replication's own starting score, so a large preregistered replication starting at 0.80 takes a 0.60 finding down to 0.12, and everything built on it is recomputed. On a small, made-up web of conclusions, where each indented line builds on the one above it:
+![A big preregistered replication contradicts "self-control is a limited resource", which drops from 0.60 to 0.12. Built on it, "restraint cuts later effort" drops from 0.60 to 0.12, and on that, "schedule hard decisions early" drops from 0.60 to 0.12. Also built on it, "glucose restores self-control" drops from 0.60 to 0.12, and on that, "fatigue lowers diligence", which is also built on separate field data, drops only from 0.80 to 0.56.](docs/figures/replication-cascade.svg)
 
-```text
-  a big preregistered replication contradicts the first line
-
-                                            before     after
-  self-control is a limited resource         0.60  ->  0.12
-    restraint cuts later effort              0.60  ->  0.12
-      schedule hard decisions early          0.60  ->  0.12
-    glucose restores self-control            0.60  ->  0.12
-      fatigue lowers diligence               0.80  ->  0.56
-        (also built on separate field data)
-```
-
-Those are the numbers the code prints for this example. The advice about scheduling decisions is two steps away from the replication and never mentions it, but it drops just as far. The last one drops less, because one of its two chains never depended on the theory.
+Those are the numbers the code prints for this example. The advice about scheduling decisions is two steps away from the replication and never mentions it, but it drops just as far. The fatigue one drops less, because one of its two chains never depended on the theory.
 
 Like Lean's kernel, the scoring is deliberately dumb. It never asks whether a claim sounds plausible, only what the recorded evidence adds up to. That might be wrong, because surprising results do replicate less often, but I'd rather test whether plausibility should count than build it in from the start.
 
