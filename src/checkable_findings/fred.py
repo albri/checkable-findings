@@ -167,9 +167,14 @@ def p_from_r(r: float | None, n: float | None) -> float | None:
     return stats.p_from_r(r, n - 2)
 
 
+def original_p(row: dict) -> float | None:
+    """The original's p as FReD's significance_r criterion works it out: from its effect size as r, and n_o."""
+    return p_from_r(to_r(row["es_value_o"], row["es_type_o"], row["es_not_convertible_o"]), number(row["n_o"]))
+
+
 def original_significant(row: dict) -> bool | None:
     """True, False, or None when FReD can't tell (no r, or no usable N)."""
-    p = p_from_r(to_r(row["es_value_o"], row["es_type_o"], row["es_not_convertible_o"]), number(row["n_o"]))
+    p = original_p(row)
     return None if p is None else p < 0.05
 
 
@@ -231,9 +236,10 @@ def draw(rows: list[dict], size: int, seed: int) -> tuple[list[dict], dict]:
 # --- what predict reads ------------------------------------------------------------------------------
 
 def sample_rows(rows: list[dict], cases: list[dict]) -> tuple[list[dict], list[str]]:
-    """(rows for validation/sample.csv, problems). One row per readable case: its finding, and the year of the
-    replication FReD pairs it with (year_r, read only to date the prediction). The replication isn't in the
-    corpus, so `replication` is empty. No outcome column is read."""
+    """(rows for validation/sample.csv, problems). One row per readable case: its finding, the year of the
+    replication FReD pairs it with (year_r, read only to date the prediction), and the original's n and p, which
+    the two comparison rankings in validation/PLAN.md use. The p is the one the draw judged significance by. The
+    replication isn't in the corpus, so `replication` is empty. No outcome column is read."""
     by_uid = {row["effect_uid"]: row for row in rows}
     out, problems = [], []
     for case in cases:
@@ -244,6 +250,11 @@ def sample_rows(rows: list[dict], cases: list[dict]) -> tuple[list[dict], list[s
         if year is None:
             problems.append(f"{case['case']}: no replication year for {case['fred_effect_uid']}")
             continue
+        p = original_p(row)
+        if p is None:  # the draw needed this p, so only a row that changed since could lack it
+            problems.append(f"{case['case']}: FReD gives no p for the original of {case['fred_effect_uid']}")
+            continue
         out.append({"case": case["case"], "effect_uid": case["fred_effect_uid"], "finding": case["finding"],
-                    "replication_year": str(int(year)), "replication": ""})
+                    "replication_year": str(int(year)), "replication": "", "original_n": row["n_o"],
+                    "original_p": repr(p)})
     return out, problems

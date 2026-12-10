@@ -419,7 +419,11 @@ def cmd_draw(args) -> int:
 
 def cmd_predict(args) -> int:
     sample = validation.read_csv(args.sample)
-    rows = validation.predict(args.root, sample, args.rules)
+    try:
+        rows = validation.predict(args.root, sample, args.rules)
+    except ValueError as error:
+        print(error, file=sys.stderr)
+        return 1
     out = Path(args.out or Path(args.root) / "validation" / f"predictions-{args.rules}.csv")
     validation.write_csv(out, rows)
     missing = [r for r in rows if not r["confidence"]]
@@ -432,7 +436,7 @@ def cmd_score(args) -> int:
     outcomes = validation.read_csv(args.outcomes)
     try:
         s = validation.score(args.root, predictions, outcomes, args.rules, args.constant)
-    except PermissionError as error:
+    except (PermissionError, ValueError) as error:
         print(error, file=sys.stderr)
         return 1
     lo, hi = s.brier_gain_interval
@@ -441,9 +445,19 @@ def cmd_score(args) -> int:
     print(f"Brier {s.brier:.3f} against {s.brier_constant:.3f} for the constant {args.constant}: "
           f"improvement {s.brier_constant - s.brier:+.3f} (95% interval {lo:+.3f} to {hi:+.3f}, resampling papers).")
     print(f"AUC {s.auc:.3f}; log loss {s.log_loss:.3f}.")
+    print(f"AUC of the comparisons: the original's sample size alone {s.auc_sample_size:.3f}, "
+          f"its p-value alone {s.auc_p_value:.3f}.")
     print("Calibration (band: mean confidence, share replicated, n):")
     for band_lo, band_hi, mean_p, share, n in s.calibration:
         print(f"  {band_lo:.1f}–{band_hi:.1f}: {mean_p:.2f}, {share:.2f}, {n}")
+    if s.dropped:
+        print(f"Not scored ({len(s.dropped)}):")
+        for case, why in s.dropped:
+            print(f"  {case}: {why}")
+    print("\nThe pass test (validation/PLAN.md): both must hold.")
+    print(f"  1. Brier beats the constant, with its interval above zero: {'yes' if s.brier_passes else 'no'}")
+    print(f"  2. AUC above 0.5 and above both comparisons: {'yes' if s.auc_passes else 'no'}")
+    print(f"Rules {args.rules} {'pass' if s.passes else 'fail'}.")
     return 0
 
 
@@ -515,7 +529,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--by", help="who agreed to the freeze")
     p.set_defaults(run=cmd_freeze)
 
-    p = sub.add_parser("cases", help="write the CSV predict reads: each readable case's finding and replication year")
+    p = sub.add_parser("cases", help="write the CSV predict reads: each readable case's finding, replication year, "
+                                     "and the original's n and p")
     p.add_argument("--fred", required=True, help="the pinned release's fred.csv")
     p.add_argument("--cases", default="validation/corpus/cases.csv")
     p.add_argument("--out", default="validation/sample.csv")

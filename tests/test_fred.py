@@ -91,11 +91,22 @@ def test_reading_drops_every_outcome_column(tmp_path: Path):
 
 
 def test_the_sample_csv_has_each_readable_case_and_its_replication_year():
-    rows = [_row(effect_uid="fe1", year_r="2016"), _row(effect_uid="fe2", year_r="NA")]
+    rows = [_row(effect_uid="fe1", year_r="2016"), _row(effect_uid="fe2", year_r="NA"),
+            _row(effect_uid="fe3", es_type_o="beta (std)")]
     cases = [{"case": "P1-001", "fred_effect_uid": "fe1", "finding": "a2010.f1", "status": "extracted"},
              {"case": "P1-002", "fred_effect_uid": "fe2", "finding": "b2011.f2", "status": "extracted"},
-             {"case": "P1-003", "fred_effect_uid": "fe1", "finding": "", "status": "not readable"}]
+             {"case": "P1-003", "fred_effect_uid": "fe1", "finding": "", "status": "not readable"},
+             {"case": "P1-004", "fred_effect_uid": "fe3", "finding": "c2012.f1", "status": "extracted"}]
     out, problems = fred.sample_rows(rows, cases)
     assert out == [{"case": "P1-001", "effect_uid": "fe1", "finding": "a2010.f1", "replication_year": "2016",
-                    "replication": ""}]
-    assert problems == ["P1-002: no replication year for fe2"]
+                    "replication": "", "original_n": "50", "original_p": repr(fred.p_from_r(0.3, 50))}]
+    assert problems == ["P1-002: no replication year for fe2", "P1-004: FReD gives no p for the original of fe3"]
+
+
+def test_the_sample_carries_the_p_the_draw_judged_significance_by():
+    """The p-value comparison in validation/PLAN.md ranks by the same number the draw used for eligibility."""
+    row = _row(es_value_o="t(48) = 2.5", es_type_o="test statistic")
+    case = {"case": "P1-001", "fred_effect_uid": "fe0001", "finding": "a2010.f1", "status": "extracted"}
+    (out,), _ = fred.sample_rows([row], [case])
+    assert float(out["original_p"]) == fred.original_p(row) == pytest.approx(0.0159, abs=1e-4)
+    assert fred.original_significant(row) is True
