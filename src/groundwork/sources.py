@@ -15,6 +15,10 @@ robots.txt that is missing (404 or 410) sets no rules. One that can't be read
 issued for scripts, recorded on the file entry, overrides robots.txt. The key is
 taken from the environment, never from the repository. An Internet Archive
 capture is fetched like any other URL, pinned to its timestamp.
+
+PDFs are turned into text with pdftotext (from poppler), which must be on the
+PATH. Ligatures (fi, fl, ff) are written out, so a quote typed from the page
+matches.
 """
 
 from __future__ import annotations
@@ -22,6 +26,8 @@ from __future__ import annotations
 import hashlib
 import os
 import re
+import shutil
+import subprocess
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -42,8 +48,25 @@ def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+LIGATURES = {"\ufb00": "ff", "\ufb01": "fi", "\ufb02": "fl", "\ufb03": "ffi", "\ufb04": "ffl", "\ufb05": "st", "\ufb06": "st"}
+
+
 def to_text(path: Path) -> str:
+    if path.suffix.lower() == ".pdf":
+        return pdf_to_text(path)
     return html_to_text(path) if path.suffix in (".html", ".htm") else jats_to_text(path)
+
+
+def pdf_to_text(path: Path) -> str:
+    """A PDF's text in reading order, through pdftotext, with ligatures written out."""
+    if shutil.which("pdftotext") is None:
+        raise RuntimeError("pdftotext isn't installed; it comes with poppler (brew install poppler)")
+    done = subprocess.run(["pdftotext", "-enc", "UTF-8", "-nopgbrk", str(path), "-"],
+                          capture_output=True, check=True, timeout=120)
+    text = done.stdout.decode("utf-8", "replace")
+    for ligature, letters in LIGATURES.items():
+        text = text.replace(ligature, letters)
+    return re.sub(r"[ \t]+", " ", re.sub(r"\n\s*\n+", "\n\n", text)).strip() + "\n"
 
 
 def fingerprint(path: Path, item: dict) -> str:

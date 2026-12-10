@@ -1,0 +1,7 @@
+concepts:
+  - id: lozano2019-proficiency-level
+    label: being at an intermediate (B1-B2) rather than beginner (A1-A2) level of English on a standardised placement test
+  - id: lozano2019-beginner-level
+    label: beginner learners of English (A1-A2 on a standardised placement test)
+  - id: lozano2019-morpheme-accuracy
+    label: share of obligatory contexts where a learner supplies an English grammatical morpheme correctly (target-like use)

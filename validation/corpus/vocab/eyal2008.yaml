@@ -1,0 +1,21 @@
+concepts:
+  - id: eyal2008-psychological-distance
+    label: imagining an act as happening further away in time (next year) or from another person's point of view
+  - id: eyal2008-psychological-nearness
+    label: imagining an act as happening tomorrow or from one's own point of view
+  - id: eyal2008-distant-future
+    label: imagining the act happening next year
+  - id: eyal2008-near-future
+    label: imagining the act happening tomorrow
+  - id: eyal2008-other-perspective
+    label: judging an act as a specific other person one knows would see it
+  - id: eyal2008-own-perspective
+    label: judging an act from one's own feelings and thoughts
+  - id: eyal2008-wrongness-rating
+    label: how wrong people rate a harmless but taboo act (for example eating one's dead dog)
+  - id: eyal2008-virtuousness-rating
+    label: how virtuous people rate a good act done under circumstances that make it less admirable
+  - id: eyal2008-high-level-restatement
+    label: choosing a moral-principle description of an act over a description of how it was done
+  - id: eyal2008-moral-judgment-extremity
+    label: how strongly acts are judged by moral principle, ignoring mitigating circumstances

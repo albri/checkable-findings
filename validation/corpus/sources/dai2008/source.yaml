@@ -1,0 +1,22 @@
+# Layer 0: a pointer to the original as read for the validation test, never the paper itself.
+# Title, authors, journal and licence were checked against the copy when it was extracted.
+id: dai2008
+kind: paper
+doi: 10.1111/j.1467-9280.2008.02039.x
+title: "The Value Heuristic in Judgments of Relative Frequency"
+authors:
+- "Xianchi Dai"
+- "Klaus Wertenbroch"
+- "C. Miguel Brendl"
+year: 2008
+journal: "Psychological Science, 19(1), 18–19"
+version: published
+licence: none stated on the copy
+files:
+- name: original.pdf
+  role: text
+  url: https://faculty.wharton.upenn.edu/the-value-heuristic-in-judgments-of-relative-frequency-publishedpaper-file
+  sha256: 9d10b5307fa5372601a7914ff6e4ec48626e0f6dd85ee368cd442b2343865c78
+  retrieved: '2026-12-10'
+  retrieved_by: agent
+  note: 'found by a search agent; route: author_or_institution_repository; checked: PDF, 2 pages, title matches'

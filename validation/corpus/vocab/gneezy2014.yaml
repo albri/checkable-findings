@@ -1,0 +1,15 @@
+concepts:
+  - id: gneezy2014-overhead-covered
+    label: being told that someone else (a major donor) has already paid the overhead, so all of one's gift goes to the cause
+  - id: gneezy2014-overhead-not-covered
+    label: being told that part of one's gift (50%) will go on overhead
+  - id: gneezy2014-no-overhead
+    label: being told that none of one's gift will go on overhead
+  - id: gneezy2014-seed-money
+    label: being told that a private donor has already given seed money to the campaign
+  - id: gneezy2014-chose-charity
+    label: choosing a given charity to receive a $100 donation paid by the experimenters
+  - id: gneezy2014-donation-rate
+    label: share of people sent a solicitation letter who donated
+  - id: gneezy2014-amount-donated
+    label: money raised per solicitation letter sent

@@ -1,0 +1,13 @@
+concepts:
+  - id: john2016-chose-not-to-answer
+    label: a person who chose "Choose not to answer" to personal questions (a hider)
+  - id: john2016-answer-missing-by-accident
+    label: a person whose answers are missing through no choice of their own (a display error, or the website not showing them)
+  - id: john2016-revealed-unsavory-answer
+    label: a person who answered the question, admitting something unflattering
+  - id: john2016-interest-in-dating
+    label: how interested one would be in dating a prospective partner, on a 1 to 10 scale
+  - id: john2016-willingness-to-hire
+    label: how likely one would be to hire a job applicant, on a 0 to 10 scale
+  - id: john2016-impression-of-hider
+    label: how favourably others judge a person who withholds personal information

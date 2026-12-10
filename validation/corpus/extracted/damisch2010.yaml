@@ -1,0 +1,148 @@
+# Layer 1: Damisch, Stoberock and Mussweiler (2010), Psychological Science. No
+# licence is stated on the copy, so only numbers and short quotes are kept.
+# Extracted from the original only, for the validation test (validation/PLAN.md).
+# The PDF's text layer keeps "=", "<" and the minus signs.
+source: damisch2010
+kind: paper
+year: 2010
+extracted:
+  by: claude-opus-5-5 (Anthropic), working by hand in a Claude Code session
+  date: 2026-12-10
+  checked_by_person: false
+  note: >-
+    FReD case P1-091 (f1). f2 to f4 are the other three experiments the main
+    conclusion rests on. All four are between-subjects with random assignment
+    stated. Group sizes per condition are not printed, so no groups are given
+    (Experiment 1's means and SDs are in also_reported). Experiment 4 recruited
+    31 and analysed 29 after excluding two who guessed the purpose; the t(27)
+    fits 29. Experiment 2's t(48) is a contrast with the error term from all
+    three conditions, so no df design is given. No preregistration is
+    mentioned.
+
+samples:
+  - id: damisch2010.s1
+    n: 28
+    population: {as_written: "university students (12 males, 16 females)", concept: university-students}
+    place: DE
+    lab: mussweiler-cologne
+    receipt:
+      quote: {exact: "We recruited 28 university students (12 males, 16 females) as participants and randomly assigned them"}
+  - id: damisch2010.s2
+    n: 51
+    population: {as_written: "female university students", concept: university-students}
+    place: DE
+    lab: mussweiler-cologne
+    receipt:
+      quote: {exact: "We recruited 51 female university students as participants and randomly assigned them to one of three experimental conditions"}
+  - id: damisch2010.s3
+    n: 41
+    population: {as_written: "university students (8 males, 33 females) who owned a lucky charm", concept: university-students}
+    place: DE
+    lab: mussweiler-cologne
+    receipt:
+      quote: {exact: "We recruited 41 university students (8 males, 33 females) as participants and randomly assigned them"}
+  - id: damisch2010.s4
+    n: 29
+    population: {as_written: "university students (4 males, 27 females) who owned a lucky charm", concept: university-students}
+    place: DE
+    lab: mussweiler-cologne
+    excluded: 2 of 31 recruited, who identified the real purpose of the study
+    receipt:
+      quote: {exact: "Two participants identified the real purpose of the study and were therefore excluded from our analyses"}
+
+findings:
+  - id: damisch2010.f1
+    label: People hole more putts with a ball they are told is lucky (Experiment 1)
+    sample: damisch2010.s1
+    estimand:
+      outcome: {as_written: "number of hits (successful putts out of 10, from 100 cm)", concept: damisch2010-putting-hits}
+      intervention: {as_written: "superstition-activated condition: \"So far it has turned out to be a lucky ball\"", concept: damisch2010-superstition-activated}
+      comparison: {as_written: "control condition: \"This is the ball everyone has used so far\"", concept: damisch2010-neutral-control}
+      population: {as_written: university students, concept: university-students}
+    test: {kind: t, statistic: "2.14", df: [26], p: "<.05", design: {kind: independent}}
+    estimate: {measure: cohens_d, value: "0.83", direction: intervention_higher}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: Lucky ball M = 6.42, SD = 1.88; neutral ball M = 4.75, SD = 2.15 (group sizes not printed).
+    where: [{form: text, section: "Experiment 1 > Results and discussion"}]
+    receipt:
+      quote: {exact: "participants performed better when playing with an ostensibly lucky ball"}
+
+  - id: damisch2010.f2
+    label: People finish a dexterity task faster after hearing "I keep my fingers crossed" than after a matched phrase (Experiment 2)
+    sample: damisch2010.s2
+    estimand:
+      outcome: {as_written: "time needed to solve the motor-dexterity task (s)", concept: damisch2010-dexterity-time}
+      intervention: {as_written: "superstition activated (\"I press the thumbs for you\")", concept: damisch2010-superstition-activated}
+      comparison: {as_written: "first control (\"I press the watch for you\")", concept: damisch2010-neutral-control}
+      population: {as_written: female university students, concept: university-students}
+    test: {kind: t, statistic: "2.0", df: [48], p: "<.05"}
+    estimate: {measure: cohens_d, value: "0.72", direction: intervention_lower}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: >-
+      Omnibus across three conditions F(2, 48) = 3.16, p < .05. Superstition M = 191.5 s, SD = 117.1;
+      first control M = 319.7 s, SD = 223.6; second control ("on 'go' you go") M = 342.3 s, SD = 181.8,
+      superstition vs second control t(48) = 2.36, p < .03, d = 0.98. Group sizes not printed.
+    where: [{form: text, section: "Experiment 2 > Results and discussion"}]
+    receipt:
+      quote: {exact: "solved the task faster than participants in the first control condition"}
+
+  - id: damisch2010.f3
+    label: People do better at a memory game with their lucky charm present than removed (Experiment 3)
+    sample: damisch2010.s3
+    estimand:
+      outcome: {as_written: "combined measure of the time and the number of trials needed to complete the memory task (lower is better)", concept: damisch2010-memory-game-performance}
+      intervention: {as_written: "presence (of a lucky charm) condition", concept: damisch2010-superstition-activated}
+      comparison: {as_written: "absence (of a lucky charm) condition", concept: damisch2010-neutral-control}
+      population: {as_written: university students, concept: university-students}
+    test: {kind: t, statistic: "2.13", df: [39], p: "<.05", design: {kind: independent}}
+    estimate: {measure: cohens_d, value: "0.66", direction: intervention_lower}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: >-
+      With charm M = -.27, SD = .67; without M = .28, SD = .97 (group sizes not printed). Self-efficacy
+      higher with the charm, t(39) = 3.07, p < .01, d = 0.96; anxiety did not differ, t(39) = 1.29, p = .20.
+      Bootstrapped indirect effect through self-efficacy -0.17, 95% CI -0.42 to -0.01.
+    where: [{form: text, section: "Experiment 3 > Results and discussion"}]
+    receipt:
+      quote: {exact: "participants who were with their lucky charm performed better in the memory game"}
+
+  - id: damisch2010.f4
+    label: People find more anagram words with their lucky charm present than removed (Experiment 4)
+    sample: damisch2010.s4
+    estimand:
+      outcome: {as_written: "number of correctly identified words in the anagram task", concept: damisch2010-anagram-words}
+      intervention: {as_written: "presence of their lucky charm", concept: damisch2010-superstition-activated}
+      comparison: {as_written: "absence of their lucky charm", concept: damisch2010-neutral-control}
+      population: {as_written: university students, concept: university-students}
+    test: {kind: t, statistic: "2.1", df: [27], p: "<.05", design: {kind: independent}}
+    estimate: {measure: cohens_d, value: "0.77", direction: intervention_higher}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: >-
+      With charm M = 45.84, SD = 22.17; without M = 30.56, SD = 17.05 (group sizes not printed).
+      Self-efficacy t(27) = 2.01, p < .05, d = 0.75; bootstrapped indirect effect through self-efficacy
+      3.17, 95% CI 0.005 to 7.75. Persistence t(27) = 2.16, p < .05, d = 0.83, and persistence mediated
+      self-efficacy's effect on performance (6.84, 99% CI 2.27 to 13.28).
+    where: [{form: text, section: "Experiment 4 > Results and discussion"}]
+    receipt:
+      quote: {exact: "participants in the presence of their lucky charm performed better"}
+
+conclusions:
+  - id: damisch2010.c1
+    says: Activating a good-luck superstition improves performance on a following motor or cognitive task.
+    scope: {intervention: damisch2010-superstition-activated, outcome: damisch2010-task-performance, population: university-students}
+    where: [{form: text, section: General Discussion}]
+    receipt:
+      quote: {exact: "we demonstrated a causal effect of an activated goodluck-associated superstition on subsequent performance"}
+  - id: damisch2010.c2
+    says: Superstition improves performance by raising people's belief that they can master the task (self-efficacy).
+    scope: {intervention: damisch2010-superstition-activated, outcome: damisch2010-task-performance, population: university-students}
+    where: [{form: text, section: General Discussion}]
+    receipt:
+      quote: {exact: "these performance-enhancing effects are mediated by an increase in perceived level of self-efficacy"}
+
+links:
+  - {id: damisch2010.l1, from: damisch2010.f1, to: damisch2010.c1, role: supports}
+  - {id: damisch2010.l2, from: damisch2010.f2, to: damisch2010.c1, role: supports}
+  - {id: damisch2010.l3, from: damisch2010.f3, to: damisch2010.c1, role: supports}
+  - {id: damisch2010.l4, from: damisch2010.f4, to: damisch2010.c1, role: supports}
+  - {id: damisch2010.l5, from: damisch2010.f3, to: damisch2010.c2, role: supports}
+  - {id: damisch2010.l6, from: damisch2010.f4, to: damisch2010.c2, role: supports}

@@ -1,0 +1,162 @@
+# Layer 1: Reis, Lee, O'Keefe and Clark (2018), Journal of Experimental Social
+# Psychology. No licence is stated on the copy, so only numbers and short
+# quotes are kept. Extracted from the original only, for the validation test
+# (validation/PLAN.md). Tables 4-6 read from the text layer.
+source: reis2018
+kind: paper
+year: 2018
+extracted:
+  by: claude-opus-5-5 (Anthropic), working by hand in a Claude Code session
+  date: 2026-12-10
+  checked_by_person: false
+  note: >-
+    FReD cases P1-036 (f1) and P1-096 (f2), both Study 5. P1-036: FReD's d =
+    0.373 and n = 350 are the responsive (178) and unresponsive (172) groups of
+    Table 6; the paper prints no d or test statistic for this pair, only a
+    Fisher's LSD post hoc p = .001, so d is worked out from Table 6's means and
+    SDs. P1-096: FReD's 0.029 is the condition effect controlling for mood,
+    printed as "eta2 = 0.029" (not marked partial, though it equals the partial
+    value F(2, 468) gives), so it is kept in also_reported. That test is across
+    all three conditions, not the 350 in two of them, and its df imply about 472
+    people (520 analysed in the one-way ANOVA; the paper doesn't say who lacked
+    a mood score), so f2 sits on the 520. Random assignment is not described in
+    Study 5 (conditions "as in Studies 2 and 3"); coded randomised_experiment.
+    f3 is the paper's own fixed-effects meta-analysis of Studies 1-3 (n counts
+    the three effects pooled) and f4 the Study 4 diary result; the main
+    conclusion rests on them. No preregistration is mentioned.
+
+samples:
+  - id: reis2018.s1
+    n: 520
+    population: {as_written: "volunteers recruited via ResearchMatch, not compensated", concept: online-panel-adults}
+    lab: reis-clark
+    excluded: 232 of 752 who started (230 failed the attention check; others left the manipulation blank, skipped trials or gave one response throughout; some for more than one reason)
+    receipt:
+      quote: {exact: "This left a sample of 520 participants"}
+  - id: reis2018.s2
+    n: 350
+    population: {as_written: "Study 5 participants in the responsive and unresponsive conditions", concept: online-panel-adults}
+    lab: reis-clark
+    part_of: reis2018.s1
+    receipt:
+      quote: {exact: "Mean of Global orientation scores"}
+  - id: reis2018.s3
+    n: 3
+    population: {as_written: "the three experiments, Studies 1-3 (psychology research pool students; ResearchMatch volunteers)", concept: participants-unspecified}
+    lab: reis-clark
+    receipt:
+      quote: {exact: "we conducted a metaanalysis summarizing the results of all three studies"}
+  - id: reis2018.s4
+    n: 231
+    population: {as_written: "students recruited for a two-week daily diary study for extra credit in a Psychology course", concept: undergraduates}
+    lab: reis-clark
+    excluded: 43 of 274 (too few diaries, failed attention checks, blank scales, stereotyped responding, very fast completion)
+    receipt:
+      quote: {exact: "resulted in an analytic sample of 231 participants"}
+
+findings:
+  - id: reis2018.f1
+    label: People primed to see their partner as responsive focus more on the global shape than those primed to see the partner as unresponsive (Study 5)
+    sample: reis2018.s2
+    estimand:
+      outcome: {as_written: "composite global orientation score on a 16-trial global-local visual task (higher is more global)", concept: reis2018-global-focus}
+      intervention: {as_written: "responsive condition", concept: reis2018-responsive-prime}
+      comparison: {as_written: "unresponsive condition", concept: reis2018-unresponsive-prime}
+      population: {as_written: ResearchMatch volunteers, concept: online-panel-adults}
+    groups:
+      responsive: {n: 178, mean: "12.27", sd: "4.38"}
+      unresponsive: {n: 172, mean: "10.51", sd: "5.04"}
+    test: {kind: none, p: ".001"}
+    estimate:
+      measure: cohens_d
+      value: "0.373"
+      direction: intervention_higher
+      worked_out: d from Table 6's means and SDs, pooled SD, 178 and 172 people
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: >-
+      Post hoc Fisher's Least Significant Difference test; no statistic printed. One-way ANOVA across the
+      three conditions F(2,517) = 6.07, p = .002, eta2 = 0.023. Responsive vs control p = .053; control
+      M = 11.50, SD = 4.70, n = 170.
+    where:
+      - {form: text, section: "Study 5 > Results and brief discussion"}
+      - {form: table, table: 6}
+    receipt:
+      quote: {exact: "participants in the responsive condition showed a significantly more global focus than participants in the unresponsive condition"}
+
+  - id: reis2018.f2
+    label: The condition effect on global focus holds when mood is controlled (Study 5)
+    sample: reis2018.s1
+    estimand:
+      outcome: {as_written: "composite global orientation score", concept: reis2018-global-focus}
+      intervention: {as_written: "condition (responsive, control, unresponsive), controlling for mood", concept: reis2018-responsive-prime}
+      comparison: {as_written: "control and unresponsive conditions", concept: reis2018-control-or-unresponsive}
+      population: {as_written: ResearchMatch volunteers, concept: online-panel-adults}
+    test: {kind: F, statistic: "7.11", df: [2, 468], p: ".001"}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: >-
+      Printed as eta2 = 0.029. Mood (PANAS positive minus negative) was not related to global orientation,
+      F(1,468) = 1.75, p = .187, eta2 = 0.004.
+    where: [{form: text, section: "Study 5 > Results and brief discussion"}]
+    receipt:
+      quote: {exact: "we repeated the above one-way analysis of variance controlling for mood"}
+
+  - id: reis2018.f3
+    label: Across Studies 1-3, self-serving bias is lower after a responsive than an unresponsive prime (the paper's meta-analysis)
+    sample: reis2018.s3
+    estimand:
+      outcome: {as_written: "self-serving bias (better-than-average ratings, claimed share of household tasks, hindsight bias; Study 3 reversed)", concept: reis2018-self-serving-bias}
+      intervention: {as_written: "responsive condition", concept: reis2018-responsive-prime}
+      comparison: {as_written: "unresponsive condition", concept: reis2018-unresponsive-prime}
+      population: {as_written: participants in Studies 1-3, concept: participants-unspecified}
+    test: {kind: none, p: "<0.0001"}
+    estimate: {measure: cohens_d, value: "-0.469", interval: ["-0.595", "-0.342"], direction: intervention_lower}
+    design: {kind: meta_analysis, preregistered: unclear}
+    also_reported: >-
+      Fixed-effects weighted means meta-analysis with Hedges's optimal weights; z = -6.99. Responsive vs control
+      d = -0.173, z = -2.64, p = .007; unresponsive vs control d = 0.309, z = 4.67, p < 0.0001.
+    where:
+      - {form: table, table: 4, cell: "Responsive vs. unresponsive"}
+      - {form: text, section: "Meta-analysis of Studies 1-3"}
+    receipt:
+      quote: {exact: "Selfserving bias was significantly lower in the Responsive condition than in the Unresponsive and in the Control conditions"}
+
+  - id: reis2018.f4
+    label: On days people feel others are more responsive than usual, they report being more open to other points of view (Study 4 diary)
+    sample: reis2018.s4
+    estimand:
+      outcome: {as_written: "daily openness to alternative perspectives", concept: reis2018-openness}
+      exposure: {as_written: "daily perceived responsiveness (person-mean centred)", concept: reis2018-perceived-responsiveness}
+      population: {as_written: students, concept: undergraduates}
+    test: {kind: t, statistic: "7.56", p: "<.001"}
+    design: {kind: observational, preregistered: unclear}
+    also_reported: >-
+      Multilevel model with a random intercept, person-mean responsiveness, diary day and prior-day openness:
+      B = 0.056, SE = 0.007, 95% CI 0.041 to 0.070, t(137.12) (fractional df, so not entered; Table 5 marks
+      it p < .01, the text p < .001). Daily responsiveness and hindsight bias: Table 5 B = -0.054,
+      t(143.55) = -1.79; the text prints B = -0.54, t = 1.79, p = .076.
+    where:
+      - {form: text, section: "Study 4 > Results and brief discussion"}
+      - {form: table, table: 5, cell: "Openness to alternative perspectives, Daily perceived responsiveness"}
+    receipt:
+      quote: {exact: "higher daily levels of perceived responsiveness significantly predicted greater levels of openness to alternative perspectives on that day"}
+
+conclusions:
+  - id: reis2018.c1
+    says: When people feel others are responsive to them they are less self-serving and more open to contrary information, two parts of intellectual humility.
+    scope: {intervention: reis2018-responsive-prime, outcome: reis2018-self-serving-bias}
+    where: [{form: text, section: General discussion}]
+    receipt:
+      quote: {exact: "when people perceive a general sense of responsiveness, they exhibit weaker self-serving bias and a greater level of openness to novel, potentially contradictory information"}
+  - id: reis2018.c2
+    says: Perceiving a partner as responsive leads people to take a broader, more global perspective.
+    hedged: true
+    scope: {intervention: reis2018-responsive-prime, outcome: reis2018-global-focus, population: online-panel-adults}
+    where: [{form: text, section: General discussion}]
+    receipt:
+      quote: {exact: "offered suggestive evidence for the hypothesized perspective-broadening effect of perceived partner responsiveness"}
+
+links:
+  - {id: reis2018.l1, from: reis2018.f3, to: reis2018.c1, role: supports}
+  - {id: reis2018.l2, from: reis2018.f4, to: reis2018.c1, role: supports}
+  - {id: reis2018.l3, from: reis2018.f1, to: reis2018.c2, role: supports}
+  - {id: reis2018.l4, from: reis2018.f2, to: reis2018.c2, role: supports}

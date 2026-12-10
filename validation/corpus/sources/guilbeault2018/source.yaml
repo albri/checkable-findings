@@ -1,0 +1,22 @@
+# Layer 0: a pointer to the original as read for the validation test, never the paper itself.
+# Title, authors, journal and licence were checked against the copy when it was extracted.
+id: guilbeault2018
+kind: paper
+doi: 10.1073/pnas.1722664115
+title: Social learning and partisan bias in the interpretation of climate trends
+authors:
+- Douglas Guilbeault
+- Joshua Becker
+- Damon Centola
+year: 2018
+journal: Proceedings of the National Academy of Sciences, 115(39), 9714–9719
+version: published
+licence: PNAS license
+files:
+- name: original.pdf
+  role: text
+  url: https://www.pnas.org/doi/pdf/10.1073/pnas.1722664115
+  sha256: 05d88ed7a946ab0d530d4401deb2e455387d645b0241729e6cf71420d342e428
+  retrieved: '2026-12-10'
+  retrieved_by: agent
+  note: 'collected by Alex''s agents (inbox log); route: publisher; checked: PDF, 6 pages, title matches'

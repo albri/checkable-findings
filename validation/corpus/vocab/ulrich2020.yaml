@@ -1,0 +1,11 @@
+concepts:
+  - id: ulrich2020-perceptual-congruent-flanker
+    label: a spoken flanker letter that is the same letter as the visual target
+  - id: ulrich2020-other-flanker
+    label: a spoken flanker letter that differs from the visual target (whether or not it maps to the same response)
+  - id: ulrich2020-congruent-flanker
+    label: a spoken flanker letter that calls for the same response as the visual target
+  - id: ulrich2020-incongruent-flanker
+    label: a spoken flanker letter that calls for the other response
+  - id: ulrich2020-response-time
+    label: time to classify a visual target letter, on correct trials

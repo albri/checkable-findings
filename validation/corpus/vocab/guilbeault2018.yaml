@@ -1,0 +1,15 @@
+concepts:
+  - id: guilbeault2018-bipartisan-network-no-cues
+    label: revising an estimate after seeing the average estimate of four network neighbours, half liberal and half conservative, with no partisan cues shown
+  - id: guilbeault2018-partisan-cues
+    label: the same bipartisan network with partisanship made salient (party logos, or neighbours' political identities shown)
+  - id: guilbeault2018-isolated-control
+    label: revising an estimate alone, with no information about other people's estimates
+  - id: guilbeault2018-trend-accuracy
+    label: share of people who read the long-run downward trend in a NASA Arctic sea ice graph correctly
+  - id: guilbeault2018-trend-accuracy-gain
+    label: change in that share between the first and the last of three estimates
+  - id: guilbeault2018-conservatives
+    label: participants who identified as politically conservative
+  - id: guilbeault2018-liberals
+    label: participants who identified as politically liberal

@@ -1,0 +1,30 @@
+# Layer 0: a pointer to the original as read for the validation test, never the paper itself.
+# Title, authors, journal and licence were checked against the copy when it was extracted.
+id: wilson2014
+kind: paper
+ids:
+  other:
+  - scheme: doi of the published version
+    value: 10.1126/science.1250830
+title: 'Just think: The challenges of the disengaged mind'
+authors:
+- Timothy D. Wilson
+- David A. Reinhard
+- Erin C. Westgate
+- Daniel T. Gilbert
+- Nicole Ellerbeck
+- Cheryl Hahn
+- Casey L. Brown
+- Adi Shaked
+year: 2014
+journal: Science, 345(6192), 75–77
+version: accepted manuscript
+licence: none stated on the copy
+files:
+- name: original.pdf
+  role: text
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4330241/
+  sha256: b6cdf29e21e276e40d1c418658e809809f9220e8d6e925e70d2e1eff67c03a3a
+  retrieved: '2026-12-10'
+  retrieved_by: agent
+  note: 'collected by Alex''s agents (inbox log); route: pmc; checked: PDF, 6 pages, title matches'

@@ -1,0 +1,107 @@
+# Layer 1: Liao, Strohminger and Sripada (2014), British Journal of
+# Aesthetics, read in the authors' accepted manuscript from White Rose. No
+# licence is stated on the copy, so only numbers and short quotes are kept.
+# Extracted from the original only, for the validation test
+# (validation/PLAN.md). The text layer drops the "Th" ligature ("e" for "The").
+source: liao2014
+kind: paper
+year: 2014
+extracted:
+  by: claude-opus-5-5 (Anthropic), working by hand in a Claude Code session
+  date: 2026-12-10
+  checked_by_person: false
+  note: >-
+    FReD case P1-146 (f1). FReD gives study 1, r = 0.54 and n = 30. In this
+    copy r = 0.54 appears twice: as the effect size for the paper's Study 2
+    (t(29) = 3.42, 30 participants), which matches FReD's n, and as the
+    Study 1 correlation of genre competence with imaginability (33 people
+    given Questionnaire 2), which matches FReD's study number. f1 is the
+    Study 2 result, since both its r and its n match; f2 is the Study 1
+    correlation, extracted as well because the conclusion rests on both. The
+    Study 2 effect size r is computed from the paired t (it equals the square
+    root of t squared over t squared plus df), so it goes in also_reported,
+    not as an estimate. Study 2 is within-subject with the story order
+    counterbalanced; coded randomised_experiment, since the schema has no
+    within-subject kind. f2's n is the 33 who answered the genre-competence
+    question; the paper doesn't print the n or df for the correlation. No
+    preregistration is mentioned.
+
+declared:
+  funding:
+    status: funded
+    funders:
+      - {name: University of Michigan, grant: Rackham Graduate Student Research Grant}
+      - {name: European Community FP7, grant: Marie Curie International Incoming Fellowship PIIF-GA-2012-328977}
+    quote: "studies presented in this paper were supported by a University of Michigan Rackham Graduate Student"
+  data:
+    status: public
+    where: osf.io/8j4ua/
+    quote: "cleaned data sets of studies reported in this article can be found on Open Science Foundation"
+
+samples:
+  - id: liao2014.s1
+    n: 30
+    population: {as_written: "Amazon Mechanical Turk participants (age 18-82, paid, US-only) who passed an instruction-comprehension question", concept: online-panel-adults}
+    place: US
+    lab: liao-strohminger-sripada
+    receipt:
+      quote: {exact: "and 30 participants remained"}
+  - id: liao2014.s2
+    n: 33
+    population: {as_written: "University of Michigan undergraduates (age 17-22, paid or given course credit) who received Questionnaire 2", concept: undergraduates}
+    place: US-MI
+    lab: liao-strohminger-sripada
+    receipt:
+      quote: {exact: "33 participants received Questionnaire 2"}
+
+findings:
+  - id: liao2014.f1
+    label: People more readily accepted a child sacrifice as right within the story when it was framed as an Aztec myth than as a police procedural (Study 2)
+    sample: liao2014.s1
+    estimand:
+      intervention: {as_written: "Aztec myth condition", concept: liao2014-genre-licensing-deviance}
+      comparison: {as_written: "police procedural condition", concept: liao2014-genre-not-licensing-deviance}
+      outcome: {as_written: "Morality: in the world of the story, Mary/Ixchel did the right thing (1-7)", concept: liao2014-fictional-moral-acceptance}
+      population: {as_written: MTurk participants, concept: online-panel-adults}
+    test: {kind: t, statistic: "3.42", df: [29], p: "0.002", design: {kind: paired}}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: >-
+      Effect size r = 0.54 as printed. Morality M = 4.17 (SD = 2.422) for the
+      Aztec myth vs M = 3.03 (SD = 2.173) for the police procedural, the same
+      30 people. Belief ratings (the character believed she did right) did not
+      differ: 5.93 vs 5.60.
+    where:
+      - {form: text, section: "3.3 Study 2"}
+      - {form: figure, figure: 3}
+    receipt:
+      quote: {exact: "experimental manipulation produced a statistically significant large effect with respect to the Morality question"}
+
+  - id: liao2014.f2
+    label: People more familiar with Greek mythology found a morally deviant act in a Greek-myth-like story easier to imagine as okay (Study 1)
+    sample: liao2014.s2
+    estimand:
+      exposure: {as_written: "Genre Competence (how familiar with Greek mythology)", concept: liao2014-genre-competence}
+      outcome: {as_written: "Imaginability (how easy to imagine that it is okay for Hippolytos to trick Larisa)", concept: liao2014-imaginability}
+      population: {as_written: University of Michigan undergraduates, concept: undergraduates}
+    test: {kind: r, statistic: "0.54", p: "0.001", design: {kind: correlation}}
+    estimate: {measure: correlation, value: "0.54", direction: intervention_higher}
+    design: {kind: observational, preregistered: unclear}
+    also_reported: Genre Competence also correlated with Fictionality, r = 0.52, p = 0.002.
+    where:
+      - {form: text, section: "3.2 Study 1"}
+      - {form: figure, figure: 2}
+    receipt:
+      quote: {exact: "and between Genre Competence and Imaginability"}
+
+conclusions:
+  - id: liao2014.c1
+    says: A story's genre affects imaginative resistance; the same morally deviant proposition meets less resistance when the genre's conventions fit it.
+    hedged: true
+    scope: {intervention: liao2014-genre-licensing-deviance, outcome: liao2014-fictional-moral-acceptance, population: online-panel-adults}
+    where: [{form: text, section: "4 Empirical Methodology"}]
+    receipt:
+      quote: {exact: "genre conventions and expectations are likely exerting significant influences on people’s imaginative resistance reactions"}
+
+links:
+  - {id: liao2014.l1, from: liao2014.f1, to: liao2014.c1, role: supports}
+  - {id: liao2014.l2, from: liao2014.f2, to: liao2014.c1, role: supports}

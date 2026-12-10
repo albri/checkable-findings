@@ -1,0 +1,11 @@
+concepts:
+  - id: genschow2017-anti-free-will-text
+    label: reading a passage claiming scientists now recognise free will is an illusion
+  - id: genschow2017-control-text
+    label: reading a passage from the same book that doesn't mention free will
+  - id: genschow2017-free-will-belief
+    label: how strongly people believe in free will (Free Will Inventory compound score)
+  - id: genschow2017-correspondence-bias
+    label: explaining others' behaviour more by internal than by external causes
+  - id: genschow2017-prescribed-punishment-reward
+    label: how much people say they would punish bad and reward good behaviour by others

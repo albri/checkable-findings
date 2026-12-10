@@ -1,0 +1,24 @@
+# Layer 0: a pointer to the original as read for the validation test, never the paper itself.
+# Title, authors, journal and licence were checked against the copy when it was extracted.
+id: hoffman2016
+kind: paper
+doi: 10.1073/pnas.1516047113
+title: Racial bias in pain assessment and treatment recommendations, and false beliefs about biological differences
+  between blacks and whites
+authors:
+- Kelly M. Hoffman
+- Sophie Trawalter
+- Jordan R. Axt
+- M. Norman Oliver
+year: 2016
+journal: Proceedings of the National Academy of Sciences of the United States of America, 113(16), 4296–4301
+version: published
+licence: none stated on the copy
+files:
+- name: original.pdf
+  role: text
+  url: https://jlucasmckay.bmi.emory.edu/global/bmi510/Reference/race-pain-bias.pdf
+  sha256: 88e491c9b6b4b09f2e27984cbca0540647e00c1f38449d4a0d8a944e9dab4cdb
+  retrieved: '2026-12-10'
+  retrieved_by: agent
+  note: 'found by a search agent; route: author_or_institution_repository; checked: PDF, 6 pages, title matches'

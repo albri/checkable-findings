@@ -1,0 +1,110 @@
+# Layer 1: Ulrich, Prislan and Miller (2020), Attention, Perception, &
+# Psychophysics. The copy states CC BY 4.0. Extracted from the original only
+# (Europe PMC full-text XML), for the validation test (validation/PLAN.md).
+source: ulrich2020
+kind: paper
+year: 2020
+extracted:
+  by: claude-opus-5-5 (Anthropic), working by hand in a Claude Code session
+  date: 2026-12-10
+  checked_by_person: false
+  note: >-
+    FReD case P1-031 (f1). The effect size matches FReD (0.57) and so does n
+    (36). The paper labels its effect sizes eta squared, but in these one-way
+    and within-subject ANOVAs they equal F x df1 / (F x df1 + df2), the partial
+    form (47.05 x 2 / (47.05 x 2 + 70) = .57), so they are recorded as partial
+    eta squared. The 0.57 is the omnibus effect across three conditions; the
+    paper gives means with within-subject SEs (not SDs) and no test for the
+    response-congruent vs incongruent comparison that FReD's description also
+    states. Both experiments are within-subject, with trial order randomised in
+    each block (stated for Experiment 1; Experiment 2 ran "as before"), so they
+    are coded randomised_experiment. Experiment 1's 36 were chosen by a stated
+    power analysis (d = 0.5, 80%); no preregistration is mentioned.
+
+samples:
+  - id: ulrich2020.s1
+    n: 33
+    population: {as_written: "participants recruited from the University of Tübingen; they received course credits", concept: undergraduates}
+    place: DE-BW
+    lab: ulrich-tuebingen
+    excluded: Three of 36, whose error rates exceeded 10%.
+    receipt:
+      quote: {exact: "The data of three participants were discarded from data analysis because their overall response error rates exceeded 10%"}
+  - id: ulrich2020.s2
+    n: 36
+    population: {as_written: "a fresh sample of 36 participants", concept: participants-unspecified}
+    lab: ulrich-tuebingen
+    excluded: Two participants who made more than 10% errors were replaced.
+    receipt:
+      quote: {exact: "A fresh sample of 36 participants was recruited (24 females and 12 males, mean age 24.83 years). Two participants were replaced because they made more than 10% errors."}
+
+findings:
+  - id: ulrich2020.f1
+    label: Responses to a visual letter were faster only when the spoken flanker was the same letter, not when it was a different letter mapped to the same response (Experiment 2)
+    sample: ulrich2020.s2
+    estimand:
+      outcome: {as_written: "mean RT", concept: ulrich2020-response-time}
+      intervention: {as_written: "perceptual-congruent trials", concept: ulrich2020-perceptual-congruent-flanker}
+      comparison: {as_written: "response-congruent and incongruent trials", concept: ulrich2020-other-flanker}
+      population: {as_written: "participants", concept: participants-unspecified}
+    test: {kind: F, statistic: "47.05", df: [2, 70], p: "<.01", design: {kind: mixed_within, groups: 1, levels: 3}}
+    estimate:
+      measure: partial_eta_squared
+      value: "0.57"
+      direction: intervention_lower
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: >-
+      One-way within-subject ANOVA over the three conditions; printed as eta squared = 0.57.
+      Mean RTs (plus or minus one within-subject SE): response-congruent 492.4 (2.1) ms,
+      incongruent 491.3 (1.4) ms, perceptual-congruent 470.5 (1.9) ms. Accuracy did not
+      differ: F(2,70) = 1.45, p = .24, eta squared = 0.04.
+    where:
+      - {form: text, section: "Experiment 2 > Results and discussion"}
+      - {form: figure, figure: 3}
+    receipt:
+      quote: {exact: "the three conditions produced different mean RTs, F(2,70) = 47.05, p < .01, η2 = 0.57; although RT was virtually identical in response-congruent"}
+
+  - id: ulrich2020.f2
+    label: Responses to a visual letter were slower when the spoken flanker letter called for the other response (Experiment 1)
+    sample: ulrich2020.s1
+    estimand:
+      outcome: {as_written: "RTs", concept: ulrich2020-response-time}
+      intervention: {as_written: "congruent trials", concept: ulrich2020-congruent-flanker}
+      comparison: {as_written: "incongruent trials", concept: ulrich2020-incongruent-flanker}
+      population: {as_written: "University of Tübingen participants", concept: undergraduates}
+    test: {kind: F, statistic: "125.45", df: [1, 32], p: "<.01", design: {kind: mixed_within, groups: 1, levels: 2}}
+    estimate:
+      measure: partial_eta_squared
+      value: "0.80"
+      direction: intervention_lower
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: >-
+      Congruency main effect in a 3 (SOA) x 2 (congruency) within-subject ANOVA; printed as
+      eta squared = 0.80. Means 408 ms congruent, 435 ms incongruent. Congruency effect of 13,
+      33 and 35 ms at SOAs of 0, 250 and 500 ms (interaction F(2,64) = 17.73, p < .01).
+      Accuracy: 97.7% vs 96.9%, F(1,32) = 9.63, p < .01.
+    where:
+      - {form: text, section: "Experiment 1 > Results and discussion"}
+      - {form: figure, figure: 1}
+    receipt:
+      quote: {exact: "RTs were longer on incongruent trials (435 ms) than on congruent ones (408 ms), F(1,32) = 125.45, p < .01, η2 = 0.80."}
+
+conclusions:
+  - id: ulrich2020.c1
+    says: A flanker effect also arises when the flanker letters are spoken and the target letters are seen.
+    scope: {intervention: ulrich2020-congruent-flanker, outcome: ulrich2020-response-time}
+    where: [{form: text, section: Abstract}, {form: text, section: General discussion}]
+    receipt:
+      quote: {exact: "The results of two experiments revealed that a flanker-like effect is also present with bimodal stimuli."}
+  - id: ulrich2020.c2
+    says: Spoken flankers speed recognition of a visual target letter but do not directly activate the response linked to them.
+    denies: true
+    scope: {intervention: ulrich2020-perceptual-congruent-flanker, outcome: ulrich2020-response-time}
+    where: [{form: text, section: Abstract}, {form: text, section: General discussion}]
+    receipt:
+      quote: {exact: "We conclude that the auditory flankers can influence the time needed to recognize visual targets but do not directly activate their associated responses."}
+
+links:
+  - {id: ulrich2020.l1, from: ulrich2020.f2, to: ulrich2020.c1, role: supports}
+  - {id: ulrich2020.l2, from: ulrich2020.f1, to: ulrich2020.c1, role: supports}
+  - {id: ulrich2020.l3, from: ulrich2020.f1, to: ulrich2020.c2, role: supports}

@@ -1,0 +1,11 @@
+concepts:
+  - id: liao2014-genre-licensing-deviance
+    label: framing a story as belonging to a genre whose conventions fit its morally deviant event (an Aztec creation myth)
+  - id: liao2014-genre-not-licensing-deviance
+    label: framing the same story as a genre whose conventions don't fit the deviant event (a police procedural)
+  - id: liao2014-fictional-moral-acceptance
+    label: agreeing that, in the world of the story, a character's morally deviant act was right (1-7)
+  - id: liao2014-genre-competence
+    label: how familiar someone says they are with the story's genre (Greek mythology)
+  - id: liao2014-imaginability
+    label: how easy someone finds it to imagine that a morally deviant act in a story is okay (1-7)

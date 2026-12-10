@@ -1,0 +1,111 @@
+# Layer 1: Karatas and Cutright (2023), PNAS. The copy states CC BY-NC-ND 4.0,
+# so quotes are kept short. Extracted from the original only, for the
+# validation test (validation/PLAN.md). The SI Appendix is not part of this
+# copy.
+source: karatas2023
+kind: paper
+year: 2023
+extracted:
+  by: claude-opus-5-5 (Anthropic), working by hand in a Claude Code session
+  date: 2026-12-10
+  checked_by_person: false
+  note: >-
+    FReD case P1-113 (f1). The test matches FReD (F(1, 236) = 9.25). The
+    paper says 281 people were recruited for study 5 but doesn't print how
+    many were analysed (exclusions are in the SI); the df of the 2 x 2
+    between-subjects ANOVA imply 240, FReD's n, which is used here. The test
+    design is coded as one term of a regression with three predictors (the two
+    main effects and their interaction), which is what a 2 x 2 ANOVA is.
+    Studies 1 and 5 are randomised between subjects. Study 1's analysis is
+    called "our preregistered main analysis", so it is coded preregistered.
+    Study 5 is called a "preregistered study" but the copy doesn't say which
+    of its analyses were registered, so f1 and f3 are coded unclear. No effect
+    size is printed for study 5; none is worked out.
+
+samples:
+  - id: karatas2023.s1
+    n: 240
+    population: {as_written: "US-based participants recruited on Prolific", concept: online-panel-adults}
+    place: US
+    lab: karatas-cutright
+    receipt:
+      quote: {exact: "participants (n = 281, Mage = 36.7 y, 167 female and 1 nonbinary) were recruited on Prolific"}
+  - id: karatas2023.s2
+    n: 321
+    population: {as_written: "US-based participants on Prolific", concept: online-panel-adults}
+    place: US
+    lab: karatas-cutright
+    excluded: Of 339 who completed the survey, those who failed the attention check or came from duplicate IP addresses.
+    receipt:
+      quote: {exact: "resulting in a final sample of 321 participants"}
+
+findings:
+  - id: karatas2023.f1
+    label: People reminded of God preferred a human's investment recommendation over an AI's less than people who wrote about their day (study 5)
+    sample: karatas2023.s1
+    estimand:
+      outcome: {as_written: "relative preference between a fund recommended by a human and one recommended by AI (0 strongly prefer algorithm, 100 strongly prefer human)", concept: karatas2023-prefer-human-recommender}
+      intervention: {as_written: "high God salience", concept: karatas2023-god-salience}
+      comparison: {as_written: "low God salience", concept: karatas2023-low-god-salience}
+      population: {as_written: "US-based Prolific participants", concept: online-panel-adults}
+    test: {kind: F, statistic: "9.25", df: [1, 236], p: "0.003", design: {kind: regression_term, predictors: 3}}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: >-
+      Main effect of God salience in a 2 (mysterious vs nonmysterious AI) x 2 (God salience)
+      between-subjects ANOVA. Means 55.61 (SD 17.12) low vs 47.74 (SD 22.48) high God
+      salience. Black-box AI: F(1, 236) = 4.89, P = 0.028; nonmysterious AI: F(1, 236) =
+      4.41, P = 0.037. With demographics as covariates, P = 0.002.
+    where: [{form: text, section: "Results of Controlled Experiments > Study 5"}]
+    receipt:
+      quote: {exact: "participants in the God salience condition exhibited a lower preference for the human recommendation"}
+
+  - id: karatas2023.f2
+    label: People reminded of God preferred human over algorithm recommendations less, averaged across 24 decisions (study 1)
+    sample: karatas2023.s2
+    estimand:
+      outcome: {as_written: "preference for receiving recommendations from humans, averaged across the 24 decisions", concept: karatas2023-prefer-human-recommender}
+      intervention: {as_written: "high God salience", concept: karatas2023-god-salience}
+      comparison: {as_written: "low God salience", concept: karatas2023-low-god-salience}
+      population: {as_written: "US-based Prolific participants", concept: online-panel-adults}
+    test: {kind: F, statistic: "12.91", df: [1, 319], p: "<0.001", design: {kind: independent}}
+    design: {kind: randomised_experiment, preregistered: true}
+    also_reported: >-
+      Effect size f = 0.20. Means 55.25 (SD 15.04) low vs 49.13 (SD 15.49) high God
+      salience. Controlling for three task characteristics: B = -5.43, t = -3.22, P = 0.001.
+    where: [{form: text, section: "Results of Controlled Experiments > Study 1"}]
+    receipt:
+      quote: {exact: "participants’ preference for receiving recommendations from humans was significantly lower when they were reminded of God"}
+
+  - id: karatas2023.f3
+    label: Whether AI was described as mysterious did not change the effect of God salience (study 5)
+    sample: karatas2023.s1
+    estimand:
+      outcome: {as_written: "choice between the human and AI recommendations", concept: karatas2023-prefer-human-recommender}
+      intervention: {as_written: "mysterious (black box) AI, by God salience", concept: karatas2023-ai-mysterious}
+      population: {as_written: "US-based Prolific participants", concept: online-panel-adults}
+    test: {kind: F, statistic: "0.006", df: [1, 236], p: ">0.9", design: {kind: regression_term, predictors: 3}}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: Main effect of mysteriousness F(1, 236) = 0.03, P > 0.8. The manipulation check worked (F(1, 238) = 78.69, P < 0.001).
+    where: [{form: text, section: "Results of Controlled Experiments > Study 5"}]
+    receipt:
+      quote: {exact: "the interaction term [F(1, 236) = 0.006, P > 0.9] on the choice between the human and AI recommendations were insignificant"}
+
+conclusions:
+  - id: karatas2023.c1
+    says: When God is salient, people are more willing to rely on AI-based recommendations rather than human ones.
+    scope: {intervention: karatas2023-god-salience, outcome: karatas2023-prefer-human-recommender, population: online-panel-adults}
+    where: [{form: text, section: Abstract}]
+    receipt:
+      quote: {exact: "Thinking about God promotes greater acceptance of Artificial intelligence"}
+  - id: karatas2023.c2
+    says: The effect of God salience is not explained by AI seeming as mysterious as God.
+    denies: true
+    scope: {intervention: karatas2023-ai-mysterious, outcome: karatas2023-prefer-human-recommender, population: online-panel-adults}
+    where: [{form: text, section: Abstract}, {form: text, section: "Results of Controlled Experiments > Study 5"}]
+    receipt:
+      quote: {exact: "Study 5 addresses the similarity in mysteriousness between God and AI as an alternative, but unsupported, explanation."}
+
+links:
+  - {id: karatas2023.l1, from: karatas2023.f1, to: karatas2023.c1, role: supports}
+  - {id: karatas2023.l2, from: karatas2023.f2, to: karatas2023.c1, role: supports}
+  - {id: karatas2023.l3, from: karatas2023.f3, to: karatas2023.c2, role: supports}

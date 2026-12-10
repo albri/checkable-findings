@@ -1,0 +1,125 @@
+# Layer 1: Paxton, Ungar and Greene (2011/2012), Cognitive Science. The copy
+# says "All rights reserved" and states no open licence, so only numbers and
+# short quotes are kept. Extracted from the original only, for the validation
+# test (validation/PLAN.md). Test values were checked on the page image: the
+# text layer prints the minus sign as ")".
+source: paxton2011
+kind: paper
+year: 2011
+extracted:
+  by: claude-opus-5-5 (Anthropic), working by hand in a Claude Code session
+  date: 2026-12-10
+  checked_by_person: false
+  note: >-
+    FReD case P1-108 (f1). Experiment 1 assigned Mechanical Turk subjects at
+    random to do the CRT before or after the dilemmas. f1 is a Fisher r-to-z
+    test between the two conditions' correlations (z in also_reported). The
+    paper doesn't state the n for the correlations; the follow-up section says
+    they used all subjects in each condition, and 65 (CRT-First) and 85
+    (Dilemmas-First) reproduce z = 2.6, so n = 150 as in FReD. The mean
+    comparison (f2) used only the 92 who got at least one CRT item right (41
+    CRT-First, so 51 Dilemmas-First, not printed), so no groups are given. In
+    Experiment 2, 142 subjects are described but the ANOVA's df (1, 136) imply
+    140 analysed; the paper doesn't explain the difference. f3's design is a
+    2 x 2 between-subjects interaction, for which no test.design kind fits, so
+    it is left out. No preregistration is mentioned.
+
+samples:
+  - id: paxton2011.s1
+    n: 150
+    population: {as_written: "recruited, consented, tested, debriefed, and compensated using Amazon's Mechanical Turk", concept: online-panel-adults}
+    lab: greene-harvard
+    receipt:
+      quote: {exact: "Mechanical Turk1 (98 females, 52 males; mean age = 34.53, SD = 12.92)"}
+  - id: paxton2011.s2
+    n: 92
+    population: {as_written: "subjects who answered at least one of the three CRT question correctly", concept: online-panel-adults}
+    part_of: paxton2011.s1
+    lab: greene-harvard
+    excluded: 58 of 150 who got no CRT item right, as showing no evidence of having reflected on the CRT.
+    receipt:
+      quote: {exact: "This analysis included only subjects who answered at least one of the three CRT question correctly (92 of 150)"}
+  - id: paxton2011.s3
+    n: 142
+    population: {as_written: "recruited from the Harvard Psychology Department Study Pool", concept: participants-unspecified}
+    place: US-MA
+    lab: greene-harvard
+    receipt:
+      quote: {exact: "Subjects (79 females, 61 males, 2 gender unspecified; mean age = 23.69, SD = 7.46"}
+
+findings:
+  - id: paxton2011.f1
+    label: Doing the CRT first makes CRT score predict utilitarian judgment; doing it after does not (Experiment 1)
+    sample: paxton2011.s1
+    estimand:
+      outcome: {as_written: "correlation between CRT score and composite moral acceptability rating (higher is more utilitarian)", concept: paxton2011-crt-utilitarian-correlation}
+      intervention: {as_written: "completing the CRT before the dilemmas (CRT-First)", concept: paxton2011-crt-first}
+      comparison: {as_written: "completing the CRT after the dilemmas (Dilemmas-First)", concept: paxton2011-dilemmas-first}
+      population: {as_written: Mechanical Turk subjects, concept: online-panel-adults}
+    test: {kind: none, p: ".01"}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: >-
+      Fischer r-z test, z = 2.6. CRT-First r = .39, p = .001; Dilemmas-First r = -.03, p = .8. Pre-exclusion
+      CRT-First: 65 of 150.
+    where:
+      - {form: text, section: "1. Experiment 1 > 1.2. Results"}
+      - {form: figure, figure: 1}
+    receipt:
+      quote: {exact: "A Fischer r–z test confirmed that these correlations differed significantly"}
+
+  - id: paxton2011.f2
+    label: Doing the CRT first makes people rate utilitarian actions as more acceptable (Experiment 1)
+    sample: paxton2011.s2
+    estimand:
+      outcome: {as_written: "composite moral acceptability rating of the utilitarian action (1 to 7)", concept: paxton2011-utilitarian-judgment}
+      intervention: {as_written: "CRT-First condition", concept: paxton2011-crt-first}
+      comparison: {as_written: "Dilemmas-First condition", concept: paxton2011-dilemmas-first}
+      population: {as_written: Mechanical Turk subjects who got at least one CRT item right, concept: online-panel-adults}
+    test: {kind: t, statistic: "2.03", df: [90], p: ".05", design: {kind: independent}}
+    estimate: {measure: cohens_d, value: "0.43", direction: intervention_higher}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: CRT-First M = 3.77; Dilemmas-First M = 3.25 (no SDs printed). By dilemma, the effect held for submarine and crying baby but not footbridge, t(90) = 0.36, p = .72.
+    authors_caveat: The effect was not reliably observed for one of the three dilemmas (footbridge).
+    where: [{form: text, section: "1. Experiment 1 > 1.2. Results"}]
+    receipt:
+      quote: {exact: "Subjects in the CRT-First condition judged the utilitarian actions to be more acceptable"}
+
+  - id: paxton2011.f3
+    label: A strong argument for sibling incest persuades more than a weak one only when people must wait 2 minutes (Experiment 2)
+    sample: paxton2011.s3
+    estimand:
+      outcome: {as_written: "moral acceptability of Julie and Mark's behavior (1 to 7)", concept: paxton2011-incest-acceptability}
+      intervention: {as_written: "strong versus weak argument, with a required 2-min delay", concept: paxton2011-strong-argument-with-delay}
+      comparison: {as_written: "strong versus weak argument, immediate response allowed", concept: paxton2011-strong-argument-immediate}
+      population: {as_written: Harvard Psychology Department Study Pool subjects, concept: participants-unspecified}
+    test: {kind: F, statistic: "4.95", df: [1, 136], p: ".03"}
+    estimate: {measure: partial_eta_squared, value: ".04", direction: intervention_higher}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: >-
+      Simple effect of argument strength with the delay, F(1, 136) = 9.07, p = .003, partial eta squared .06;
+      with immediate response, F(1, 136) = 0.15, p = .85. Main effect of argument strength F(1, 136) = 9.09,
+      p = .003.
+    where:
+      - {form: text, section: "2. Experiment 2 > 2.2. Results"}
+      - {form: figure, figure: 2}
+    receipt:
+      quote: {exact: "we observed the predicted interaction between argument strength and deliberation time"}
+
+conclusions:
+  - id: paxton2011.c1
+    says: Inducing people to be more reflective, by having them do the CRT first, increases utilitarian moral judgment.
+    scope: {intervention: paxton2011-crt-first, outcome: paxton2011-utilitarian-judgment, population: online-panel-adults}
+    where: [{form: text, section: Abstract}, {form: text, section: "3. Discussion"}]
+    receipt:
+      quote: {exact: "This manipulation increased utilitarian responding, as individuals who reflected more on the CRT made more utilitarian judgments."}
+  - id: paxton2011.c2
+    says: A strong argument defending the incest was more persuasive than a weak one, but only when extra deliberation time encouraged people to reflect.
+    scope: {intervention: paxton2011-strong-argument-with-delay, outcome: paxton2011-incest-acceptability, population: participants-unspecified}
+    where: [{form: text, section: Abstract}, {form: text, section: "3. Discussion"}]
+    receipt:
+      quote: {exact: "A strong argument defending the incestuous behavior was more persuasive than a weak argument, but only when increased deliberation time encouraged subjects to reflect."}
+
+links:
+  - {id: paxton2011.l1, from: paxton2011.f1, to: paxton2011.c1, role: supports}
+  - {id: paxton2011.l2, from: paxton2011.f2, to: paxton2011.c1, role: supports}
+  - {id: paxton2011.l3, from: paxton2011.f3, to: paxton2011.c2, role: supports}

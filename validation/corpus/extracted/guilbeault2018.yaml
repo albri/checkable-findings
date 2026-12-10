@@ -1,0 +1,141 @@
+# Layer 1: Guilbeault, Becker and Centola (2018), PNAS. The copy says
+# "Published under the PNAS license" (not CC BY), so only numbers and short
+# quotes are kept. Extracted from the original only, for the validation test
+# (validation/PLAN.md). P values checked on the page image.
+source: guilbeault2018
+kind: paper
+year: 2018
+extracted:
+  by: claude-opus-5-5 (Anthropic), working by hand in a Claude Code session
+  date: 2026-12-10
+  checked_by_person: false
+  note: >-
+    FReD case P1-025 (f1), with assumptions. FReD gives "Z = 3.207, N = 24";
+    no Z is printed in this copy (it may be in the SI Appendix, which is not
+    part of it). The paper prints only P for several n = 24 Wilcoxon rank sum
+    tests; f1 is the headline one (greater improvement in trend accuracy in
+    bipartisan networks without partisan cues than in the control groups, P <
+    0.01 against both conservative and liberal controls), but Z = 3.207 could
+    belong to another of the P < 0.01 tests. n is counted in groups, not people:
+    the analysis is at the trial level (12 trials, each condition a group of 40,
+    so n = 24 observations for a two-condition comparison). People were
+    randomised to conditions; f3 compares liberals and conservatives (not
+    assigned), so it is coded quasi_experiment. No test statistics or effect
+    sizes are printed; mean differences are in percentage points. No
+    preregistration is mentioned.
+
+samples:
+  - id: guilbeault2018.s1
+    n: 2400
+    population: {as_written: "unique participants recruited from Amazon’s Mechanical Turk", concept: online-panel-adults}
+    lab: centola-penn
+    receipt:
+      quote: {exact: "Two thousand four hundred unique participants were recruited from Amazon’s Mechanical Turk for this study"}
+  - id: guilbeault2018.s2
+    n: 24
+    population: {as_written: "trial-level observations: 12 trials of each of two conditions or subgroups compared, each a group of MTurk participants", concept: online-panel-adults}
+    lab: centola-penn
+    part_of: guilbeault2018.s1
+    receipt:
+      quote: {exact: "Thus, 12 experimental trials yield 12 observations for each condition and 60 observations in total"}
+
+findings:
+  - id: guilbeault2018.f1
+    label: Trend accuracy improves more in bipartisan networks without partisan cues than in isolated control groups
+    sample: guilbeault2018.s2
+    estimand:
+      outcome: {as_written: "improvement in trend accuracy from round 1 to round 3 (percentage of subjects predicting the correct trend in NASA's Arctic sea ice graph)", concept: guilbeault2018-trend-accuracy-gain}
+      intervention: {as_written: "bipartisan networks without partisan cues (shown the average estimate of four network neighbours)", concept: guilbeault2018-bipartisan-network-no-cues}
+      comparison: {as_written: "control groups revising by individual reflection", concept: guilbeault2018-isolated-control}
+      population: {as_written: "Mechanical Turk participants, liberal and conservative", concept: online-panel-adults}
+    test: {kind: wilcoxon, p: "<0.01"}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: >-
+      Wilcoxon rank sum test, n = 24. Networks without partisan cues improved by 16.6 percentage points; greater
+      than conservative controls by 13.4 points and liberal controls by 12 points (both n = 24; P < 0.01).
+      Round 3 accuracy above liberal controls by 9.4 points (P < 0.01).
+    where:
+      - {form: text, section: "Results > Exposure to Opposing Beliefs in Bipartisan Social Networks Facilitated Social Learning"}
+      - {form: figure, figure: 3}
+    receipt:
+      quote: {exact: "improvements in trend accuracy were significantly greater in bipartisan networks without partisan cues"}
+
+  - id: guilbeault2018.f2
+    label: Conservatives in bipartisan networks without partisan cues end far more accurate than conservatives in control groups
+    sample: guilbeault2018.s2
+    estimand:
+      outcome: {as_written: "trend accuracy at round 3, conservatives", concept: guilbeault2018-trend-accuracy}
+      intervention: {as_written: "conservatives in bipartisan networks without partisan cues", concept: guilbeault2018-bipartisan-network-no-cues}
+      comparison: {as_written: "conservatives in the control groups", concept: guilbeault2018-isolated-control}
+      population: {as_written: "conservative Mechanical Turk participants", concept: online-panel-adults}
+    test: {kind: wilcoxon, p: "<0.01"}
+    estimate: {measure: mean_difference, value: "25.4", direction: intervention_higher}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: >-
+      Wilcoxon rank sum test, n = 24. 88.3% against 62.9% accurate. Liberals in the same networks also ended
+      above liberal controls, by 7.9 points (n = 24; P = 0.01).
+    where:
+      - {form: text, section: "Results > Exposure to Opposing Beliefs Eliminated Partisan Bias in Bipartisan Social Networks Without Partisan Cues"}
+      - {form: figure, figure: 4}
+    receipt:
+      quote: {exact: "conservatives in bipartisan networks without partisan cues had significantly more accurate trend predictions than conservatives in the control groups"}
+
+  - id: guilbeault2018.f3
+    label: In bipartisan networks without partisan cues, liberals and conservatives no longer differ in trend accuracy by round 3
+    sample: guilbeault2018.s2
+    estimand:
+      outcome: {as_written: "trend accuracy at round 3", concept: guilbeault2018-trend-accuracy}
+      exposure: {as_written: "conservatives, in bipartisan networks without partisan cues", concept: guilbeault2018-conservatives}
+      comparison: {as_written: "liberals in the same networks", concept: guilbeault2018-liberals}
+      population: {as_written: "Mechanical Turk participants, liberal and conservative", concept: online-panel-adults}
+    test: {kind: wilcoxon, p: "0.28"}
+    design: {kind: quasi_experiment, preregistered: unclear}
+    also_reported: >-
+      Wilcoxon signed rank test, n = 24. At round 1 liberals were more accurate in this condition (P = 0.03);
+      at round 3 liberals still led in the control (by 14.7 points), party-logo (13.7) and identity-marker
+      (12.4) conditions.
+    where:
+      - {form: text, section: "Results > Exposure to Opposing Beliefs Eliminated Partisan Bias in Bipartisan Social Networks Without Partisan Cues"}
+      - {form: figure, figure: 4}
+    receipt:
+      quote: {exact: "In this condition, partisan bias was eliminated from subjects’ interpretation of NASA’s climate data"}
+
+  - id: guilbeault2018.f4
+    label: Showing party logos in bipartisan networks reduces the improvement in trend accuracy
+    sample: guilbeault2018.s2
+    estimand:
+      outcome: {as_written: "improvement in trend accuracy from round 1 to round 3", concept: guilbeault2018-trend-accuracy-gain}
+      intervention: {as_written: "bipartisan networks with party logos (minimal partisan priming)", concept: guilbeault2018-partisan-cues}
+      comparison: {as_written: "bipartisan networks without partisan cues", concept: guilbeault2018-bipartisan-network-no-cues}
+      population: {as_written: "Mechanical Turk participants, liberal and conservative", concept: online-panel-adults}
+    test: {kind: wilcoxon, p: "0.01"}
+    estimate: {measure: mean_difference, value: "9.5", direction: intervention_lower}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: >-
+      Wilcoxon rank sum test, n = 24. Party-logo networks improved no more than conservative (P = 0.37) or
+      liberal (P = 0.47) controls. Identity-marker networks did not differ from no-cue networks (P = 0.09).
+    where:
+      - {form: text, section: "Results > Exposure to Opposing Beliefs in Bipartisan Social Networks Facilitated Social Learning"}
+      - {form: figure, figure: 3}
+    receipt:
+      quote: {exact: "significantly greater improvement in the interpretation of climate trends than subjects in bipartisan networks with party logos"}
+
+conclusions:
+  - id: guilbeault2018.c1
+    says: Exchanging estimates in structured bipartisan networks, without partisan cues, makes both conservatives and liberals read climate data more accurately and removes the partisan gap.
+    scope: {intervention: guilbeault2018-bipartisan-network-no-cues, outcome: guilbeault2018-trend-accuracy, population: online-panel-adults}
+    where: [{form: text, section: Abstract}]
+    receipt:
+      quote: {exact: "exposure to opposing beliefs in structured bipartisan social networks substantially improved the accuracy of judgments among both conservatives and liberals"}
+  - id: guilbeault2018.c2
+    says: Making partisanship salient (party logos, or peers' political identities) reduces this social learning.
+    scope: {intervention: guilbeault2018-partisan-cues, outcome: guilbeault2018-trend-accuracy-gain, population: online-panel-adults}
+    where: [{form: text, section: Discussion}]
+    receipt:
+      quote: {exact: "increasing the salience of partisanship can significantly limit the effectiveness of social learning"}
+
+links:
+  - {id: guilbeault2018.l1, from: guilbeault2018.f1, to: guilbeault2018.c1, role: supports}
+  - {id: guilbeault2018.l2, from: guilbeault2018.f2, to: guilbeault2018.c1, role: supports}
+  - {id: guilbeault2018.l3, from: guilbeault2018.f3, to: guilbeault2018.c1, role: supports}
+  - {id: guilbeault2018.l4, from: guilbeault2018.f4, to: guilbeault2018.c2, role: supports}

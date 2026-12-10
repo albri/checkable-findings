@@ -1,0 +1,22 @@
+# Layer 0: a pointer to the original as read for the validation test, never the paper itself.
+# Title, authors, journal and licence were checked against the copy when it was extracted.
+id: damisch2010
+kind: paper
+doi: 10.1177/0956797610372631
+title: 'Keep Your Fingers Crossed! How Superstition Improves Performance'
+authors:
+- Lysann Damisch
+- Barbara Stoberock
+- Thomas Mussweiler
+year: 2010
+journal: Psychological Science, 21(7), 1014–1020
+version: published
+licence: none stated on the copy
+files:
+- name: original.pdf
+  role: text
+  url: https://www.hf.uni-koeln.de/data/dppsenglich/File/PDFSStudien/PsychS21_7.pdf
+  sha256: c0eedbe657900909222644f21deda5c674a89cf660e2374604d7fb48a6bdb492
+  retrieved: '2026-12-10'
+  retrieved_by: agent
+  note: 'found by a search agent; route: author_or_institution_repository; checked: PDF, 7 pages, title matches'

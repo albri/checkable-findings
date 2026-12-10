@@ -1,0 +1,15 @@
+concepts:
+  - id: laugeson2008-peers-training
+    label: PEERS, a 12-week parent-assisted social skills group programme for teens with autism
+  - id: laugeson2008-delayed-treatment
+    label: a waiting-list control group that got the same programme 12 weeks later
+  - id: laugeson2008-hosted-get-togethers
+    label: number of get-togethers with friends the teen hosted in the past month
+  - id: laugeson2008-social-skills-knowledge
+    label: knowledge of the social rules the programme teaches (22-item test)
+  - id: laugeson2008-friendship-quality
+    label: quality of the teen's best friendship, by the teen's report
+  - id: laugeson2008-parent-rated-social-skills
+    label: the teen's social skills as rated by a parent (SSRS)
+  - id: laugeson2008-friendship-and-social-skills
+    label: teens' friendships and social skills, by several measures

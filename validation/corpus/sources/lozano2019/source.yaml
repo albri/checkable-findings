@@ -1,0 +1,24 @@
+# Layer 0: a pointer to the original as read for the validation test, never the paper itself.
+# Title, authors, journal and licence were checked against the copy when it was extracted.
+id: lozano2019
+kind: paper
+ids:
+  other:
+  - scheme: doi of the published version
+    value: 10.1075/resla.17019.loz
+title: "Using learner corpus methods in L2 acquisition research: The morpheme order studies revisited with Interlanguage Annotation"
+authors:
+- "C. Lozano"
+- "A. Díaz-Negrillo"
+year: 2019
+journal: "RESLA (Revista Española de Lingüística Aplicada/Spanish Journal of Applied Linguistics), 32(1), 83-124"
+version: accepted manuscript
+licence: "CC BY-NC-ND 4.0"
+files:
+- name: original.pdf
+  role: text
+  url: https://digibug.ugr.es/bitstream/handle/10481/97764/Lozano%20and%20D%c3%adaz-Negrillo%20%282019%29%20RESLA-17019_afterR1%20%5bre-revised%20submission%5d_v3.pdf?sequence=4&isAllowed=y
+  sha256: 2151ed69666988929ccf3b3ec022aa738121729cd1fac073742e8c94914cb1a0
+  retrieved: '2026-12-10'
+  retrieved_by: agent
+  note: 'found by a search agent; route: author_or_institution_repository; checked: PDF, 36 pages, title matches'

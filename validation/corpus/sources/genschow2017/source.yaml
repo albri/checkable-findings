@@ -1,0 +1,22 @@
+# Layer 0: a pointer to the original as read for the validation test, never the paper itself.
+# Title, authors, journal and licence were checked against the copy when it was extracted.
+id: genschow2017
+kind: paper
+doi: 10.1073/pnas.1701916114
+title: Belief in free will affects causal attributions when judging others’ behavior
+authors:
+- Oliver Genschow
+- Davide Rigoni
+- Marcel Brass
+year: 2017
+journal: Proceedings of the National Academy of Sciences, 114(38), 10071–10076
+version: published
+licence: none stated on the copy
+files:
+- name: original.pdf
+  role: text
+  url: https://www.pnas.org/content/pnas/114/38/10071.full.pdf
+  sha256: f1df33008902331802239eae76f02b1f39cbbe700d6ac65c34f77c7efa1e3232
+  retrieved: '2026-12-10'
+  retrieved_by: agent
+  note: 'collected by Alex''s agents (inbox log); route: publisher; checked: PDF, 6 pages, title matches'

@@ -1,0 +1,22 @@
+# Layer 0: a pointer to the original as read for the validation test, never the paper itself.
+# Title, authors, journal and licence were checked against the copy when it was extracted.
+id: kunst2016
+kind: paper
+doi: 10.1016/j.appet.2016.07.009
+title: 'Meat eaters by dissociation: How we present, prepare and talk about meat increases willingness to eat meat
+  by reducing empathy and disgust'
+authors:
+- Jonas R. Kunst
+- Sigrid M. Hohle
+year: 2016
+journal: Appetite, 105, 758–774
+version: published
+licence: none stated on the copy
+files:
+- name: original.pdf
+  role: text
+  url: https://zenodo.org/records/813491/files/appetite_kunst_hohle.pdf
+  sha256: b6902efe9b7ea1ef756a77887233202504b446d33b49690d4ef60b4c02cc4dac
+  retrieved: '2026-12-10'
+  retrieved_by: agent
+  note: 'found by a search agent; route: other_repository; checked: PDF, 17 pages, title matches'

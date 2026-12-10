@@ -1,0 +1,143 @@
+# Layer 1: Wakslak, Trope, Liberman and Alony (2006), Journal of Experimental
+# Psychology: General. This copy is the authors' manuscript (SSRN), not the
+# published version; numbers are as this copy prints them. No licence is
+# stated, so only numbers and short quotes are kept. Extracted from the
+# original only, for the validation test (validation/PLAN.md).
+source: wakslak2006
+kind: paper
+year: 2006
+extracted:
+  by: claude-opus-5-5 (Anthropic), working by hand in a Claude Code session
+  date: 2026-12-10
+  checked_by_person: false
+  note: >-
+    FReD case P1-102 (f1), study 5. The effect size and n match FReD (.27, 34).
+    FReD's "(Trial 2)" has no counterpart in this copy, which reports one
+    task-by-likelihood interaction. The .27 is printed as eta squared; it
+    equals F / (F + df2) = 11.75 / 43.75, the partial form, so it is recorded
+    as partial eta squared. Study 5 is a 2 x 2 mixed design: which of the two
+    tasks was described as likely was randomised between people, and each
+    person did both tasks in counterbalanced order. Study 1 says 95 students
+    took part but its df (1, 92) imply 94 analysed; no exclusion is reported.
+    Study 2's printed d (.58) is a little above what its t and its means and
+    SDs give (about .56-.57). This is a manuscript, so the published numbers
+    may differ; that wasn't checked (no other copy was read). No
+    preregistration is mentioned. Studies 3, 4, 6 and 7 are not extracted.
+
+samples:
+  - id: wakslak2006.s1
+    n: 34
+    population: {as_written: "students at New York University (course credit)", concept: undergraduates}
+    place: US-NY
+    lab: trope-liberman
+    receipt:
+      quote: {exact: "Thirty-four students (27 women, 7 men) at New York University participated in the study"}
+  - id: wakslak2006.s2
+    n: 95
+    population: {as_written: "students at New York University (course credit)", concept: undergraduates}
+    place: US-NY
+    lab: trope-liberman
+    receipt:
+      quote: {exact: "Ninety-five students (70 women; 25 men) at New York University participated in the study"}
+  - id: wakslak2006.s3
+    n: 52
+    population: {as_written: "students at New York University, as part of a classroom exercise", concept: university-students}
+    place: US-NY
+    lab: trope-liberman
+    receipt:
+      quote: {exact: "Fifty-two students (38 women, 14 men) at New York University participated in the study as part of a classroom exercise"}
+
+findings:
+  - id: wakslak2006.f1
+    label: People did better at a visual abstraction task they had been told they were unlikely to do later than at one they were likely to do (study 5)
+    sample: wakslak2006.s1
+    estimand:
+      outcome: {as_written: "performance on the SPT and GCT (correct items, as z-scores)", concept: wakslak2006-visual-abstraction}
+      intervention: {as_written: "task believed unlikely to be completed in the actual session (5%)", concept: wakslak2006-low-probability}
+      comparison: {as_written: "task believed likely to be completed (95%)", concept: wakslak2006-high-probability}
+      population: {as_written: "New York University students", concept: undergraduates}
+    test: {kind: F, statistic: "11.75", df: [1, 32], p: "<.01", design: {kind: mixed_interaction, groups: 2, levels: 2}}
+    estimate:
+      measure: partial_eta_squared
+      value: ".27"
+      direction: intervention_higher
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: >-
+      Task (within) by likelihood condition (between) interaction; printed as eta squared =
+      .27. Matched t tests: t(16) = 2.30, p < .05, d = .67 and t(16) = 2.57, p < .05, d =
+      .78. Independent t tests: SPT 6.47 (SD 1.56) vs 5.23 (SD 1.75), t(32) = 2.16, p <
+      .05, d = .76; GCT 2.65 (SD 1.17) vs 1.94 (SD .97), t(32) = 1.92, p = .06, d = .68.
+    where:
+      - {form: text, section: "Study 5 > Results and Discussion"}
+      - {form: figure, figure: 1}
+    receipt:
+      quote: {exact: "participants performed better on the task that they believed they were unlikely to later complete"}
+
+  - id: wakslak2006.f2
+    label: People sorted objects for unlikely events into fewer groups than objects for likely events (study 1)
+    sample: wakslak2006.s2
+    estimand:
+      outcome: {as_written: "number of groups into which participants classified the objects (log-transformed)", concept: wakslak2006-number-of-groups}
+      intervention: {as_written: "unlikely events", concept: wakslak2006-low-probability}
+      comparison: {as_written: "likely events", concept: wakslak2006-high-probability}
+      population: {as_written: "New York University students", concept: undergraduates}
+    test: {kind: F, statistic: "4.70", df: [1, 92], p: "<.05", design: {kind: independent}}
+    estimate:
+      measure: partial_eta_squared
+      value: ".049"
+      direction: intervention_lower
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: >-
+      Main effect of probability in a scenario (within) x probability (between) ANOVA on
+      log-transformed counts. Untransformed means 6.17 (SD 1.83) unlikely vs 6.90 (SD 1.86)
+      likely. The interaction with scenario was not significant.
+    where: [{form: text, section: "Study 1 > Results and Discussion"}]
+    receipt:
+      quote: {exact: "participants used fewer categories in classifying objects about unlikely events"}
+
+  - id: wakslak2006.f3
+    label: People unlikely to win products rated atypical exemplars as better category members (study 2)
+    sample: wakslak2006.s3
+    estimand:
+      outcome: {as_written: "atypical exemplar ratings", concept: wakslak2006-inclusive-categorisation}
+      intervention: {as_written: "low probability of receiving the products", concept: wakslak2006-low-probability}
+      comparison: {as_written: "high probability", concept: wakslak2006-high-probability}
+      population: {as_written: "New York University students", concept: university-students}
+    groups:
+      low_probability: {n: 26, mean: "4.00", sd: "1.50"}
+      high_probability: {n: 26, mean: "3.25", sd: "1.15"}
+    test: {kind: t, statistic: "2.04", df: [50], p: "<.05", design: {kind: independent}}
+    estimate:
+      measure: cohens_d
+      value: ".58"
+      direction: intervention_higher
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: >-
+      Probability by rating type interaction F(1, 50) = 3.75, p = .06, eta squared = .07.
+      Typical exemplar ratings did not differ (p > .78).
+    where:
+      - {form: text, section: "Study 2 > Results and Discussion"}
+      - {form: table, table: 1, cell: "Atypical Exemplar Ratings, High and Low"}
+    receipt:
+      quote: {exact: "participants who believed that they were unlikely to receive the products were more inclusive in their categorization of atypical exemplars"}
+
+conclusions:
+  - id: wakslak2006.c1
+    says: The less likely an event is thought to be, the more abstractly (at a higher level of construal) people represent it.
+    scope: {intervention: wakslak2006-low-probability, outcome: wakslak2006-high-level-construal}
+    where: [{form: text, section: General Discussion}]
+    receipt:
+      quote: {exact: "decreasing likelihood leads individuals to represent events in a more abstract, highlevel manner"}
+  - id: wakslak2006.c2
+    says: High-level construal of unlikely events is not shallow, low-effort processing; it reflects abstract conceptualisation.
+    denies: true
+    scope: {intervention: wakslak2006-low-probability, outcome: wakslak2006-visual-abstraction, population: undergraduates}
+    where: [{form: text, section: "Study 5 > Results and Discussion"}]
+    receipt:
+      quote: {exact: "they support the assertion that high level construals are not a case of superficial, low-effort, processing, but rather are rooted in abstract conceptualization"}
+
+links:
+  - {id: wakslak2006.l1, from: wakslak2006.f1, to: wakslak2006.c1, role: supports}
+  - {id: wakslak2006.l2, from: wakslak2006.f2, to: wakslak2006.c1, role: supports}
+  - {id: wakslak2006.l3, from: wakslak2006.f3, to: wakslak2006.c1, role: supports}
+  - {id: wakslak2006.l4, from: wakslak2006.f1, to: wakslak2006.c2, role: supports}

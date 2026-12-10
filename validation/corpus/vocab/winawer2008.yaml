@@ -1,0 +1,9 @@
+concepts:
+  - id: winawer2008-implied-motion-adaptation
+    label: viewing a fast series of still photographs that imply motion in one direction
+  - id: winawer2008-opposite-implied-motion
+    label: viewing the same photographs mirror-reversed, so they imply the opposite direction
+  - id: winawer2008-motion-aftereffect
+    label: a shift in the judged direction of moving dots away from the direction the photographs implied
+  - id: winawer2008-direction-selective-motion-signals
+    label: activity in the direction-selective neurons that also signal real motion

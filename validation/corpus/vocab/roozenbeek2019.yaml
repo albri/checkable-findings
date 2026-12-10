@@ -1,0 +1,17 @@
+concepts:
+  - id: roozenbeek2019-bad-news-game
+    label: playing Bad News, an online game where players produce fake news with six misinformation techniques
+  - id: roozenbeek2019-before-playing
+    label: the same people's ratings before playing the game
+  - id: roozenbeek2019-fake-item-reliability
+    label: how reliable people rate misleading tweets and headlines (1-7)
+  - id: roozenbeek2019-misinformation-resistance
+    label: ability to spot and resist online misinformation
+  - id: roozenbeek2019-rating-change
+    label: change in reliability ratings of misleading items from before to after playing
+  - id: roozenbeek2019-conservative
+    label: players who place themselves right of centre politically
+  - id: roozenbeek2019-liberal
+    label: players who place themselves left of centre politically
+  - id: roozenbeek2019-demographic-groups
+    label: players' gender, education, age group or political ideology

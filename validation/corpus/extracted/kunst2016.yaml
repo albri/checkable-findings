@@ -1,0 +1,153 @@
+# Layer 1: Kunst and Hohle (2016), Appetite. No licence is stated on the copy
+# (it says "All rights reserved"), so only numbers and short quotes are kept.
+# Extracted from the original only, for the validation test
+# (validation/PLAN.md). The text layer turns "=" into "¼" and drops minus
+# signs, so every test value was read off the page images.
+source: kunst2016
+kind: paper
+year: 2016
+extracted:
+  by: claude-opus-5-5 (Anthropic), working by hand in a Claude Code session
+  date: 2026-12-10
+  checked_by_person: false
+  note: >-
+    FReD case P1-090 (f1). f1 is study 3, willingness to eat meat with and
+    without a living lamb in the advertisement, t(185), n = 187, as FReD
+    lists, but the page prints t(185) = 3.33 with no minus sign, where FReD
+    has -3.33. The signs of t in this paper follow group orders it doesn't
+    state (study 3 prints empathy as -3.51 and willingness as 3.33, though the
+    lamb raised the first and lowered the second), so statistics are kept as
+    printed and the direction is taken from the words. Here every intervention
+    is the animal reminder (lamb shown, head shown, animal names), so f3's
+    comparison is the beheaded roast, the paper's manipulated condition. People
+    were randomly assigned in each study; the n per condition isn't printed,
+    so no d can be worked out and no groups are given. Study 5 (f4) doesn't
+    say the MTurk sample was from the US. No preregistration is mentioned.
+
+samples:
+  - id: kunst2016.s1
+    n: 187
+    population: {as_written: "US Americans recruited through Amazon MTurk", concept: online-panel-adults}
+    place: US
+    lab: kunst-oslo
+    receipt:
+      quote: {exact: "Following the same procedure as in the previous study, 187 US Americans were recruited through Amazon MTurk"}
+  - id: kunst2016.s2
+    n: 168
+    population: {as_written: "US Americans recruited through Amazon MTurk", concept: online-panel-adults}
+    place: US
+    lab: kunst-oslo
+    receipt:
+      quote: {exact: "We recruited 168 US Americans through Amazon MTurk."}
+  - id: kunst2016.s3
+    n: 190
+    population: {as_written: "participants recruited through Amazon MTurk", concept: online-panel-adults}
+    lab: kunst-oslo
+    receipt:
+      quote: {exact: "A total of 190 participants were recruited through Amazon MTurk"}
+
+findings:
+  - id: kunst2016.f1
+    label: A living lamb in a lamb chops advertisement makes people less willing to eat the meat (study 3)
+    sample: kunst2016.s1
+    estimand:
+      outcome: {as_written: "willingness to eat meat (0 extremely negative to 100 extremely positive)", concept: kunst2016-willingness-to-eat-meat}
+      intervention: {as_written: "lamb condition: a picture of a living lamb added to the advertisement", concept: kunst2016-living-animal-in-ad}
+      comparison: {as_written: "control condition: only the lamb chops", concept: kunst2016-meat-only}
+      population: {as_written: "US Americans recruited through Amazon MTurk", concept: online-panel-adults}
+    test: {kind: t, statistic: "3.33", df: [185], p: "0.001", design: {kind: independent}}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    authors_caveat: Demand characteristics may have affected responses in study 3, where an animal was shown in only one condition.
+    also_reported: >-
+      Figure 4 shows willingness about 60 (control) against about 44 (lamb),
+      with SE bars; no means are printed in the text. The effect held only
+      among people medium or high in trait dissociation (interaction b = -0.14,
+      p = 0.053).
+    where:
+      - {form: text, section: "7. Study 3 > 7.2. Results"}
+      - {form: figure, figure: 4}
+    receipt:
+      quote: {exact: "they were less willing to eat meat when the lamb was presented than when it was not presented"}
+
+  - id: kunst2016.f2
+    label: A living lamb in a lamb chops advertisement raises empathy for the slaughtered animal (study 3)
+    sample: kunst2016.s1
+    estimand:
+      outcome: {as_written: "empathy for the animal that was slaughtered (five items, 1-7)", concept: kunst2016-empathy-for-animal}
+      intervention: {as_written: "lamb condition", concept: kunst2016-living-animal-in-ad}
+      comparison: {as_written: "control condition", concept: kunst2016-meat-only}
+      population: {as_written: "US Americans recruited through Amazon MTurk", concept: online-panel-adults}
+    test: {kind: t, statistic: "-3.51", df: [185], p: "0.001", design: {kind: independent}}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    authors_caveat: Demand characteristics may have affected responses in study 3, where an animal was shown in only one condition.
+    also_reported: >-
+      State dissociation fell, t(185) = 6.67, p < 0.001. State dissociation
+      fully mediated the effect on empathy (indirect b = 0.32, 95% CI [0.23,
+      0.42]).
+    where:
+      - {form: text, section: "7. Study 3 > 7.2. Results"}
+      - {form: figure, figure: 6}
+    receipt:
+      quote: {exact: "As expected, participants showed more empathy"}
+
+  - id: kunst2016.f3
+    label: A pork roast shown with its head makes people less willing to eat it than the same roast beheaded (study 2a)
+    sample: kunst2016.s2
+    estimand:
+      outcome: {as_written: "willingness to eat the meat (0-100)", concept: kunst2016-willingness-to-eat-meat}
+      intervention: {as_written: "head condition: the pig's head visible", concept: kunst2016-head-on-roast}
+      comparison: {as_written: "beheaded condition", concept: kunst2016-meat-only}
+      population: {as_written: "US Americans recruited through Amazon MTurk", concept: online-panel-adults}
+    test: {kind: t, statistic: "-3.83", df: [166], p: "<0.001", design: {kind: independent}}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: >-
+      The paper reports this as the beheaded condition increasing willingness
+      to eat. Empathy t(166) = 4.94 and state dissociation t(166) = -7.52, both
+      p < 0.001.
+    where:
+      - {form: text, section: "5. Study 2a > 5.2. Results"}
+      - {form: figure, figure: 4}
+    receipt:
+      quote: {exact: "participants seemed more willing to eat the meat when the head was removed"}
+
+  - id: kunst2016.f4
+    label: Saying cow and pig instead of beef and pork on a menu makes people less willing to eat the dishes (study 5)
+    sample: kunst2016.s3
+    estimand:
+      outcome: {as_written: "willingness to eat the meat dishes in the menu (0-100)", concept: kunst2016-willingness-to-eat-meat}
+      intervention: {as_written: "cow/pig condition", concept: kunst2016-animal-words-on-menu}
+      comparison: {as_written: "beef/pork condition", concept: kunst2016-meat-only}
+      population: {as_written: "participants recruited through Amazon MTurk", concept: online-panel-adults}
+    test: {kind: t, statistic: "3.59", df: [188], p: "<0.001", design: {kind: independent}}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: >-
+      Empathy t(188) = -2.80, p = 0.005 and disgust t(188) = -3.59, p < 0.001
+      rose. Vegetarian choice 43.12 (SE 3.84) against 33.78 (SE 3.49), t(188)
+      = -1.80, p = 0.074.
+    where:
+      - {form: text, section: "9. Study 5 > 9.2. Results"}
+      - {form: figure, figure: 4}
+    receipt:
+      quote: {exact: "willingness to eat the dishes displayed in the menu dropped once the animal words were used"}
+
+conclusions:
+  - id: kunst2016.c1
+    says: The way meat is presented, prepared and talked about helps people dissociate it from the animal, which lowers empathy and disgust and so sustains willingness to eat meat.
+    scope: {intervention: kunst2016-animal-reminder, outcome: kunst2016-willingness-to-eat-meat, population: online-panel-adults}
+    where: [{form: text, section: "10. General discussion"}, {form: text, section: "11. Conclusion"}]
+    receipt:
+      quote: {exact: "meat practices in the modern world indeed facilitate divorcing meat products from their animal origins, thereby reducing empathy and disgust"}
+  - id: kunst2016.c2
+    says: Showing a living animal in a meat advertisement increases empathy and lowers willingness to eat the meat.
+    scope: {intervention: kunst2016-living-animal-in-ad, outcome: kunst2016-willingness-to-eat-meat, population: online-panel-adults}
+    where: [{form: text, section: Abstract}]
+    receipt:
+      quote: {exact: "presenting a living animal in a meat advertisement increased empathy and reduced willingness to eat meat"}
+
+links:
+  - {id: kunst2016.l1, from: kunst2016.f1, to: kunst2016.c1, role: supports}
+  - {id: kunst2016.l2, from: kunst2016.f2, to: kunst2016.c1, role: supports}
+  - {id: kunst2016.l3, from: kunst2016.f3, to: kunst2016.c1, role: supports}
+  - {id: kunst2016.l4, from: kunst2016.f4, to: kunst2016.c1, role: supports}
+  - {id: kunst2016.l5, from: kunst2016.f1, to: kunst2016.c2, role: supports}
+  - {id: kunst2016.l6, from: kunst2016.f2, to: kunst2016.c2, role: supports}

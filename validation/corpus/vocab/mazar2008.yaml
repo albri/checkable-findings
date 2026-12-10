@@ -1,0 +1,11 @@
+concepts:
+  - id: mazar2008-moral-reminder
+    label: being reminded of moral standards just before a chance to cheat (recalling the Ten Commandments, signing an honor code)
+  - id: mazar2008-no-moral-reminder
+    label: the same chance to cheat with no moral reminder (e.g. recalling ten books read in high school)
+  - id: mazar2008-opportunity-to-cheat
+    label: reporting one's own score after destroying the answer sheet, so overclaiming can't be detected
+  - id: mazar2008-answers-checked
+    label: the experimenter checking the answers, so there is no chance to cheat
+  - id: mazar2008-overclaiming
+    label: number of matrix puzzles reported solved, where more than in checked conditions means overclaiming (dishonesty)

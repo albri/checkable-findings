@@ -1,0 +1,17 @@
+concepts:
+  - id: kunst2016-animal-reminder
+    label: showing the living animal, its head, or the animal's name (cow, pig) alongside meat
+  - id: kunst2016-meat-only
+    label: showing or naming the meat without reminders of the living animal
+  - id: kunst2016-living-animal-in-ad
+    label: a picture of a living lamb added to a lamb chops advertisement
+  - id: kunst2016-head-on-roast
+    label: a whole pork roast pictured with the pig's head visible
+  - id: kunst2016-animal-words-on-menu
+    label: a restaurant menu that says cow and pig instead of beef and pork
+  - id: kunst2016-willingness-to-eat-meat
+    label: how positive people feel about eating the meat shown (0 to 100)
+  - id: kunst2016-empathy-for-animal
+    label: feeling sorry for the animal slaughtered to produce the meat shown
+  - id: kunst2016-dissociation
+    label: mentally separating meat from the animal it came from

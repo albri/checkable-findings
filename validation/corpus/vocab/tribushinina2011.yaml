@@ -1,0 +1,17 @@
+concepts:
+  - id: tribushinina2011-klein-question
+    label: being asked which objects in a series of seven are klein (small)
+  - id: tribushinina2011-groot-question
+    label: being asked which objects in a series of seven are groot (big)
+  - id: tribushinina2011-range-labelled
+    label: how many objects in a series of seven a person labels with the adjective
+  - id: tribushinina2011-prototypically-small-category
+    label: objects known for being small (for example mice), shown in the same picture sizes as other objects
+  - id: tribushinina2011-prototypically-big-category
+    label: objects known for being big (for example elephants), shown in the same picture sizes
+  - id: tribushinina2011-mid-zone
+    label: the middle objects of a series, where the cut-off between big and small lies
+  - id: tribushinina2011-looks-to-mid-zone
+    label: how often people look at the middle of a series while judging which objects are big or small
+  - id: tribushinina2011-norm-as-reference-point
+    label: interpreting big and small relative to a class-specific norm in the middle of a series

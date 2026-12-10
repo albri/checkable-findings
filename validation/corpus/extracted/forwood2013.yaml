@@ -1,0 +1,161 @@
+# Layer 1: Forwood, Ahern, Hollands, Fletcher and Marteau (2013), PLoS ONE.
+# CC BY 4.0 (the licence link in the copy), so quotes may be longer. Extracted
+# from the original only (Europe PMC full-text XML), for the validation test
+# (validation/PLAN.md). The XML keeps all symbols.
+source: forwood2013
+kind: paper
+year: 2013
+extracted:
+  by: claude-opus-5-5 (Anthropic), working by hand in a Claude Code session
+  date: 2026-12-10
+  checked_by_person: false
+  note: >-
+    FReD case P1-053 (f1). f2 to f4 are the other results the two conclusions
+    rest on. All three studies randomly allocated online participants to
+    between-subjects groups. Study 3 has 430 people (103 + 110 + 106 + 111), as
+    FReD says, but every Study 3 test is printed with error df 431, more than
+    the people; a 2 x 2 between-subjects ANOVA would have 426. No df design is
+    given for any finding: Study 1's df (596) count calorie estimates (two per
+    person, 301 people), and Study 2's healthy-side test is printed F(2,216)
+    for 333 people in those three groups. No effect sizes are printed. The
+    analyses are described as planned, but no preregistration is mentioned.
+
+samples:
+  - id: forwood2013.s1
+    n: 301
+    population: {as_written: "residents of the United States of America aged over 18 years, recruited via an online panel (Mechanical Turk)", concept: online-panel-adults}
+    place: US
+    lab: marteau-cambridge
+    receipt:
+      quote: {exact: "301 participants, all residents of the United States of America and aged over 18 years, were recruited via an online panel"}
+  - id: forwood2013.s2
+    n: 541
+    population: {as_written: "residents of United States of America and over 18 years, recruited via an online panel (Mechanical Turk)", concept: online-panel-adults}
+    place: US
+    lab: marteau-cambridge
+    receipt:
+      quote: {exact: "541 participants, all residents of United States of America and over 18 years, were recruited via an online panel"}
+  - id: forwood2013.s3
+    n: 333
+    population: {as_written: "Study 2 groups shown the main alone or with a small or large healthy side", concept: online-panel-adults}
+    place: US
+    lab: marteau-cambridge
+    part_of: forwood2013.s2
+    receipt:
+      quote: {exact: "The groups viewed the main meal item alone (n = 120), with a small portion of a healthy side (n = 105), with a large portion of a healthy side (n = 108)"}
+  - id: forwood2013.s4
+    n: 430
+    population: {as_written: "residents of the United States of America and over 18 years, recruited via an online panel (Mechanical Turk)", concept: online-panel-adults}
+    place: US
+    lab: marteau-cambridge
+    receipt:
+      quote: {exact: "430 participants, all residents of the United States of America and over 18 years, were recruited via an online panel"}
+
+findings:
+  - id: forwood2013.f1
+    label: Whether a healthy side lowers or raises calorie estimates depends on whether the reference meal had one (Study 3 interaction)
+    sample: forwood2013.s4
+    estimand:
+      outcome: {as_written: "log-transformed calorie estimates of the test meal", concept: forwood2013-calorie-estimate}
+      intervention: {as_written: "healthy side in the reference food, by healthy side in the test food", concept: forwood2013-reference-with-healthy-side}
+      comparison: {as_written: "reference food of a main meal alone", concept: forwood2013-reference-main-alone}
+      population: {as_written: "online panel participants, US residents over 18", concept: online-panel-adults}
+    groups:
+      "reference main alone, test with healthy side": {n: 110, mean: "6.46"}
+      "reference main alone, test main alone": {n: 103, mean: "6.51"}
+      "reference with healthy side, test with healthy side": {n: 111, mean: "6.46"}
+      "reference with healthy side, test main alone": {n: 106, mean: "6.40"}
+    test: {kind: F, statistic: "5.24", df: [1, 431], p: "0.02"}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: >-
+      Means are ln calories (674, 638, 600 and 639 calories in the order main alone / with side after a plain
+      reference, then main alone / with side after a reference with a side). Main effect of a healthy side in
+      the reference F(1,431) = 4.63, p = 0.03. Healthiness ratings showed no effect of either side.
+    where:
+      - {form: text, section: "Study 3 > Results"}
+      - {form: figure, figure: 4}
+    receipt:
+      quote: {exact: "also a significant interaction between a healthy side in the reference and a healthy side in the test food on calorie estimates (F(1,431) = 5.24, p = 0.02)"}
+
+  - id: forwood2013.f2
+    label: Without a reference meal, adding a healthy side does not lower calorie estimates (Study 1)
+    sample: forwood2013.s1
+    estimand:
+      outcome: {as_written: "natural log of calorie estimates", concept: forwood2013-calorie-estimate}
+      intervention: {as_written: "main meal items with a green or a red healthy side dish", concept: forwood2013-healthy-side}
+      comparison: {as_written: "main meal items alone", concept: forwood2013-main-alone}
+      population: {as_written: "online panel participants, US residents over 18", concept: online-panel-adults}
+    groups:
+      "green healthy side": {n: 99, mean: "6.35"}
+      "red healthy side": {n: 98, mean: "6.32"}
+      "main alone": {n: 104, mean: "6.4"}
+    test: {kind: F, statistic: "0.86", df: [2, 596], p: "0.43"}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: >-
+      Each person estimated two meals (cheeseburger, lasagna) and both are analysed together, so the df count
+      estimates. Raw estimates: 678, 616 and 620 calories, side effect F(2,596) = 2.432, p = 0.09. With outliers
+      removed (284 people): F(2,562) = 0.935, p = 0.39.
+    where:
+      - {form: text, section: "Study 1 > Results > Analysis of log-transformed data"}
+      - {form: figure, figure: 1}
+    receipt:
+      quote: {exact: "Analysis of variance of the natural log of calorie estimates revealed no significant effect of main meal being assessed (F(1,596) = 2.139, p = 0.14) and no significant effect of the side on the calorie estimates (F(2,596) = 0.86, p = 0.43)"}
+
+  - id: forwood2013.f3
+    label: Without a reference meal, a small or large healthy side does not lower calorie estimates (Study 2)
+    sample: forwood2013.s3
+    estimand:
+      outcome: {as_written: "log-transformed calorie estimates", concept: forwood2013-calorie-estimate}
+      intervention: {as_written: "cheeseburger with a small or a large portion of a healthy side (celery sticks)", concept: forwood2013-healthy-side}
+      comparison: {as_written: "the main alone", concept: forwood2013-main-alone}
+      population: {as_written: "online panel participants, US residents over 18", concept: online-panel-adults}
+    groups:
+      "small healthy side": {n: 105, mean: "6.50"}
+      "large healthy side": {n: 108, mean: "6.34"}
+      "main alone": {n: 120, mean: "6.35"}
+    test: {kind: F, statistic: "2.172", df: [2, 216], p: "0.12"}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: >-
+      An unhealthy side (French fries) raised estimates, F(2,202) = 14.2, p < 0.001. In a regression, adding
+      healthiness ratings increased rather than reduced the side dish's effect (healthy side 6.3%, p = 0.38,
+      to 16.3%, p = 0.03), which the authors read as no mediation by healthiness.
+    where:
+      - {form: text, section: "Study 2 > Results"}
+      - {form: figure, figure: 2}
+    receipt:
+      quote: {exact: "Analysis of variance of the log-transformed calorie estimates data with the healthy side revealed a non-significant effect of the healthy side on the calorie estimates (F(2,216) = 2.172, p = 0.12)"}
+
+  - id: forwood2013.f4
+    label: With a reference meal, a healthy side in the test meal has no overall effect on calorie estimates (Study 3 main effect)
+    sample: forwood2013.s4
+    estimand:
+      outcome: {as_written: "log-transformed calorie estimates", concept: forwood2013-calorie-estimate}
+      intervention: {as_written: "healthy side in the test food", concept: forwood2013-healthy-side}
+      comparison: {as_written: "test food of a main meal item alone", concept: forwood2013-main-alone}
+      population: {as_written: "online panel participants, US residents over 18", concept: online-panel-adults}
+    test: {kind: F, statistic: "0.042", df: [1, 431], p: "0.84"}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    where: [{form: text, section: "Study 3 > Results"}]
+    receipt:
+      quote: {exact: "revealed no significant effect of the healthy side in the test food on calorie estimates (F(1,431) = 0.042, p = 0.84)"}
+
+conclusions:
+  - id: forwood2013.c1
+    says: Without a reference food, a healthy side dish does not make an unhealthy main seem lower in calories (the negative calorie illusion does not appear).
+    denies: true
+    scope: {intervention: forwood2013-healthy-side, outcome: forwood2013-calorie-estimate, population: online-panel-adults}
+    where: [{form: text, section: Conclusion}]
+    receipt:
+      quote: {exact: "The results show first, that the absence of a reference food obliterates the negative calorie illusion (studies 1 and 2)"}
+  - id: forwood2013.c2
+    says: The negative calorie illusion comes from anchoring on a reference food and adjusting for how the test food differs, not from averaging the foods' healthiness.
+    scope: {intervention: forwood2013-reference-with-healthy-side, outcome: forwood2013-calorie-estimate, population: online-panel-adults}
+    where: [{form: text, section: Conclusion}]
+    receipt:
+      quote: {exact: "the presence of a reference food reinstates it and demonstrates that it is not a ‘heathiness averaging effect’ as was originally proposed [2], but rather the consequence of the use of an anchoring and adjustment heuristic"}
+
+links:
+  - {id: forwood2013.l1, from: forwood2013.f2, to: forwood2013.c1, role: supports}
+  - {id: forwood2013.l2, from: forwood2013.f3, to: forwood2013.c1, role: supports}
+  - {id: forwood2013.l3, from: forwood2013.f1, to: forwood2013.c2, role: supports}
+  - {id: forwood2013.l4, from: forwood2013.f4, to: forwood2013.c2, role: supports}

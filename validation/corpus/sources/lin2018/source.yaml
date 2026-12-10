@@ -1,0 +1,22 @@
+# Layer 0: a pointer to the original as read for the validation test, never the paper itself.
+# Title, authors, journal and licence were checked against the copy when it was extracted.
+id: lin2018
+kind: paper
+doi: 10.1177/0956797618788882
+title: Inferring Whether Officials Are Corruptible From Looking at Their Faces
+authors:
+- Chujun Lin
+- Ralph Adolphs
+- R. Michael Alvarez
+year: 2018
+journal: Psychological Science, 29(11), 1807–1823
+version: published
+licence: none stated on the copy
+files:
+- name: original.pdf
+  role: text
+  url: https://authors.library.caltech.edu/records/n7f9f-vzf37/files/10.1177_0956797618788882.pdf
+  sha256: eb5960af6c8c0a1434d32cc6124baf242ff5ac565a6dac911f641c72616f646e
+  retrieved: '2026-12-10'
+  retrieved_by: agent
+  note: 'found by a search agent; route: author_or_institution_repository; checked: PDF, 17 pages, title matches'

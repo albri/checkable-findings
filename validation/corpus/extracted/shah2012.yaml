@@ -1,0 +1,166 @@
+# Layer 1: Shah, Shafir and Mullainathan, "Some Consequences of Having Too
+# Little". The copy is a working paper (preprint) with four experiments, not the
+# published Science article. No licence is stated on the copy, so only numbers
+# and short quotes are kept. Extracted from the copy only, for the validation
+# test. The text layer keeps "=" and "<"; values were checked against the page
+# images.
+source: shah2012
+kind: paper
+year: 2012
+extracted:
+  by: claude-opus-5-5 (Anthropic), working by hand in a Claude Code session
+  date: 2026-12-10
+  checked_by_person: false
+  note: >-
+    FReD cases P1-120 (f1), P1-016 (f2). The copy is a working paper whose
+    experiments are numbered differently from FReD's. P1-120 (study 4,
+    over-borrowing, eta squared .10, n 118) matches this copy's Experiment 2:
+    118 MTurk participants, interaction F(1, 114) = 12.81, partial eta squared
+    .10. P1-016 (study 2, "scarcity leads to greater focus", d 0.635, n 68) is
+    not in this copy: no study here has 68 people or d = .635. The copy's only
+    test of focus is Experiment 4 (34 recruited, 33 analysed, paired t(32) =
+    2.05, d = .36), recorded as f2 in its place; it may be a different study.
+    Experiment 1 (f3) prints F(1, 137) for a 2 x 3 interaction; the printed p
+    (.002) and partial eta squared (.09) fit F(2, 137), so the first df is
+    probably a slip (checked on the page image). Assignment to conditions is
+    not described in Experiments 1-3 (Experiment 3 says only that participants
+    "were either assigned"); Experiment 4 is within-subject and the order of
+    rounds is not described. No preregistration is mentioned. f3 and f4 are
+    extra findings the over-borrowing conclusion rests on.
+
+samples:
+  - id: shah2012.s1
+    n: 143
+    population: {as_written: "participants recruited from the Princeton University community", concept: community-adults}
+    place: US-NJ
+    lab: shafir-princeton
+    receipt:
+      quote: {exact: "were recruited from the Princeton University community"}
+  - id: shah2012.s2
+    n: 118
+    population: {as_written: "participants recruited from Amazon.com’s Mechanical Turk (MTurk) service", concept: online-panel-adults}
+    lab: shafir-princeton
+    receipt:
+      quote: {exact: "One hundred eighteen participants (Mage = 31.3; 79 females, 39 males) were recruited from Amazon.com’s Mechanical Turk (MTurk) service"}
+  - id: shah2012.s3
+    n: 76
+    population: {as_written: "participants recruited from MTurk", concept: online-panel-adults}
+    lab: shafir-princeton
+    receipt:
+      quote: {exact: "Seventy-six participants (Mage = 32.7; 50 females, 26 males) were recruited from MTurk"}
+  - id: shah2012.s4
+    n: 33
+    population: {as_written: "participants recruited from MTurk", concept: online-panel-adults}
+    lab: shafir-princeton
+    excluded: Thirty-four were recruited; one was removed as an outlier (more than 2.5 SD below the mean).
+    receipt:
+      quote: {exact: "One participant was removed as an outlier for performing more than 2.5 standard deviations below the mean"}
+
+findings:
+  - id: shah2012.f1
+    label: Being able to borrow time lowers the time-poor's points but not the time-rich's (Experiment 2, debt version)
+    sample: shah2012.s2
+    estimand:
+      outcome: {as_written: "points earned (z-scored within Time Poor and Time Rich)", concept: shah2012-game-points}
+      intervention: {as_written: "could borrow (at a 1:2 rate), Time Poor relative to Time Rich", concept: shah2012-borrowing-under-scarcity}
+      comparison: {as_written: "could not borrow", concept: shah2012-no-borrowing}
+      population: {as_written: "MTurk participants", concept: online-panel-adults}
+    test: {kind: F, statistic: "12.81", df: [1, 114], p: "<.001"}
+    estimate: {measure: partial_eta_squared, value: ".10", direction: intervention_lower}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: >-
+      Scarcity x borrowing interaction in a 2 x 2 between-subjects ANOVA (no df
+      design fits a between-subjects interaction). Time Poor earned more when
+      they could not borrow (M = .54, SD = .77) than when they could (M = -.49,
+      SD = .94), F(1, 114) = 18.53, p < .001, partial eta squared .14; Time Rich
+      did not differ (M = -.09 vs .11), F < 1. Time Poor accumulated more debt
+      (Mann-Whitney z = 5.46, p < .001). Group sizes are not printed.
+    where:
+      - {form: text, section: "Experiment 2 > Results and discussion"}
+    receipt:
+      quote: {exact: "A 2 (Scarcity) x 2 (Borrowing) ANOVA revealed a significant interaction on performance, F(1, 114) = 12.81, p < .001"}
+
+  - id: shah2012.f2
+    label: People earn fewer points when one of two memory grids is scarce than when both are (Experiment 4)
+    sample: shah2012.s4
+    estimand:
+      outcome: {as_written: "points earned per round type", concept: shah2012-memory-points}
+      intervention: {as_written: "asymmetric rounds (one guess on one grid, three on the other)", concept: shah2012-asymmetric-rounds}
+      comparison: {as_written: "symmetric rounds (one guess per grid)", concept: shah2012-symmetric-rounds}
+      population: {as_written: "MTurk participants", concept: online-panel-adults}
+    test: {kind: t, statistic: "2.05", df: [32], p: "<.05", design: {kind: paired}}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: >-
+      Symmetric M = 149.70 (SD = 51.02), asymmetric M = 140.06 (SD = 49.15);
+      Cohen's d = .36 as printed, which equals t / sqrt(n) (a within-subject
+      dz). On asymmetric rounds, one-guess grids earned more than three-guess
+      grids (M = 75.15 vs 64.91), t(32) = 1.99, p < .06, d = .35. Within-subject;
+      the order of round types is not described.
+    where:
+      - {form: text, section: "Experiment 4 > Results and discussion"}
+    receipt:
+      quote: {exact: "participants earned more points on symmetric rounds (M = 149.70, SD = 51.02) than on asymmetric rounds (M = 140.06, SD = 49.15)"}
+
+  - id: shah2012.f3
+    label: Being able to borrow time lowers the time-poor's points but not the time-rich's (Experiment 1)
+    sample: shah2012.s1
+    estimand:
+      outcome: {as_written: "points earned (z-scored within Time Poor and Time Rich)", concept: shah2012-game-points}
+      intervention: {as_written: "could borrow without or with interest, Time Poor relative to Time Rich", concept: shah2012-borrowing-under-scarcity}
+      comparison: {as_written: "could not borrow", concept: shah2012-no-borrowing}
+      population: {as_written: "Princeton University community", concept: community-adults}
+    test: {kind: F, statistic: "6.54", df: [1, 137], p: ".002"}
+    estimate: {measure: partial_eta_squared, value: ".09", direction: intervention_lower}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: >-
+      Scarcity (2) x borrowing (3) interaction, between subjects. The printed
+      df (1, 137) don't fit a 2 x 3 interaction; p = .002 and partial eta
+      squared .09 fit F(2, 137) = 6.54. Time Poor: no borrowing M = .60,
+      without interest M = .08, with interest M = -.48, F(1, 137) = 7.49,
+      p < .001, partial eta squared .10. Time Rich: F(1, 137) = 2.14, p = .15.
+    where:
+      - {form: text, section: "Experiment 1 > Results and discussion"}
+      - {form: figure, figure: 1}
+    receipt:
+      quote: {exact: "A 2 (Scarcity) x 3 (Borrowing) ANOVA revealed a significant interaction on how many points participants earned, F(1, 137) = 6.54, p = .002"}
+
+  - id: shah2012.f4
+    label: Being able to borrow guesses lowers the poor's points but not the rich's (Experiment 3, memory game)
+    sample: shah2012.s3
+    estimand:
+      outcome: {as_written: "points earned (z-scored within Poor and Rich)", concept: shah2012-game-points}
+      intervention: {as_written: "could borrow guesses (at a 1:2 rate), Poor relative to Rich", concept: shah2012-borrowing-under-scarcity}
+      comparison: {as_written: "No Borrowing condition", concept: shah2012-no-borrowing}
+      population: {as_written: "MTurk participants", concept: online-panel-adults}
+    test: {kind: F, statistic: "4.08", df: [1, 72], p: "<.05"}
+    estimate: {measure: partial_eta_squared, value: ".05", direction: intervention_lower}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: >-
+      Scarcity x borrowing interaction, 2 x 2 between subjects. Poor earned more
+      with No Borrowing (M = .36, SD = .90) than with Borrowing (M = -.38,
+      SD = .97), F(1, 72) = 6.69, p = .01, partial eta squared .09; Rich F < 1.
+    where:
+      - {form: text, section: "Experiment 3 > Results and discussion"}
+    receipt:
+      quote: {exact: "More importantly, A 2 (Scarcity) x 2 (Borrowing) ANOVA revealed a significant interaction on points earned, F(1, 72) = 4.08, p < .05"}
+
+conclusions:
+  - id: shah2012.c1
+    says: Scarcity by itself, stripped of the context of poverty or busyness, leads people to borrow excessively and to their own detriment.
+    scope: {intervention: shah2012-borrowing-under-scarcity, outcome: shah2012-game-points, population: online-panel-adults}
+    where: [{form: text, section: Introduction}]
+    receipt:
+      quote: {exact: "these experiments highlight how scarcity, when distilled, leads people to borrow resources excessively and to their own detriment"}
+  - id: shah2012.c2
+    says: Scarcity changes how people allocate attention, shifting focus towards the scarce resource and away from others.
+    hedged: true
+    scope: {intervention: shah2012-resource-scarcity, outcome: shah2012-attention-allocation, population: online-panel-adults}
+    where: [{form: text, section: Abstract}]
+    receipt:
+      quote: {exact: "We also suggest that scarcity changes how people allocate attention and focus."}
+
+links:
+  - {id: shah2012.l1, from: shah2012.f1, to: shah2012.c1, role: supports}
+  - {id: shah2012.l2, from: shah2012.f3, to: shah2012.c1, role: supports}
+  - {id: shah2012.l3, from: shah2012.f4, to: shah2012.c1, role: supports}
+  - {id: shah2012.l4, from: shah2012.f2, to: shah2012.c2, role: supports}

@@ -1,0 +1,142 @@
+# Layer 1: Fehr, Herz and Wilkening, "The Lure of Authority", read as IZA
+# Discussion Paper No. 7030 (November 2012), a version of the 2013 American
+# Economic Review article. No licence is stated on the copy, so only numbers and
+# short quotes are kept. Extracted from the original only, for the validation
+# test (validation/PLAN.md).
+source: fehr2013
+kind: paper
+year: 2013
+extracted:
+  by: claude-opus-5-5 (Anthropic), working by hand in a Claude Code session
+  date: 2026-12-10
+  checked_by_person: false
+  note: >-
+    FReD case P1-124 (f1). The copy is the IZA discussion paper, not the AER
+    article. FReD's OR = 2.899 is not printed: it equals the odds ratio of the
+    two printed delegation rates (67.1% vs 41.3%), worked out here as 2.90.
+    FReD's n = 60 is the subjects in the two 25-period control treatments (28
+    HIGH NOREC, 32 PHIGH25); only principals, about half, make the delegation
+    choice, and their number isn't printed. The test is a probit of delegation
+    decisions (principal by period, 25 periods) with period fixed effects and
+    errors clustered by individual, so the unit is decisions, not people. Each
+    treatment ran as one session in April 2011; roles were assigned at random,
+    but assignment to treatment is not described, so it is coded
+    randomised_experiment with that caveat. f2 compares a delegation rate with
+    the theoretical prediction, with no test, so it is coded observational. f3
+    (an exit-survey question) gives no t value or df. Subjects were mainly
+    students at the University of Zurich and ETH. No preregistration is
+    mentioned.
+
+samples:
+  - id: fehr2013.s1
+    n: 60
+    population: {as_written: "subjects drawn from a database of volunteers, primarily students at Zurich University and the Federal Institute of Technology in Zurich", concept: university-students}
+    place: CH-ZH
+    period: April 2011
+    lab: fehr-zurich
+    receipt:
+      quote: {exact: "32 subjects participated in the PHIGH25 treatment and 28 subjects participated in the HIGH NOREC treatment"}
+  - id: fehr2013.s2
+    n: 60
+    population: {as_written: "primarily students at Zurich University and the Federal Institute of Technology in Zurich (PHIGH treatment, two sessions of 30)", concept: university-students}
+    place: CH-ZH
+    period: June 2007 and May 2008
+    lab: fehr-zurich
+    receipt:
+      quote: {exact: "Our subject pool consisted primarily of students at Zurich University and the Federal Institute of Technology in Zurich."}
+  - id: fehr2013.s3
+    n: 32
+    population: {as_written: "principals in the 50-period PHIGH50 treatment", concept: university-students}
+    place: CH-ZH
+    period: April 2011
+    lab: fehr-zurich
+    receipt:
+      quote: {exact: "In total, 32 principals participated in these 50 period experiments."}
+
+findings:
+  - id: fehr2013.f1
+    label: Principals delegate authority more when they can't be overruled afterwards, even though delegating pays less there
+    sample: fehr2013.s1
+    estimand:
+      outcome: {as_written: "average delegation rate of principals over 25 periods (percent of decisions)", concept: fehr2013-delegation-rate}
+      intervention: {as_written: "HIGH NOREC treatment: after delegating, the principal can't exert effort or recommend, so can't be overruled", concept: fehr2013-no-overruling}
+      comparison: {as_written: "PHIGH25 treatment: the principal can be overruled after delegating", concept: fehr2013-overruling-possible}
+      population: {as_written: Zurich student volunteers, concept: university-students}
+    groups:
+      HIGH NOREC: {n: 28, mean: "67.1"}
+      PHIGH25: {n: 32, mean: "41.3"}
+    test: {kind: none, p: "0.011"}
+    estimate:
+      measure: odds_ratio
+      value: "2.90"
+      direction: intervention_higher
+      worked_out: odds ratio of the printed delegation rates, (0.671 / 0.329) / (0.413 / 0.587); a ratio of decision odds, not of people
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: >-
+      p from a probit regression with period fixed effects and errors clustered by individual. Group n are all
+      subjects in each treatment (principals and agents). The empirical return to delegation was 21 percentage
+      points higher in PHIGH25 than in HIGH NOREC.
+    where: [{form: text, section: "3.2.2 Non-pecuniary motivations"}]
+    receipt:
+      quote: {exact: "the average delegation rate of the HIGH NOREC treatment was higher (67.1 percent) than in the PHIGH25 treatment (41.3 percent)"}
+
+  - id: fehr2013.f2
+    label: Principals delegate in well under half of the cases where theory says they always should (PHIGH treatment)
+    sample: fehr2013.s2
+    estimand:
+      outcome: {as_written: "average delegation rate of principals over 10 periods, against a predicted 100 percent", concept: fehr2013-delegation-rate}
+      population: {as_written: Zurich student volunteers, concept: university-students}
+    estimate:
+      measure: proportion
+      value: "0.427"
+      worked_out: printed as 42.7 percent of principals' delegation decisions (300 principal-periods in Table 3)
+    design: {kind: observational, preregistered: unclear}
+    also_reported: >-
+      HIGH treatment 35.5 percent. In PHIGH, 40 percent of principals never delegated; using each principal's own
+      beliefs, 92 percent of PHIGH observations came from people who would have earned more by delegating (68
+      percent in HIGH). Principals who delegated earned 44.5 percent more in PHIGH.
+    where:
+      - {form: text, section: "3.1 The Main Facts"}
+      - {form: figure, figure: 2}
+    receipt:
+      quote: {exact: "Average delegation rates in the HIGH and PHIGH treatment are 35.5 percent and 42.7 percent, far below the predicted rate of 100 percent."}
+
+  - id: fehr2013.f3
+    label: Principals value being overruled less than being uninformed, though the payoff is the same (exit survey)
+    sample: fehr2013.s3
+    estimand:
+      outcome: {as_written: "evaluation of the delegation scenario on a 7-point likert scale", concept: fehr2013-scenario-evaluation}
+      intervention: {as_written: "scenario: delegated, informed and overruled by the agent", concept: fehr2013-overruled}
+      comparison: {as_written: "scenario: delegated and uninformed, same project implemented", concept: fehr2013-uninformed}
+      population: {as_written: principals, concept: university-students}
+    test: {kind: t, p: "<0.01", design: {kind: paired}}
+    estimate:
+      measure: mean_difference
+      value: "1.38"
+      direction: intervention_lower
+      worked_out: 5.97 minus 4.59, the two printed means; the overruled scenario is the lower one
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: Uninformed scenario 5.97, overruled scenario 4.59; paired t test p < 0.01 (no t or df printed), sign-rank test p < 0.01. The two questions were randomly ordered on separate screens.
+    where: [{form: text, section: "3.2.2 Non-pecuniary motivations"}]
+    receipt:
+      quote: {exact: "the scenario in which the principal was uninformed had an average evaluation of 5.97"}
+
+conclusions:
+  - id: fehr2013.c1
+    says: People often keep authority even when delegating it is in their material interest.
+    scope: {outcome: fehr2013-delegation-rate, population: university-students}
+    where: [{form: text, section: Abstract}, {form: text, section: "4 Conclusion"}]
+    receipt:
+      quote: {exact: "Individuals often retain authority even when its delegation is in their material interest"}
+  - id: fehr2013.c2
+    says: A dislike of being overruled appears to be an important non-pecuniary reason people are reluctant to delegate.
+    hedged: true
+    scope: {intervention: fehr2013-overruled, outcome: fehr2013-delegation-rate, population: university-students}
+    where: [{form: text, section: "Introduction (unnumbered)"}, {form: text, section: "3.2.2 Non-pecuniary motivations"}]
+    receipt:
+      quote: {exact: "a disutility from being overruled appears to be an important nonpecuniary factor behind the reluctance to delegate"}
+
+links:
+  - {id: fehr2013.l1, from: fehr2013.f2, to: fehr2013.c1, role: supports}
+  - {id: fehr2013.l2, from: fehr2013.f1, to: fehr2013.c2, role: supports}
+  - {id: fehr2013.l3, from: fehr2013.f3, to: fehr2013.c2, role: supports}

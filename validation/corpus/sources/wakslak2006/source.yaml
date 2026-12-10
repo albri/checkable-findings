@@ -1,0 +1,27 @@
+# Layer 0: a pointer to the original as read for the validation test, never the paper itself.
+# Title, authors, journal and licence were checked against the copy when it was extracted.
+id: wakslak2006
+kind: paper
+ids:
+  other:
+  - scheme: doi of the published version
+    value: 10.1037/0096-3445.135.4.641
+title: "Seeing the Forest When Entry is Unlikely: Probability and the Mental Representation of Events"
+authors:
+- "Cheryl J. Wakslak"
+- "Yaacov Trope"
+- "Nira Liberman"
+- "Rotem Alony"
+year: 2006
+journal: 'Journal of Experimental Psychology: General, 135(4), 641–653'
+version: preprint
+licence: none stated on the copy
+files:
+- name: original.pdf
+  role: text
+  url: https://papers.ssrn.com/sol3/Delivery.cfm/SSRN_ID946239.pdf?abstractid=946239&mirid=1
+  sha256: 985d33780b7e420a342cae3582b66f2f3c7dcf459cb65a8122a69338e4e8d82f
+  retrieved: '2026-12-10'
+  retrieved_by: agent
+  note: 'collected by Alex''s agents (inbox log); route: other_repository; checked: PDF, 52 pages, title matches;
+    author manuscript; doesn''t say whether accepted'

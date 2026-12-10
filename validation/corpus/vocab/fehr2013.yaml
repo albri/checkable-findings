@@ -1,0 +1,13 @@
+concepts:
+  - id: fehr2013-delegation-rate
+    label: how often a principal hands the right to choose the project to the agent
+  - id: fehr2013-no-overruling
+    label: a game where, once the principal delegates, she cannot be overruled because she stays uninformed
+  - id: fehr2013-overruling-possible
+    label: a game where a principal who delegates can become informed and be overruled by the agent
+  - id: fehr2013-overruled
+    label: having delegated, knowing which project is best for oneself, and seeing the agent pick his own
+  - id: fehr2013-uninformed
+    label: having delegated without knowing the projects' values, with the agent's project picked
+  - id: fehr2013-scenario-evaluation
+    label: how good a delegation outcome feels, on a 7-point scale

@@ -1,0 +1,163 @@
+# Layer 1: John, Barasz and Norton (2016), PNAS. No licence is stated on the
+# copy, so only numbers and short quotes are kept. Extracted from the original
+# only, for the validation test (validation/PLAN.md). The SI Appendix is not
+# part of this copy.
+source: john2016
+kind: paper
+year: 2016
+extracted:
+  by: claude-opus-5-5 (Anthropic), working by hand in a Claude Code session
+  date: 2026-12-10
+  checked_by_person: false
+  note: >-
+    FReD case P1-101 (f1). FReD calls it study 7 and describes it with the
+    paper's whole abstract, but its numbers (d = 0.387, n = 142) fit
+    experiment 2A's Hider vs Inadvertent Nondiscloser comparison, the second of
+    the seven experiments (1, 2A, 2B, 3A, 3B, 4A, 4B), and no other result in
+    the copy: the rounded means and SDs there give 0.387 and t(140) implies 142
+    people. The paper prints no d and no group sizes for any of these
+    comparisons. Each comparison's n is worked out from its df (two groups,
+    n = df + 2) and the samples are parts of each experiment's printed N. d is
+    worked out from t the same way for all three findings, so f1's d (0.35)
+    differs from FReD's 0.387, which comes from the rounded means. 2A and 4A say
+    people were randomised; 2B "mirrored" 2A. No preregistration is mentioned.
+    The F for 2A's three conditions is printed as F(2,213), which doesn't fit
+    N = 214.
+
+samples:
+  - id: john2016.s1
+    n: 214
+    population: {as_written: "participants (experiment 2A)", concept: participants-unspecified}
+    lab: john-norton-hbs
+    receipt:
+      quote: {exact: "Participants (N = 214; MAge = 32.6, SD = 9.9; 46% female)"}
+  - id: john2016.s2
+    n: 142
+    population: {as_written: "participants in the Hider and Inadvertent Nondiscloser conditions (n from t(140))", concept: participants-unspecified}
+    part_of: john2016.s1
+    lab: john-norton-hbs
+    receipt:
+      quote: {exact: "Participants were randomized to view one of three different versions of the completed questionnaire."}
+  - id: john2016.s3
+    n: 337
+    population: {as_written: "participants (experiment 2B)", concept: participants-unspecified}
+    lab: john-norton-hbs
+    receipt:
+      quote: {exact: "Experiment 2B (N = 337; MAge = 34.2, SD = 11.5; 53% female)"}
+  - id: john2016.s4
+    n: 221
+    population: {as_written: "participants in the Hider and Inadvertent Nondiscloser conditions (n from t(219))", concept: participants-unspecified}
+    part_of: john2016.s3
+    lab: john-norton-hbs
+    receipt:
+      quote: {exact: "different from both Hiders [t(219) = 2.19, P = 0.03]"}
+  - id: john2016.s5
+    n: 206
+    population: {as_written: "participants (experiment 4A), randomized to the role of prospective employee or employer", concept: participants-unspecified}
+    lab: john-norton-hbs
+    receipt:
+      quote: {exact: "Participants (N = 206; MAge = 36.2, SD = 11.8; 54% female)"}
+  - id: john2016.s6
+    n: 101
+    population: {as_written: "participants in the employer role (n from t(99))", concept: participants-unspecified}
+    part_of: john2016.s5
+    lab: john-norton-hbs
+    receipt:
+      quote: {exact: "Employers were randomly assigned to rate an employee who had either answered"}
+
+findings:
+  - id: john2016.f1
+    label: A dating prospect who chose not to answer two questions drew less dating interest than one whose answers were missing through a computer error (experiment 2A)
+    sample: john2016.s2
+    estimand:
+      outcome: {as_written: "How interested would you be in dating this woman [man]? (1 to 10)", concept: john2016-interest-in-dating}
+      intervention: {as_written: "Hider condition", concept: john2016-chose-not-to-answer}
+      comparison: {as_written: "Inadvertent Nondiscloser condition", concept: john2016-answer-missing-by-accident}
+      population: {as_written: "participants", concept: participants-unspecified}
+    test: {kind: t, statistic: "2.08", df: [140], p: "0.04", design: {kind: independent}}
+    estimate:
+      measure: cohens_d
+      value: "0.35"
+      direction: intervention_lower
+      worked_out: >-
+        d = 2t / sqrt(df) from t(140) = 2.08, assuming two equal groups since group sizes
+        aren't printed. The rounded means and SDs (Inadvertent 6.8, SD 1.5; Hider 6.2,
+        SD 1.6) give 0.39.
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: >-
+      Three conditions: F(2,213) = 8.04, P < 0.0005. Revealer 7.3 (SD 1.6) vs Hider:
+      t(140) = 3.92, P < 0.0005; Inadvertent vs Revealer: t(142) = 1.99, P = 0.05.
+    where: [{form: text, section: "Results and Discussion > Experiment 2A"}]
+    receipt:
+      quote: {exact: "interest in the Inadvertent Nondiscloser (M = 6.8, SD = 1.5) was higher than that of the Hider"}
+
+  - id: john2016.f2
+    label: A dating prospect who chose not to answer drew less interest than one whose answers the website chose not to display (experiment 2B)
+    sample: john2016.s4
+    estimand:
+      outcome: {as_written: "dating interest (1 to 10)", concept: john2016-interest-in-dating}
+      intervention: {as_written: "Hiders", concept: john2016-chose-not-to-answer}
+      comparison: {as_written: "Inadvertent Nondisclosers (answers 'Not displayed')", concept: john2016-answer-missing-by-accident}
+      population: {as_written: "participants", concept: participants-unspecified}
+    test: {kind: t, statistic: "2.19", df: [219], p: "0.03", design: {kind: independent}}
+    estimate:
+      measure: cohens_d
+      value: "0.30"
+      direction: intervention_lower
+      worked_out: >-
+        d = 2t / sqrt(df) from t(219) = 2.19, assuming two equal groups since group sizes
+        aren't printed. The rounded means and SDs (Inadvertent 6.5, SD 1.7; Hider 6.0,
+        SD 1.7) give 0.29.
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: >-
+      Three conditions: F(2,336) = 24.01, P < 0.0005. Revealers 7.5 (SD 1.8) vs Hiders:
+      t(227) = 6.82, P < 0.0005.
+    where: [{form: text, section: "Results and Discussion > Experiment 2B"}]
+    receipt:
+      quote: {exact: "Interest in the Inadvertent Nondisclosers was again intermediate (M = 6.5, SD = 1.7) and was different from both Hiders"}
+
+  - id: john2016.f3
+    label: Employers were less willing to hire an applicant who chose not to answer a drug question than one who admitted drug use (experiment 4A)
+    sample: john2016.s6
+    estimand:
+      outcome: {as_written: "definitely will NOT hire (0) to definitely WILL hire (10)", concept: john2016-willingness-to-hire}
+      intervention: {as_written: "employee who answered Choose not to answer", concept: john2016-chose-not-to-answer}
+      comparison: {as_written: "employee who answered Yes", concept: john2016-revealed-unsavory-answer}
+      population: {as_written: "participants in the employer role", concept: participants-unspecified}
+    test: {kind: t, statistic: "2.12", df: [99], p: "0.04", design: {kind: independent}}
+    estimate:
+      measure: cohens_d
+      value: "0.43"
+      direction: intervention_lower
+      worked_out: >-
+        d = 2t / sqrt(df) from t(99) = 2.12, assuming two equal groups since group sizes
+        aren't printed. The rounded means and SDs (Yes 5.3, SD 2.1; Choose not to answer
+        4.4, SD 2.0) give 0.44.
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: Most employees (70.5%) chose to withhold (z = 4.20, P < 0.0001).
+    where:
+      - {form: text, section: "Results and Discussion > Experiment 4A"}
+      - {form: figure, figure: 3}
+    receipt:
+      quote: {exact: "employers were more interested in hiring people who had answered “Yes” relative to those who had opted out of answering"}
+
+conclusions:
+  - id: john2016.c1
+    says: People who choose not to disclose personal information make a worse impression than people who disclose it, even when what they disclose is unflattering.
+    scope: {intervention: john2016-chose-not-to-answer, outcome: john2016-impression-of-hider, population: participants-unspecified}
+    where: [{form: text, section: Discussion}]
+    receipt:
+      quote: {exact: "In short, failing to disclose can leave a bad impression."}
+  - id: john2016.c2
+    says: The penalty comes from choosing to withhold, not from the information simply being missing.
+    scope: {intervention: john2016-chose-not-to-answer, outcome: john2016-interest-in-dating, population: participants-unspecified}
+    where: [{form: text, section: "Results and Discussion > Experiment 2B"}]
+    receipt:
+      quote: {exact: "it is deliberative nondisclosure (i.e., hiding)—and not simply missing information—that observers find particularly off-putting"}
+
+links:
+  - {id: john2016.l1, from: john2016.f3, to: john2016.c1, role: supports}
+  - {id: john2016.l2, from: john2016.f1, to: john2016.c1, role: supports}
+  - {id: john2016.l3, from: john2016.f2, to: john2016.c1, role: supports}
+  - {id: john2016.l4, from: john2016.f1, to: john2016.c2, role: supports}
+  - {id: john2016.l5, from: john2016.f2, to: john2016.c2, role: supports}

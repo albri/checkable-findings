@@ -1,0 +1,13 @@
+concepts:
+  - id: gray2011-sexualised-picture
+    label: seeing a woman pictured naked in a sexual pose (from an adult film cover)
+  - id: gray2011-clothed-picture
+    label: seeing the same person pictured with clothes on
+  - id: gray2011-body-focus
+    label: seeing a person shown by their body (more skin or body in the picture) rather than mainly their face or clothed
+  - id: gray2011-face-or-clothed
+    label: seeing the same person shown by their face, or clothed
+  - id: gray2011-perceived-agency
+    label: how capable of self-control, planning and acting morally a person is judged to be
+  - id: gray2011-agency-vs-experience
+    label: perceived agency (self-control, planning) relative to perceived experience (feeling pain, pleasure, desire)

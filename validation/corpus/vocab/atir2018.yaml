@@ -1,0 +1,15 @@
+concepts:
+  - id: atir2018-surname-reference
+    label: a researcher being referred to by surname alone (e.g. "Hastings found")
+  - id: atir2018-full-name-reference
+    label: a researcher being referred to by a gender-neutral full name
+  - id: atir2018-award-money
+    label: share of a $500,000 career-award prize allocated to a researcher
+  - id: atir2018-award-deservingness
+    label: being chosen as the researcher who should receive a prestigious career award
+  - id: atir2018-professional-is-male
+    label: the professional being spoken about is a man
+  - id: atir2018-professional-is-female
+    label: the professional being spoken about is a woman
+  - id: atir2018-surname-use
+    label: referring to a professional by surname alone rather than by full name, first name or title

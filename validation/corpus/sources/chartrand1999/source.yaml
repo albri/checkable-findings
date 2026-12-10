@@ -1,0 +1,21 @@
+# Layer 0: a pointer to the original as read for the validation test, never the paper itself.
+# Title, authors, journal and licence were checked against the copy when it was extracted.
+id: chartrand1999
+kind: paper
+doi: 10.1037/0022-3514.76.6.893
+title: "The Chameleon Effect: The Perception-Behavior Link and Social Interaction"
+authors:
+- "Tanya L. Chartrand"
+- "John A. Bargh"
+year: 1999
+journal: "Journal of Personality and Social Psychology, 76(6), 893–910"
+version: published
+licence: none stated on the copy
+files:
+- name: original.pdf
+  role: text
+  url: https://pages.ucsd.edu/~pwinkiel/chameleon.pdf
+  sha256: 91c6ce3deca8ce0738b1ea854b59f5ceb12309de0941ad4cf6894863b6867851
+  retrieved: '2026-12-10'
+  retrieved_by: agent
+  note: 'found by a search agent; route: author_or_institution_repository; checked: PDF, 18 pages, title matches'

@@ -1,0 +1,19 @@
+concepts:
+  - id: heyman2004-medium-cash
+    label: being offered a medium cash payment for a small task ($4.00 or $5.00)
+  - id: heyman2004-low-cash
+    label: being offered a low cash payment for a small task ($0.10 or $0.50)
+  - id: heyman2004-no-payment
+    label: being asked to do a small task with no payment mentioned
+  - id: heyman2004-medium-monetized-candy
+    label: being offered a $5.00 chocolate box, with its price mentioned
+  - id: heyman2004-low-monetized-candy
+    label: being offered a 50-cent candy bar, with its price mentioned
+  - id: heyman2004-expected-willingness-to-help
+    label: rated likelihood that the average student would help load a sofa into a van (1-11)
+  - id: heyman2004-balls-dragged
+    label: number of on-screen balls dragged to a target in 3 minutes
+  - id: heyman2004-persistence-time
+    label: time spent on an unsolvable number puzzle before giving up
+  - id: heyman2004-effort
+    label: effort put into a task in exchange for payment

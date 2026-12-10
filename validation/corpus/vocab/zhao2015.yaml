@@ -1,0 +1,15 @@
+concepts:
+  - id: zhao2015-congruent-bottom
+    label: composite trials where the task-irrelevant bottom halves agree with whether the top halves are the same
+  - id: zhao2015-incongruent-bottom
+    label: composite trials where the bottom halves disagree with whether the top halves are the same
+  - id: zhao2015-top-part-sensitivity
+    label: sensitivity (d′) at judging whether the top halves of two stimuli are the same
+  - id: zhao2015-holistic-processing
+    label: holistic processing, as the composite effect (congruency effect when aligned minus when misaligned)
+  - id: zhao2015-line-patterns
+    label: nonface line patterns whose halves are joined by connectedness, closure and continuity
+  - id: zhao2015-dot-patterns
+    label: the same patterns drawn with dots instead of lines, weakening the Gestalt cues
+  - id: zhao2015-faces
+    label: grey-scale photographs of human faces

@@ -1,0 +1,9 @@
+concepts:
+  - id: pigott2013-education-intervention-dissertations
+    label: education dissertations (2001-2005, US very-high-research universities) testing a pre-K to grade 12 intervention, paired with their later publication
+  - id: pigott2013-significant-outcome
+    label: an outcome that was statistically significant in the dissertation
+  - id: pigott2013-nonsignificant-outcome
+    label: an outcome that was not statistically significant in the dissertation
+  - id: pigott2013-outcome-published
+    label: whether an outcome from the dissertation appears in the published version

@@ -49,6 +49,9 @@ Write `sources/<id>/source.yaml`.
     `/xml/nlm` link, or Europe PMC's
     `https://www.ebi.ac.uk/europepmc/webservices/rest/<PMCID>/fullTextXML`
   - failing that, the article's web page (`.html`)
+  - failing that, the PDF. It is turned into text with pdftotext (from
+    poppler). PDF text layers often drop "=", "<", "η" and minus signs, so read
+    every test value off the page image, and quote the words around symbols.
 - **The fingerprint.** Download the file with the User-Agent
   `groundwork-research/0.1`, take its sha256, and write that and today's date
   into the file entry. Some pages differ on every download (a session token, a

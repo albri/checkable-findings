@@ -1,0 +1,139 @@
+# Layer 1: Gray, Knobe, Sheskin, Bloom and Barrett (2011), Journal of
+# Personality and Social Psychology. No licence is stated on the copy, so only
+# numbers and short quotes are kept. Extracted from the original only, for the
+# validation test (validation/PLAN.md). The text layer prints "=" and "<" as
+# other glyphs; they were read as the page shows them.
+source: gray2011
+kind: paper
+year: 2011
+extracted:
+  by: claude-opus-5-5 (Anthropic), working by hand in a Claude Code session
+  date: 2026-12-10
+  checked_by_person: false
+  note: >-
+    FReD case P1-122 (f1), Experiment 4 (FReD "study 4"). The paper prints no d
+    for this comparison and no group sizes, only an LSD follow-up (p < .05) with
+    means and SDs; d = 0.59 was worked out from those means and SDs and matches
+    FReD's -0.59 (sign carried by direction). n = 66 as in FReD (67 recruited,
+    one excluded). How people were assigned to the three pictures isn't
+    described (assignment not described); coded randomised_experiment. f3's
+    sample n (159) doesn't fit its df (1, 142); the paper reports no exclusions
+    for Experiment 1 and prints no p for that interaction. Experiment 3's eta
+    squared values are labelled as plain eta squared. No preregistration is
+    mentioned. Experiments 2, 5 and 6 are not extracted.
+
+samples:
+  - id: gray2011.s1
+    n: 66
+    population: {as_written: "participants recruited as in Study 1 (in on-campus dining halls)", concept: university-students}
+    lab: gray-knobe-bloom
+    excluded: One of 67 participants, for not completing the questionnaire.
+    receipt:
+      quote: {exact: "One participant was excluded for failing to complete the questionnaire."}
+  - id: gray2011.s2
+    n: 527
+    population: {as_written: "participants recruited from a variety of countries through Amazon's Mechanical Turk", concept: online-panel-adults}
+    lab: gray-knobe-bloom
+    excluded: Thirty-eight of 565 participants, for failing the manipulation check.
+    receipt:
+      quote: {exact: "Thirty-eight participants were excluded for failing the manipulation check"}
+  - id: gray2011.s3
+    n: 159
+    population: {as_written: "participants recruited in on-campus dining halls", concept: university-students}
+    lab: gray-knobe-bloom
+    receipt:
+      quote: {exact: "recruited in on-campus dining halls and compensated with the gratitude of the experimenter"}
+
+findings:
+  - id: gray2011.f1
+    label: A woman pictured in a sexual pose was judged less capable of agency than the same woman clothed (Experiment 4)
+    sample: gray2011.s1
+    estimand:
+      outcome: {as_written: "agency index (self-control, acting morally, planning)", concept: gray2011-perceived-agency}
+      intervention: {as_written: "sexual version", concept: gray2011-sexualised-picture}
+      comparison: {as_written: "clothed version", concept: gray2011-clothed-picture}
+      population: {as_written: "participants recruited as in Study 1", concept: university-students}
+    test: {kind: none, p: "<.05"}
+    estimate:
+      measure: cohens_d
+      value: "0.59"
+      direction: intervention_lower
+      worked_out: >-
+        d from the printed means and SDs (sexual 2.58, SD 0.53; clothed 2.92, SD 0.62),
+        dividing the difference by the root mean square of the two SDs, since the group
+        sizes aren't printed.
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: >-
+      LSD follow-up test; no statistic printed. Omnibus test of agency across the three
+      pictures: F(2, 63) = 2.23, p = .12. Capacity by condition interaction: F(2, 63) =
+      4.57, p < .05, eta squared = .13. Naked (not sexual) version: agency 2.76, SD 0.53.
+    where:
+      - {form: text, section: "Experiment 4 > Results and Discussion"}
+      - {form: figure, figure: 6}
+    receipt:
+      quote: {exact: "in the sexual version, the target was seen to have significantly less agency"}
+
+  - id: gray2011.f2
+    label: Naked targets were judged to have relatively less agency and more experience than clothed targets (Experiment 3)
+    sample: gray2011.s2
+    estimand:
+      outcome: {as_written: "ratings of mental capacities (agency vs experience)", concept: gray2011-agency-vs-experience}
+      intervention: {as_written: "naked targets", concept: gray2011-body-focus}
+      comparison: {as_written: "clothed targets", concept: gray2011-face-or-clothed}
+      population: {as_written: "Mechanical Turk participants", concept: online-panel-adults}
+    test: {kind: F, statistic: "51.09", df: [1, 519], p: "<.001"}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: >-
+      Capacity by condition interaction in a capacity (within) x condition x target sex x
+      participant sex ANOVA; eta squared = .09 (labelled eta squared). Agency: naked 2.92
+      (SD 0.58) vs clothed 3.26 (SD 0.65), p < .01. Experience: naked 3.28 (SD 0.50) vs
+      clothed 3.18 (SD 0.46), p < .05.
+    where:
+      - {form: text, section: "Experiment 3 > Results and Discussion"}
+      - {form: figure, figure: 4}
+    receipt:
+      quote: {exact: "this was qualified by the predicted interaction between ratings of mental capacities and condition (clothed, naked)"}
+
+  - id: gray2011.f3
+    label: Targets shown with their body were judged to have relatively less agency and more experience than targets shown by their face (Experiment 1)
+    sample: gray2011.s3
+    estimand:
+      outcome: {as_written: "agency and experience indices", concept: gray2011-agency-vs-experience}
+      intervention: {as_written: "body condition (face plus upper body)", concept: gray2011-body-focus}
+      comparison: {as_written: "face condition", concept: gray2011-face-or-clothed}
+      population: {as_written: "participants recruited in on-campus dining halls", concept: university-students}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: >-
+      Capacity by condition interaction, F(1, 142) = 18.24, eta squared = .11; no p is
+      printed for it, so no test is recorded. Simple effects: agency body 2.90 (SD 0.49) vs
+      face 3.23 (SD 0.64), p < .01; experience body 3.65 (SD 0.69) vs face 3.38 (SD 0.69),
+      p < .01.
+    where:
+      - {form: text, section: "Experiment 1 > Results and Discussion"}
+      - {form: figure, figure: 2}
+    receipt:
+      quote: {exact: "focusing on the body does not involve complete de-mentalization but instead redistribution of mind, with decreased agency but increased experience"}
+
+conclusions:
+  - id: gray2011.c1
+    says: Focusing on someone's body lowers how much agency they are thought to have but raises how much experience (feeling) they are thought to have.
+    scope: {intervention: gray2011-body-focus, outcome: gray2011-agency-vs-experience}
+    where: [{form: text, section: Abstract}]
+    receipt:
+      quote: {exact: "focusing on someone’s body reduces perceptions of agency (self-control and action) but increases perceptions of experience (emotion and sensation)"}
+  - id: gray2011.c2
+    says: A body focus, including sexualisation, does not strip a person of mind altogether; it redistributes the kind of mind perceived.
+    hedged: true
+    denies: true
+    scope: {intervention: gray2011-body-focus, outcome: gray2011-agency-vs-experience}
+    where: [{form: text, section: Abstract}, {form: text, section: "Experiment 4 > Results and Discussion"}]
+    receipt:
+      quote: {exact: "These effects suggest that a body focus does not cause objectification per se but, instead, leads to a redistribution of perceived mind."}
+
+links:
+  - {id: gray2011.l1, from: gray2011.f1, to: gray2011.c1, role: supports}
+  - {id: gray2011.l2, from: gray2011.f2, to: gray2011.c1, role: supports}
+  - {id: gray2011.l3, from: gray2011.f3, to: gray2011.c1, role: supports}
+  - {id: gray2011.l4, from: gray2011.f1, to: gray2011.c2, role: supports}
+  - {id: gray2011.l5, from: gray2011.f2, to: gray2011.c2, role: supports}
+  - {id: gray2011.l6, from: gray2011.f3, to: gray2011.c2, role: supports}

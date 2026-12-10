@@ -1,0 +1,22 @@
+# Layer 0: a pointer to the original as read for the validation test, never the paper itself.
+# Title, authors, journal and licence were checked against the copy when it was extracted.
+id: vanboven2007
+kind: paper
+doi: 10.1037/0096-3445.136.2.289
+title: 'Looking Forward, Looking Back: Anticipation Is More Evocative Than Retrospection'
+authors:
+- Leaf Van Boven
+- Laurence Ashworth
+year: 2007
+journal: 'Journal of Experimental Psychology: General, 136(2), 289–300'
+version: published
+licence: none stated on the copy
+files:
+- name: original.pdf
+  role: text
+  url: https://papers.ssrn.com/sol3/Delivery.cfm/SSRN_ID1532593_code300348.pdf?abstractid=1532593&mirid=1
+  sha256: 324dcaefcfceb733cc24402d37ceced1e1fa4c02ea6d716866ce016b4185ad70
+  retrieved: '2026-12-10'
+  retrieved_by: agent
+  note: 'collected by Alex''s agents (inbox log); route: other_repository; checked: PDF, 12 pages, title matches;
+    publisher''s PDF, posted on SSRN'

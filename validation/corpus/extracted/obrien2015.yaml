@@ -1,0 +1,174 @@
+# Layer 1: O'Brien and Noy (2015), American Sociological Review. No licence is
+# stated on the copy (© American Sociological Association), so only numbers and
+# short quotes are kept. Extracted from the original only, for the validation
+# test (validation/PLAN.md). Tables 2 and 6 were read off the page images: the
+# text layer scatters their cells.
+source: obrien2015
+kind: paper
+year: 2015
+extracted:
+  by: claude-opus-5-5 (Anthropic), working by hand in a Claude Code session
+  date: 2026-12-10
+  checked_by_person: false
+  note: >-
+    FReD case P1-139 (f1), identified by working back from FReD's numbers. FReD
+    gives no study or description, only d = 0.75 (Cohen's d) and n = 1860. The
+    paper prints no d. 1,860 is the traditional class (1,238) plus the
+    post-secular class (622), and the share answering that humans developed
+    from earlier species, .330 against .032 (Table 2), gives d = .75 with a
+    pooled within-class SD; the text says post-seculars were significantly less
+    likely than the other classes to say so. That match is an inference. The
+    paper prints only "p < .05 (two-tailed t-test)" for it, with no statistic.
+    The evolution item is also one of the indicators the latent classes were
+    built from. Survey data, no manipulation: all findings are observational,
+    and class membership comes from a latent class model. f2 to f4 are the
+    results the two conclusions rest on; f2 and f3 are odds ratios from
+    regressions with controls (Table 6), against the modern class. No
+    preregistration is mentioned.
+
+samples:
+  - id: obrien2015.s1
+    n: 2901
+    population: {as_written: "respondents to the 2006, 2008 and 2010 General Social Survey science module (nationally representative survey of US households)", concept: general-population-adults}
+    place: US
+    period: 2006, 2008 and 2010
+    lab: obrien-noy
+    dataset: General Social Survey
+    receipt:
+      quote: {exact: "results presented here are based on analyses of 2,901 cases"}
+  - id: obrien2015.s2
+    n: 1860
+    population: {as_written: "respondents in the traditional (n = 1,238) and post-secular (n = 622) latent classes", concept: general-population-adults}
+    place: US
+    lab: obrien-noy
+    dataset: General Social Survey
+    part_of: obrien2015.s1
+    receipt:
+      quote: {exact: "21 percent of respondents hold a post-secular perspective on science and religion"}
+  - id: obrien2015.s3
+    n: 1231
+    population: {as_written: "respondents in the abortion rights model (Table 6)", concept: general-population-adults}
+    place: US
+    lab: obrien-noy
+    dataset: General Social Survey
+    part_of: obrien2015.s1
+    receipt:
+      quote: {exact: "Abortion rights model is binary logit, all others are ordinal logit"}
+  - id: obrien2015.s4
+    n: 618
+    population: {as_written: "respondents in the stem cell research funding model (Table 6)", concept: general-population-adults}
+    place: US
+    lab: obrien-noy
+    dataset: General Social Survey
+    part_of: obrien2015.s1
+    receipt:
+      quote: {exact: "Abortion rights model is binary logit, all others are ordinal logit"}
+
+findings:
+  - id: obrien2015.f1
+    label: Almost no post-seculars say humans evolved from earlier species, far fewer than traditionals
+    sample: obrien2015.s2
+    estimand:
+      outcome: {as_written: "Human beings developed from earlier species of animals? (scientifically correct answer equals one)", concept: obrien2015-accepts-evolution}
+      exposure: {as_written: "post-secular latent class", concept: obrien2015-post-secular}
+      comparison: {as_written: "traditional latent class", concept: obrien2015-traditional}
+      population: {as_written: GSS respondents, concept: general-population-adults}
+    groups:
+      post-secular: {n: 622, mean: ".032"}
+      traditional: {n: 1238, mean: ".330"}
+    test: {kind: none, p: "<.05"}
+    estimate:
+      measure: cohens_d
+      value: "0.75"
+      direction: intervention_lower
+      worked_out: d from the class proportions .032 (622) and .330 (1,238), with the pooled within-class SD from p(1 - p)
+    design: {kind: observational, preregistered: unclear}
+    also_reported: >-
+      Two-tailed t-test; no statistic is printed. Table 2 marks the post-secular mean as significantly different from both the traditional and the modern
+      class (p < .05, two-tailed t-test); moderns .877. Big bang item: post-secular .058, traditional .212,
+      modern .678. Overall SD of the evolution item .499 (no SD by class is printed).
+    where:
+      - {form: table, table: 2, cell: "Human beings developed from earlier species of animals?, Traditional and Post-Secular"}
+      - {form: text, section: "Results > Perspectives on Science and Religion"}
+    receipt:
+      quote: {exact: "less likely than the other classes to respond that the universe began with a big bang (6 percent) and that humans evolved"}
+
+  - id: obrien2015.f2
+    label: Post-seculars are far less likely than moderns to support a right to choose abortion, net of religion, politics and demographics
+    sample: obrien2015.s3
+    estimand:
+      outcome: {as_written: "Support Right to Choose Abortion (binary logit)", concept: obrien2015-supports-abortion-rights}
+      exposure: {as_written: "post-secular perspective", concept: obrien2015-post-secular}
+      comparison: {as_written: "modern perspective (referent)", concept: obrien2015-modern}
+      population: {as_written: GSS respondents, concept: general-population-adults}
+    test: {kind: none, p: "<.001"}
+    estimate: {measure: odds_ratio, value: ".261", direction: intervention_lower}
+    design: {kind: observational, preregistered: unclear}
+    also_reported: >-
+      SE .054. Traditional perspective .426 (SE .077, p < .001). Wald chi-square for the joint significance of the
+      perspectives 45.176, p < .001. Controls: religious tradition and attendance, sex, race, education, income,
+      class, political views, South, age. The text adds that post-seculars are more opposed than traditionals
+      (p < .05, results not shown).
+    where:
+      - {form: table, table: 6, cell: "Post-secular perspective, Support Right to Choose Abortion"}
+    receipt:
+      quote: {exact: "A modern perspective is associated with greater support for all of these issues"}
+
+  - id: obrien2015.f3
+    label: Post-seculars are less supportive than moderns of public funding for stem cell research, net of other differences
+    sample: obrien2015.s4
+    estimand:
+      outcome: {as_written: "Support Funding for Stem Cell Research (ordinal logit)", concept: obrien2015-supports-stem-cell-funding}
+      exposure: {as_written: "post-secular perspective", concept: obrien2015-post-secular}
+      comparison: {as_written: "modern perspective (referent)", concept: obrien2015-modern}
+      population: {as_written: GSS respondents, concept: general-population-adults}
+    test: {kind: none, p: "<.001"}
+    estimate: {measure: odds_ratio, value: ".367", direction: intervention_lower}
+    design: {kind: observational, preregistered: unclear}
+    also_reported: >-
+      SE .088. Traditional perspective .598 (SE .136, p < .05). Wald chi-square 17.459, p < .001. Same controls as
+      the abortion model.
+    where:
+      - {form: table, table: 6, cell: "Post-secular perspective, Support Funding for Stem Cell Research"}
+    receipt:
+      quote: {exact: "regression results presented in Table 6 indicate that perspectives on science and religion are significantly associated with attitudes about abortion rights"}
+
+  - id: obrien2015.f4
+    label: Post-seculars see more benefit than harm in science, far more than traditionals do
+    sample: obrien2015.s2
+    estimand:
+      outcome: {as_written: "Do the benefits of scientific research outweigh the harmful results (0 = harm strongly outweighs benefits, 4 = benefits strongly outweigh harm)?", concept: obrien2015-science-benefits}
+      exposure: {as_written: "post-secular latent class", concept: obrien2015-post-secular}
+      comparison: {as_written: "traditional latent class", concept: obrien2015-traditional}
+      population: {as_written: GSS respondents, concept: general-population-adults}
+    groups:
+      post-secular: {n: 622, mean: "3.469"}
+      traditional: {n: 1238, mean: "2.606"}
+    test: {kind: none, p: "<.05"}
+    design: {kind: observational, preregistered: unclear}
+    also_reported: Two-tailed t-test; no statistic is printed. Modern class 3.553; overall SD 1.055 (no SD by class is printed).
+    where:
+      - {form: table, table: 2, cell: "Do the benefits of scientific research outweigh the harmful results?, Traditional and Post-Secular"}
+      - {form: text, section: "Results > Perspectives on Science and Religion"}
+    receipt:
+      quote: {exact: "their attitudes toward science are significantly more favorable than those of the traditional class"}
+
+conclusions:
+  - id: obrien2015.c1
+    says: A post-secular group, about a fifth of Americans, views both science and religion favourably but sides with religion on creation and evolution.
+    scope: {exposure: obrien2015-post-secular, outcome: obrien2015-accepts-evolution, population: general-population-adults}
+    where: [{form: text, section: Abstract}]
+    receipt:
+      quote: {exact: "when faced with competing accounts of events such as creation and evolution, post-seculars root their views in religion rather than in mainstream science"}
+  - id: obrien2015.c2
+    says: People's perspectives on science and religion shape their views on political issues where science and religion diverge, such as abortion rights and stem cell research.
+    scope: {exposure: obrien2015-post-secular, outcome: obrien2015-life-issue-attitudes, population: general-population-adults}
+    where: [{form: text, section: Abstract}]
+    receipt:
+      quote: {exact: "religio-scientific perspectives shape attitudes about political issues where scientific and some religious communities diverge, including on abortion rights and stem cell research"}
+
+links:
+  - {id: obrien2015.l1, from: obrien2015.f1, to: obrien2015.c1, role: supports}
+  - {id: obrien2015.l2, from: obrien2015.f4, to: obrien2015.c1, role: supports}
+  - {id: obrien2015.l3, from: obrien2015.f2, to: obrien2015.c2, role: supports}
+  - {id: obrien2015.l4, from: obrien2015.f3, to: obrien2015.c2, role: supports}

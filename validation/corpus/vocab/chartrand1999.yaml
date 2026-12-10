@@ -1,0 +1,19 @@
+concepts:
+  - id: chartrand1999-partner-smiling
+    label: working on a task with a stranger (a confederate) who smiles throughout
+  - id: chartrand1999-partner-neutral
+    label: working on the same task with a stranger who keeps a neutral face
+  - id: chartrand1999-smiling-rate
+    label: how many times a minute a person smiles, coded from video
+  - id: chartrand1999-partner-mannerism
+    label: working with a stranger who keeps rubbing their face or shaking their foot
+  - id: chartrand1999-partner-other-mannerism
+    label: working with a stranger who keeps doing the other of the two mannerisms
+  - id: chartrand1999-mannerism-rate
+    label: how many times a minute a person rubs their face or shakes their foot, coded from video
+  - id: chartrand1999-being-mimicked
+    label: having a stranger copy one's posture, movements and mannerisms during a conversation
+  - id: chartrand1999-not-mimicked
+    label: a stranger sitting in a neutral, relaxed position instead of copying one
+  - id: chartrand1999-liking-partner
+    label: how likable a person rates the stranger they worked with, on a 9-point scale

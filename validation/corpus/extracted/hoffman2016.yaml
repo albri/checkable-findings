@@ -1,0 +1,166 @@
+# Layer 1: Hoffman, Trawalter, Axt and Oliver (2016), PNAS. No licence is
+# stated on the copy, so only numbers and short quotes are kept. Extracted from
+# the original only, for the validation test (validation/PLAN.md). The text
+# layer keeps "=", "<" and the minus signs; partial eta squared prints as
+# "η2p" and generalised eta squared as "η2G".
+source: hoffman2016
+kind: paper
+year: 2016
+extracted:
+  by: claude-opus-5-5 (Anthropic), working by hand in a Claude Code session
+  date: 2026-12-10
+  checked_by_person: false
+  note: >-
+    FReD case P1-041 (f1). FReD labels the case study 2, but its numbers (n =
+    92, eta squared 0.05) are study 1's: the target race by false beliefs
+    interaction, F(1,85) = 4.36, P = 0.040, partial eta squared 0.05. Study 2
+    has 222 people and prints generalised eta squared 0.02 and 0.01 for its
+    interactions. Target race was randomly assigned in study 1 and varied
+    within people in counterbalanced order in study 2, but false beliefs were
+    measured, not assigned, so the interactions (f1-f3) compare people who
+    already differed and are coded quasi_experiment; the correlation (f4) is
+    observational. Study 2's df (211, 192) are fewer than its 222 people
+    because some didn't report age, gender or race, and the paper doesn't give
+    the n per analysis, so 222 is recorded. The discussion of study 2 calls
+    the effects partial eta squared 0.03 and 0.04, which don't match the
+    generalised 0.02 and 0.01 printed in its results. No preregistration is
+    mentioned.
+
+declared:
+  conflicts:
+    status: none_declared
+    quote: "The authors declare no conflict of interest."
+  data:
+    status: public
+    where: https://osf.io/crxwa/
+    quote: "Data and materials are available through the Open Science Framework"
+
+samples:
+  - id: hoffman2016.s1
+    n: 92
+    population: {as_written: "white adults on Amazon's Mechanical Turk, born in the United States, native English speakers", concept: online-panel-adults}
+    place: US
+    lab: trawalter-virginia
+    excluded: 29 of 121 recruited, for not being white, US-born or native English speakers, or not completing the measures
+    receipt:
+      quote: {exact: "We recruited 121 participants, 92 of whom met our a priori criteria"}
+  - id: hoffman2016.s2
+    n: 222
+    population: {as_written: "white medical students and residents", concept: university-students}
+    place: US
+    lab: trawalter-virginia
+    excluded: 196 of 418, for not meeting the criteria (white, American, native English speaker) or not completing the study
+    receipt:
+      quote: {exact: "Two hundred twenty-two met the same a priori criteria as in study 1 and completed the study"}
+
+findings:
+  - id: hoffman2016.f1
+    label: Laypeople who hold more false beliefs about black-white biological differences rate a black target's pain lower relative to a white target's (study 1)
+    sample: hoffman2016.s1
+    estimand:
+      outcome: {as_written: "pain ratings across 18 scenarios (1 = not painful to 4 = extremely painful)", concept: hoffman2016-pain-rating}
+      intervention: {as_written: "black target (randomly assigned), by false beliefs", concept: hoffman2016-black-target}
+      comparison: {as_written: "white target", concept: hoffman2016-white-target}
+      exposure: {as_written: "false beliefs about biological differences (11-item composite)", concept: hoffman2016-false-biological-beliefs}
+      population: {as_written: "white laypersons", concept: online-panel-adults}
+    test: {kind: F, statistic: "4.36", df: [1, 85], p: "0.040", design: {kind: regression_term, predictors: 6}}
+    estimate: {measure: partial_eta_squared, value: "0.05", direction: intervention_lower}
+    design: {kind: quasi_experiment, preregistered: unclear}
+    also_reported: >-
+      The estimate is for the target race by false beliefs interaction (beta =
+      -0.07, SE = 0.03), with age, gender and self-ratings of pain as
+      covariates. At +1 SD of false beliefs the black target was rated lower
+      (F(1,85) = 9.78, P = 0.002, partial eta squared 0.10); at -1 SD there was
+      no difference (F(1,85) = 0.02, P > 0.250). Main effect of target race
+      F(1,85) = 5.50, P = 0.021, partial eta squared 0.06.
+    where:
+      - {form: text, section: "Study 1"}
+      - {form: figure, figure: 1}
+    receipt:
+      quote: {exact: "This effect was qualified by the predicted interaction between target race and false beliefs"}
+
+  - id: hoffman2016.f2
+    label: Medical students and residents who hold more false beliefs rate a black patient's pain lower relative to a white patient's (study 2)
+    sample: hoffman2016.s2
+    estimand:
+      outcome: {as_written: "pain ratings (0 = no pain to 10 = worst possible pain)", concept: hoffman2016-pain-rating}
+      intervention: {as_written: "black patient (target race as a repeated measure), by false beliefs", concept: hoffman2016-black-target}
+      comparison: {as_written: "white patient", concept: hoffman2016-white-target}
+      exposure: {as_written: "false beliefs (11-item composite)", concept: hoffman2016-false-biological-beliefs}
+      population: {as_written: "white medical students and residents", concept: university-students}
+    test: {kind: F, statistic: "9.56", df: [1, 211], p: "0.002"}
+    design: {kind: quasi_experiment, preregistered: unclear}
+    also_reported: >-
+      Generalised eta squared 0.02 for the target race by false beliefs
+      interaction, controlling for age, gender and medical cohort. At +1 SD of
+      false beliefs the black patient was rated as feeling less pain (t(211) =
+      2.24, P = 0.026); at -1 SD more pain (t(211) = -2.34, P = 0.020). The df
+      check is left out: the model is a repeated-measures model with
+      covariates and missing demographics, and the n analysed isn't printed.
+    where:
+      - {form: text, section: "Study 2"}
+      - {form: figure, figure: 2}
+    receipt:
+      quote: {exact: "Results revealed only the predicted target race by false beliefs interaction"}
+
+  - id: hoffman2016.f3
+    label: Medical students and residents who hold more false beliefs recommend accurate pain treatment less often for a black than a white patient (study 2)
+    sample: hoffman2016.s2
+    estimand:
+      outcome: {as_written: "accuracy of treatment recommendations (1 = accurate, 0 = inaccurate)", concept: hoffman2016-treatment-accuracy}
+      intervention: {as_written: "black patient (target race as a repeated measure), by false beliefs", concept: hoffman2016-black-target}
+      comparison: {as_written: "white patient", concept: hoffman2016-white-target}
+      exposure: {as_written: "false beliefs (11-item composite)", concept: hoffman2016-false-biological-beliefs}
+      population: {as_written: "white medical students and residents", concept: university-students}
+    test: {kind: F, statistic: "5.68", df: [1, 192], p: "0.018"}
+    design: {kind: quasi_experiment, preregistered: unclear}
+    also_reported: >-
+      Generalised eta squared 0.01. At +1 SD of false beliefs, less accurate
+      for the black patient (t(192) = 2.47, P = 0.014); at -1 SD no difference
+      (t(192) = -1.05, P > 0.250). df imply about 30 fewer people than the 222
+      in the sample; the n analysed isn't printed.
+    where:
+      - {form: text, section: "Study 2"}
+      - {form: figure, figure: 2}
+    receipt:
+      quote: {exact: "Once again, we found only the predicted interaction between target race and false beliefs"}
+
+  - id: hoffman2016.f4
+    label: Racial bias in rating pain goes with racial bias in the accuracy of treatment recommendations (study 2)
+    sample: hoffman2016.s2
+    estimand:
+      outcome: {as_written: "racial bias in treatment recommendation accuracy (white minus black)", concept: hoffman2016-racial-bias-treatment}
+      exposure: {as_written: "racial bias in pain perception (white pain minus black pain)", concept: hoffman2016-racial-bias-pain-perception}
+      population: {as_written: "white medical students and residents", concept: university-students}
+    test: {kind: r, statistic: "0.46", p: "<0.0001"}
+    estimate: {measure: correlation, value: "0.46", direction: intervention_higher}
+    design: {kind: observational, preregistered: unclear}
+    also_reported: >-
+      A partial correlation, covarying out age, gender and medical cohort; df
+      not printed. Direction: more pain-rating bias goes with more treatment
+      bias. In a mediation model, pain-rating bias predicted treatment bias
+      (F(1,191) = 44.44, P < 0.0001, partial eta squared 0.19) and false
+      beliefs no longer did (F(1,191) = 1.22, P > 0.250).
+    where: [{form: text, section: "Study 2"}]
+    receipt:
+      quote: {exact: "greater racial bias in pain ratings was associated with greater racial bias in the accuracy of treatment recommendations"}
+
+conclusions:
+  - id: hoffman2016.c1
+    says: White laypeople and medical students and residents who hold false beliefs about biological differences between black and white people show racial bias in judging pain and in the accuracy of pain treatment recommendations.
+    scope: {exposure: hoffman2016-false-biological-beliefs, outcome: hoffman2016-racial-bias-pain-perception, population: university-students}
+    where: [{form: text, section: Significance}]
+    receipt:
+      quote: {exact: "demonstrates that these beliefs predict racial bias in pain perception and treatment recommendation accuracy"}
+  - id: hoffman2016.c2
+    says: Racial bias in perceiving pain is associated with racial bias in pain treatment recommendations.
+    scope: {exposure: hoffman2016-racial-bias-pain-perception, outcome: hoffman2016-racial-bias-treatment, population: university-students}
+    where: [{form: text, section: Significance}]
+    receipt:
+      quote: {exact: "It also provides the first evidence that racial bias in pain perception is associated with racial bias in pain treatment recommendations."}
+
+links:
+  - {id: hoffman2016.l1, from: hoffman2016.f1, to: hoffman2016.c1, role: supports}
+  - {id: hoffman2016.l2, from: hoffman2016.f2, to: hoffman2016.c1, role: supports}
+  - {id: hoffman2016.l3, from: hoffman2016.f3, to: hoffman2016.c1, role: supports}
+  - {id: hoffman2016.l4, from: hoffman2016.f4, to: hoffman2016.c2, role: supports}

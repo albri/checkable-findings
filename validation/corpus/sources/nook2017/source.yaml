@@ -1,0 +1,26 @@
+# Layer 0: a pointer to the original as read for the validation test, never the paper itself.
+# Title, authors, journal and licence were checked against the copy when it was extracted.
+id: nook2017
+kind: paper
+ids:
+  other:
+  - scheme: doi of the published version
+    value: 10.1037/xge0000263
+title: A linguistic signature of psychological distancing in emotion regulation
+authors:
+- Erik C. Nook
+- Jessica L. Schleider
+- Leah H. Somerville
+year: 2017
+journal: 'Journal of Experimental Psychology: General'
+version: accepted manuscript
+licence: none stated on the copy
+files:
+- name: original.pdf
+  role: text
+  url: https://doi.org/10.1037/xge0000263
+  sha256: 44b7a4b81af623e060f019035e907f214deab55228dffb12388f436bf6dce4fa
+  retrieved: '2026-12-10'
+  retrieved_by: agent
+  note: 'collected by Alex''s agents (inbox log); route: publisher; checked: PDF, 36 pages, title matches; APA''s
+    manuscript version'

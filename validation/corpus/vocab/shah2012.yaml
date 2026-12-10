@@ -1,0 +1,17 @@
+concepts:
+  - id: shah2012-borrowing-under-scarcity
+    label: being able to borrow from later rounds of a game while one's budget of time or guesses is small
+  - id: shah2012-no-borrowing
+    label: playing the same game without being able to borrow from later rounds
+  - id: shah2012-game-points
+    label: points earned in the game, standardised within each budget size
+  - id: shah2012-asymmetric-rounds
+    label: memory-game rounds where one grid allows one guess and the other allows three
+  - id: shah2012-symmetric-rounds
+    label: memory-game rounds where each grid allows one guess
+  - id: shah2012-memory-points
+    label: points earned in a two-grid memory game
+  - id: shah2012-resource-scarcity
+    label: having little of a resource (time, guesses, money)
+  - id: shah2012-attention-allocation
+    label: how attention is shared between a scarce resource and other demands

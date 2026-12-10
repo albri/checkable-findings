@@ -1,0 +1,167 @@
+# Layer 1: Kristofferson, McFerran, Morales and Dahl, "The Dark Side of
+# Scarcity Promotions" (Journal of Consumer Research, 2016). The copy is the
+# accepted manuscript (72 pages). No licence is stated on the copy, so only
+# numbers and short quotes are kept. Extracted from the copy only, for the
+# validation test; only study 5, where all four FReD cases sit, was read
+# closely. Its results were checked against the page images.
+source: kristofferson2016
+kind: paper
+year: 2016
+extracted:
+  by: claude-opus-5-5 (Anthropic), working by hand in a Claude Code session
+  date: 2026-12-10
+  checked_by_person: false
+  note: >-
+    FReD cases P1-005 (f1), P1-054 (f2), P1-140 (f3), P1-144 (f4). All
+    study 5 (160 analysed of 194 MTurk participants; 7 skipped the scenario
+    and 27 failed an attention check). P1-005's F(1, 156) = 4.14 is, in this
+    copy, the main effect of perceived threat on violent-game choice; the
+    scarcity x threat interaction FReD's description points to is F(1, 156) =
+    3.96, p = .048 (f5, an extra finding). P1-054 (8.24) and P1-140 (8.49) are
+    footnoted contrasts of the scarcity-high threat condition. P1-144 (209.4)
+    is the manipulation check on perceived scarcity, not the outcome. The
+    scarcity vs control contrast under high threat, F(1, 156) = 4.42, is
+    printed with p = .032 in the text and p = .037 in the footnote; F(1, 156) =
+    4.42 gives about .037 (f6, an extra finding). Participants were randomly
+    assigned in a 2 x 2 between-participants design; no df design fits a
+    between-subjects factorial term, so test.design is left out. No effect
+    sizes are printed. No preregistration is mentioned.
+
+declared:
+  funding:
+    status: funded
+    funders: [{name: Social Sciences and Humanities Research Council of Canada (SSHRC)}]
+    quote: "Financial support from the Social Sciences and the Humanities Research Council of Canada (SSHRC) is gratefully acknowledged."
+
+samples:
+  - id: kristofferson2016.s1
+    n: 160
+    population: {as_written: "participants from Amazon Mechanical Turk (ages 19-67)", concept: online-panel-adults}
+    lab: kristofferson-dahl
+    excluded: 194 took part; 7 skipped the scenario without reading and 27 failed the attention check.
+    receipt:
+      quote: {exact: "the analysis is conducted using one hundred and sixty participants who completed the study as designed"}
+
+findings:
+  - id: kristofferson2016.f1
+    label: Feeling more threatened by other consumers leads to more violent game choices (study 5, main effect of threat)
+    sample: kristofferson2016.s1
+    estimand:
+      outcome: {as_written: "proportion of violent video games selected", concept: kristofferson2016-violent-game-preference}
+      intervention: {as_written: "high perceived competitive threat (wrote how different from local consumers)", concept: kristofferson2016-high-threat}
+      comparison: {as_written: "low perceived threat (wrote how similar)", concept: kristofferson2016-low-threat}
+      population: {as_written: "MTurk participants", concept: online-panel-adults}
+    test: {kind: F, statistic: "4.14", df: [1, 156], p: ".044"}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: High threat P = .37 (SD = .23), low threat P = .30 (SD = .22); no main effect of the scarcity ad (p > .20).
+    where:
+      - {form: text, section: "Study 5 > Results > Dependent Variable"}
+    receipt:
+      quote: {exact: "revealed a main effect of perceived threat (higher threat led to more violent game choices"}
+
+  - id: kristofferson2016.f2
+    label: A scarcity ad leads to more violent game choices under high than low threat (study 5)
+    sample: kristofferson2016.s1
+    estimand:
+      outcome: {as_written: "proportion of violent video games selected", concept: kristofferson2016-violent-game-preference}
+      intervention: {as_written: "scarcity-high threat condition", concept: kristofferson2016-high-threat}
+      comparison: {as_written: "scarcity-low threat condition", concept: kristofferson2016-low-threat}
+      population: {as_written: "MTurk participants", concept: online-panel-adults}
+    test: {kind: F, statistic: "8.24", df: [1, 156], p: ".005"}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: Scarcity-high threat P = .42 vs scarcity-low threat P = .28. A contrast reported in a footnote.
+    where:
+      - {form: text, section: "Study 5 > Results, footnote 5"}
+    receipt:
+      quote: {exact: "expressed a significantly higher preference for violent video games than participants in each of the other three conditions individually"}
+
+  - id: kristofferson2016.f3
+    label: A scarcity ad under high threat leads to more violent game choices than the other three conditions together (study 5)
+    sample: kristofferson2016.s1
+    estimand:
+      outcome: {as_written: "proportion of violent video games selected", concept: kristofferson2016-violent-game-preference}
+      intervention: {as_written: "scarcity-high threat condition", concept: kristofferson2016-scarcity-under-high-threat}
+      comparison: {as_written: "the average of other three conditions", concept: kristofferson2016-other-conditions}
+      population: {as_written: "MTurk participants", concept: online-panel-adults}
+    test: {kind: F, statistic: "8.49", df: [1, 156], p: ".004"}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: Scarcity-high threat P = .42; control-high threat .32, scarcity-low threat .28, control-low threat .31. A contrast reported in a footnote.
+    where:
+      - {form: text, section: "Study 5 > Results, footnote 5"}
+      - {form: figure, figure: 3}
+    receipt:
+      quote: {exact: "as well as against the average of other three conditions"}
+
+  - id: kristofferson2016.f4
+    label: The limited-quantity ad is seen as signalling scarcer stock than the control ad (study 5 manipulation check)
+    sample: kristofferson2016.s1
+    estimand:
+      outcome: {as_written: "perceived quantity (1 = very scarce to 7 = very abundant)", concept: kristofferson2016-perceived-scarcity}
+      intervention: {as_written: "scarcity ad", concept: kristofferson2016-scarcity-promotion}
+      comparison: {as_written: "control ad", concept: kristofferson2016-control-promotion}
+      population: {as_written: "MTurk participants", concept: online-panel-adults}
+    test: {kind: F, statistic: "209.4", df: [1, 156], p: "<.001"}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: Scarcity M = 1.49 vs control M = 4.84 (lower is scarcer). No main effect of threat (p > .75) or interaction (p > .13).
+    where:
+      - {form: text, section: "Study 5 > Results > Manipulation Check"}
+    receipt:
+      quote: {exact: "Participants perceived the iPhone promotional package quantity to be more scarce in the scarcity versus the control ad"}
+
+  - id: kristofferson2016.f5
+    label: The effect of a scarcity ad on violent game choices depends on perceived threat (study 5 interaction)
+    sample: kristofferson2016.s1
+    estimand:
+      outcome: {as_written: "proportion of violent video games selected", concept: kristofferson2016-violent-game-preference}
+      intervention: {as_written: "scarcity promotion ad, under high vs low perceived threat", concept: kristofferson2016-scarcity-promotion}
+      comparison: {as_written: "control promotion ad", concept: kristofferson2016-control-promotion}
+      population: {as_written: "MTurk participants", concept: online-panel-adults}
+    test: {kind: F, statistic: "3.96", df: [1, 156], p: ".048"}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: With participants who failed the attention check, F(1, 183) = 3.82, p = .052 (footnote 4).
+    where:
+      - {form: text, section: "Study 5 > Results > Dependent Variable"}
+      - {form: figure, figure: 3}
+    receipt:
+      quote: {exact: "However, the main effect was qualified by the expected interaction"}
+
+  - id: kristofferson2016.f6
+    label: Under high threat, a scarcity ad leads to more violent game choices than a control ad (study 5)
+    sample: kristofferson2016.s1
+    estimand:
+      outcome: {as_written: "proportion of violent video games selected", concept: kristofferson2016-violent-game-preference}
+      intervention: {as_written: "scarcity-high threat condition", concept: kristofferson2016-scarcity-promotion}
+      comparison: {as_written: "control-high threat condition", concept: kristofferson2016-control-promotion}
+      population: {as_written: "MTurk participants", concept: online-panel-adults}
+    test: {kind: F, statistic: "4.42", df: [1, 156], p: ".032"}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: >-
+      P = .42 vs .32. The text prints p = .032; footnote 5 prints the same
+      contrast with p = .037. Under low threat, scarcity vs control P = .28 vs
+      .31, F(1, 156) = .46, p = .499. With all participants, F(1, 183) = 4.65,
+      p = .032.
+    where:
+      - {form: text, section: "Study 5 > Results > Dependent Variable"}
+    receipt:
+      quote: {exact: "participants in the scarcity-high threat condition expressed a significantly higher preference for violent games than participants in the control-high threat condition"}
+
+conclusions:
+  - id: kristofferson2016.c1
+    says: Merely seeing a limited-quantity promotion can make consumers aggressive, because it makes other shoppers seem competitive threats.
+    scope: {intervention: kristofferson2016-scarcity-promotion, outcome: kristofferson2016-aggression, population: online-panel-adults}
+    where: [{form: text, section: Abstract}]
+    receipt:
+      quote: {exact: "The present research shows conditions under which the mere exposure to such advertising can activate actual aggression"}
+  - id: kristofferson2016.c2
+    says: When other consumers seem less threatening, a scarcity promotion no longer raises aggression.
+    scope: {intervention: kristofferson2016-scarcity-promotion, outcome: kristofferson2016-violent-game-preference, population: online-panel-adults}
+    where: [{form: text, section: "Study 5 > Discussion"}]
+    receipt:
+      quote: {exact: "the perceived threat was reduced (in this case through affiliation), the aggression response to scarcity was mitigated"}
+
+links:
+  - {id: kristofferson2016.l1, from: kristofferson2016.f6, to: kristofferson2016.c1, role: supports}
+  - {id: kristofferson2016.l2, from: kristofferson2016.f5, to: kristofferson2016.c1, role: supports}
+  - {id: kristofferson2016.l3, from: kristofferson2016.f3, to: kristofferson2016.c1, role: supports}
+  - {id: kristofferson2016.l4, from: kristofferson2016.f5, to: kristofferson2016.c2, role: supports}
+  - {id: kristofferson2016.l5, from: kristofferson2016.f2, to: kristofferson2016.c2, role: supports}

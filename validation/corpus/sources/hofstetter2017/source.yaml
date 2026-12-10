@@ -1,0 +1,22 @@
+# Layer 0: a pointer to the original as read for the validation test, never the paper itself.
+# Title, authors, journal and licence were checked against the copy when it was extracted.
+id: hofstetter2017
+kind: paper
+doi: 10.1073/pnas.1706913114
+title: Temporary sharing prompts unrestrained disclosures that leave lasting negative impressions
+authors:
+- Reto Hofstetter
+- Roland Rüppell
+- Leslie K. John
+year: 2017
+journal: Proceedings of the National Academy of Sciences, 114(45), 11902–11907
+version: published
+licence: CC BY-NC-ND 4.0
+files:
+- name: original.pdf
+  role: text
+  url: https://www.pnas.org/content/pnas/114/45/11902.full.pdf
+  sha256: 4e7512912874576ea6a7f24f04134077ac17d0189ed0518bf166a9de5753caf0
+  retrieved: '2026-12-10'
+  retrieved_by: agent
+  note: 'collected by Alex''s agents (inbox log); route: publisher; checked: PDF, 6 pages, title matches'

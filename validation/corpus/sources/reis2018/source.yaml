@@ -1,0 +1,23 @@
+# Layer 0: a pointer to the original as read for the validation test, never the paper itself.
+# Title, authors, journal and licence were checked against the copy when it was extracted.
+id: reis2018
+kind: paper
+doi: 10.1016/j.jesp.2018.05.006
+title: Perceived partner responsiveness promotes intellectual humility
+authors:
+- Harry T. Reis
+- Karisa Y. Lee
+- Stephanie D. O'Keefe
+- Margaret S. Clark
+year: 2018
+journal: Journal of Experimental Social Psychology, 79, 21–33
+version: published
+licence: none stated on the copy
+files:
+- name: original.pdf
+  role: text
+  url: https://clarkrelationshiplab.yale.edu/sites/default/files/files/ReisLeeO%27KeefeClark2018.pdf
+  sha256: 1c830dcfd6548905fd73fd16962d7862917383bdbac976649f94393541819a83
+  retrieved: '2026-12-10'
+  retrieved_by: agent
+  note: 'found by a search agent; route: author_or_institution_repository; checked: PDF, 13 pages, title matches'

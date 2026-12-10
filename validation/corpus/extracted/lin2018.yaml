@@ -1,0 +1,153 @@
+# Layer 1: Lin, Adolphs and Alvarez (2018), Psychological Science. No licence
+# is stated on the copy (SAGE reuse guidelines only), so only numbers and short
+# quotes are kept. Extracted from the original only, for the validation test
+# (validation/PLAN.md). Table 1 values checked on the page image.
+source: lin2018
+kind: paper
+year: 2018
+extracted:
+  by: claude-opus-5-5 (Anthropic), working by hand in a Claude Code session
+  date: 2026-12-10
+  checked_by_person: false
+  note: >-
+    FReD case P1-040 (f1): Study 1, average individual-level accuracy of
+    corruptibility judgments against chance, t(81) = 7.47, d = 0.82, 82
+    people, as FReD says. The test is a one-sample, one-tailed t test against
+    50%, so the df design is given as paired (n - 1) and the d, a one-sample d,
+    is kept in also_reported rather than as a between-groups estimate. Nothing
+    was manipulated in Studies 1 to 3 (raters judged photos of officials whose
+    records differ), so those findings are observational; Study 4b manipulated
+    face width within people, in random order. Studies 1, 2, 3 and 4b say they
+    were preregistered, and these analyses are described as the planned ones.
+    f2 to f4 are the other results the two conclusions rest on.
+
+samples:
+  - id: lin2018.s1
+    n: 82
+    population: {as_written: "MTurk participants: native English speakers located in the United States, 18 or older", concept: online-panel-adults}
+    place: US
+    period: November 2016
+    lab: adolphs-alvarez-caltech
+    excluded: 18 of 100 (not native English speakers, same key for a whole block, or too many invalid responses)
+    receipt:
+      quote: {exact: "After exclusion, there were 82 participants in our final sample"}
+  - id: lin2018.s2
+    n: 78
+    population: {as_written: "MTurk workers, same inclusion criteria as Study 1", concept: online-panel-adults}
+    place: US
+    period: February and March 2017
+    lab: adolphs-alvarez-caltech
+    excluded: 22 of 100
+    receipt:
+      quote: {exact: "After these exclusions, there were 78 MTurk workers who participated in this study"}
+  - id: lin2018.s3
+    n: 85
+    population: {as_written: "participants recruited from MTurk, same inclusion criteria as Study 1", concept: online-panel-adults}
+    place: US
+    period: February and March 2017
+    lab: adolphs-alvarez-caltech
+    excluded: 15 of 100
+    receipt:
+      quote: {exact: "After exclusions, data were retained from 85 participants who were recruited from MTurk"}
+  - id: lin2018.s4
+    n: 80
+    population: {as_written: "participants recruited from MTurk, located in the United States", concept: online-panel-adults}
+    place: US
+    period: July 2017
+    lab: adolphs-alvarez-caltech
+    excluded: 20 of 100 (1 noticed the face-width manipulation, 19 too many invalid responses)
+    receipt:
+      quote: {exact: "After exclusions, the final sample consisted of 80 participants"}
+
+findings:
+  - id: lin2018.f1
+    label: People judging how corruptible officials look from photos sort convicted and clean officials better than chance (Study 1)
+    sample: lin2018.s1
+    estimand:
+      outcome: {as_written: "average individual-level accuracy of corruptibility inferences (official convicted and rated > 3, or clean and rated 3 or less)", concept: lin2018-face-based-accuracy}
+      exposure: {as_written: "federal and state officials convicted of political corruption, and matched officials with clean records", concept: lin2018-convicted-official}
+      comparison: {as_written: "chance (50%)", concept: lin2018-chance}
+      population: {as_written: MTurk participants, concept: online-panel-adults}
+    test: {kind: t, statistic: "7.47", df: [81], p: "<.001", design: {kind: paired}}
+    design: {kind: observational, preregistered: true}
+    also_reported: >-
+      One-sample, one-tailed t test against 50%: mean accuracy 55.73%, SD 6.95%, lower bound of 95% CI 54.46%,
+      Cohen's d = 0.82 (one-sample). Aggregate level, 69.44% of 72 officials correctly categorised,
+      chi-square(1) = 10.13, p < .001. With ratings centred on each rater's mean, t(81) = 6.50, d = 0.72.
+    where:
+      - {form: table, table: 1, cell: "Corruptibility, average individual-level accuracy"}
+    receipt:
+      quote: {exact: "both aggregate-level and individuallevel inferences of traits were associated with actual corruption records"}
+
+  - id: lin2018.f2
+    label: The same holds for local officials who broke campaign finance law (Study 2)
+    sample: lin2018.s2
+    estimand:
+      outcome: {as_written: "average individual-level accuracy of corruptibility inferences", concept: lin2018-face-based-accuracy}
+      exposure: {as_written: "California state and local officials who violated the Political Reform Act, and matched officials with clean records", concept: lin2018-convicted-official}
+      comparison: {as_written: "chance (50%)", concept: lin2018-chance}
+      population: {as_written: MTurk workers, concept: online-panel-adults}
+    test: {kind: t, statistic: "6.32", df: [77], p: "<.001", design: {kind: paired}}
+    design: {kind: observational, preregistered: true}
+    also_reported: >-
+      One-sample, one-tailed t test against 50%: mean accuracy 54.72%, SD 6.59%, Cohen's d = 0.72 (one-sample).
+      Aggregate level, 67.50% of 80 officials, chi-square(1) = 9.11, p = .001.
+    where:
+      - {form: table, table: 2, cell: "Corruptibility, average individual-level accuracy"}
+    receipt:
+      quote: {exact: "The findings replicated those from Study 1"}
+
+  - id: lin2018.f3
+    label: A new set of raters again sorts the Study 1 officials better than chance on corruptibility (Study 3)
+    sample: lin2018.s3
+    estimand:
+      outcome: {as_written: "average individual-level accuracy of corruptibility inferences", concept: lin2018-face-based-accuracy}
+      exposure: {as_written: "the Study 1 officials (convicted of political corruption, or clean records)", concept: lin2018-convicted-official}
+      comparison: {as_written: "chance (50%)", concept: lin2018-chance}
+      population: {as_written: MTurk participants, concept: online-panel-adults}
+    test: {kind: t, statistic: "8.04", df: [84], p: "<.001", design: {kind: paired}}
+    design: {kind: observational, preregistered: true}
+    also_reported: >-
+      Mean accuracy 56.30%, SD 7.22%, d = 0.87 (one-sample). Aggregate-level accuracy 72.22%, chi-square(1) =
+      13.35, p < .001. Competence, ambitiousness and masculinity judgments were not reliably associated with records.
+    where: [{form: text, section: "Study 3 > Results > Association between corruption records and face-based trait inferences"}]
+    receipt:
+      quote: {exact: "Officials who were convicted of political corruption looked more corruptible than their peers with clean records"}
+
+  - id: lin2018.f4
+    label: The same official looks more corruptible when his face is digitally widened than when it is narrowed (Study 4b)
+    sample: lin2018.s4
+    estimand:
+      outcome: {as_written: "how corruptible each face looked, 9-point scale", concept: lin2018-perceived-corruptibility}
+      intervention: {as_written: "fat version of the photo (face width increased by 7%)", concept: lin2018-wider-face}
+      comparison: {as_written: "slim version of the photo (face width decreased by 7%)", concept: lin2018-slimmer-face}
+      population: {as_written: MTurk participants, concept: online-panel-adults}
+    test: {kind: none, p: "<.001"}
+    design: {kind: randomised_experiment, preregistered: true}
+    also_reported: >-
+      Linear mixed model, every participant rated all three versions of 150 officials in random order:
+      b = 0.06, SE = 0.02, 95% CI [0.03, 0.09], d = 0.22 (within-person). Fat vs original p = .008 and
+      original vs slim p = .025, each d = 0.22.
+    where: [{form: text, section: "Study 4 > Study 4b > Results"}]
+    receipt:
+      quote: {exact: "a participant perceived an official as more corruptible when his face was fat relative to when his face was slim"}
+
+conclusions:
+  - id: lin2018.c1
+    says: How corruptible an official looks in a photo is associated with whether he has a record of corruption, at better than chance.
+    scope: {exposure: lin2018-convicted-official, outcome: lin2018-face-based-accuracy, population: online-panel-adults}
+    where: [{form: text, section: General Discussion}]
+    receipt:
+      quote: {exact: "trait-specific inferences, such as corruptibility, made from photographs of officials’ faces are associated with real-world measures of political corruption and violation"}
+  - id: lin2018.c2
+    says: A wider face makes an official look more corruptible.
+    scope: {intervention: lin2018-wider-face, outcome: lin2018-perceived-corruptibility, population: online-panel-adults}
+    where: [{form: text, section: Abstract}]
+    receipt:
+      quote: {exact: "judgments of how corruptible an official looked were causally influenced by the face width of the stimuli"}
+
+links:
+  - {id: lin2018.l1, from: lin2018.f1, to: lin2018.c1, role: supports}
+  - {id: lin2018.l2, from: lin2018.f2, to: lin2018.c1, role: supports}
+  - {id: lin2018.l3, from: lin2018.f3, to: lin2018.c1, role: supports}
+  - {id: lin2018.l4, from: lin2018.f4, to: lin2018.c2, role: supports}

@@ -1,0 +1,11 @@
+concepts:
+  - id: hofstetter2017-temporary-sharing
+    label: being told a photo one shares will be visible only briefly (for an hour, or one viewing of 10 seconds)
+  - id: hofstetter2017-permanent-sharing
+    label: being told a photo one shares will stay visible, or told nothing about how long
+  - id: hofstetter2017-uninhibited-selfie
+    label: a selfie showing a silly face, a hand gesture, a prop, an unrestrained action, nudity or drug use
+  - id: hofstetter2017-control-selfie
+    label: an ordinary selfie (for example, smiling) with no sign of disinhibition
+  - id: hofstetter2017-perceived-judgment
+    label: how good others think the sharer's judgment is, rated from their selfie

@@ -1,0 +1,15 @@
+concepts:
+  - id: hoffman2016-black-target
+    label: rating the pain of (or recommending treatment for) a black target person or patient
+  - id: hoffman2016-white-target
+    label: rating the pain of (or recommending treatment for) a white target person or patient
+  - id: hoffman2016-false-biological-beliefs
+    label: endorsing false beliefs about biological differences between black and white people (for example thicker skin)
+  - id: hoffman2016-pain-rating
+    label: how much pain a person is judged to feel in described situations
+  - id: hoffman2016-treatment-accuracy
+    label: recommending the correct pain medication for a described patient
+  - id: hoffman2016-racial-bias-pain-perception
+    label: judging a white person's pain as greater than a black person's in the same situation
+  - id: hoffman2016-racial-bias-treatment
+    label: recommending correct pain treatment more often for a white than for a black patient

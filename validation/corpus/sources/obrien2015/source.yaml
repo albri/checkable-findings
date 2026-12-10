@@ -1,0 +1,21 @@
+# Layer 0: a pointer to the original as read for the validation test, never the paper itself.
+# Title, authors, journal and licence were checked against the copy when it was extracted.
+id: obrien2015
+kind: paper
+doi: 10.1177/0003122414558919
+title: Traditional, Modern, and Post-Secular Perspectives on Science and Religion in the United States
+authors:
+- Timothy L. O’Brien
+- Shiri Noy
+year: 2015
+journal: American Sociological Review, 80(1), 92–115
+version: published
+licence: none stated on the copy
+files:
+- name: original.pdf
+  role: text
+  url: https://journals.sagepub.com/doi/pdf/10.1177/0003122414558919
+  sha256: d194d173a11fd2639e15319285b3fc4cf27af5603e5f5f5c872f0edf209fe9cd
+  retrieved: '2026-12-10'
+  retrieved_by: agent
+  note: 'collected by Alex''s agents (inbox log); route: publisher; checked: PDF, 24 pages, title matches'

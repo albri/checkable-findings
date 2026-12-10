@@ -1,0 +1,24 @@
+# Layer 0: a pointer to the original as read for the validation test, never the paper itself.
+# Title, authors, journal and licence were checked against the copy when it was extracted.
+id: tribushinina2011
+kind: paper
+ids:
+  other:
+  - scheme: doi of the published version
+    value: 10.1515/ling.2011.016
+title: Once again on norms and comparison classes
+authors:
+- Elena Tribushinina
+year: 2011
+journal: Linguistics, 49(3), 525–553
+version: preprint
+licence: none stated on the copy
+files:
+- name: original.pdf
+  role: text
+  url: https://dspace.library.uu.nl/handle/1874/204079
+  sha256: 8969fd7925767936a463e12f4336e5234aae65f49bc8ba8cdd1a6b4c973304bb
+  retrieved: '2026-12-10'
+  retrieved_by: agent
+  note: 'collected by Alex''s agents (inbox log); route: author_or_institution_repository; checked: PDF, 25 pages,
+    title matches; author manuscript; the repository doesn''t say whether accepted'

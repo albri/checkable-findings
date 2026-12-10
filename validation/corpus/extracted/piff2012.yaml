@@ -1,0 +1,111 @@
+# Layer 1: Piff, Stancato, Côté, Mendoza-Denton and Keltner (2012), PNAS. No
+# licence is stated on the copy, so only numbers and short quotes are kept.
+# Extracted from the original only, for the validation test
+# (validation/PLAN.md). Study 7 numbers were checked on the page image.
+source: piff2012
+kind: paper
+year: 2012
+extracted:
+  by: claude-opus-5-5 (Anthropic), working by hand in a Claude Code session
+  date: 2026-12-10
+  checked_by_person: false
+  note: >-
+    FReD case P1-066 (f1). The paper says 90 people took part in Study 7, but
+    the manipulation check prints t(87), which fits 89 people in two groups;
+    n is kept at 90 as printed. Group sizes are not printed. Participants were
+    randomly assigned to the two primes. Study 7's regression (f2, f3)
+    controls for age, ethnicity, sex, religiosity and political orientation;
+    with three terms and those covariates the df of 84 doesn't follow from 90
+    people however ethnicity was coded, so no test design is given for it. The
+    interaction's printed b and SE (-0.24, 0.18) don't give its printed t
+    (-2.34). No preregistration is mentioned.
+
+declared:
+  funding:
+    status: funded
+    funders:
+      - {name: National Science Foundation, grant: Graduate Research Fellowship to P.K.P.}
+    quote: "P.K.P. was supported by a National Science Foundation Graduate Research Fellowship."
+  conflicts:
+    status: none_declared
+    quote: "The authors declare no conflict of interest."
+
+samples:
+  - id: piff2012.s1
+    n: 90
+    population: {as_written: "participants who completed an on-line study via Amazon's Mechanical Turk (MTurk)", concept: online-panel-adults}
+    lab: piff-keltner-berkeley
+    receipt:
+      quote: {exact: "Ninety participants (53 female, 1 unreported"}
+
+findings:
+  - id: piff2012.f1
+    label: Listing the benefits of greed made people rate greed more favourably (Study 7 manipulation check)
+    sample: piff2012.s1
+    estimand:
+      intervention: {as_written: "greed-is-good prime (list three ways in which greed could be beneficial)", concept: piff2012-greed-is-good-prime}
+      comparison: {as_written: "neutral prime (list three activities they did during an average day)", concept: piff2012-neutral-prime}
+      outcome: {as_written: "attitudes toward greed (five items, positive beliefs about greed)", concept: piff2012-greed-attitudes}
+      population: {as_written: MTurk participants, concept: online-panel-adults}
+    test: {kind: t, statistic: "2.72", df: [87], p: "<0.01", design: {kind: independent}}
+    estimate: {measure: cohens_d, value: "0.58", direction: intervention_higher}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: Means 3.12 (greed prime) vs 2.42 (neutral prime) on a 1-7 scale; SDs and group sizes not printed.
+    where: [{form: text, section: "Results > Study 7"}]
+    receipt:
+      quote: {exact: "participants primed with positive features of greed expressed more favorable attitudes toward greed"}
+
+  - id: piff2012.f2
+    label: The greed prime removed the class gap in self-rated unethical intentions at work (Study 7 interaction)
+    sample: piff2012.s1
+    estimand:
+      intervention: {as_written: "greed-is-good prime", concept: piff2012-greed-is-good-prime}
+      comparison: {as_written: "neutral prime", concept: piff2012-neutral-prime}
+      outcome: {as_written: "propensity to engage in unethical behaviors at work, by social class (social class by prime interaction)", concept: piff2012-unethical-work-propensity}
+      population: {as_written: MTurk participants, concept: online-panel-adults}
+    test: {kind: t, statistic: "-2.34", df: [84], p: "<0.03"}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: >-
+      b = -0.24, SE b = 0.18, in a regression with social class, the prime and
+      five covariates. Neutral prime: upper-class participants reported more
+      unethical behaviour, t(45) = 2.04, P < 0.05. Greed prime: no class
+      difference, t(38) = -1.42, P = 0.17.
+    where:
+      - {form: text, section: "Results > Study 7"}
+      - {form: figure, figure: 2}
+    receipt:
+      quote: {exact: "These effects were qualified by the predicted significant interaction between social class and the greed manipulation"}
+
+  - id: piff2012.f3
+    label: Higher subjective social class went with more self-rated unethical intentions at work (Study 7)
+    sample: piff2012.s1
+    estimand:
+      exposure: {as_written: "social class (MacArthur scale of subjective SES)", concept: piff2012-subjective-social-class}
+      outcome: {as_written: "propensity to engage in unethical behaviors at work", concept: piff2012-unethical-work-propensity}
+      population: {as_written: MTurk participants, concept: online-panel-adults}
+    test: {kind: t, statistic: "2.00", df: [84], p: "<0.05"}
+    design: {kind: observational, preregistered: unclear}
+    also_reported: b = 0.13, SE b = 0.07, controlling for the prime, the interaction and five covariates.
+    where: [{form: text, section: "Results > Study 7"}]
+    receipt:
+      quote: {exact: "upper-class participants reported more unethical behavior than lower-class participants"}
+
+conclusions:
+  - id: piff2012.c1
+    says: Upper-class people behave more unethically than lower-class people.
+    scope: {exposure: piff2012-subjective-social-class, outcome: piff2012-unethical-behaviour, population: online-panel-adults}
+    where: [{form: text, section: Abstract}]
+    receipt:
+      quote: {exact: "Seven studies using experimental and naturalistic methods reveal that upper-class individuals behave more unethically than lowerclass individuals."}
+
+  - id: piff2012.c2
+    says: Getting people to think about the benefits of greed makes lower-class people as inclined to unethical behaviour as upper-class people.
+    scope: {intervention: piff2012-greed-is-good-prime, outcome: piff2012-unethical-work-propensity, population: online-panel-adults}
+    where: [{form: text, section: "Results > Study 7"}]
+    receipt:
+      quote: {exact: "priming the positive features of greed moderates class-based differences in unethical behavior"}
+
+links:
+  - {id: piff2012.l1, from: piff2012.f3, to: piff2012.c1, role: supports}
+  - {id: piff2012.l2, from: piff2012.f1, to: piff2012.c2, role: supports}
+  - {id: piff2012.l3, from: piff2012.f2, to: piff2012.c2, role: supports}

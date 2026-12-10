@@ -1,0 +1,25 @@
+# Layer 0: a pointer to the original as read for the validation test, never the paper itself.
+# Title, authors, journal and licence were checked against the copy when it was extracted.
+id: hart2018
+kind: paper
+doi: 10.1038/s41598-018-30314-y
+title: "The statistical shape of geometric reasoning"
+authors:
+- "Yuval Hart"
+- "Moira R. Dillon"
+- "Andrew Marantan"
+- "Anna L. Cardenas"
+- "Elizabeth Spelke"
+- "L. Mahadevan"
+year: 2018
+journal: "Scientific Reports, 8:12906"
+version: published
+licence: "CC BY 4.0"
+files:
+- name: original.pdf
+  role: text
+  url: https://www.nature.com/articles/s41598-018-30314-y.pdf
+  sha256: 3dcaa977dcb450b5879a486b6b4eeb1e63837fad34e443b07e8e8aa94ac0e8ee
+  retrieved: '2026-12-10'
+  retrieved_by: agent
+  note: 'found by a search agent; route: publisher_oa; checked: PDF, 12 pages, title matches'

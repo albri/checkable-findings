@@ -1,0 +1,11 @@
+concepts:
+  - id: payne2008-high-social-pressure
+    label: instructions warning people to be vigilant against showing racial bias
+  - id: payne2008-low-social-pressure
+    label: instructions saying every opinion is valid and to answer honestly, even if not politically correct
+  - id: payne2008-implicit-explicit-correspondence
+    label: how closely people's direct (explicit) race ratings follow their indirect (implicit) ones
+  - id: payne2008-indirect-amp
+    label: implicit preference for White over Black faces, from pictograph ratings after face primes (indirect AMP)
+  - id: payne2008-direct-amp
+    label: explicit preference for White over Black faces, rating the same faces on the same scale (direct AMP)

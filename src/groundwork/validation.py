@@ -32,7 +32,9 @@ from . import checks, confidence
 from .corpus import SCHEMA_DIR, load, load_rules, rules_path, source_of
 
 CODE_DIR = Path(__file__).resolve().parent
-CODE_FILES = ("confidence.py", "checks.py", "stats.py", "vocab.py", "corpus.py")
+# The code a freeze pins: what turns records into confidence, and what scores it (the pass test lives
+# here, so it can't change once outcomes are seen). fred.py reads FReD for the draw.
+CODE_FILES = ("confidence.py", "checks.py", "stats.py", "vocab.py", "corpus.py", "validation.py", "fred.py")
 PLAN = SCHEMA_DIR.parent / "validation" / "PLAN.md"
 
 

@@ -1,0 +1,22 @@
+# Layer 0: a pointer to the original as read for the validation test, never the paper itself.
+# Title, authors, journal and licence were checked against the copy when it was extracted.
+id: payne2008
+kind: paper
+doi: 10.1037/0022-3514.94.1.16
+title: Why Do Implicit and Explicit Attitude Tests Diverge? The Role of Structural Fit
+authors:
+- B. Keith Payne
+- Melissa A. Burkley
+- Mark B. Stokes
+year: 2008
+journal: Journal of Personality and Social Psychology, 94(1), 16–31
+version: published
+licence: none stated on the copy
+files:
+- name: original.pdf
+  role: text
+  url: https://bkpayne.web.unc.edu/wp-content/uploads/sites/7990/2015/02/PayneBurkleyStokes08.pdf
+  sha256: 2f9d0f177e0126478104ad72d6402d5b44ab4e640137d938d1cc0a7fc2e1a3fb
+  retrieved: '2026-12-10'
+  retrieved_by: agent
+  note: 'found by a search agent; route: author_or_institution_repository; checked: PDF, 16 pages, title matches'

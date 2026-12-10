@@ -1,0 +1,22 @@
+# Layer 0: a pointer to the original as read for the validation test, never the paper itself.
+# Title, authors, journal and licence were checked against the copy when it was extracted.
+id: longoni1993
+kind: paper
+doi: 10.3758/bf03211160
+title: Articulatory rehearsal and phonological storage in working memory
+authors:
+- A. M. Longoni
+- J. T. E. Richardson
+- A. Aiello
+year: 1993
+journal: Memory & Cognition, 21(1), 11–22
+version: published
+licence: none stated on the copy
+files:
+- name: original.pdf
+  role: text
+  url: https://link.springer.com/content/pdf/10.3758/BF03211160.pdf
+  sha256: 932bafe7a31a9cf329630150cc2681c71b712542eaacecd2b4583c8d7de8d47d
+  retrieved: '2026-12-10'
+  retrieved_by: agent
+  note: 'collected by Alex''s agents (inbox log); route: publisher; checked: PDF, 12 pages, title matches'

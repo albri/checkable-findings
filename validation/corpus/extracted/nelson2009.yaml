@@ -1,0 +1,153 @@
+# Layer 1: Nelson, Meyvis and Galak (2009), Journal of Consumer Research. No
+# licence is stated on the copy ("All rights reserved"), so only numbers and
+# short quotes are kept. Extracted from the original only, for the validation
+# test (validation/PLAN.md). The text layer prints "=" as "p", "<" as "!" and
+# the minus sign as "⫺"; values were read off the page images.
+source: nelson2009
+kind: paper
+year: 2009
+extracted:
+  by: claude-opus-5-5 (Anthropic), working by hand in a Claude Code session
+  date: 2026-12-10
+  checked_by_person: false
+  note: >-
+    FReD case P1-092 (f1). FReD gives no study number; its n = 102 and d =
+    0.481 match study 2: enjoyment, M = 5.38 vs. 4.47, t(100) = 2.43, p =
+    .016. The copy prints no d and no group sizes ("approximately half" saw
+    each version); FReD's 0.481 is what t(100) = 2.43 gives with two equal
+    groups of 51, which the paper doesn't state, so no estimate is recorded.
+    Studies 1-3 don't say how people were put in each condition (assignment
+    not described); studies 4-6 say random. Study 3 (f3) is an analysis of
+    covariance controlling for liking of a pretest clip, so its df are
+    checked as a regression with two predictors. source.yaml calls the copy
+    an accepted manuscript, but it is the typeset journal version
+    ("Electronically published January 13, 2009"). No preregistration is
+    mentioned.
+
+samples:
+  - id: nelson2009.s1
+    n: 87
+    population: {as_written: "undergraduate students with no prior opinions about the show Taxi", concept: undergraduates}
+    lab: nelson-meyvis-galak
+    receipt:
+      quote: {exact: "Eighty-seven undergraduate students with no prior opinions about the show Taxi were selected"}
+  - id: nelson2009.s2
+    n: 74
+    population: {as_written: "a second group of participants with no prior opinion about Taxi, the forecasters", concept: participants-unspecified}
+    lab: nelson-meyvis-galak
+    receipt:
+      quote: {exact: "the forecasters, read a detailed description of either the continuous condition or the disrupted condition"}
+  - id: nelson2009.s3
+    n: 102
+    population: {as_written: "undergraduate students paid $10", concept: undergraduates}
+    lab: nelson-meyvis-galak
+    receipt:
+      quote: {exact: "One hundred and two undergraduate students were paid $10 for their participation"}
+  - id: nelson2009.s4
+    n: 140
+    population: {as_written: "undergraduate students paid $8", concept: undergraduates}
+    lab: nelson-meyvis-galak
+    receipt:
+      quote: {exact: "One hundred forty undergraduate students were paid $8 to watch and evaluate a brief nature documentary"}
+
+findings:
+  - id: nelson2009.f1
+    label: An animated clip interrupted by an equally likeable commercial is preferred more than the same clip shown continuously (study 2)
+    sample: nelson2009.s3
+    estimand:
+      outcome: {as_written: "relative preference for the target clip (7-point scale)", concept: nelson2009-program-enjoyment}
+      intervention: {as_written: "interruption by a single 30-second commercial", concept: nelson2009-commercial-interruption}
+      comparison: {as_written: "watched the program without interruption", concept: nelson2009-continuous-viewing}
+      population: {as_written: "undergraduate students", concept: undergraduates}
+    test: {kind: t, statistic: "2.43", df: [100], p: ".016", design: {kind: independent}}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: >-
+      M = 5.38 (interrupted) vs. 4.47 (continuous); group sizes not printed.
+      Willingness to pay for a DVD (log-transformed): unadjusted M = $5.42 vs.
+      $4.18, t(100) = 2.00, p = .048. Assignment not described.
+    where: [{form: text, section: "Study 2 > Results and Discussion"}]
+    receipt:
+      quote: {exact: "the commercial disruption made the program more enjoyable"}
+
+  - id: nelson2009.f2
+    label: A sitcom episode watched with its commercials is preferred more than the same episode with commercials removed (study 1)
+    sample: nelson2009.s1
+    estimand:
+      outcome: {as_written: "preference for Taxi relative to Happy Days (-5 to +5)", concept: nelson2009-program-enjoyment}
+      intervention: {as_written: "watched the program as is, with commercials", concept: nelson2009-commercial-interruption}
+      comparison: {as_written: "a version with the commercials removed", concept: nelson2009-continuous-viewing}
+      population: {as_written: "undergraduate students", concept: undergraduates}
+    test: {kind: t, statistic: "3.14", df: [85], p: ".002", design: {kind: independent}}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: >-
+      M = 0.92 (with commercials) vs. -0.90 (without); group sizes not
+      printed. Composite of four other measures 0.20 vs. -0.16, t(85) = 2.18,
+      p = .032. Assignment not described.
+    where:
+      - {form: text, section: "Study 1 > Results and Discussion"}
+      - {form: figure, figure: 1}
+    receipt:
+      quote: {exact: "experiencers actually enjoyed the program more when it was shown with commercials than when it was shown without"}
+
+  - id: nelson2009.f3
+    label: A nature documentary interrupted by commercials is enjoyed more than one with the same commercials before and after it (study 3)
+    sample: nelson2009.s4
+    estimand:
+      outcome: {as_written: "enjoyment of the duck documentary (9-point scale)", concept: nelson2009-program-enjoyment}
+      intervention: {as_written: "one commercial inserted 60 and 120 seconds into the documentary", concept: nelson2009-commercial-interruption}
+      comparison: {as_written: "one ad immediately before and immediately after the video", concept: nelson2009-continuous-viewing}
+      population: {as_written: "undergraduate students", concept: undergraduates}
+    test: {kind: F, statistic: "4.18", df: [1, 137], p: ".043", design: {kind: regression_term, predictors: 2}}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: >-
+      Adjusted M = 4.13 (disrupted) vs. 3.54 (continuous), controlling for
+      liking of the bear clip. Donation 4.61 vs. 3.93, F(1,137) = 4.65, p =
+      .033. Continuous viewers enjoyed the second half less than the first
+      (t(67) = 2.24, p = .029); disrupted viewers did not (t(71) = 1.08, NS).
+      Assignment not described.
+    where:
+      - {form: text, section: "Study 3 > Results and Discussion"}
+      - {form: figure, figure: 2}
+    receipt:
+      quote: {exact: "Participants enjoyed the duck documentary more when it was interrupted by advertisements than when it was played continuously"}
+
+  - id: nelson2009.f4
+    label: People predict that commercials will make a sitcom episode less enjoyable (study 1 forecasters)
+    sample: nelson2009.s2
+    estimand:
+      outcome: {as_written: "predicted preference for Taxi relative to Happy Days", concept: nelson2009-forecast-enjoyment}
+      intervention: {as_written: "description of the disrupted condition", concept: nelson2009-commercial-interruption}
+      comparison: {as_written: "description of the continuous condition", concept: nelson2009-continuous-viewing}
+      population: {as_written: "participants with no prior opinion about Taxi", concept: participants-unspecified}
+    test: {kind: t, statistic: "-3.64", df: [72], p: ".001", design: {kind: independent}}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: >-
+      M = -1.86 (disrupted) vs. 0.35 (continuous). Composite of four other
+      measures -0.29 vs. 0.24, t(72) = -3.91, p < .001. Assignment not
+      described.
+    where:
+      - {form: text, section: "Study 1 > Results and Discussion"}
+      - {form: figure, figure: 1}
+    receipt:
+      quote: {exact: "Forecasters predicted that commercial disruptions would worsen the program"}
+
+conclusions:
+  - id: nelson2009.c1
+    says: Although people prefer to avoid commercial interruptions, the interruptions can make television programmes more enjoyable.
+    scope: {intervention: nelson2009-commercial-interruption, outcome: nelson2009-program-enjoyment, population: undergraduates}
+    where: [{form: text, section: Abstract}, {form: text, section: General Discussion}]
+    receipt:
+      quote: {exact: "although people preferred to avoid commercial interruptions, these interruptions actually made programs more enjoyable"}
+  - id: nelson2009.c2
+    says: People fail to predict that interruptions will make a programme more enjoyable, despite long experience of watching television.
+    scope: {intervention: nelson2009-commercial-interruption, outcome: nelson2009-forecast-enjoyment, population: participants-unspecified}
+    where: [{form: text, section: General Discussion}]
+    receipt:
+      quote: {exact: "it is interesting to note that they still failed to predict the influence of advertising disruptions"}
+
+links:
+  - {id: nelson2009.l1, from: nelson2009.f1, to: nelson2009.c1, role: supports}
+  - {id: nelson2009.l2, from: nelson2009.f2, to: nelson2009.c1, role: supports}
+  - {id: nelson2009.l3, from: nelson2009.f3, to: nelson2009.c1, role: supports}
+  - {id: nelson2009.l4, from: nelson2009.f4, to: nelson2009.c2, role: supports}
+  - {id: nelson2009.l5, from: nelson2009.c1, to: nelson2009.c2, role: supports}

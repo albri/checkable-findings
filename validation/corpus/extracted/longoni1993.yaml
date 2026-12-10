@@ -1,0 +1,196 @@
+# Layer 1: Longoni, Richardson and Aiello (1993), Memory & Cognition. No
+# licence is stated on the copy, so only numbers and short quotes are kept.
+# Extracted from the original only, for the validation test
+# (validation/PLAN.md). The copy is a scan with an OCR text layer: "=" comes
+# out as "==", "1" as "I" or "l", and two-column text is interleaved in
+# places, so every test value was read off the page images.
+source: longoni1993
+kind: paper
+year: 1993
+extracted:
+  by: claude-opus-5-5 (Anthropic), working by hand in a Claude Code session
+  date: 2026-12-10
+  checked_by_person: false
+  note: >-
+    FReD cases P1-129 (f1) and P1-030 (f2). f1 is Experiment 1's main effect
+    of articulatory suppression on sequences recalled, F(1,22) = 17.62, and f2
+    is Experiment 3's effect of unattended speech on items recalled, F(1,22)
+    = 30.80 (FReD prints 30.8); both n = 24 as FReD lists. In Experiment 1
+    the 12 silent and 12 suppression subjects were split by sex (6 and 6
+    each), but how people were put in each group isn't described, so f1, f3
+    and f5 are coded randomised_experiment with assignment not described. In
+    Experiment 3 everyone did both blocks, with the order counterbalanced
+    across groups; the effect of unattended speech is the blocks by order
+    interaction. f5 is an a posteriori test within the 12 suppression subjects
+    that uses the pooled error term (df 22). Experiment 5's tests are
+    "directional tests (equivalent to one-tailed t tests)". No preregistration
+    is mentioned.
+
+declared:
+  funding:
+    status: funded
+    funders:
+      - {name: Royal Society}
+      - {name: Consiglio Nazionale delle Ricerche}
+    quote: "The authors' collaboration was made possible by travel grants under an agreement between the Royal Society and the Consiglio Nazionale della Ricerche"
+
+samples:
+  - id: longoni1993.s1
+    n: 24
+    population: {as_written: "Italian university students (12 males and 12 females) with a mean age of 24 years", concept: university-students}
+    place: IT
+    lab: longoni-richardson
+    receipt:
+      quote: {exact: "The main study involved 24 Italian university students"}
+  - id: longoni1993.s2
+    n: 12
+    population: {as_written: "subjects engaged in articulatory suppression", concept: university-students}
+    place: IT
+    lab: longoni-richardson
+    part_of: longoni1993.s1
+    receipt:
+      quote: {exact: "Six male subjects and 6 female subjects listened to the sequences in silence; the remainder quietly repeated"}
+  - id: longoni1993.s3
+    n: 24
+    population: {as_written: "English students taking a first-year course in research methods", concept: undergraduates}
+    place: GB
+    lab: longoni-richardson
+    receipt:
+      quote: {exact: "The subjects were 24 English students"}
+  - id: longoni1993.s4
+    n: 24
+    population: {as_written: "English students (9 males, 15 females) who volunteered", concept: university-students}
+    place: GB
+    lab: longoni-richardson
+    receipt:
+      quote: {exact: "The subjects in this experiment were 24 English students (9 males, 15 females) who volunteered to participate."}
+
+findings:
+  - id: longoni1993.f1
+    label: Articulatory suppression lowers serial recall of spoken word lists (Experiment 1)
+    sample: longoni1993.s1
+    estimand:
+      outcome: {as_written: "number of sequences recalled (entire sequences correct)", concept: longoni1993-serial-recall}
+      intervention: {as_written: "articulatory suppression (quietly repeating \"uno, due, tre\")", concept: longoni1993-articulatory-suppression}
+      comparison: {as_written: "listened to the sequences in silence", concept: longoni1993-silent-learning}
+      population: {as_written: "Italian university students", concept: university-students}
+    groups:
+      suppressed: {n: 12}
+      silent: {n: 12}
+    test: {kind: F, statistic: "17.62", df: [1, 22], p: "<.001", design: {kind: independent}}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: >-
+      MSe = 14.95. Between-subjects factor in a suppression by phonemic
+      similarity by word length ANOVA. Table 1 percentages of lists recalled,
+      silent against suppressed: distinct short 86.2 / 52.0, distinct long
+      73.7 / 49.4, similar short 63.2 / 25.0, similar long 31.2 / 17.5.
+      Assignment to groups not described.
+    where:
+      - {form: text, section: "Experiment 1 > Results"}
+      - {form: table, table: 1}
+    receipt:
+      quote: {exact: "The main effects of articulatory suppression"}
+
+  - id: longoni1993.f2
+    label: Ignored background speech lowers serial recall of visually presented word lists (Experiment 3)
+    sample: longoni1993.s3
+    estimand:
+      outcome: {as_written: "percentage of items correctly recalled", concept: longoni1993-serial-recall}
+      intervention: {as_written: "irrelevant speech (which they were specifically instructed to ignore)", concept: longoni1993-unattended-speech}
+      comparison: {as_written: "ambient noise at 35-40 dB(A) alone", concept: longoni1993-quiet}
+      population: {as_written: "English students", concept: undergraduates}
+    test: {kind: F, statistic: "30.80", df: [1, 22], p: "<.001", design: {kind: mixed_interaction, groups: 2, levels: 2}}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: >-
+      MSe = 12.21. Within people: the effect is the blocks by order-of-conditions
+      interaction. Items recalled in silence 75.5 (short words) and 65.2 (long);
+      with unattended speech 62.4 and 54.9. No interaction with word length
+      (F < 1).
+    where: [{form: text, section: "Experiment 3 > Results and Discussion"}]
+    receipt:
+      quote: {exact: "a highly significant effect of unattended speech"}
+
+  - id: longoni1993.f3
+    label: Articulatory suppression removes the word length effect in recall of spoken lists (Experiment 1)
+    sample: longoni1993.s1
+    estimand:
+      outcome: {as_written: "word length effect on sequences recalled", concept: longoni1993-word-length-effect}
+      intervention: {as_written: "articulatory suppression", concept: longoni1993-articulatory-suppression}
+      comparison: {as_written: "silent learning", concept: longoni1993-silent-learning}
+      population: {as_written: "Italian university students", concept: university-students}
+    groups:
+      suppressed: {n: 12}
+      silent: {n: 12}
+    test: {kind: F, statistic: "14.40", df: [1, 22], p: "<.001", design: {kind: mixed_interaction, groups: 2, levels: 2}}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: >-
+      MSe = 1.84. Word length effect with silent learning F(1,22) = 46.48, p <
+      .001; with suppression F(1,22) = 2.55, p > .10. The three-way interaction
+      with phonemic similarity approached significance (F(1,22) = 2.98, p <
+      .10). Assignment to groups not described.
+    where: [{form: text, section: "Experiment 1 > Results"}]
+    receipt:
+      quote: {exact: "The two-way interactions between the effects of articulatory suppression and word length"}
+
+  - id: longoni1993.f4
+    label: A 10-second delay filled with articulatory suppression doesn't shrink the phonemic similarity effect (Experiment 5)
+    sample: longoni1993.s4
+    estimand:
+      outcome: {as_written: "phonemic similarity effect on items correctly recalled", concept: longoni1993-phonemic-similarity-effect}
+      intervention: {as_written: "articulatory suppression with recall delayed by 10 sec", concept: longoni1993-delayed-recall-under-suppression}
+      comparison: {as_written: "immediate recall (cue 0.5 sec after the last item)", concept: longoni1993-immediate-recall}
+      population: {as_written: "English students", concept: university-students}
+    test: {kind: F, statistic: "0.20", df: [1, 20], p: ">.60"}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: >-
+      The phonemic similarity by suppression by recall delay interaction; MSe
+      = 8.90. Recall delay was between subjects (half each recording),
+      suppression and similarity within, order counterbalanced. Similarity by
+      suppression F(1,20) = 3.54, p < .10; similarity by delay F(1,20) = 2.44,
+      p > 0.10. Directional (one-tailed) tests. Table 4: suppressed, delayed,
+      distinct 57.8 against similar 38.1.
+    where:
+      - {form: text, section: "Experiment 5 > Results"}
+      - {form: table, table: 4}
+    receipt:
+      quote: {exact: "there was no sign of any three-way interaction between the effects of phonemic similarity, articulatory suppression, and recall delay"}
+
+  - id: longoni1993.f5
+    label: Under articulatory suppression, similar-sounding word lists are still recalled worse (Experiment 1)
+    sample: longoni1993.s2
+    estimand:
+      outcome: {as_written: "sequences recalled", concept: longoni1993-serial-recall}
+      intervention: {as_written: "phonemically similar words", concept: longoni1993-similar-sounding-list}
+      comparison: {as_written: "phonemically distinct words", concept: longoni1993-distinct-sounding-list}
+      population: {as_written: "subjects engaged in articulatory suppression", concept: university-students}
+    test: {kind: F, statistic: "54.61", df: [1, 22], p: "<.001"}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: >-
+      MSe = 2.76, an a posteriori test with the error term pooled over both
+      groups (so df 22 for 12 people). With silent learning F(1,22) = 66.79,
+      p < .001. Within people; the four conditions were given in 12 orders.
+    where: [{form: text, section: "Experiment 1 > Results"}]
+    receipt:
+      quote: {exact: "For those subjects engaged in articulatory suppression, the main effect of phonemic similarity was highly significant"}
+
+conclusions:
+  - id: longoni1993.c1
+    says: Encoding spoken material into the phonological store, keeping it there and retrieving it do not depend on articulatory rehearsal.
+    denies: true
+    scope: {intervention: longoni1993-articulatory-suppression, outcome: longoni1993-phonological-store, population: university-students}
+    where: [{form: text, section: Abstract}, {form: text, section: General Discussion}]
+    receipt:
+      quote: {exact: "the encoding, maintenance, and retrieval of spoken material within the phonological store do not depend on a process of articulatory rehearsal"}
+  - id: longoni1993.c2
+    says: Working memory for word lists has two distinct parts, an articulatory control process and a short-term phonological store.
+    scope: {intervention: longoni1993-articulatory-suppression, outcome: longoni1993-serial-recall, population: university-students}
+    where: [{form: text, section: Abstract}, {form: text, section: General Discussion}]
+    receipt:
+      quote: {exact: "The theoretical distinction between an articulatory control process and a short-term phonological store was supported in five experiments on immediate serial recall"}
+
+links:
+  - {id: longoni1993.l1, from: longoni1993.f1, to: longoni1993.c2, role: supports}
+  - {id: longoni1993.l2, from: longoni1993.f2, to: longoni1993.c2, role: supports}
+  - {id: longoni1993.l3, from: longoni1993.f3, to: longoni1993.c2, role: supports}
+  - {id: longoni1993.l4, from: longoni1993.f5, to: longoni1993.c1, role: supports}
+  - {id: longoni1993.l5, from: longoni1993.f4, to: longoni1993.c1, role: supports}

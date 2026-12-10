@@ -1,0 +1,21 @@
+# Layer 0: a pointer to the original as read for the validation test, never the paper itself.
+# Title, authors, journal and licence were checked against the copy when it was extracted.
+id: heyman2004
+kind: paper
+doi: 10.1111/j.0956-7976.2004.00757.x
+title: 'Effort for Payment: A Tale of Two Markets'
+authors:
+- James Heyman
+- Dan Ariely
+year: 2004
+journal: Psychological Science, 15(11), 787–793
+version: published
+licence: none stated on the copy
+files:
+- name: original.pdf
+  role: text
+  url: https://danariely.com/wp-content/uploads/2024/06/heyman-ariely-2004-effort-for-payment-a-tale-of-two-markets.pdf
+  sha256: a592876297fbca91d15747de1724155e1061f3f3b861f12b4d161cb02de3b86c
+  retrieved: '2026-12-10'
+  retrieved_by: agent
+  note: 'found by a search agent; route: author_or_institution_repository; checked: PDF, 7 pages, title matches'

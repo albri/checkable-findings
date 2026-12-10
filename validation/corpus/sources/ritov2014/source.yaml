@@ -1,0 +1,24 @@
+# Layer 0: a pointer to the original as read for the validation test, never the paper itself.
+# Title, authors, journal and licence were checked against the copy when it was extracted.
+id: ritov2014
+kind: paper
+ids:
+  other:
+  - scheme: doi of the published version
+    value: 10.1016/j.obhdp.2014.04.002
+title: 'Affirmative Action and other Group Tradeoff Policies: Identifiability of those adversely affected'
+authors:
+- Ilana Ritov
+- Eyal Zamir
+year: 2014
+journal: Organizational Behavior and Human Decision Processes, 125(1), 50–60
+version: preprint
+licence: none stated on the copy
+files:
+- name: original.pdf
+  role: text
+  url: https://papers.ssrn.com/sol3/Delivery.cfm/SSRN_ID2432612_code604164.pdf?abstractid=2432612&mirid=1
+  sha256: f8fadbf2b0050027a01d82b28bec15faf3c527c4dc51cf49cdf2df19284572a1
+  retrieved: '2026-12-10'
+  retrieved_by: agent
+  note: 'collected by Alex''s agents (inbox log); route: other_repository; checked: PDF, 35 pages, title matches'

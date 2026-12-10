@@ -1,0 +1,85 @@
+# Layer 1: Lozano and Díaz-Negrillo, "Using learner corpus methods in L2
+# acquisition research" (RESLA 32(1), 2019). The copy is the accepted
+# manuscript (postprint), deposited under CC BY-NC-ND 4.0; quotes are kept
+# short anyway. Its tables and figures are placeholders ("ABOUT HERE"), so the
+# numbers come from the text and footnotes. Extracted from the copy only, for
+# the validation test.
+source: lozano2019
+kind: paper
+year: 2019
+extracted:
+  by: claude-opus-5-5 (Anthropic), working by hand in a Claude Code session
+  date: 2026-12-10
+  checked_by_person: false
+  note: >-
+    FReD cases P1-038 (f1). Auxiliary be, beginners vs intermediates,
+    chi-square 24.444. The copy prints the value in footnote 8 without df or N;
+    footnote 9 says every contrast is a 2 x 2 table with 1 df, and the counts
+    (20/40 vs 46/48) give FReD's N = 88. That N counts obligatory contexts
+    (tokens), not people; the people are 40 learners (one text each, 20
+    beginners and 20 intermediates), as FReD's n says. p is printed only as
+    "<0.02", the software's format. Proficiency groups are pre-existing, so the
+    design is observational. No preregistration is mentioned. f2 (progressive
+    -ing) is an extra finding the proficiency conclusion rests on.
+
+samples:
+  - id: lozano2019.s1
+    n: 40
+    population: {as_written: "Spanish teenage secondary-school EFL learners (L1 Spanish-L2 English), ten texts from each level A1-B2", concept: adolescents}
+    place: ES
+    lab: lozano-diaznegrillo
+    receipt:
+      quote: {exact: "A sample of forty texts was selected from COREFL, ten from each proficiency level (A1-B2)"}
+
+findings:
+  - id: lozano2019.f1
+    label: Intermediate learners use auxiliary be correctly far more often than beginners
+    sample: lozano2019.s1
+    estimand:
+      outcome: {as_written: "target-like use (TLU) rate of auxiliary be", concept: lozano2019-morpheme-accuracy}
+      exposure: {as_written: "intermediates (B1 and B2)", concept: lozano2019-proficiency-level}
+      comparison: {as_written: "beginners (A1 and A2)", concept: lozano2019-beginner-level}
+      population: {as_written: "L1 Spanish secondary-school learners of English", concept: adolescents}
+    test: {kind: none, p: "<0.02"}
+    design: {kind: observational, preregistered: unclear}
+    also_reported: >-
+      Chi-square = 24.444 on a 2 x 2 table (1 df per footnote 9) of target-like
+      use in obligatory contexts: beginners 20/40, intermediates 46/48 (88
+      contexts in all). By level (section 4.3): A1 4/14, A2 16/26, B1 7/8,
+      B2 "39/41=97.5%". 39/41 is 95.1% and would make the intermediates 46/49;
+      39/40 fits both the 97.5% and the 46/48 used in the test.
+    where:
+      - {form: text, section: "4.1 General results, footnote 8"}
+      - {form: text, section: "4.3 Contrasting be: copula vs. auxiliary"}
+    receipt:
+      quote: {exact: "auxiliary be (TLU=20/40 vs. 46/48"}
+
+  - id: lozano2019.f2
+    label: Intermediate learners use progressive -ing correctly far more often than beginners
+    sample: lozano2019.s1
+    estimand:
+      outcome: {as_written: "target-like use (TLU) rate of progressive -ing", concept: lozano2019-morpheme-accuracy}
+      exposure: {as_written: "intermediates (B1 and B2)", concept: lozano2019-proficiency-level}
+      comparison: {as_written: "beginners (A1 and A2)", concept: lozano2019-beginner-level}
+      population: {as_written: "L1 Spanish secondary-school learners of English", concept: adolescents}
+    test: {kind: none, p: "<0.02"}
+    design: {kind: observational, preregistered: unclear}
+    also_reported: >-
+      Chi-square = 22.771 (1 df) on target-like use in obligatory contexts:
+      beginners 18/38 = 47.4%, intermediates 44/47 = 93.6% (85 contexts).
+    where:
+      - {form: text, section: "4.2 Progressive -ing"}
+    receipt:
+      quote: {exact: "a clear distinction can be observed between beginners’ low rates (18/38=47.4%) and intermediates’ high rates (44/47=93.6%)"}
+
+conclusions:
+  - id: lozano2019.c1
+    says: Proficiency level is a key factor in the order in which learners get English grammatical morphemes right.
+    scope: {exposure: lozano2019-proficiency-level, outcome: lozano2019-morpheme-accuracy, population: adolescents}
+    where: [{form: text, section: "5 Conclusion"}]
+    receipt:
+      quote: {exact: "They also show that proficiency level is a key factor in the accuracy order."}
+
+links:
+  - {id: lozano2019.l1, from: lozano2019.f1, to: lozano2019.c1, role: supports}
+  - {id: lozano2019.l2, from: lozano2019.f2, to: lozano2019.c1, role: supports}

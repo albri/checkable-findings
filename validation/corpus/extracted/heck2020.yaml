@@ -1,0 +1,134 @@
+# Layer 1: Heck, Chabris, Watts and Meyer (2020), PNAS (Brief Report), read as
+# the Europe PMC full-text XML. The copy states CC BY-NC-ND 4.0, not plain
+# CC BY, so quotes are kept short. Extracted from the original only, for the
+# validation test (validation/PLAN.md).
+source: heck2020
+kind: paper
+year: 2020
+extracted:
+  by: claude-opus-5-5 (Anthropic), working by hand in a Claude Code session
+  date: 2026-12-10
+  checked_by_person: false
+  note: >-
+    FReD case P1-027 (f1). f1 is study 2 ("Best Drug: Walk-In Clinic", n =
+    301): mean of the two policy ratings against the A/B test rating, t = 4.77,
+    d = 0.39, as FReD lists. Each study is within-subjects: every person rated
+    policy A, policy B and the A/B test, shown in counterbalanced order, so it
+    is coded randomised_experiment. The paper prints no df; the tests are
+    paired t tests on n people (Methods), so df would be n - 1, but df are left
+    out because they aren't printed. Table 1 prints d with a "±" half-width
+    whose kind isn't stated, so no interval is recorded. The printed d is not
+    a dz: t/sqrt(n) gives about .27 for f1, while the mean difference over the
+    average of the two SDs gives about .40, so d appears to be standardised by
+    the condition SDs. The caption says the first test "was always
+    preregistered as confirmatory" (f1, f3); the paper calls all five studies
+    preregistered but doesn't say the second test (f2) was, so f2 is unclear.
+    MTurk participants; no country stated.
+
+declared:
+  data:
+    status: public
+    where: https://osf.io/w6qub/
+    quote: "Participant response data, preregistrations, materials, and analysis code have been deposited in Open Science Framework"
+  code:
+    status: public
+    where: https://osf.io/w6qub/
+    quote: "Participant response data, preregistrations, materials, and analysis code have been deposited in Open Science Framework"
+
+samples:
+  - id: heck2020.s1
+    n: 301
+    population: {as_written: "MTurk participants", concept: online-panel-adults}
+    lab: meyer-geisinger
+    receipt:
+      quote: {exact: "Hospital Safety Checklist (n = 301)"}
+  - id: heck2020.s2
+    n: 301
+    population: {as_written: "MTurk participants", concept: online-panel-adults}
+    lab: meyer-geisinger
+    receipt:
+      quote: {exact: "Best Drug: Walk-In Clinic (n = 301)"}
+
+findings:
+  - id: heck2020.f1
+    label: An A/B test of two drug-prescribing policies is rated less appropriate than the average of the two policies (study 2)
+    sample: heck2020.s2
+    estimand:
+      outcome: {as_written: "appropriateness of each decision on a 1 to 5 scale", concept: heck2020-appropriateness-rating}
+      intervention: {as_written: "A/B test (AB)", concept: heck2020-ab-test}
+      comparison: {as_written: "Mean(A,B)", concept: heck2020-mean-policy-rating}
+      population: {as_written: "MTurk participants", concept: online-panel-adults}
+    test: {kind: t, statistic: "4.77", p: "<0.001", design: {kind: paired}}
+    estimate: {measure: cohens_d, value: "0.39", direction: intervention_lower}
+    design: {kind: randomised_experiment, preregistered: true}
+    also_reported: >-
+      d = 0.39 ± 0.17 (the ± isn't defined). AB M = 3.47 (SD 1.40), Mean(A,B)
+      M = 3.95 (SD 0.99), A 3.96 (1.04), B 3.93 (1.02). 43% rated the A/B test
+      below their mean policy rating; 27% rated it inappropriate while rating
+      neither policy inappropriate. df not printed (paired t, n = 301).
+    where:
+      - {form: table, table: 1, cell: "Best Drug: Walk-In Clinic, Mean(A,B) vs. Mean(AB)"}
+      - {form: figure, figure: 1}
+    receipt:
+      quote: {exact: "t = 4.77***, d = 0.39 ± 0.17"}
+
+  - id: heck2020.f2
+    label: The same A/B test is rated less appropriate than even each person's least-preferred policy (study 2)
+    sample: heck2020.s2
+    estimand:
+      outcome: {as_written: "appropriateness of each decision on a 1 to 5 scale", concept: heck2020-appropriateness-rating}
+      intervention: {as_written: "A/B test (AB)", concept: heck2020-ab-test}
+      comparison: {as_written: "Min(A,B)", concept: heck2020-least-preferred-policy}
+      population: {as_written: "MTurk participants", concept: online-panel-adults}
+    test: {kind: t, statistic: "3.85", p: "<0.001", design: {kind: paired}}
+    estimate: {measure: cohens_d, value: "0.31", direction: intervention_lower}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: >-
+      d = 0.31 ± 0.16. AB M = 3.47 (SD 1.40), Min(A,B) M = 3.86 (SD 1.08). 40%
+      rated the A/B test below both policies. df not printed.
+    where:
+      - {form: table, table: 1, cell: "Best Drug: Walk-In Clinic, Min(A,B) vs. Mean(AB)"}
+      - {form: figure, figure: 1}
+    receipt:
+      quote: {exact: "t = 3.85***, d = 0.31 ± 0.16"}
+
+  - id: heck2020.f3
+    label: An A/B test of two hospital safety checklists is rated less appropriate than the average of the two policies (study 1)
+    sample: heck2020.s1
+    estimand:
+      outcome: {as_written: "appropriateness of each decision on a 1 to 5 scale", concept: heck2020-appropriateness-rating}
+      intervention: {as_written: "A/B test (AB)", concept: heck2020-ab-test}
+      comparison: {as_written: "Mean(A,B)", concept: heck2020-mean-policy-rating}
+      population: {as_written: "MTurk participants", concept: online-panel-adults}
+    test: {kind: t, statistic: "7.53", p: "<0.001", design: {kind: paired}}
+    estimate: {measure: cohens_d, value: "0.58", direction: intervention_lower}
+    design: {kind: randomised_experiment, preregistered: true}
+    also_reported: >-
+      d = 0.58 ± 0.16. AB M = 3.33 (SD 1.39), Mean(A,B) M = 3.99 (SD 0.78).
+      Least-preferred policy test t = 3.23, d = 0.24 ± 0.15. df not printed.
+    where:
+      - {form: table, table: 1, cell: "Hospital Safety Checklist, Mean(A,B) vs. Mean(AB)"}
+      - {form: figure, figure: 1}
+    receipt:
+      quote: {exact: "t = 7.53***, d = 0.58 ± 0.16"}
+
+conclusions:
+  - id: heck2020.c1
+    says: People often disapprove of randomised experiments (A/B tests) even while approving of each of the policies or treatments the experiment would compare.
+    scope: {intervention: heck2020-ab-test, outcome: heck2020-objection-to-experiments, population: online-panel-adults}
+    where: [{form: text, section: Abstract}, {form: text, section: Discussion}]
+    receipt:
+      quote: {exact: "we find that people often disapprove of experiments involving randomization despite approving of the policies or treatments to be tested"}
+  - id: heck2020.c2
+    says: It is not the case that people object to A/B tests only when the test contains a policy they dislike.
+    denies: true
+    scope: {intervention: heck2020-ab-test, outcome: heck2020-objection-to-experiments, population: online-panel-adults}
+    where: [{form: text, section: Discussion}]
+    receipt:
+      quote: {exact: "Converging measures and tests refuted the hypothesis that people object to A/B tests only when they contain a policy the rater finds undesirable"}
+
+links:
+  - {id: heck2020.l1, from: heck2020.f1, to: heck2020.c1, role: supports}
+  - {id: heck2020.l2, from: heck2020.f3, to: heck2020.c1, role: supports}
+  - {id: heck2020.l3, from: heck2020.f2, to: heck2020.c1, role: supports}
+  - {id: heck2020.l4, from: heck2020.f2, to: heck2020.c2, role: supports}

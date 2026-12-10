@@ -1,0 +1,22 @@
+# Layer 0: a pointer to the original as read for the validation test, never the paper itself.
+# Title, authors, journal and licence were checked against the copy when it was extracted.
+id: winawer2008
+kind: paper
+doi: 10.1111/j.1467-9280.2008.02080.x
+title: A Motion Aftereffect From Still Photographs Depicting Motion
+authors:
+- Jonathan Winawer
+- Alexander C. Huk
+- Lera Boroditsky
+year: 2008
+journal: Psychological Science, 19(3), 276–283
+version: published
+licence: none stated on the copy
+files:
+- name: original.pdf
+  role: text
+  url: https://bpb-us-e1.wpmucdn.com/wp.nyu.edu/dist/4/2136/files/2017/01/winawer_huk_boroditsky2008.pdf
+  sha256: f30692acd7bac4b2f76d11389038db6ecaff36de9bb05176e7cc6db8a33ff158
+  retrieved: '2026-12-10'
+  retrieved_by: agent
+  note: 'found by a search agent; route: author_or_institution_repository; checked: PDF, 8 pages, title matches'

@@ -1,0 +1,28 @@
+# Layer 0: a pointer to the original as read for the validation test, never the paper itself.
+# Title, authors, journal and licence were checked against the copy when it was extracted.
+id: shariff2014
+kind: paper
+doi: 10.1177/0956797614534693
+title: 'Free Will and Punishment: A Mechanistic View of Human Nature Reduces Retribution'
+authors:
+- Azim F. Shariff
+- Joshua D. Greene
+- Johan C. Karremans
+- Jamie B. Luguri
+- Cory J. Clark
+- Jonathan W. Schooler
+- Roy F. Baumeister
+- Kathleen D. Vohs
+year: 2014
+journal: Psychological Science, 25(8), 1563–1570
+version: published
+licence: Published under the terms of article 25fa of the Dutch copyright act
+files:
+- name: original.pdf
+  role: text
+  url: https://repository.ubn.ru.nl//bitstream/handle/2066/130176/130176.pdf
+  sha256: 9eca3da435b3d88163acd29267d1fef8d1a5e7e3c02a749a652311c489a463c4
+  retrieved: '2026-12-10'
+  retrieved_by: agent
+  note: 'collected by Alex''s agents (inbox log); route: author_or_institution_repository; checked: PDF, 10 pages,
+    title matches; publisher''s version, with a repository cover page'

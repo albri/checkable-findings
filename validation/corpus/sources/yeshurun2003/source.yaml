@@ -1,0 +1,21 @@
+# Layer 0: a pointer to the original as read for the validation test, never the paper itself.
+# Title, authors, journal and licence were checked against the copy when it was extracted.
+id: yeshurun2003
+kind: paper
+doi: 10.1111/1467-9280.02436
+title: "Transient Spatial Attention Degrades Temporal Resolution"
+authors:
+- "Yaffa Yeshurun"
+- "Liat Levy"
+year: 2003
+journal: "Psychological Science, 14(3), 225–231"
+version: published
+licence: none stated on the copy
+files:
+- name: original.pdf
+  role: text
+  url: https://newiipdm.haifa.ac.il/wp-content/uploads/2015/05/YL2003.pdf
+  sha256: c3fa3b4d62fd3acc1ec381d9d24232a2ecdc77ec8230ffb8ec434d49bd39f86d
+  retrieved: '2026-12-10'
+  retrieved_by: agent
+  note: 'found by a search agent; route: author_or_institution_repository; checked: PDF, 7 pages, title matches'

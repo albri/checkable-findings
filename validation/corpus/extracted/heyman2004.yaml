@@ -1,0 +1,139 @@
+# Layer 1: Heyman and Ariely (2004), Psychological Science. No licence is
+# stated on the copy, so only numbers and short quotes are kept. Extracted
+# from the original only, for the validation test (validation/PLAN.md). Test
+# values were read off the page image: the PDF's text layer prints "=" as "5".
+source: heyman2004
+kind: paper
+year: 2004
+extracted:
+  by: claude-opus-5-5 (Anthropic), working by hand in a Claude Code session
+  date: 2026-12-10
+  checked_by_person: false
+  note: >-
+    FReD case P1-116 (f1), Hypothesis 1a in Experiment 1, with FReD's numbers
+    (F(1, 607) = 5.03, n = 614). All tests are planned contrasts within
+    one-way analyses of variance across the between-participant conditions
+    (seven in Experiment 1, five in Experiments 2 and 3); the error df are n
+    minus the number of conditions (one short in Experiment 3), a design the
+    schema's df kinds don't describe, so none is given. The printed p values
+    look like those of t = the printed value rather than of F: 5.03 with
+    p < .001, 0.25 with p = .81, 2.52 with p = .014. Numbers are recorded as
+    printed. No means, SDs, group sizes or effect sizes are printed; the means
+    appear only in Figures 2, 3 and 5. Assignment to conditions is not
+    described. No preregistration is mentioned.
+
+samples:
+  - id: heyman2004.s1
+    n: 614
+    population: {as_written: "students at the University of California, Berkeley, and Massachusetts Institute of Technology, approached in a variety of campus locations", concept: university-students}
+    place: [US-CA, US-MA]
+    lab: heyman-ariely
+    receipt:
+      quote: {exact: "Six hundred fourteen students at the University of California, Berkeley, and Massachusetts Institute of Technology were approached"}
+  - id: heyman2004.s2
+    n: 159
+    population: {as_written: students, concept: university-students}
+    lab: heyman-ariely
+    receipt:
+      quote: {exact: "One hundred fifty-nine students participated in the experiment."}
+  - id: heyman2004.s3
+    n: 90
+    population: {as_written: students, concept: university-students}
+    lab: heyman-ariely
+    receipt:
+      quote: {exact: "Ninety students participated in the experiment."}
+
+findings:
+  - id: heyman2004.f1
+    label: People expected more help moving a sofa for $5.00 than for $0.50 (Experiment 1, Hypothesis 1a)
+    sample: heyman2004.s1
+    estimand:
+      intervention: {as_written: "medium payment level ($5.00 cash)", concept: heyman2004-medium-cash}
+      comparison: {as_written: "low payment level ($0.50 cash)", concept: heyman2004-low-cash}
+      outcome: {as_written: "rated likelihood that the average student would help move a sofa (1-11)", concept: heyman2004-expected-willingness-to-help}
+      population: {as_written: students, concept: university-students}
+    test: {kind: F, statistic: "5.03", df: [1, 607], p: "<.001"}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: >-
+      A hypothetical survey: people rated how likely other students would be to
+      help. With candy instead of cash the same rise was absent,
+      F(1, 607) = 0.25, p = .81; payment level by form interaction
+      F(1, 607) = 3.44, p < .001.
+    where:
+      - {form: text, section: "Experiment 1 > Results and Discussion"}
+      - {form: figure, figure: 2}
+    receipt:
+      quote: {exact: "the expected willingness to help in the cash condition (money market) increased when the payment level increased from low to medium"}
+
+  - id: heyman2004.f2
+    label: People dragged more balls for $4.00 than for $0.10 (Experiment 2)
+    sample: heyman2004.s2
+    estimand:
+      intervention: {as_written: "medium payment ($4.00 cash)", concept: heyman2004-medium-cash}
+      comparison: {as_written: "low payment ($0.10 cash)", concept: heyman2004-low-cash}
+      outcome: {as_written: "number of balls dragged in 3 min", concept: heyman2004-balls-dragged}
+      population: {as_written: students, concept: university-students}
+    test: {kind: F, statistic: "10.27", df: [1, 154], p: "<.001"}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: With candy the same rise was absent, F(1, 154) = 1.13, p = .26; interaction F(1, 154) = 5.86, p < .001.
+    where:
+      - {form: text, section: "Experiment 2 > Results and Discussion"}
+      - {form: figure, figure: 3}
+    receipt:
+      quote: {exact: "effort in the cash condition increased when the payment level increased from low to medium"}
+
+  - id: heyman2004.f3
+    label: People dragged fewer balls for $0.10 than when no payment was mentioned (Experiment 2)
+    sample: heyman2004.s2
+    estimand:
+      intervention: {as_written: "low payment ($0.10 cash)", concept: heyman2004-low-cash}
+      comparison: {as_written: "no-payment control condition", concept: heyman2004-no-payment}
+      outcome: {as_written: "number of balls dragged in 3 min", concept: heyman2004-balls-dragged}
+      population: {as_written: students, concept: university-students}
+    test: {kind: F, statistic: "12.15", df: [1, 154], p: "<.001"}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: Low candy payment was not below the control, F(1, 154) = 1.04, p = .3; the difference between the two reactions F(1, 154) = 12.53, p < .001.
+    where:
+      - {form: text, section: "Experiment 2 > Results and Discussion"}
+      - {form: figure, figure: 3}
+    receipt:
+      quote: {exact: "effort under the low-payment level of the cash condition was below that of the no-payment control condition"}
+
+  - id: heyman2004.f4
+    label: People persisted longer on an impossible puzzle for a $5.00 than a 50-cent chocolate when its price was named (Experiment 3)
+    sample: heyman2004.s3
+    estimand:
+      intervention: {as_written: "medium payment in monetized candy (a $5.00 chocolate box, price mentioned)", concept: heyman2004-medium-monetized-candy}
+      comparison: {as_written: "low payment in monetized candy (a 50-cent candy bar, price mentioned)", concept: heyman2004-low-monetized-candy}
+      outcome: {as_written: "time spent before giving up on an impossible puzzle", concept: heyman2004-persistence-time}
+      population: {as_written: students, concept: university-students}
+    test: {kind: F, statistic: "2.52", df: [1, 84], p: ".014"}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: Cash showed the same rise, F(1, 84) = 2.41, p = .018, and cash and monetized candy did not differ, F(1, 84) = 0.84.
+    where:
+      - {form: text, section: "Experiment 3 > Results and Discussion"}
+      - {form: figure, figure: 5}
+    receipt:
+      quote: {exact: "effort in both the cash and monetized-candy conditions increased when payment level increased from low to medium"}
+
+conclusions:
+  - id: heyman2004.c1
+    says: When payment is in cash, effort tracks the size of the payment, so a small cash payment can draw less effort than no payment at all; with gifts or no payment, effort is high and insensitive to payment size.
+    hedged: true
+    scope: {intervention: heyman2004-medium-cash, outcome: heyman2004-effort, population: university-students}
+    where: [{form: text, section: General Discussion}]
+    receipt:
+      quote: {exact: "effort seemed to stem from reciprocation motives and was sensitive to the magnitude of the payment"}
+
+  - id: heyman2004.c2
+    says: Mentioning the money value of a gift payment is enough to make effort respond to payment as it does with cash.
+    scope: {intervention: heyman2004-medium-monetized-candy, outcome: heyman2004-effort, population: university-students}
+    where: [{form: text, section: General Discussion}]
+    receipt:
+      quote: {exact: "the mere mention of monetary payment was sufficient to switch the perceived relationship from a social-market relationship to a money-market relationship"}
+
+links:
+  - {id: heyman2004.l1, from: heyman2004.f1, to: heyman2004.c1, role: supports}
+  - {id: heyman2004.l2, from: heyman2004.f2, to: heyman2004.c1, role: supports}
+  - {id: heyman2004.l3, from: heyman2004.f3, to: heyman2004.c1, role: supports}
+  - {id: heyman2004.l4, from: heyman2004.f4, to: heyman2004.c2, role: supports}

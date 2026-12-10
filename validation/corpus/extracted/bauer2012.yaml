@@ -1,0 +1,162 @@
+# Layer 1: Bauer, Wilkie, Kim and Bodenhausen (2012), Psychological Science.
+# The copy is the publisher's version with a repository cover page. No licence
+# is stated on the copy, so only numbers and short quotes are kept. Extracted
+# from the copy only, for the validation test. Table 1 was checked against the
+# page image: the text layer prints the minus signs as en dashes.
+source: bauer2012
+kind: paper
+year: 2012
+extracted:
+  by: claude-opus-5-5 (Anthropic), working by hand in a Claude Code session
+  date: 2026-12-10
+  checked_by_person: false
+  note: >-
+    FReD cases P1-115 (f1). Experiment 4, feelings of responsibility, d = 0.47,
+    77 MTurk participants. Table 1 prints t(76) for 77 people in two
+    independent groups, where 75 would be expected; group sizes are not
+    printed. Experiment 4 doesn't say how people were assigned to the
+    consumer and individual framings (assignment not described); Experiments
+    1-3 say participants were randomly assigned. No preregistration is
+    mentioned. f2-f4 are extra findings, one from each other experiment, that
+    the paper's main conclusion rests on.
+
+declared:
+  conflicts:
+    status: none_declared
+    quote: "The authors declared that they had no conflicts of interest with respect to their authorship or the publication of this article."
+  funding: {status: not_stated}
+
+samples:
+  - id: bauer2012.s1
+    n: 77
+    population: {as_written: "individuals recruited from Amazon.com’s Mechanical Turk Web site", concept: online-panel-adults}
+    lab: bodenhausen-northwestern
+    receipt:
+      quote: {exact: "Seventy-seven individuals (43 female, 34 male; mean age = 32.0 years) were recruited from Amazon.com’s Mechanical Turk Web site"}
+  - id: bauer2012.s2
+    n: 50
+    population: {as_written: "undergraduates who participated as part of a requirement for their introductory psychology course", concept: undergraduates}
+    place: US-IL
+    lab: bodenhausen-northwestern
+    receipt:
+      quote: {exact: "Fifty undergraduates (28 female, 22 male; mean age = 18.84 years) participated as part of a requirement for their introductory psychology course"}
+  - id: bauer2012.s3
+    n: 58
+    population: {as_written: "undergraduates receiving $12 for the completion of two unrelated studies", concept: undergraduates}
+    place: US-IL
+    lab: bodenhausen-northwestern
+    receipt:
+      quote: {exact: "Fifty-eight undergraduates (37 female, 21 male; mean age = 19.7 years) participated"}
+  - id: bauer2012.s4
+    n: 66
+    population: {as_written: "undergraduates who participated as part of a requirement for their introductory psychology course", concept: undergraduates}
+    place: US-IL
+    lab: bodenhausen-northwestern
+    receipt:
+      quote: {exact: "Sixty-six undergraduates (42 female, 24 male; mean age = 19.0 years) participated as part of a requirement"}
+
+findings:
+  - id: bauer2012.f1
+    label: Framing a water dilemma in terms of "consumers" lowers felt responsibility for dealing with it (Experiment 4)
+    sample: bauer2012.s1
+    estimand:
+      outcome: {as_written: "feelings of responsibility (1-7)", concept: bauer2012-felt-responsibility}
+      intervention: {as_written: "consumer-framing condition", concept: bauer2012-consumer-cues}
+      comparison: {as_written: "control condition (individuals)", concept: bauer2012-neutral-cues}
+      population: {as_written: "Mechanical Turk respondents", concept: online-panel-adults}
+    test: {kind: t, statistic: "-2.12", df: [76], p: ".04", design: {kind: independent}}
+    estimate: {measure: cohens_d, value: "0.47", direction: intervention_lower}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: >-
+      Consumer framing M = 5.21 (SD = 1.51), control M = 5.87 (SD = 1.26);
+      group sizes not printed. Same experiment: trust in other people
+      t(76) = -3.86, p = .001, d = 0.80; viewing others as partners
+      t(76) = -2.43, p = .02, d = 0.53; obligation t(76) = -1.28, p = .20.
+    where:
+      - {form: table, table: 1, cell: "Experiment 4, Feelings of responsibility"}
+      - {form: text, section: "Experiment 4 > Results and discussion"}
+    receipt:
+      quote: {exact: "the consumer framing resulted in lower feelings of personal responsibility for dealing with the resource dilemma"}
+
+  - id: bauer2012.f2
+    label: Looking at luxury goods raises depressed affect (Experiment 1)
+    sample: bauer2012.s2
+    estimand:
+      outcome: {as_written: "depressed affect (PANAS items)", concept: bauer2012-depressed-affect}
+      intervention: {as_written: "consumer-cue condition (24 images of luxury consumer goods)", concept: bauer2012-consumer-cues}
+      comparison: {as_written: "control condition (24 neutral IAPS images)", concept: bauer2012-neutral-cues}
+      population: {as_written: undergraduates, concept: undergraduates}
+    test: {kind: t, statistic: "2.00", df: [48], p: ".05", design: {kind: independent}}
+    estimate: {measure: cohens_d, value: "0.55", direction: intervention_higher}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: >-
+      Consumer cue M = 2.65 (SD = 0.73), control M = 2.29 (SD = 0.53). Same
+      experiment: anxious affect t(48) = 2.98, p = .004, d = 0.78; share of free
+      time for social activities t(43) = -2.38, p = .02, d = 0.70 (one measure
+      had missing data).
+    where:
+      - {form: table, table: 1, cell: "Experiment 1, Depressed affect"}
+      - {form: text, section: "Experiment 1 > Results and discussion"}
+    receipt:
+      quote: {exact: "Participants in the consumer-cue condition reported significantly higher levels of depressed affect and anxious affect"}
+
+  - id: bauer2012.f3
+    label: A "consumer" framing of a task strengthens automatic approach to self-enhancement values (Experiment 2)
+    sample: bauer2012.s3
+    estimand:
+      outcome: {as_written: "EMA: self-enhancement score", concept: bauer2012-self-enhancement-approach}
+      intervention: {as_written: "Consumer Reaction Study framing", concept: bauer2012-consumer-cues}
+      comparison: {as_written: "Citizen Reaction Study framing", concept: bauer2012-neutral-cues}
+      population: {as_written: undergraduates, concept: undergraduates}
+    test: {kind: t, statistic: "2.33", df: [56], p: ".02", design: {kind: independent}}
+    estimate: {measure: cohens_d, value: "0.59", direction: intervention_higher}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: Consumer cue M = 94.28 (SD = 125.09), control M = 18.19 (SD = 123.90). No effects on the exploratory value categories.
+    where:
+      - {form: table, table: 1, cell: "Experiment 2, EMA: self-enhancement score"}
+      - {form: text, section: "Experiment 2 > Results and discussion"}
+    receipt:
+      quote: {exact: "situationally activated consumer cues can reorient automatic response tendencies, bringing them into greater alignment with materialistic concerns"}
+
+  - id: bauer2012.f4
+    label: Unscrambling materialistic words raises competitiveness (Experiment 3)
+    sample: bauer2012.s4
+    estimand:
+      outcome: {as_written: "competitiveness (three items, 1-7)", concept: bauer2012-competitiveness}
+      intervention: {as_written: "consumer-cue condition (scrambled sentences with materialistic words)", concept: bauer2012-consumer-cues}
+      comparison: {as_written: "control condition (mundane words)", concept: bauer2012-neutral-cues}
+      population: {as_written: undergraduates, concept: undergraduates}
+    test: {kind: t, statistic: "2.04", df: [64], p: ".05", design: {kind: independent}}
+    estimate: {measure: cohens_d, value: "0.49", direction: intervention_higher}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: >-
+      Consumer cue M = 4.79 (SD = 1.08), control M = 4.20 (SD = 1.26). Same
+      experiment: high-investment socializing t(64) = -2.05, p = .04, d = 0.48;
+      low-investment socializing t(64) = 1.99, p = .05, d = 0.47 (unexpected).
+    where:
+      - {form: table, table: 1, cell: "Experiment 3, Competitiveness"}
+      - {form: text, section: "Experiment 3 > Results and discussion"}
+    receipt:
+      quote: {exact: "consumer-cue condition reported a stronger desire to outdo other people than participants in the control condition did"}
+
+conclusions:
+  - id: bauer2012.c1
+    says: Everyday consumer cues can switch on a materialistic mind-set in anyone, with the same personal and social costs seen in materialistic people.
+    scope: {intervention: bauer2012-consumer-cues, outcome: bauer2012-wellbeing-and-social-engagement}
+    where: [{form: text, section: Abstract}]
+    receipt:
+      quote: {exact: "situational cuing can also trigger materialistic mind-sets, with similarly negative personal and social consequences"}
+  - id: bauer2012.c2
+    says: Thinking of oneself as a consumer works against cooperative engagement with other people.
+    hedged: true
+    scope: {intervention: bauer2012-consumer-cues, outcome: bauer2012-cooperation, population: online-panel-adults}
+    where: [{form: text, section: "Experiment 4 > Results and discussion"}]
+    receipt:
+      quote: {exact: "Thinking like a consumer again seemed to work against positive, cooperative engagement with other people."}
+
+links:
+  - {id: bauer2012.l1, from: bauer2012.f1, to: bauer2012.c1, role: supports}
+  - {id: bauer2012.l2, from: bauer2012.f2, to: bauer2012.c1, role: supports}
+  - {id: bauer2012.l3, from: bauer2012.f3, to: bauer2012.c1, role: supports}
+  - {id: bauer2012.l4, from: bauer2012.f4, to: bauer2012.c1, role: supports}
+  - {id: bauer2012.l5, from: bauer2012.f1, to: bauer2012.c2, role: supports}

@@ -1,0 +1,25 @@
+concepts:
+  - id: longoni1993-articulatory-suppression
+    label: repeating an irrelevant word or phrase aloud while hearing and recalling a list, to block rehearsal
+  - id: longoni1993-silent-learning
+    label: hearing and recalling the list in silence
+  - id: longoni1993-unattended-speech
+    label: irrelevant spoken words played while reading and recalling a list, with instructions to ignore them
+  - id: longoni1993-quiet
+    label: learning and recalling the list with only ambient noise
+  - id: longoni1993-serial-recall
+    label: recalling a short list of words in the order presented
+  - id: longoni1993-word-length-effect
+    label: how much worse lists of long words are recalled than lists of short words
+  - id: longoni1993-phonemic-similarity-effect
+    label: how much worse lists of similar-sounding words are recalled than lists of distinct-sounding words
+  - id: longoni1993-delayed-recall-under-suppression
+    label: a 10-second delay before recall, filled with articulatory suppression
+  - id: longoni1993-phonological-store
+    label: holding spoken material briefly in a speech-based short-term store
+  - id: longoni1993-immediate-recall
+    label: recalling the list straight after it ends
+  - id: longoni1993-similar-sounding-list
+    label: a list of words that sound alike (for example cad, can, cap)
+  - id: longoni1993-distinct-sounding-list
+    label: a list of words that sound different from one another

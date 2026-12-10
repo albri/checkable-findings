@@ -105,3 +105,48 @@ def test_a_wayback_capture_is_pinned_to_its_timestamp():
     floating = {**pinned, "url": f"https://web.archive.org/web/{original}"}
     assert list(validator.iter_errors({**paper, "files": [floating]}))
     assert list(validator.iter_errors({**paper, "files": [{**pinned, "retrieved_by": "robot"}]}))
+
+
+# --- PDFs ----------------------------------------------------------------------------------------
+
+
+def _minimal_pdf(text: str) -> bytes:
+    """A one-page PDF that shows `text` in Helvetica, with a correct cross-reference table."""
+    stream = f"BT /F1 12 Tf 72 720 Td ({text}) Tj ET".encode()
+    objects = [b"<< /Type /Catalog /Pages 2 0 R >>",
+               b"<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+               (b"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R "
+                b"/Resources << /Font << /F1 5 0 R >> >> >>"),
+               b"<< /Length %d >>\nstream\n" % len(stream) + stream + b"\nendstream",
+               b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>"]
+    out, offsets = bytearray(b"%PDF-1.4\n"), []
+    for number, body in enumerate(objects, 1):
+        offsets.append(len(out))
+        out += b"%d 0 obj\n" % number + body + b"\nendobj\n"
+    xref = len(out)
+    out += b"xref\n0 %d\n0000000000 65535 f \n" % (len(objects) + 1)
+    out += b"".join(b"%010d 00000 n \n" % o for o in offsets)
+    out += b"trailer\n<< /Size %d /Root 1 0 R >>\nstartxref\n%d\n%%%%EOF\n" % (len(objects) + 1, xref)
+    return bytes(out)
+
+
+def test_a_pdf_becomes_text(tmp_path):
+    import shutil
+
+    import pytest
+    if shutil.which("pdftotext") is None:
+        pytest.skip("pdftotext isn't installed")
+    pdf = tmp_path / "original.pdf"
+    pdf.write_bytes(_minimal_pdf("The effect was small."))
+    assert sources.to_text(pdf) == "The effect was small.\n"
+
+
+def test_ligatures_in_a_pdf_are_written_out(tmp_path, monkeypatch):
+    import subprocess
+
+    class Done:
+        stdout = "a signiﬁcant eﬀect,  ﬂagged\n\n\n\nnext".encode()
+
+    monkeypatch.setattr(sources.shutil, "which", lambda _: "/usr/bin/pdftotext")
+    monkeypatch.setattr(subprocess, "run", lambda *a, **k: Done())
+    assert sources.pdf_to_text(tmp_path / "x.pdf") == "a significant effect, flagged\n\nnext\n"

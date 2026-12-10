@@ -1,0 +1,11 @@
+concepts:
+  - id: wilson2014-just-thinking
+    label: spending 6 to 15 minutes alone with nothing to do but think
+  - id: wilson2014-external-activity
+    label: spending the same time on a solitary external activity, such as reading or listening to music
+  - id: wilson2014-enjoyment
+    label: how enjoyable and entertaining the period was, and how bored people were (reverse-scored)
+  - id: wilson2014-self-shock
+    label: giving oneself at least one electric shock while left alone to think
+  - id: wilson2014-preference-for-doing
+    label: preferring to do something, even something unpleasant, over doing nothing

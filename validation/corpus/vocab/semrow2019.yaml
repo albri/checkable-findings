@@ -1,0 +1,13 @@
+concepts:
+  - id: semrow2019-less-accepting-origin
+    label: being told a target's possible country of origin is less accepting of gay people than the United States
+  - id: semrow2019-equally-accepting-origin
+    label: being told a target's possible country of origin is as accepting of gay people as the United States
+  - id: semrow2019-american-identity
+    label: how American a described person is judged to be
+  - id: semrow2019-gay-target
+    label: a described person said to be gay
+  - id: semrow2019-orientation-unspecified
+    label: the same description with no sexual orientation given
+  - id: semrow2019-perceived-cultural-acceptance
+    label: a belief that American culture accepts gay people more than the other culture does

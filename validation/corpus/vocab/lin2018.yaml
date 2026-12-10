@@ -1,0 +1,13 @@
+concepts:
+  - id: lin2018-convicted-official
+    label: photos of elected officials with a record of corruption (convicted, or fined for campaign finance violations), shown with matched officials with clean records
+  - id: lin2018-chance
+    label: chance accuracy (50%) at telling officials with a record from those without
+  - id: lin2018-face-based-accuracy
+    label: share of officials a rater's face-based trait judgment sorts correctly by their record
+  - id: lin2018-wider-face
+    label: a photo of an official's face digitally widened by 7%
+  - id: lin2018-slimmer-face
+    label: the same photo digitally narrowed by 7%
+  - id: lin2018-perceived-corruptibility
+    label: how corruptible a face looks to a rater

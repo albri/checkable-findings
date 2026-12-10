@@ -1,0 +1,124 @@
+# Layer 1: Atir and Ferguson (2018), PNAS. The copy says "Published under the
+# PNAS license", which is not CC BY, so only numbers and short quotes are
+# kept. Extracted from the original only, for the validation test
+# (validation/PLAN.md). Study 4 and Study 8 numbers were checked on the page
+# image: the text layer splits the chi-square symbol from its value.
+source: atir2018
+kind: paper
+year: 2018
+extracted:
+  by: claude-opus-5-5 (Anthropic), working by hand in a Claude Code session
+  date: 2026-12-10
+  checked_by_person: false
+  note: >-
+    FReD case P1-093 (f1): FReD quotes the whole significance statement, but
+    its F(1, 551) = 4.61 and n = 554 are Study 8's allocation of the award
+    money. Study 8 is within-subject: each person compared two pairs of
+    researchers, one named by surname and one by full name in each pair, with
+    the wording counterbalanced. Coded randomised_experiment, since the schema
+    has no within-subject kind. The paper says Study 8 was analysed like
+    Studies 5a and 5b (generalized estimating equations controlling for
+    proposal and name), yet prints an F with 551 error df for 554 people, so
+    no test design is given. Study 4's results text says n = 184 but the
+    Methods list 183 analysed; 183 is used. Study 5a was preregistered;
+    nothing is said about Studies 4 and 8.
+
+declared:
+  conflicts:
+    status: none_declared
+    quote: "The authors declare no conflict of interest."
+  data:
+    status: public
+    where: https://osf.io/4a44t/
+    quote: "The data reported in this paper have been deposited in Open Science"
+
+samples:
+  - id: atir2018.s1
+    n: 554
+    population: {as_written: "Amazon Mechanical Turk workers, restricted to respondents within the United States", concept: online-panel-adults}
+    place: US
+    lab: atir-ferguson-cornell
+    excluded: 64 did not finish and 54 failed the attention check
+    receipt:
+      quote: {exact: "554 participants in study 8"}
+  - id: atir2018.s2
+    n: 183
+    population: {as_written: "Amazon Mechanical Turk workers, restricted to respondents within the United States", concept: online-panel-adults}
+    place: US
+    lab: atir-ferguson-cornell
+    excluded: 114 did not finish and 4 did not follow instructions
+    receipt:
+      quote: {exact: "183 participants in study 4"}
+
+findings:
+  - id: atir2018.f1
+    label: Researchers named by surname were allotted a larger share of an award's prize money (Study 8)
+    sample: atir2018.s1
+    estimand:
+      intervention: {as_written: "researcher referred to by surname", concept: atir2018-surname-reference}
+      comparison: {as_written: "researcher referred to by full name", concept: atir2018-full-name-reference}
+      outcome: {as_written: "share of the $500,000 award money allocated", concept: atir2018-award-money}
+      population: {as_written: MTurk participants in the United States, concept: online-panel-adults}
+    test: {kind: F, statistic: "4.61", df: [1, 551], p: "0.032"}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: A share larger by 6%. Fig. 3 shows the estimated marginal means (in thousands of dollars) with SE bars; no means or effect size are printed in the text.
+    where:
+      - {form: text, section: "Study 8"}
+      - {form: figure, figure: 3}
+    receipt:
+      quote: {exact: "Researchers referred to by surname were also allocated a larger share of the award money by 6%"}
+
+  - id: atir2018.f2
+    label: Researchers named by surname were more often chosen to receive a career award (Study 8)
+    sample: atir2018.s1
+    estimand:
+      intervention: {as_written: "researcher referred to by surname", concept: atir2018-surname-reference}
+      comparison: {as_written: "researcher referred to by full name", concept: atir2018-full-name-reference}
+      outcome: {as_written: "which researcher should receive the NSF career award", concept: atir2018-award-deservingness}
+      population: {as_written: MTurk participants in the United States, concept: online-panel-adults}
+    test: {kind: none, p: "0.037"}
+    estimate: {measure: odds_ratio, value: "1.29", interval: ["1.02", "1.64"], direction: intervention_higher}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: Chi-square = 4.34; described as 14% more deserving. Fig. 2 shows the estimated marginal means.
+    where:
+      - {form: text, section: "Study 8"}
+      - {form: figure, figure: 2}
+    receipt:
+      quote: {exact: "as 14% more deserving of an NSF career award"}
+
+  - id: atir2018.f3
+    label: People rewriting facts about a male scientist referred to him by surname more often than about an identical female scientist (Study 4)
+    sample: atir2018.s2
+    estimand:
+      intervention: {as_written: "the scientist's name was a male name (Douglas Berson)", concept: atir2018-professional-is-male}
+      comparison: {as_written: "the scientist's name was a female name (Dolores Berson)", concept: atir2018-professional-is-female}
+      outcome: {as_written: "referring to the scientist by surname in their essay", concept: atir2018-surname-use}
+      population: {as_written: MTurk participants in the United States, concept: online-panel-adults}
+    test: {kind: none, p: "<0.005"}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: Chi-square = 11.19; more than four times as likely (309.84%). Fig. 1 shows the raw percentages. The gender was determined randomly; formal vs casual writing was crossed with it and did not change the effect (P = 0.43).
+    where:
+      - {form: text, section: "Study 4"}
+      - {form: figure, figure: 1}
+    receipt:
+      quote: {exact: "participants writing about a male scientist were more than four times as likely (309.84%) to refer to him by surname"}
+
+conclusions:
+  - id: atir2018.c1
+    says: People are more likely to refer to male than to female professionals by surname alone.
+    scope: {intervention: atir2018-professional-is-male, outcome: atir2018-surname-use, population: online-panel-adults}
+    where: [{form: text, section: Abstract}]
+    receipt:
+      quote: {exact: "people are more likely to refer to male than female professionals in this way"}
+
+  - id: atir2018.c2
+    says: Professionals referred to by surname are seen as more eminent and more deserving of awards.
+    scope: {intervention: atir2018-surname-reference, outcome: atir2018-award-deservingness, population: online-panel-adults}
+    where: [{form: text, section: Abstract}]
+    receipt:
+      quote: {exact: "They are consequently seen as higher status and more deserving of eminence-related benefits and awards."}
+
+links:
+  - {id: atir2018.l1, from: atir2018.f3, to: atir2018.c1, role: supports}
+  - {id: atir2018.l2, from: atir2018.f1, to: atir2018.c2, role: supports}
+  - {id: atir2018.l3, from: atir2018.f2, to: atir2018.c2, role: supports}

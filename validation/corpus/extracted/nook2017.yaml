@@ -1,0 +1,174 @@
+# Layer 1: Nook, Schleider and Somerville (2017), Journal of Experimental
+# Psychology: General, read in APA's accepted-manuscript version. No licence
+# is stated on the copy, so only numbers and short quotes are kept. Extracted
+# from the original only, for the validation test (validation/PLAN.md).
+source: nook2017
+kind: paper
+year: 2017
+extracted:
+  by: claude-opus-5-5 (Anthropic), working by hand in a Claude Code session
+  date: 2026-12-10
+  checked_by_person: false
+  note: >-
+    FReD cases P1-068 (f1) and P1-098 (f2), both Study 1, with FReD's
+    numbers. The copy is the accepted manuscript; its numbers may differ from
+    the published version. Study 1 is within-subject: each person did 20 Look
+    Negative, 20 Reappraise Negative and 20 Look Neutral trials, with the
+    mapping of image list to condition counterbalanced; the trial order isn't
+    described. Coded randomised_experiment, since the schema has no
+    within-subject kind. The d printed for f1 (-0.95) and f3 (0.72) is close to
+    the mean difference over the average of the two condition SDs, not to t
+    over the square root of n (dz would be about -1.14 for f1). Study 2 crossed
+    a within-subject distance factor (close vs distant, list counterbalanced)
+    with a randomly assigned between-subject domain. No preregistration is
+    mentioned; power analyses set both sample sizes. The paper says separate
+    samples the authors ran with the same methods (N = 121, N = 247)
+    reproduced the main findings, without numbers, so nothing is extracted
+    from them.
+
+declared:
+  funding:
+    status: funded
+    funders:
+      - {name: Harvard University, grant: small grant to E.C.N. and startup grant to L.H.S.}
+      - {name: National Science Foundation, grant: Graduate Research Fellowship DGE1144152 to E.C.N.}
+    quote: "This work was supported by a Harvard University small grant to ECN"
+  conflicts:
+    status: none_declared
+    quote: "The authors declare no conflicts of interest"
+  data:
+    status: public
+    where: https://osf.io/jxhkt/
+
+samples:
+  - id: nook2017.s1
+    n: 107
+    population: {as_written: "Amazon Mechanical Turk (mTurk) participants located in the U.S.A.", concept: online-panel-adults}
+    place: US
+    lab: nook-somerville-harvard
+    excluded: 13 of 120 (8 who did not write for the full 30 seconds, 5 who wrote about other topics)
+    receipt:
+      quote: {exact: "Hence, 107 participants were included in analyses"}
+  - id: nook2017.s2
+    n: 227
+    population: {as_written: "mTurk participants located in the U.S. who had not completed Study 1", concept: online-panel-adults}
+    place: US
+    lab: nook-somerville-harvard
+    excluded: 15 of 242 (10 for timing, 5 for writing off topic or repeating instructions)
+    receipt:
+      quote: {exact: "Analyses include N = 227 participants"}
+
+findings:
+  - id: nook2017.f1
+    label: Reappraising negative images made people feel less bad than just looking at them (Study 1)
+    sample: nook2017.s1
+    estimand:
+      intervention: {as_written: "Reappraise Negative condition", concept: nook2017-reappraise}
+      comparison: {as_written: "Look Negative condition", concept: nook2017-look-negative}
+      outcome: {as_written: "self-reported negative affect ratings", concept: nook2017-negative-affect-rating}
+      population: {as_written: mTurk participants, concept: online-panel-adults}
+    test: {kind: t, statistic: "-11.78", df: [106], p: "<.001", design: {kind: paired}}
+    estimate: {measure: cohens_d, value: "-0.95", direction: intervention_lower}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: >-
+      M = 2.73 (SD = 1.05) reappraising vs 3.78 (SD = 1.18) looking, each the
+      same 107 people; 95% CI of the mean difference [-1.23, -0.88]. Across all
+      three conditions, F(2, 212) = 297.20, p < .001.
+    where:
+      - {form: text, section: "Study 1 > Results > Self-Reported Negative Affect Ratings"}
+      - {form: figure, figure: 2}
+    receipt:
+      quote: {exact: "Participants reported feeling less negative when writing about images in the Reappraise Negative condition"}
+
+  - id: nook2017.f2
+    label: People who reappraised more successfully cut their use of negative emotion words more (Study 1)
+    sample: nook2017.s1
+    estimand:
+      exposure: {as_written: "reappraisal success (Look Negative minus Reappraise Negative rating)", concept: nook2017-reappraisal-success}
+      outcome: {as_written: "change in use of negative affect words when regulating as compared to when responding naturally", concept: nook2017-negative-affect-words-change}
+      population: {as_written: mTurk participants, concept: online-panel-adults}
+    test: {kind: r, statistic: "-.32", df: [105], p: "<.001", design: {kind: correlation}}
+    estimate: {measure: correlation, value: "-.32", direction: intervention_lower}
+    design: {kind: observational, preregistered: unclear}
+    where: [{form: text, section: "Study 1 > Results > Relations Between Linguistic Measures and Reappraisal Success"}]
+    receipt:
+      quote: {exact: "Greater reappraisal success was also associated with reduced use of negative affect words when regulating"}
+
+  - id: nook2017.f3
+    label: Reappraising made people's writing more psychologically distant (Study 1)
+    sample: nook2017.s1
+    estimand:
+      intervention: {as_written: "Reappraise Negative condition", concept: nook2017-reappraise}
+      comparison: {as_written: "Look Negative condition", concept: nook2017-look-negative}
+      outcome: {as_written: "composite measure of linguistic distancing", concept: nook2017-linguistic-distancing}
+      population: {as_written: mTurk participants, concept: online-panel-adults}
+    test: {kind: t, statistic: "7.71", df: [106], p: "<.001", design: {kind: paired}}
+    estimate: {measure: cohens_d, value: "0.72", direction: intervention_higher}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: M = 0.10 (SD = 0.24) reappraising vs -0.11 (SD = 0.32) looking; 95% CI of the difference [0.15, 0.26].
+    where:
+      - {form: text, section: "Study 1 > Results > Linguistic Distancing"}
+      - {form: figure, figure: 3}
+    receipt:
+      quote: {exact: "Participants’ writing was more distanced in the Reappraise Negative condition"}
+
+  - id: nook2017.f4
+    label: People whose writing became more distant when reappraising were more successful at reappraisal (Study 1)
+    sample: nook2017.s1
+    estimand:
+      exposure: {as_written: "the extent to which participants increased their linguistic distance when regulating", concept: nook2017-linguistic-distancing-change}
+      outcome: {as_written: "reappraisal success", concept: nook2017-reappraisal-success}
+      population: {as_written: mTurk participants, concept: online-panel-adults}
+    test: {kind: r, statistic: ".28", df: [105], p: ".004", design: {kind: correlation}}
+    estimate: {measure: correlation, value: ".28", interval: [".09", ".44"], direction: intervention_higher}
+    design: {kind: observational, preregistered: unclear}
+    also_reported: Robust regression, b = 0.80, p = .048.
+    where:
+      - {form: text, section: "Study 1 > Results > Relations Between Linguistic Measures and Reappraisal Success"}
+      - {form: figure, figure: 3}
+    receipt:
+      quote: {exact: "We observed a significant correlation between reappraisal success and the extent to which participants increased their linguistic distance when regulating their emotions"}
+
+  - id: nook2017.f5
+    label: Writing about negative images in distant rather than close language lowered negative feeling (Study 2)
+    sample: nook2017.s2
+    estimand:
+      intervention: {as_written: "Distant condition (NOT HERE, NOT I, NOT NOW)", concept: nook2017-distant-language}
+      comparison: {as_written: "Close condition (HERE, I, NOW)", concept: nook2017-close-language}
+      outcome: {as_written: "self-reported negative affect", concept: nook2017-negative-affect-rating}
+      population: {as_written: mTurk participants, concept: online-panel-adults}
+    test: {kind: F, statistic: "65.25", df: [1, 224], p: "<.001", design: {kind: mixed_within, groups: 3, levels: 2}}
+    estimate: {measure: partial_eta_squared, value: ".23", direction: intervention_lower}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: >-
+      Close M = 3.86 (SD = 1.24) vs Distant M = 3.45 (SD = 1.10); 90% CI for
+      partial eta squared [.15, .30]. By domain: physical t(71) = -7.72,
+      d = -0.77; social t(73) = -2.81, d = -0.22; temporal t(80) = -2.50,
+      d = -0.16. Distance by domain interaction F(2, 224) = 15.02, p < .001.
+    where:
+      - {form: text, section: "Study 2 > Results > Self-Reported Negative Affect Ratings"}
+      - {form: figure, figure: 4}
+    receipt:
+      quote: {exact: "Writing about images using psychologically distant language reduced self-reported negative affect."}
+
+conclusions:
+  - id: nook2017.c1
+    says: When people reappraise negative images their language becomes more psychologically distant, and those who distance more regulate their emotions more successfully.
+    scope: {intervention: nook2017-reappraise, outcome: nook2017-linguistic-distancing, population: online-panel-adults}
+    where: [{form: text, section: Abstract}]
+    receipt:
+      quote: {exact: "Regulation increased linguistic markers of social and temporal distance, and participants who showed greater linguistic distancing were more successful regulators."}
+
+  - id: nook2017.c2
+    says: Using psychologically distant language when writing about negative images reduces negative feeling, without any instruction to regulate.
+    scope: {intervention: nook2017-distant-language, outcome: nook2017-negative-affect-rating, population: online-panel-adults}
+    where: [{form: text, section: Abstract}]
+    receipt:
+      quote: {exact: "All three domains of linguistic distancing spontaneously reduced negative affect."}
+
+links:
+  - {id: nook2017.l1, from: nook2017.f3, to: nook2017.c1, role: supports}
+  - {id: nook2017.l2, from: nook2017.f4, to: nook2017.c1, role: supports}
+  - {id: nook2017.l3, from: nook2017.f1, to: nook2017.c1, role: supports}
+  - {id: nook2017.l4, from: nook2017.f2, to: nook2017.c1, role: supports}
+  - {id: nook2017.l5, from: nook2017.f5, to: nook2017.c2, role: supports}

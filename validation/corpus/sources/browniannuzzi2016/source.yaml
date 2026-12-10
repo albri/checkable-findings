@@ -1,0 +1,23 @@
+# Layer 0: a pointer to the original as read for the validation test, never the paper itself.
+# Title, authors, journal and licence were checked against the copy when it was extracted.
+id: browniannuzzi2016
+kind: paper
+doi: 10.1177/0956797616674999
+title: The Relationship Between Mental Representations of Welfare Recipients and Attitudes Toward Welfare
+authors:
+- Jazmin L. Brown-Iannuzzi
+- Ron Dotsch
+- Erin Cooley
+- B. Keith Payne
+year: 2016
+journal: Psychological Science, 28(1), 92–103
+version: published
+licence: 'Rights: https://www.uu.nl/en/university-library/license-and-reuse-conditions (Utrecht University repository cover page; no CC licence stated)'
+files:
+- name: original.pdf
+  role: text
+  url: https://dspace.library.uu.nl/bitstreams/c9fc86ba-2d18-4625-9b12-0293ed6e7873/download
+  sha256: 6383673c946d4d3d86bb5dff956bb0840c3e9df9e70884547229ad38cc5cb2ea
+  retrieved: '2026-12-10'
+  retrieved_by: agent
+  note: 'found by a search agent; route: author_or_institution_repository; checked: PDF, 13 pages, title matches'

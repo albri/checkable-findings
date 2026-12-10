@@ -1,0 +1,157 @@
+# Layer 1: Van Boven and Ashworth (2007), Journal of Experimental Psychology:
+# General (publisher's PDF posted on SSRN). No licence is stated on the copy,
+# so only numbers and short quotes are kept. Extracted from the original only,
+# for the validation test (validation/PLAN.md). Test values were read off the
+# page images: the text layer prints "=" as "!" and "<" as "$".
+source: vanboven2007
+kind: paper
+year: 2007
+extracted:
+  by: claude-opus-5-5 (Anthropic), working by hand in a Claude Code session
+  date: 2026-12-10
+  checked_by_person: false
+  note: >-
+    FReD case P1-064 (f1). Experiments 2 to 5 assigned people at random to
+    anticipation or retrospection. In Experiment 2, 51 women were assigned (25
+    and 26) and 2 were dropped for missing answers, leaving 49; which groups
+    lost them isn't said, so f1 has no groups and the means and SDs are in
+    also_reported. The paper's d appears to be 2t / sqrt(df) (2.28 gives 0.66),
+    which runs slightly above d from t and the group sizes; f2 and f3 print
+    d that way. f4 is the mediation test for the second conclusion: conditions
+    were randomised but the mediator (reported mental simulation) was measured,
+    so it is coded observational. No preregistration is mentioned.
+
+samples:
+  - id: vanboven2007.s1
+    n: 49
+    population: {as_written: "female university students who were not currently experiencing their menstrual period", concept: undergraduates}
+    lab: vanboven-ashworth
+    excluded: 2 of 51 dropped, one who didn't report her current emotion and one who didn't report how unpleasant her last period was.
+    receipt:
+      quote: {exact: "Participants were 51 female university students who were not currently experiencing their menstrual period"}
+  - id: vanboven2007.s2
+    n: 61
+    population: {as_written: "university undergraduates (27 males, 34 females) who participated in exchange for course credit", concept: undergraduates}
+    lab: vanboven-ashworth
+    receipt:
+      quote: {exact: "Participants were 61 university undergraduates (27 males, 34 females) who participated in exchange for course credit."}
+  - id: vanboven2007.s3
+    n: 95
+    population: {as_written: "university undergraduates (gender was not recorded) who participated in exchange for course credit", concept: undergraduates}
+    place: CA-BC
+    lab: vanboven-ashworth
+    receipt:
+      quote: {exact: "Participants were 95 university undergraduates (gender was not recorded)"}
+  - id: vanboven2007.s4
+    n: 83
+    population: {as_written: "university undergraduates (gender was not recorded) who participated in exchange for course credit", concept: undergraduates}
+    lab: vanboven-ashworth
+    receipt:
+      quote: {exact: "Participants were 83 university undergraduates (gender was not recorded)"}
+
+findings:
+  - id: vanboven2007.f1
+    label: Women feel worse thinking about their next period than about their last one (Experiment 2)
+    sample: vanboven2007.s1
+    estimand:
+      outcome: {as_written: "how much thinking about their period worsened current mood (1 to 9)", concept: vanboven2007-current-emotion}
+      intervention: {as_written: "contemplating their next menstrual period (anticipation)", concept: vanboven2007-anticipation}
+      comparison: {as_written: "contemplating their most recent menstrual period (retrospection)", concept: vanboven2007-retrospection}
+      population: {as_written: female university students, concept: undergraduates}
+    test: {kind: t, statistic: "2.28", df: [47], p: ".027", design: {kind: independent}}
+    estimate: {measure: cohens_d, value: "0.66", direction: intervention_higher}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: >-
+      Next period M = 4.88, SD = 2.44; last period M = 3.32, SD = 2.34 (Table 2); SE = 0.68. Predicted versus
+      remembered discomfort did not differ, t(47) = 0.82, p = .416. Controlling for that discomfort, temporal
+      perspective still predicted mood, t(46) = 2.14, p = .037.
+    where:
+      - {form: text, section: "Experiment 2 > Results and Discussion"}
+      - {form: table, table: 2, cell: "Reported worsening of current mood"}
+    receipt:
+      quote: {exact: "women reported that their mood was worse during anticipation of their next period"}
+
+  - id: vanboven2007.f2
+    label: People feel more negative anticipating an annoying noise than remembering it (Experiment 3)
+    sample: vanboven2007.s2
+    estimand:
+      outcome: {as_written: "reported current negative emotion (15 emotions, 6-point scales)", concept: vanboven2007-current-emotion}
+      intervention: {as_written: "the noise was 20 min in the future (anticipation)", concept: vanboven2007-anticipation}
+      comparison: {as_written: "the noise was 20 min in the past (retrospection)", concept: vanboven2007-retrospection}
+      population: {as_written: university undergraduates, concept: undergraduates}
+    groups:
+      anticipation: {n: 32, mean: "3.42", sd: "0.78"}
+      retrospection: {n: 29, mean: "2.66", sd: "0.91"}
+    test: {kind: t, statistic: "3.50", df: [59], p: ".001", design: {kind: independent}}
+    estimate: {measure: cohens_d, value: "0.91", direction: intervention_higher}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: Predicted versus remembered emotion did not differ, t(59) = 1.14, p = .261.
+    where:
+      - {form: text, section: "Experiment 3 > Results and Discussion"}
+      - {form: table, table: 3, cell: "Reported current negative emotion"}
+    receipt:
+      quote: {exact: "participants reported more intense negative emotion after anticipation"}
+
+  - id: vanboven2007.f3
+    label: Even a purely hypothetical ski holiday feels better framed in the future than in the past (Experiment 4)
+    sample: vanboven2007.s3
+    estimand:
+      outcome: {as_written: "reported current positive emotion (three 7-point items)", concept: vanboven2007-current-emotion}
+      intervention: {as_written: "hypothetical vacation 6 months in the future", concept: vanboven2007-anticipation}
+      comparison: {as_written: "hypothetical vacation 6 months in the past", concept: vanboven2007-retrospection}
+      population: {as_written: university undergraduates, concept: undergraduates}
+    groups:
+      anticipation: {n: 45, mean: "5.84", sd: "0.92"}
+      retrospection: {n: 50, mean: "5.51", sd: "0.63"}
+    test: {kind: t, statistic: "2.06", df: [93], p: ".042", design: {kind: independent}}
+    estimate: {measure: cohens_d, value: "0.43", direction: intervention_higher}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: Predicted versus "remembered" enjoyment did not differ, t(93) = 0.67, p = .507.
+    where:
+      - {form: text, section: "Experiment 4 > Results and Discussion"}
+      - {form: table, table: 4, cell: "Reported current positive emotion"}
+    receipt:
+      quote: {exact: "participants reported more intense positive emotion during anticipation of the hypothetical future ski vacation"}
+
+  - id: vanboven2007.f4
+    label: Fuller mental simulation of the future event partly carries the extra emotion of anticipation (Experiment 5)
+    sample: vanboven2007.s4
+    estimand:
+      outcome: {as_written: "reported current negative emotion, through reported mental simulation (indirect path)", concept: vanboven2007-current-emotion}
+      intervention: {as_written: "anticipation and imagination conditions", concept: vanboven2007-anticipation}
+      comparison: {as_written: "retrospection condition", concept: vanboven2007-retrospection}
+      population: {as_written: university undergraduates, concept: undergraduates}
+    test: {kind: none, p: ".043"}
+    design: {kind: observational, preregistered: unclear}
+    also_reported: >-
+      Sobel Z = 2.02. Condition to mental simulation Z = 3.90, p < .001; mental simulation to current emotion
+      Z = 2.36, p = .018; the direct path stayed significant, Z = 2.49, p = .012, so mediation was partial.
+      Anticipation and imagination reported more simulation than retrospection, t(80) = 3.85, p < .001.
+    authors_caveat: The greater evocativeness of anticipation is only partly explained by extreme expectations and asymmetric mental simulation, as measured here.
+    where:
+      - {form: text, section: "Experiment 5 > Results > Structural analyses"}
+      - {form: figure, figure: 1}
+    receipt:
+      quote: {exact: "A Sobel test confirmed that this combined path was significant"}
+
+conclusions:
+  - id: vanboven2007.c1
+    says: People report more intense emotions when they anticipate emotional events than when they look back on them.
+    scope: {intervention: vanboven2007-anticipation, outcome: vanboven2007-current-emotion, population: undergraduates}
+    where: [{form: text, section: General Discussion}]
+    receipt:
+      quote: {exact: "people report more intense emotions when they anticipate emotional events rather than when they retrospect about them"}
+  - id: vanboven2007.c2
+    says: Simulating future events more fully than past ones is at least partly why anticipation arouses more emotion than retrospection.
+    hedged: true
+    scope: {intervention: vanboven2007-anticipation, outcome: vanboven2007-current-emotion, population: undergraduates}
+    where: [{form: text, section: "General Discussion > Tentative Conclusions"}]
+    receipt:
+      quote: {exact: "We therefore tentatively conclude that asymmetric mental simulation is at least partly responsible for the greater evocativeness of anticipation"}
+
+links:
+  - {id: vanboven2007.l1, from: vanboven2007.f1, to: vanboven2007.c1, role: supports}
+  - {id: vanboven2007.l2, from: vanboven2007.f2, to: vanboven2007.c1, role: supports}
+  - {id: vanboven2007.l3, from: vanboven2007.f3, to: vanboven2007.c1, role: supports}
+  - {id: vanboven2007.l4, from: vanboven2007.f4, to: vanboven2007.c2, role: supports}
+  - {id: vanboven2007.l5, from: vanboven2007.f3, to: vanboven2007.c2, role: supports}

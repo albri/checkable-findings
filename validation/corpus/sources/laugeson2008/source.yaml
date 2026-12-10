@@ -1,0 +1,23 @@
+# Layer 0: a pointer to the original as read for the validation test, never the paper itself.
+# Title, authors, journal and licence were checked against the copy when it was extracted.
+id: laugeson2008
+kind: paper
+doi: 10.1007/s10803-008-0664-5
+title: Parent-Assisted Social Skills Training to Improve Friendships in Teens with Autism Spectrum Disorders
+authors:
+- Elizabeth A. Laugeson
+- Fred Frankel
+- Catherine Mogil
+- Ashley R. Dillon
+year: 2008
+journal: Journal of Autism and Developmental Disorders, 39(4), 596–606
+version: published
+licence: none stated on the copy
+files:
+- name: original.pdf
+  role: text
+  url: https://teams.semel.ucla.edu/sites/default/files/users/user-293/s10803-008-0664-5.pdf
+  sha256: f963612983ba6ed995fa101102839fe06c01dac207ac0d5f7a82f1b61ebbfa9b
+  retrieved: '2026-12-10'
+  retrieved_by: agent
+  note: 'found by a search agent; route: author_or_institution_repository; checked: PDF, 11 pages, title matches'

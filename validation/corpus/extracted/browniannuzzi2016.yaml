@@ -1,0 +1,141 @@
+# Layer 1: Brown-Iannuzzi, Dotsch, Cooley and Payne (2016/2017), Psychological
+# Science (publisher's version in the Utrecht University repository). No open
+# licence is stated on the copy, so only numbers and short quotes are kept.
+# Extracted from the original only, for the validation test
+# (validation/PLAN.md).
+source: browniannuzzi2016
+kind: paper
+year: 2016
+extracted:
+  by: claude-opus-5-5 (Anthropic), working by hand in a Claude Code session
+  date: 2026-12-10
+  checked_by_person: false
+  note: >-
+    FReD cases P1-072 (f1, matched on n = 229 only) and P1-135 (not in this
+    copy). FReD describes both as framing a policy not affecting support for
+    basic income; nothing in this paper matches that description. Study 3's
+    N = 229 matches P1-072, so f1 is Study 3's main result, but the copy prints
+    no test statistic or effect size for any study: the values are in
+    supplementary Tables S1 to S3, which are not part of the copy, so FReD's eta
+    squared .31 (and .26) can't be found here. n = 234 appears nowhere in the
+    copy; footnote 2 mentions a replication of Study 3, reported only in the
+    supplement, which may be P1-135; no finding is recorded for it. Study 3 is
+    within-subjects (each person rated both images); the order of the critical
+    images is not described for Study 3, so it is coded randomised_experiment
+    with order not described. In Studies 1 and 2 the image raters were split at
+    random into appearance and deservingness raters, so race was rated by only
+    part of each sample; the size of that part is not printed. f2 and f3 use the
+    full rating samples. No preregistration is mentioned; the data and materials
+    are open (figshare).
+
+samples:
+  - id: browniannuzzi2016.s1
+    n: 229
+    population: {as_written: "Participants recruited from Amazon Mechanical Turk", concept: online-panel-adults}
+    lab: browniannuzzi-payne
+    receipt:
+      quote: {exact: "Participants (N = 229; 91 men, 124 women"}
+  - id: browniannuzzi2016.s2
+    n: 206
+    population: {as_written: "Participants recruited from Amazon Mechanical Turk (image raters, Study 1)", concept: online-panel-adults}
+    lab: browniannuzzi-payne
+    excluded: 24 of 230 who failed the attention check.
+    receipt:
+      quote: {exact: "The final sample included 206 participants"}
+  - id: browniannuzzi2016.s3
+    n: 209
+    population: {as_written: "Participants recruited from Amazon Mechanical Turk (image raters, Study 2)", concept: online-panel-adults}
+    lab: browniannuzzi-payne
+    excluded: 28 of 237 who failed the attention check.
+    receipt:
+      quote: {exact: "We excluded 28 participants from analyses because they failed the attention check."}
+
+findings:
+  - id: browniannuzzi2016.f1
+    label: People are less willing to give welfare benefits to the face people imagine as a welfare recipient than to the non-recipient face (Study 3)
+    sample: browniannuzzi2016.s1
+    estimand:
+      outcome: {as_written: "support for giving the pictured person food stamps and cash assistance (1 to 6)", concept: browniannuzzi2016-support-benefits}
+      intervention: {as_written: "average welfare-recipient image from Study 2", concept: browniannuzzi2016-welfare-recipient-image}
+      comparison: {as_written: "average non-welfare-recipient image from Study 2", concept: browniannuzzi2016-non-recipient-image}
+      population: {as_written: Mechanical Turk participants, concept: online-panel-adults}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: No test statistic or effect size is printed in the copy; the text refers to supplementary Table S3. Figure 5 shows means with 95% CIs. The welfare-recipient image was also rated more African American, less competent, less hardworking and less responsible.
+    where:
+      - {form: text, section: "Study 3 > Results"}
+      - {form: figure, figure: 5}
+    receipt:
+      quote: {exact: "participants were less supportive of giving food stamps and cash assistance to the person depicted in the welfare-recipient image"}
+
+  - id: browniannuzzi2016.f2
+    label: Naive raters see the face people picked as a welfare recipient as more African American than the non-recipient face (Study 1)
+    sample: browniannuzzi2016.s2
+    estimand:
+      outcome: {as_written: "rated race of the image (1 = definitely African American, 6 = definitely White American)", concept: browniannuzzi2016-rated-race}
+      intervention: {as_written: "welfare-recipient image (from 118 undergraduates' reverse-correlation choices)", concept: browniannuzzi2016-welfare-recipient-image}
+      comparison: {as_written: "non-welfare-recipient image (the anti-image)", concept: browniannuzzi2016-non-recipient-image}
+      population: {as_written: Mechanical Turk raters, concept: online-panel-adults}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: No test statistic or effect size is printed in the copy; the text refers to supplementary Table S1. Raters also judged the welfare-recipient image lazier, less competent, more hostile and less human.
+    where:
+      - {form: text, section: "Study 1 and Study 2 > Results"}
+      - {form: figure, figure: 3}
+    receipt:
+      quote: {exact: "participants rated the welfare-recipient image as appearing significantly more"}
+
+  - id: browniannuzzi2016.f3
+    label: The same holds when separate groups pick welfare-recipient and non-recipient faces (Study 2)
+    sample: browniannuzzi2016.s3
+    estimand:
+      outcome: {as_written: "rated race of the image", concept: browniannuzzi2016-rated-race}
+      intervention: {as_written: "welfare-recipient image (from Mechanical Turk participants told to pick the welfare recipient)", concept: browniannuzzi2016-welfare-recipient-image}
+      comparison: {as_written: "non-welfare-recipient image (from a separate group told to pick someone who does not receive welfare)", concept: browniannuzzi2016-non-recipient-image}
+      population: {as_written: Mechanical Turk raters, concept: online-panel-adults}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: No test statistic or effect size is printed in the copy; the text refers to supplementary Table S2.
+    where:
+      - {form: text, section: "Study 1 and Study 2 > Results"}
+      - {form: figure, figure: 4}
+    receipt:
+      quote: {exact: "the welfare-recipient image was rated as more representative of African Americans than was the non-welfarerecipient image"}
+
+  - id: browniannuzzi2016.f4
+    label: The images' effect on support runs through perceived race and then perceived deservingness (Study 3 mediation)
+    sample: browniannuzzi2016.s1
+    estimand:
+      outcome: {as_written: "support for giving welfare benefits, through perceived race then deservingness (indirect effect)", concept: browniannuzzi2016-support-benefits}
+      intervention: {as_written: "welfare-recipient image (coded 0 in the model)", concept: browniannuzzi2016-welfare-recipient-image}
+      comparison: {as_written: "non-welfare-recipient image (coded 1)", concept: browniannuzzi2016-non-recipient-image}
+      population: {as_written: Mechanical Turk participants, concept: online-panel-adults}
+    design: {kind: observational, preregistered: unclear}
+    also_reported: >-
+      Two-mediator sequential indirect effect b = 0.96, 95% CI [0.41, 1.60] (10,000 bootstraps, MEMORE). Race
+      alone b = -0.04, 95% CI [-0.46, 0.36]; deservingness alone b = -0.01, 95% CI [-0.57, 0.48]. No p value is
+      printed. The images were the manipulation; the mediators were measured, so the indirect path is coded
+      observational.
+    where:
+      - {form: text, section: "Study 3 > Results"}
+      - {form: figure, figure: 6}
+    receipt:
+      quote: {exact: "The indirect effect of the two-mediator sequential pattern was significant"}
+
+conclusions:
+  - id: browniannuzzi2016.c1
+    says: When people imagine welfare recipients, they tend to imagine an African American who looks lazy and incompetent.
+    scope: {intervention: browniannuzzi2016-welfare-recipient-image, outcome: browniannuzzi2016-rated-race, population: online-panel-adults}
+    where: [{form: text, section: "Study 1 and Study 2 > Results"}, {form: text, section: General Discussion}]
+    receipt:
+      quote: {exact: "When people imagine welfare recipients, they tend to imagine an African American who appears lazy and incompetent."}
+  - id: browniannuzzi2016.c2
+    says: Mental images of welfare recipients may bias attitudes toward welfare policies.
+    hedged: true
+    scope: {intervention: browniannuzzi2016-welfare-recipient-image, outcome: browniannuzzi2016-welfare-policy-attitudes, population: online-panel-adults}
+    where: [{form: text, section: Abstract}]
+    receipt:
+      quote: {exact: "The results suggest that mental images of welfare recipients may bias attitudes toward welfare policies."}
+
+links:
+  - {id: browniannuzzi2016.l1, from: browniannuzzi2016.f2, to: browniannuzzi2016.c1, role: supports}
+  - {id: browniannuzzi2016.l2, from: browniannuzzi2016.f3, to: browniannuzzi2016.c1, role: supports}
+  - {id: browniannuzzi2016.l3, from: browniannuzzi2016.f1, to: browniannuzzi2016.c2, role: supports}
+  - {id: browniannuzzi2016.l4, from: browniannuzzi2016.f4, to: browniannuzzi2016.c2, role: supports}

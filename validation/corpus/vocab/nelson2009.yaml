@@ -1,0 +1,9 @@
+concepts:
+  - id: nelson2009-commercial-interruption
+    label: watching a programme broken up by commercials (or another interruption)
+  - id: nelson2009-continuous-viewing
+    label: watching the same programme without a break
+  - id: nelson2009-program-enjoyment
+    label: how much viewers enjoyed or preferred the programme they watched
+  - id: nelson2009-forecast-enjoyment
+    label: how much people predict viewers would enjoy the programme, from a description

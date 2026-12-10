@@ -1,0 +1,147 @@
+# Layer 1: Genschow, Rigoni and Brass (2017), PNAS. No licence is stated on
+# the copy, so only numbers and short quotes are kept. Extracted from the
+# original only, for the validation test (validation/PLAN.md).
+source: genschow2017
+kind: paper
+year: 2017
+extracted:
+  by: claude-opus-5-5 (Anthropic), working by hand in a Claude Code session
+  date: 2026-12-10
+  checked_by_person: false
+  note: >-
+    FReD case P1-123 (f1). FReD calls it study 6; the paper's six studies are
+    1, 2a, 2b, 3a, 3b and 4, and the case's d = 0.19 and n = 504 are study 3b
+    (the fifth). Studies 3a and 3b manipulated belief in free will between
+    subjects; the paper doesn't say how people were assigned, so they are coded
+    randomised_experiment with assignment not described. Group sizes in 3a and
+    3b are not printed, so the bias means and SDs are in also_reported. The
+    t tests behind d print no df; the equivalent ANOVA interaction (F = t
+    squared) is recorded as the test. Study 3b is called an exact preregistered
+    replication of 3a with an AsPredicted plan, so its main test is coded
+    preregistered; study 2b's correlation is called "the preregistered
+    analysis". All studies ran on Mechanical Turk.
+
+samples:
+  - id: genschow2017.s1
+    n: 504
+    population: {as_written: "participants (60.9% female) run via Amazon's Mechanical Turk", concept: online-panel-adults}
+    lab: genschow-brass-ghent
+    receipt:
+      quote: {exact: "we conducted an exact and high-powered preregistered replication of study 3a"}
+  - id: genschow2017.s2
+    n: 164
+    population: {as_written: "participants (50.6% female) run via Amazon's Mechanical Turk", concept: online-panel-adults}
+    lab: genschow-brass-ghent
+    receipt:
+      quote: {exact: "A total of 164 participants (50.6% female) participated in our study"}
+  - id: genschow2017.s3
+    n: 469
+    population: {as_written: "participants (53.5% female) run via Amazon's Mechanical Turk", concept: online-panel-adults}
+    lab: genschow-brass-ghent
+    receipt:
+      quote: {exact: "Eventually, 469 participants (53.5% female) with ages ranging from 18 to 84"}
+  - id: genschow2017.s4
+    n: 212
+    population: {as_written: "subjects (48.60% female) run via Amazon's Mechanical Turk", concept: online-panel-adults}
+    lab: genschow-brass-ghent
+    receipt:
+      quote: {exact: "A total of 212 subjects (48.60% female) participated in our study."}
+
+findings:
+  - id: genschow2017.f1
+    label: Reading that free will is an illusion slightly reduces the correspondence bias (study 3b, preregistered replication)
+    sample: genschow2017.s1
+    estimand:
+      outcome: {as_written: "correspondence bias (internal minus external attribution of the protagonists' behavior)", concept: genschow2017-correspondence-bias}
+      intervention: {as_written: "anti-free-will text (Crick passage saying free will is an illusion)", concept: genschow2017-anti-free-will-text}
+      comparison: {as_written: "control text from the same book, not mentioning free will", concept: genschow2017-control-text}
+      population: {as_written: Mechanical Turk participants, concept: online-panel-adults}
+    test: {kind: F, statistic: "4.41", df: [1, 502], p: "0.036", design: {kind: mixed_interaction, groups: 2, levels: 2}}
+    estimate: {measure: cohens_d, value: "0.19", direction: intervention_lower}
+    design: {kind: randomised_experiment, preregistered: true}
+    also_reported: >-
+      Belief manipulation by attribution interaction, partial eta squared 0.01. On the bias scores, anti-free-will
+      M = 1.02, SD = 1.10; control M = 1.24, SD = 1.20; t = 2.10, P = 0.036, d = 0.19 (no df printed).
+      Manipulation check: weaker belief in free will after the anti-free-will text, t = 2.50, P = 0.013, d = 0.22.
+    authors_caveat: The belief manipulation produced rather weak effects, perhaps because the studies ran online where motivation may be limited.
+    where:
+      - {form: text, section: "Study 3b > Results"}
+      - {form: figure, figure: 1}
+    receipt:
+      quote: {exact: "anti–free-will participants showed a smaller correspondence bias"}
+
+  - id: genschow2017.f2
+    label: Reading that free will is an illusion reduces the correspondence bias (study 3a)
+    sample: genschow2017.s2
+    estimand:
+      outcome: {as_written: "correspondence bias (internal minus external attribution)", concept: genschow2017-correspondence-bias}
+      intervention: {as_written: "anti-free-will text", concept: genschow2017-anti-free-will-text}
+      comparison: {as_written: "control text", concept: genschow2017-control-text}
+      population: {as_written: Mechanical Turk participants, concept: online-panel-adults}
+    test: {kind: F, statistic: "6.72", df: [1, 162], p: "0.01", design: {kind: mixed_interaction, groups: 2, levels: 2}}
+    estimate: {measure: cohens_d, value: "0.41", direction: intervention_lower}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: >-
+      Partial eta squared 0.04. Anti-free-will M = 0.87, SD = 1.15; control M = 1.39, SD = 1.40; t = 2.59,
+      P = 0.01, d = 0.41 (no df printed). Analyses using the free-will inventory ran on 137 people, as some did
+      not fill it in.
+    where:
+      - {form: text, section: "Study 3a > Results"}
+      - {form: figure, figure: 1}
+    receipt:
+      quote: {exact: "participants in the anti–free-will group showed a smaller correspondence bias"}
+
+  - id: genschow2017.f3
+    label: People who believe more in free will show a stronger correspondence bias (study 2b, preregistered)
+    sample: genschow2017.s3
+    estimand:
+      outcome: {as_written: "correspondence bias (internal minus external attribution)", concept: genschow2017-correspondence-bias}
+      exposure: {as_written: "belief in free will (Free Will Inventory compound score)", concept: genschow2017-free-will-belief}
+      population: {as_written: Mechanical Turk participants, concept: online-panel-adults}
+    test: {kind: r, statistic: "0.35", p: "<0.001", design: {kind: correlation}}
+    estimate: {measure: correlation, value: "0.35", direction: intervention_higher}
+    design: {kind: observational, preregistered: true}
+    also_reported: The same correlation in the other studies - study 1 r = 0.18, study 2a r = 0.39, study 3a r = 0.18, study 3b r = 0.26, study 4 r = 0.35. No df is printed.
+    where: [{form: text, section: "Study 2b"}]
+    receipt:
+      quote: {exact: "the preregistered analysis yielded a significant positive correlation between belief in free will and the correspondence bias"}
+
+  - id: genschow2017.f4
+    label: Belief in free will predicts how much people would punish and reward others, partly through the correspondence bias (study 4)
+    sample: genschow2017.s4
+    estimand:
+      outcome: {as_written: "overall prescribed behavior (punishment of negative and reward of positive behavior)", concept: genschow2017-prescribed-punishment-reward}
+      exposure: {as_written: "belief in free will", concept: genschow2017-free-will-belief}
+      population: {as_written: Mechanical Turk subjects, concept: online-panel-adults}
+    test: {kind: r, statistic: "0.33", p: "<0.001", design: {kind: correlation}}
+    estimate: {measure: correlation, value: "0.33", direction: intervention_higher}
+    design: {kind: observational, preregistered: unclear}
+    also_reported: >-
+      Mediation through the correspondence bias: bias-corrected 95% CI for the indirect path 0.084 to 0.218;
+      belief to bias b = 0.65, bias to prescribed behavior b = 0.22, total b = 0.37 (0.23 controlling for the
+      bias). Locus of control and certainty were not mediators of the belief-bias link.
+    where:
+      - {form: text, section: "Study 4 > Results"}
+      - {form: figure, figure: 2}
+    receipt:
+      quote: {exact: "belief in free will correlates with overall prescribed behavior"}
+
+conclusions:
+  - id: genschow2017.c1
+    says: Believing in free will increases the correspondence bias, and weakening the belief reduces it.
+    scope: {intervention: genschow2017-anti-free-will-text, outcome: genschow2017-correspondence-bias, population: online-panel-adults}
+    where: [{form: text, section: Significance}, {form: text, section: General Discussion}]
+    receipt:
+      quote: {exact: "we demonstrate that believing in free will increases the correspondence bias"}
+  - id: genschow2017.c2
+    says: Belief in free will predicts prescribed punishment and reward, and the correspondence bias mediates the link.
+    scope: {exposure: genschow2017-free-will-belief, outcome: genschow2017-prescribed-punishment-reward, population: online-panel-adults}
+    where: [{form: text, section: Abstract}]
+    receipt:
+      quote: {exact: "believing in free will predicts prescribed punishment and reward behavior, and that this relation is mediated by the correspondence bias"}
+
+links:
+  - {id: genschow2017.l1, from: genschow2017.f1, to: genschow2017.c1, role: supports}
+  - {id: genschow2017.l2, from: genschow2017.f2, to: genschow2017.c1, role: supports}
+  - {id: genschow2017.l3, from: genschow2017.f3, to: genschow2017.c1, role: supports}
+  - {id: genschow2017.l4, from: genschow2017.f4, to: genschow2017.c2, role: supports}

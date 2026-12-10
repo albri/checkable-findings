@@ -1,0 +1,13 @@
+concepts:
+  - id: piff2012-greed-is-good-prime
+    label: listing three ways in which greed could be beneficial
+  - id: piff2012-neutral-prime
+    label: listing three things one does on an average day
+  - id: piff2012-greed-attitudes
+    label: how favourably someone rates greed (agreement with positive beliefs about greed)
+  - id: piff2012-unethical-work-propensity
+    label: self-rated likelihood of acting unethically at work (stealing, taking bribes, overcharging)
+  - id: piff2012-subjective-social-class
+    label: where people place themselves on a ladder of social standing (subjective social class)
+  - id: piff2012-unethical-behaviour
+    label: behaving unethically (harming others, breaking the law or moral norms)

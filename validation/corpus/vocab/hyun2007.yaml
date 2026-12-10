@@ -1,0 +1,13 @@
+concepts:
+  - id: hyun2007-concurrent-mental-rotation
+    label: judging a rotated letter while holding something else in visual working memory
+  - id: hyun2007-task-alone
+    label: doing the same task on its own, with the other task's display ignored
+  - id: hyun2007-object-memory-accuracy
+    label: accuracy at noticing a colour change in an array of squares (object working memory)
+  - id: hyun2007-rotation-speed
+    label: time to say whether a rotated letter is normal or mirror-reversed
+  - id: hyun2007-rotation-accuracy
+    label: accuracy at saying whether a rotated letter is normal or mirror-reversed
+  - id: hyun2007-object-working-memory
+    label: holding objects' colours and shapes in visual working memory

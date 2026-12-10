@@ -1,0 +1,11 @@
+concepts:
+  - id: forwood2013-healthy-side
+    label: an unhealthy main meal shown with a small healthy side dish (fruit or vegetables)
+  - id: forwood2013-main-alone
+    label: the same main meal shown on its own
+  - id: forwood2013-calorie-estimate
+    label: a person's estimate of how many calories the food shown contains
+  - id: forwood2013-reference-with-healthy-side
+    label: a 500-calorie reference meal, shown before the estimate, that includes a healthy side dish
+  - id: forwood2013-reference-main-alone
+    label: a 500-calorie reference meal, shown before the estimate, of a main meal alone

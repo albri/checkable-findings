@@ -1,0 +1,9 @@
+concepts:
+  - id: dai2008-category-endowed
+    label: being promised a small payment for every picture seen from one category (here, birds)
+  - id: dai2008-other-category-endowed
+    label: being promised the same payment for the other category's pictures (here, flowers)
+  - id: dai2008-underestimate-endowed-category
+    label: estimating that there were fewer pictures of the paid-for category than of the other one
+  - id: dai2008-value-lowers-frequency-estimates
+    label: judging a class of objects to be less frequent because it is worth more

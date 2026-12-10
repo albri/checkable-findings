@@ -1,0 +1,27 @@
+# Layer 0: a pointer to the original as read for the validation test, never the paper itself.
+# Title, authors, journal and licence were checked against the copy when it was extracted.
+id: fehr2013
+kind: paper
+ids:
+  other:
+  - scheme: doi of the published version
+    value: 10.1257/aer.103.4.1325
+title: 'The Lure of Authority: Motivation and Incentive Effects of Power'
+authors:
+- Ernst Fehr
+- Holger Herz
+- Tom Wilkening
+year: 2013
+# The copy read is the IZA discussion paper. FReD's reference is the published version,
+# American Economic Review, 103(4), 1325–1359, which the copy doesn't print.
+journal: IZA Discussion Paper No. 7030, November 2012
+version: preprint
+licence: none stated on the copy
+files:
+- name: original.pdf
+  role: text
+  url: https://docs.iza.org/dp7030.pdf
+  sha256: 50cd96525aa64281660a11ec7260a06df02923e1c84a4f64177f89b97714a4e9
+  retrieved: '2026-12-10'
+  retrieved_by: agent
+  note: 'found by a search agent; route: other_repository; checked: PDF, 67 pages, title matches'

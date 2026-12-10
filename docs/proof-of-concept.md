@@ -365,6 +365,25 @@ then collected 25 more papers, each checked the same way. That makes 56 of the
 That is 34 short of the 100 the plan needs. `validation/not-found.csv` lists the
 67 papers still missing. The copies are kept out of the repository.
 
+**Extracting the originals (10 December 2026).** The 56 papers are in
+`validation/corpus/`, a corpus of its own so the ego-depletion numbers above
+don't move. Claude Opus 5.5 extracted them from the originals alone, with no
+web access and nothing about any replication; no person has reviewed them yet.
+- 188 findings and 105 conclusions; all 483 quotes are found in the papers'
+  text.
+- 61 of the 66 sampled findings are readable: the copy prints the result FReD
+  lists. Three of those are uncertain matches. The other five aren't in the
+  copy (a working paper without that study, numbers only in a supplement, or a
+  FReD row attached to the wrong paper). `validation/corpus/cases.csv` says
+  which finding is each case, or why there is none.
+- 52 of the 56 copies are PDFs, whose text layers often drop "=" and "<".
+  Every test value was read off the page image.
+- Of the 61, 53 are coded randomised experiments, 57 don't say whether they
+  were preregistered, and 19 have fewer than 50 people. At least eleven
+  compare conditions within the same people.
+
+So 39 more readable findings are needed to reach 100.
+
 ## What's next
 
 Following the design doc's milestones:

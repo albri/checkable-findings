@@ -1,0 +1,7 @@
+concepts:
+  - id: ritov2014-identifiable-procedure
+    label: a selection procedure in which the people who lose out (for example removed from a shortlist) can be identified
+  - id: ritov2014-unidentifiable-procedure
+    label: an equivalent selection procedure in which no one can tell who lost out
+  - id: ritov2014-support-for-procedure
+    label: how much people support a selection procedure (1 to 9)

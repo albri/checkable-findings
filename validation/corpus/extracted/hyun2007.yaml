@@ -1,0 +1,100 @@
+# Layer 1: Hyun and Luck (2007), Psychonomic Bulletin & Review. No licence is
+# stated on the copy, so only numbers and short quotes are kept. Extracted from
+# the original only, for the validation test (validation/PLAN.md). Test values
+# were read off the page image: the PDF's text layer drops "=" and "<".
+source: hyun2007
+kind: paper
+year: 2007
+extracted:
+  by: claude-opus-5-5 (Anthropic), working by hand in a Claude Code session
+  date: 2026-12-10
+  checked_by_person: false
+  note: >-
+    FReD cases P1-001 (f1) and P1-073 (f2). Both experiments are within-subject:
+    each person did the memory task alone, the rotation task alone and both
+    together, in counterbalanced order. Coded randomised_experiment, since the
+    schema has no within-subject kind. No preregistration is mentioned.
+
+samples:
+  - id: hyun2007.s1
+    n: 15
+    population: {as_written: "students between the ages of 18 and 30 who received course credit", concept: undergraduates}
+    place: US-IA
+    lab: luck-iowa
+    receipt:
+      quote: {exact: "Fifteen students between the ages of 18 and 30 received course credit for participating"}
+  - id: hyun2007.s2
+    n: 15
+    population: {as_written: "new participants", concept: undergraduates}
+    place: US-IA
+    lab: luck-iowa
+    receipt:
+      quote: {exact: "Fifteen new participants were recruited"}
+  - id: hyun2007.s3
+    n: 30
+    population: {as_written: "the data from both experiments", concept: undergraduates}
+    combines: [hyun2007.s1, hyun2007.s2]
+    lab: luck-iowa
+    receipt:
+      quote: {exact: "we combined the data from both experiments into a single ANOVA for each dependent variable"}
+
+findings:
+  - id: hyun2007.f1
+    label: Colour memory is worse when a letter must be mentally rotated during the delay (Experiment 1)
+    sample: hyun2007.s1
+    estimand:
+      outcome: {as_written: "memory accuracy (percent correct, change and no-change trials together)", concept: hyun2007-object-memory-accuracy}
+      intervention: {as_written: "dual-task condition", concept: hyun2007-concurrent-mental-rotation}
+      comparison: {as_written: "memory-alone condition", concept: hyun2007-task-alone}
+      population: {as_written: students, concept: undergraduates}
+    test: {kind: F, statistic: "26.50", df: [1, 14], p: "<.001", design: {kind: mixed_within, groups: 1, levels: 2}}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    where:
+      - {form: text, section: "Experiment 1 > Results and Discussion"}
+      - {form: figure, figure: 2}
+    receipt:
+      quote: {exact: "memory accuracy was significantly lower in the dual-task condition than in the memory-alone condition"}
+
+  - id: hyun2007.f2
+    label: Mental rotation is slower while colours are held in memory (Experiment 1)
+    sample: hyun2007.s1
+    estimand:
+      outcome: {as_written: "mental rotation RTs", concept: hyun2007-rotation-speed}
+      intervention: {as_written: "dual-task condition", concept: hyun2007-concurrent-mental-rotation}
+      comparison: {as_written: "rotation-alone condition", concept: hyun2007-task-alone}
+      population: {as_written: students, concept: undergraduates}
+    test: {kind: F, statistic: "8.38", df: [1, 14], p: "<.05", design: {kind: mixed_within, groups: 1, levels: 2}}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: About 85 ms slower overall; the rotation rate itself did not change (condition by angle, F < 1).
+    where:
+      - {form: text, section: "Experiment 1 > Results and Discussion"}
+      - {form: figure, figure: 2}
+    receipt:
+      quote: {exact: "Overall mental rotation RTs were approximately 85 msec slower in the dual-task condition than in the rotation-alone condition"}
+
+  - id: hyun2007.f3
+    label: Rotation accuracy suffers more with colour memory than with location memory (both experiments)
+    sample: hyun2007.s3
+    estimand:
+      outcome: {as_written: "mental rotation accuracy", concept: hyun2007-rotation-accuracy}
+      intervention: {as_written: "object memory task (Experiment 1) vs spatial memory task (Experiment 2), by condition and degree of rotation", concept: hyun2007-object-working-memory}
+      population: {as_written: participants in both experiments, concept: undergraduates}
+    test: {kind: F, statistic: "4.07", df: [2, 56], p: "<.05", design: {kind: mixed_interaction, groups: 2, levels: 3}}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: The same three-way interaction for memory accuracy did not approach significance (p > .1).
+    where: [{form: text, section: "Experiment 2 > Results and Discussion"}]
+    receipt:
+      quote: {exact: "yielded a significant three-way interaction between experiment, condition, and degree of rotation"}
+
+conclusions:
+  - id: hyun2007.c1
+    says: While a letter is being mentally rotated, it is held in the object working memory store, not the spatial one.
+    scope: {intervention: hyun2007-concurrent-mental-rotation, outcome: hyun2007-object-working-memory, population: undergraduates}
+    where: [{form: text, section: General Discussion}]
+    receipt:
+      quote: {exact: "the mental rotation of letters involves the object working memory storage subsystem, but not the spatial working memory storage subsystem"}
+
+links:
+  - {id: hyun2007.l1, from: hyun2007.f1, to: hyun2007.c1, role: supports}
+  - {id: hyun2007.l2, from: hyun2007.f2, to: hyun2007.c1, role: supports}
+  - {id: hyun2007.l3, from: hyun2007.f3, to: hyun2007.c1, role: supports}

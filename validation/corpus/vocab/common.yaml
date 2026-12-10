@@ -1,0 +1,30 @@
+# Layer 2 for the validation corpus: who was studied, shared across papers.
+# Concepts that belong to one paper (its tasks and measures) live in
+# vocab/<source>.yaml with ids that start with the source id, so files
+# written in parallel can't clash. Lineups don't matter to this test: no
+# question pools these findings.
+concepts:
+  - id: undergraduates
+    label: university students taking part for course credit or pay
+  - id: university-students
+    label: university students, not only undergraduates
+  - id: online-panel-adults
+    label: adults recruited online (Mechanical Turk, Prolific and the like)
+  - id: community-adults
+    label: adults recruited from the community, in person
+  - id: general-population-adults
+    label: a sample meant to represent a country's adults
+  - id: children
+    label: children under 12
+  - id: adolescents
+    label: people aged 12 to 17
+  - id: older-adults
+    label: adults aged 60 and over
+  - id: employees
+    label: people studied at their workplace
+  - id: consumers
+    label: shoppers or customers studied as such
+  - id: patients
+    label: people recruited as patients
+  - id: participants-unspecified
+    label: participants the paper doesn't describe beyond their number

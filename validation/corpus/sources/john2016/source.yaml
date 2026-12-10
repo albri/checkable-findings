@@ -1,0 +1,22 @@
+# Layer 0: a pointer to the original as read for the validation test, never the paper itself.
+# Title, authors, journal and licence were checked against the copy when it was extracted.
+id: john2016
+kind: paper
+doi: 10.1073/pnas.1516868113
+title: "Hiding personal information reveals the worst"
+authors:
+- "Leslie K. John"
+- "Kate Barasz"
+- "Michael I. Norton"
+year: 2016
+journal: "Proceedings of the National Academy of Sciences, 113(4), 954–959"
+version: published
+licence: none stated on the copy
+files:
+- name: original.pdf
+  role: text
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4743808/
+  sha256: d86c44f5f9e35b7a008660754a8a1592bc276545ef3d1e091d23f09a5d5941f7
+  retrieved: '2026-12-10'
+  retrieved_by: agent
+  note: 'collected by Alex''s agents (inbox log); route: pmc; checked: PDF, 6 pages, title matches'

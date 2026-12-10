@@ -1,0 +1,87 @@
+# Layer 1: Riccelli, Toschi, Nigro, Terracciano and Passamonti (2017), Social
+# Cognitive and Affective Neuroscience. The copy states CC BY-NC 4.0, so quotes
+# are kept short. Extracted from the original only (Europe PMC full-text XML),
+# for the validation test (validation/PLAN.md).
+source: riccelli2017
+kind: paper
+year: 2017
+extracted:
+  by: claude-opus-5-5 (Anthropic), working by hand in a Claude Code session
+  date: 2026-12-10
+  checked_by_person: false
+  note: >-
+    FReD case P1-014 is not in this copy, and no finding here stands for it.
+    FReD describes it as "different cognitive mechanisms drive the responding of
+    different psychophysiological measures" with Cohen's f = 0.25 and n = 109;
+    this paper is a structural MRI study of personality in 507 people from the
+    Human Connectome Project, with no psychophysiological measures, no f and no
+    sample of 109. The case looks attached to the wrong paper. What is
+    extracted is the paper's own main conclusion and two of the cluster results
+    it rests on (one per trait, the prefrontal clusters with the smallest
+    cluster-wise p). Results are vertex-wise clusters, corrected by Monte Carlo
+    simulation; each table row gives a peak value, cluster size, coordinates, a
+    cluster-wise p (CWP) and an effect size (regression coefficient times the
+    contrast, divided by the residual SD), which no estimate measure in the
+    schema holds. Observational; no preregistration is mentioned.
+
+samples:
+  - id: riccelli2017.s1
+    n: 507
+    population: {as_written: "young and healthy adults from the Human Connectome Project (age 22 to 36)", concept: participants-unspecified}
+    lab: passamonti-catanzaro-cambridge
+    dataset: Human Connectome Project
+    receipt:
+      quote: {exact: "Demographic and clinical data of the sample (N = 507 participants, 300 females)"}
+
+findings:
+  - id: riccelli2017.f1
+    label: Higher neuroticism went with thicker cortex in the right superior frontal cortex
+    sample: riccelli2017.s1
+    estimand:
+      outcome: {as_written: "cortical thickness", concept: riccelli2017-cortical-thickness}
+      exposure: {as_written: "neuroticism", concept: riccelli2017-neuroticism}
+      population: {as_written: "young and healthy adults", concept: participants-unspecified}
+    test: {kind: none, p: "0.0001"}
+    design: {kind: observational, preregistered: unclear}
+    also_reported: >-
+      Cluster-wise p from Monte Carlo cluster correction (vertex-wise threshold P < 0.05).
+      Right superior frontal cluster: peak 5.713, 10165.41 mm2, effect size 0.0181. Other
+      positive clusters: left supramarginal, left superior frontal, right superior parietal,
+      right postcentral, right superior temporal. Models adjust for the other four traits,
+      age, intracranial volume and sex.
+    where:
+      - {form: table, table: 3, cell: "A, Superior frontal R"}
+      - {form: figure, figure: 1}
+    receipt:
+      quote: {exact: "Individuals who scored high on neuroticism were characterized by higher cortical thickness"}
+
+  - id: riccelli2017.f2
+    label: Higher openness went with thinner cortex in the left rostral middle frontal cortex
+    sample: riccelli2017.s1
+    estimand:
+      outcome: {as_written: "cortical thickness", concept: riccelli2017-cortical-thickness}
+      exposure: {as_written: "openness", concept: riccelli2017-openness}
+      population: {as_written: "young and healthy adults", concept: participants-unspecified}
+    test: {kind: none, p: "0.0001"}
+    design: {kind: observational, preregistered: unclear}
+    also_reported: >-
+      Cluster-wise p from Monte Carlo cluster correction. Left rostral middle frontal
+      cluster: peak 2.819, 3188.14 mm2, effect size 0.0161. Other negative clusters include
+      right rostral middle frontal (CWP 0.0139) and right superior frontal (CWP 0.0310).
+    where:
+      - {form: table, table: 5, cell: "A, Rostral middle frontal L"}
+      - {form: figure, figure: 3}
+    receipt:
+      quote: {exact: "Openness was associated with lower cortical thickness"}
+
+conclusions:
+  - id: riccelli2017.c1
+    says: Individual differences in the five-factor personality traits are linked to anatomical variation in the cortex, much of it in prefrontal regions.
+    scope: {exposure: riccelli2017-big-five-traits, outcome: riccelli2017-cortical-anatomy, population: participants-unspecified}
+    where: [{form: text, section: Abstract}, {form: text, section: "Discussion > Summary and conclusions"}]
+    receipt:
+      quote: {exact: "anatomical variability in prefrontal cortices is linked to individual differences in the socio-cognitive dispositions described by the FFM"}
+
+links:
+  - {id: riccelli2017.l1, from: riccelli2017.f1, to: riccelli2017.c1, role: supports}
+  - {id: riccelli2017.l2, from: riccelli2017.f2, to: riccelli2017.c1, role: supports}

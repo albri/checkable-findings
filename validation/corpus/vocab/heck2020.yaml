@@ -1,0 +1,11 @@
+concepts:
+  - id: heck2020-ab-test
+    label: a leader running an A/B test (randomly giving people policy A or B to learn which works better)
+  - id: heck2020-mean-policy-rating
+    label: a person's average rating of simply implementing policy A, or policy B, for everyone
+  - id: heck2020-least-preferred-policy
+    label: a person's rating of whichever of the two policies they rated lower
+  - id: heck2020-appropriateness-rating
+    label: how appropriate people rate a leader's decision, on a 1 to 5 scale
+  - id: heck2020-objection-to-experiments
+    label: objecting to a randomised experiment more than to the policies it compares

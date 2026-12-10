@@ -1,0 +1,149 @@
+# Layer 1: Tribushinina (2011), Linguistics, read as the author version in the
+# Utrecht University Repository. The copy links to the repository's reuse
+# conditions but states no licence, so only numbers and short quotes are kept.
+# Extracted from the original only, for the validation test
+# (validation/PLAN.md). The text layer keeps "=", "<" and "χ2".
+source: tribushinina2011
+kind: paper
+year: 2011
+extracted:
+  by: claude-opus-5-5 (Anthropic), working by hand in a Claude Code session
+  date: 2026-12-10
+  checked_by_person: false
+  note: >-
+    FReD case P1-143 (f1). f1 is Experiment 1's comparison of the ranges
+    labelled klein and groot, Z = 3.1, p < .005 (Wilcoxon signed-ranks). FReD
+    lists "Z = 3.1, N = 10" with n = 20; this copy says 20 subjects and
+    prints no N = 10, so n = 20 is recorded. Every subject judged both
+    adjectives and all categories, with trials pseudo-randomised, so f1 and
+    f2 are within-person and coded randomised_experiment. In Experiment 2
+    nothing was manipulated for f3 and f4 (zones of the screen and time
+    intervals are measurement categories), so they are observational. f3
+    prints F(1, 11) = 76.27 with partial eta squared .402 for a zone (2) by
+    interval (3) interaction; those df fit a one-df contrast rather than the
+    2 x 3 interaction, and F(1, 11) = 76.27 implies partial eta squared near
+    .87, so the df check is left out and the eta is kept in also_reported. f4
+    prints p = .49 for t(11) = .02, which looks one-tailed. No
+    preregistration is mentioned.
+
+declared:
+  funding:
+    status: funded
+    funders: [{name: Netherlands Organisation for Scientific Research (NWO), grant: "446-08-018"}]
+    quote: "The research reported in this paper was supported by the Netherlands Organisation for Scientific"
+
+samples:
+  - id: tribushinina2011.s1
+    n: 20
+    population: {as_written: "undergraduate students attending Utrecht University", concept: undergraduates}
+    place: NL
+    lab: tribushinina-utrecht
+    receipt:
+      quote: {exact: "The subjects were twenty undergraduate students attending Utrecht University"}
+  - id: tribushinina2011.s2
+    n: 12
+    population: {as_written: "MA students attending Utrecht University, monolingual speakers of Dutch", concept: university-students}
+    place: NL
+    lab: tribushinina-utrecht
+    receipt:
+      quote: {exact: "Twelve subjects with normal or corrected to normal vision took part in this experiment"}
+
+findings:
+  - id: tribushinina2011.f1
+    label: People label more of a series of pictured objects "small" than "big" (Experiment 1)
+    sample: tribushinina2011.s1
+    estimand:
+      outcome: {as_written: "mean number of objects dubbed groot / klein (of seven)", concept: tribushinina2011-range-labelled}
+      intervention: {as_written: "klein 'small' trials", concept: tribushinina2011-klein-question}
+      comparison: {as_written: "groot 'big' trials", concept: tribushinina2011-groot-question}
+      population: {as_written: "undergraduate students", concept: undergraduates}
+    test: {kind: wilcoxon, statistic: "3.1", p: "<.005"}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: >-
+      Z from a Wilcoxon signed-ranks test. Mean range klein 2.6 (SD 1.3),
+      groot 1.65 (SD 0.9), collapsed over ascending and descending trials. The
+      author's reading: all pictured objects were smaller than in real life.
+    where:
+      - {form: text, section: "4.1. Experiment 1 > 4.1.4. Results"}
+      - {form: table, table: 1}
+    receipt:
+      quote: {exact: "The zone labeled klein was significantly larger than the groot zone"}
+
+  - id: tribushinina2011.f2
+    label: Fewer objects are called "big" when they come from a category known for being big (Experiment 1)
+    sample: tribushinina2011.s1
+    estimand:
+      outcome: {as_written: "number of objects labeled groot", concept: tribushinina2011-range-labelled}
+      intervention: {as_written: "prototypically big entities", concept: tribushinina2011-prototypically-big-category}
+      comparison: {as_written: "prototypically small entities", concept: tribushinina2011-prototypically-small-category}
+      population: {as_written: "undergraduate students", concept: undergraduates}
+    test: {kind: none, p: "<.05"}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: >-
+      Friedman test across the three categories, chi-square (2) = 9.5.
+      Pairwise Wilcoxon: big vs. neutral Z = 2.03, small vs. neutral Z = 2.03,
+      big vs. small Z = 2.65, all p < .05. For klein the pattern reversed,
+      chi-square (2) = 14.4, p < .005.
+    where:
+      - {form: text, section: "4.1. Experiment 1 > 4.1.4. Results"}
+      - {form: figure, figure: 2}
+    receipt:
+      quote: {exact: "The groot zone was the biggest for objects from the PROTOTYPICALLY SMALL category"}
+
+  - id: tribushinina2011.f3
+    label: Looks to the middle of the series rise over the course of a judgement (Experiment 2)
+    sample: tribushinina2011.s2
+    estimand:
+      outcome: {as_written: "number of fixations per interval", concept: tribushinina2011-looks-to-mid-zone}
+      exposure: {as_written: "time interval (1-3, 4-6, 7-9 sec) by zone (target vs. mid-zone)"}
+      population: {as_written: "MA students", concept: university-students}
+    test: {kind: F, statistic: "76.27", df: [1, 11], p: "<.05"}
+    design: {kind: observational, preregistered: unclear}
+    also_reported: >-
+      Zone by interval interaction in a repeated-measures ANOVA; printed
+      partial eta squared = .402, which F(1, 11) = 76.27 doesn't give.
+    where:
+      - {form: text, section: "4.2. Experiment 2 > 4.2.4. Results"}
+      - {form: figure, figure: 4}
+    receipt:
+      quote: {exact: "There was a significant zone by interval interaction"}
+
+  - id: tribushinina2011.f4
+    label: While judging big or small, people look at the middle of the series as often as at the target end (Experiment 2)
+    sample: tribushinina2011.s2
+    estimand:
+      outcome: {as_written: "mean number of eye gazes", concept: tribushinina2011-looks-to-mid-zone}
+      exposure: {as_written: "target area vs. mid-zone", concept: tribushinina2011-mid-zone}
+      population: {as_written: "MA students", concept: university-students}
+    test: {kind: t, statistic: ".02", df: [11], p: ".49", design: {kind: paired}}
+    design: {kind: observational, preregistered: unclear}
+    also_reported: >-
+      A null result read as support: the target area was not looked at
+      significantly more than the mid-zone. The competitor zone got fewer
+      looks than both (t1(11) = 7.45, t2(11) = 5.32, p < .001).
+    where:
+      - {form: text, section: "4.2. Experiment 2 > 4.2.4. Results"}
+      - {form: figure, figure: 4}
+    receipt:
+      quote: {exact: "the subjects looked to the mid-zone as often as they looked to the target items"}
+
+conclusions:
+  - id: tribushinina2011.c1
+    says: A norm in the middle of a series is the default reference point for interpreting relative adjectives like big and small, off-line and in real time.
+    scope: {exposure: tribushinina2011-mid-zone, outcome: tribushinina2011-norm-as-reference-point, population: university-students}
+    where: [{form: text, section: "5. Conclusion"}]
+    receipt:
+      quote: {exact: "a norm is a default reference point used in the interpretation of relative adjectives when no further contextual or constructional constraints are involved"}
+  - id: tribushinina2011.c2
+    says: People set the cut-off between big and small using both the series in front of them and what they know about the objects' real sizes.
+    scope: {intervention: tribushinina2011-klein-question, outcome: tribushinina2011-range-labelled, population: undergraduates}
+    where: [{form: text, section: "4.1. Experiment 1 > 4.1.4. Results"}]
+    receipt:
+      quote: {exact: "This finding corroborates the hypothesis that subjects compute norms using, at least, two kinds of information"}
+
+links:
+  - {id: tribushinina2011.l1, from: tribushinina2011.f1, to: tribushinina2011.c2, role: supports}
+  - {id: tribushinina2011.l2, from: tribushinina2011.f2, to: tribushinina2011.c1, role: supports}
+  - {id: tribushinina2011.l3, from: tribushinina2011.f3, to: tribushinina2011.c1, role: supports}
+  - {id: tribushinina2011.l4, from: tribushinina2011.f4, to: tribushinina2011.c1, role: supports}
+  - {id: tribushinina2011.l5, from: tribushinina2011.f1, to: tribushinina2011.c1, role: supports}

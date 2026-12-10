@@ -1,0 +1,22 @@
+# Layer 0: a pointer to the original as read for the validation test, never the paper itself.
+# Title, authors, journal and licence were checked against the copy when it was extracted.
+id: paxton2011
+kind: paper
+doi: 10.1111/j.1551-6709.2011.01210.x
+title: Reflection and Reasoning in Moral Judgment
+authors:
+- Joseph M. Paxton
+- Leo Ungar
+- Joshua D. Greene
+year: 2011
+journal: Cognitive Science, 36(1), 163–177
+version: published
+licence: none stated on the copy
+files:
+- name: original.pdf
+  role: text
+  url: https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/j.1551-6709.2011.01210.x
+  sha256: 8a75b3ba8f0956cf084a9a0631e6255f0ebd78f0f86bc305b045550a71ae354d
+  retrieved: '2026-12-10'
+  retrieved_by: agent
+  note: 'collected by Alex''s agents (inbox log); route: publisher; checked: PDF, 15 pages, title matches'

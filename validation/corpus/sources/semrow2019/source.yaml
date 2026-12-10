@@ -1,0 +1,23 @@
+# Layer 0: a pointer to the original as read for the validation test, never the paper itself.
+# Title, authors, journal and licence were checked against the copy when it was extracted.
+id: semrow2019
+kind: paper
+doi: 10.1177/1948550619849426
+title: "Gay Asian Americans Are Seen as More American Than Asian Americans Who Are Presumed Straight"
+authors:
+- "Mika Semrow"
+- "Linda X. Zou"
+- "Shuyang Liu"
+- "Sapna Cheryan"
+year: 2019
+journal: "Social Psychological and Personality Science, 11(3), 336-344"
+version: published
+licence: "none stated on the copy"
+files:
+- name: original.pdf
+  role: text
+  url: https://depts.washington.edu/sibl/wp-content/uploads/2020/03/Semrow-et-al-SPPS-2020.pdf
+  sha256: d208c928a172591d6b262f5cd1e5dbe4650935093d2a38f0634e9375ee580dff
+  retrieved: '2026-12-10'
+  retrieved_by: agent
+  note: 'found by a search agent; route: author_or_institution_repository; checked: PDF, 9 pages, title matches'

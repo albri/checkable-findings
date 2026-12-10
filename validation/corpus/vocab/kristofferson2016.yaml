@@ -1,0 +1,19 @@
+concepts:
+  - id: kristofferson2016-scarcity-promotion
+    label: seeing a limited-quantity (scarcity) promotion ad for a desirable product
+  - id: kristofferson2016-control-promotion
+    label: seeing a promotion ad for the same product with no limit on quantity
+  - id: kristofferson2016-high-threat
+    label: writing about how one differs from other local consumers, which makes them seem more threatening
+  - id: kristofferson2016-low-threat
+    label: writing about how one is similar to other local consumers, which makes them seem less threatening
+  - id: kristofferson2016-scarcity-under-high-threat
+    label: a scarcity promotion ad seen after writing about how one differs from other local consumers
+  - id: kristofferson2016-other-conditions
+    label: either a control ad, or a scarcity ad seen after writing about similarity to other consumers
+  - id: kristofferson2016-violent-game-preference
+    label: share of seven video-game pairs where the violent game is chosen
+  - id: kristofferson2016-perceived-scarcity
+    label: how scarce people judge a promoted product's quantity to be
+  - id: kristofferson2016-aggression
+    label: aggressive behaviour and tendencies

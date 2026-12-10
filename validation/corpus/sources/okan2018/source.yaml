@@ -1,0 +1,24 @@
+# Layer 0: a pointer to the original as read for the validation test, never the paper itself.
+# Title, authors, journal and licence were checked against the copy when it was extracted.
+id: okan2018
+kind: paper
+doi: 10.1177/1747021817744546
+title: 'Biasing and debiasing health decisions with bar graphs: Costs and benefits of graph literacy'
+authors:
+- Yasmina Okan
+- Rocio Garcia-Retamero
+- Edward T Cokely
+- Antonio Maldonado
+year: 2018
+journal: Quarterly Journal of Experimental Psychology, 71(12), 2506–2519
+version: published
+licence: Deposit Licence (No Redistribution - no modifications)
+files:
+- name: original.pdf
+  role: text
+  url: https://pure.mpg.de/pubman/item/item_3037565_7/component/file_3569416/Okan_Biasing_2018_VerlPDF_final_LS.pdf
+  sha256: af82a60866048bee36562ced1a96a01808e1336bab62fd787dea1abcc1a50fca
+  retrieved: '2026-12-10'
+  retrieved_by: agent
+  note: 'collected by Alex''s agents (inbox log); route: author_or_institution_repository; checked: PDF, 15 pages,
+    title matches; publisher''s version, with a repository cover page'

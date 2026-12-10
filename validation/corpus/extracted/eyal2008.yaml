@@ -1,0 +1,164 @@
+# Layer 1: Eyal, Liberman and Trope (2008), Journal of Experimental Social
+# Psychology, read as the NIH author manuscript. No licence is stated on the
+# copy, so only numbers and short quotes are kept. Extracted from the original
+# only, for the validation test (validation/PLAN.md). The text layer keeps
+# "=" and "<"; values were checked against the page images.
+source: eyal2008
+kind: paper
+year: 2008
+extracted:
+  by: claude-opus-5-5 (Anthropic), working by hand in a Claude Code session
+  date: 2026-12-10
+  checked_by_person: false
+  note: >-
+    FReD case P1-127 (f1). f1 is Study 3: F(1,38) = 5.29, r = .35, n = 40, as
+    FReD lists. Studies 2 and 4 (f2, f3) are the other tests of the main claim
+    and Study 1 (f4) the construal step it rests on. Each effect is the main
+    effect of distance in a distance (between people) by story (within people)
+    mixed ANOVA, so the df check uses the between-groups form F(1, n-2).
+    Studies 1 and 4 say people were randomly assigned; Studies 2 and 3 don't
+    say how people were assigned (assignment not described), and no study
+    gives the n per condition. Study 1 prints F(1,36) for 39 people (37 would
+    fit) and r = .14, though F(1,36) = 5.87 implies r near .37. Study 2 prints
+    r = .38 and p < .01 for F(1,56) = 6.53, which implies r near .32 and p near
+    .013. These are recorded as printed. No preregistration is mentioned.
+
+declared:
+  funding:
+    status: funded
+    funders: [{name: United States-Israel Binational Science Foundation, grant: "2001-057"}]
+    quote: "This research was supported by a United States-Israel Binational Science Foundation Grant"
+
+samples:
+  - id: eyal2008.s1
+    n: 39
+    population: {as_written: "psychology undergraduates (33 women) from Ben-Gurion University in Israel", concept: undergraduates}
+    place: IL
+    lab: eyal-liberman-trope
+    receipt:
+      quote: {exact: "Thirty-nine psychology undergraduates (33 women) from Ben-Gurion University in Israel participated in the study for course credit"}
+  - id: eyal2008.s2
+    n: 58
+    population: {as_written: "Psychology undergraduate students (39 women) from Tel Aviv University", concept: undergraduates}
+    place: IL
+    lab: eyal-liberman-trope
+    receipt:
+      quote: {exact: "Participants were 58 Psychology undergraduate students (39 women) from Tel Aviv University who participated for course credit"}
+  - id: eyal2008.s3
+    n: 40
+    population: {as_written: "workers in a security services organization in Israel who volunteered", concept: employees}
+    place: IL
+    lab: eyal-liberman-trope
+    receipt:
+      quote: {exact: "Participants were 40 (29 women) workers in a security services organization in Israel who volunteered to participate in the study"}
+  - id: eyal2008.s4
+    n: 47
+    population: {as_written: "psychology undergraduate students from Ben-Gurion University", concept: undergraduates}
+    place: IL
+    lab: eyal-liberman-trope
+    receipt:
+      quote: {exact: "psychology undergraduate students from Ben-Gurion University, participating for course credit"}
+
+findings:
+  - id: eyal2008.f1
+    label: Harmless taboo acts are judged more wrong from another person's perspective than from one's own (Study 3)
+    sample: eyal2008.s3
+    estimand:
+      outcome: {as_written: "wrongness of the actions (1-5 scale, reverse scored)", concept: eyal2008-wrongness-rating}
+      intervention: {as_written: "another persons' perspective (high social distance)", concept: eyal2008-other-perspective}
+      comparison: {as_written: "one's own perspective (low social distance)", concept: eyal2008-own-perspective}
+      population: {as_written: "workers in a security services organization", concept: employees}
+    test: {kind: F, statistic: "5.29", df: [1, 38], p: "<.05", design: {kind: independent}}
+    estimate: {measure: correlation, value: ".35", direction: intervention_higher}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: >-
+      Third person M = 4.27 (SD = .47), first person M = 3.88 (SD = .60); n per
+      condition not given. Distance by story interaction F < 1. Assignment to
+      perspective not described.
+    where:
+      - {form: text, section: "Study 3 > Results and discussion"}
+      - {form: figure, figure: 2}
+    receipt:
+      quote: {exact: "indicated that actions were judged as more wrong from a third person perspective"}
+
+  - id: eyal2008.f2
+    label: Harmless taboo acts are judged more wrong when imagined next year than tomorrow (Study 2)
+    sample: eyal2008.s2
+    estimand:
+      outcome: {as_written: "wrongness ratings of the actions (-5 to +5, sign reversed)", concept: eyal2008-wrongness-rating}
+      intervention: {as_written: "distant future condition (next year)", concept: eyal2008-distant-future}
+      comparison: {as_written: "near future condition (tomorrow)", concept: eyal2008-near-future}
+      population: {as_written: "Psychology undergraduate students", concept: undergraduates}
+    test: {kind: F, statistic: "6.53", df: [1, 56], p: "<.01", design: {kind: independent}}
+    estimate: {measure: correlation, value: ".38", direction: intervention_higher}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: >-
+      Distant future M = 4.12 (SD = .80), near future M = 3.41 (SD = 1.24); n
+      per condition not given. Interaction F < 1. Assignment to condition not
+      described.
+    where:
+      - {form: text, section: "Study 2 > Results and discussion"}
+      - {form: figure, figure: 1}
+    receipt:
+      quote: {exact: "distant future transgressions were judged as more wrong"}
+
+  - id: eyal2008.f3
+    label: Good acts with mitigating details are judged more virtuous when imagined next year than tomorrow (Study 4)
+    sample: eyal2008.s4
+    estimand:
+      outcome: {as_written: "virtuousness ratings (1-7)", concept: eyal2008-virtuousness-rating}
+      intervention: {as_written: "a year from now (high temporal distance)", concept: eyal2008-distant-future}
+      comparison: {as_written: "tomorrow (low temporal distance)", concept: eyal2008-near-future}
+      population: {as_written: "psychology undergraduate students", concept: undergraduates}
+    test: {kind: F, statistic: "7.65", df: [1, 45], p: "<.01", design: {kind: independent}}
+    estimate: {measure: correlation, value: ".38", direction: intervention_higher}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: >-
+      Distant future M = 4.71 (SD = .82), near future M = 3.97 (SD = .99); n
+      per condition not given. Interaction F(2,45) = 1.20, p > .05.
+    where:
+      - {form: text, section: "Study 4 > Results and discussion"}
+      - {form: figure, figure: 3}
+    receipt:
+      quote: {exact: "participants judged the events as more virtuous in the distant future"}
+
+  - id: eyal2008.f4
+    label: Taboo acts imagined next year are more often described by the moral principle they break (Study 1)
+    sample: eyal2008.s1
+    estimand:
+      outcome: {as_written: "level of restatement chosen (low-level 0, high-level 1)", concept: eyal2008-high-level-restatement}
+      intervention: {as_written: "distant future condition (next year)", concept: eyal2008-distant-future}
+      comparison: {as_written: "near future condition (tomorrow)", concept: eyal2008-near-future}
+      population: {as_written: "psychology undergraduates", concept: undergraduates}
+    test: {kind: F, statistic: "5.87", df: [1, 36], p: "<.05", design: {kind: independent}}
+    estimate: {measure: correlation, value: ".14", direction: intervention_higher}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: >-
+      Distant future M = .81 (SD = .21), near future M = .64 (SD = .20); n per
+      condition not given. The df (1, 36) don't fit 39 people, and r = .14 is
+      printed split across a line break ("r = ." then "14").
+    where: [{form: text, section: "Study 1 > Results and discussion"}]
+    receipt:
+      quote: {exact: "distant future transgressions were identified in more high-level terms"}
+
+conclusions:
+  - id: eyal2008.c1
+    says: Immoral acts are judged more harshly, and moral acts more favourably, when they are psychologically distant (in time or socially) than when they are near.
+    scope: {intervention: eyal2008-psychological-distance, outcome: eyal2008-moral-judgment-extremity, population: undergraduates}
+    where: [{form: text, section: General discussion}]
+    receipt:
+      quote: {exact: "We showed that moral transgressions are judged more harshly and moral acts more virtuously when the acts are psychologically distant than near."}
+  - id: eyal2008.c2
+    says: People apply their moral principles more readily to distant acts than to near ones, where mitigating circumstances weigh more.
+    hedged: true
+    scope: {intervention: eyal2008-psychological-distance, outcome: eyal2008-high-level-restatement, population: undergraduates}
+    where: [{form: text, section: Abstract}]
+    receipt:
+      quote: {exact: "The findings suggest that people more readily apply their moral principles to distant rather than proximal behaviors."}
+
+links:
+  - {id: eyal2008.l1, from: eyal2008.f1, to: eyal2008.c1, role: supports}
+  - {id: eyal2008.l2, from: eyal2008.f2, to: eyal2008.c1, role: supports}
+  - {id: eyal2008.l3, from: eyal2008.f3, to: eyal2008.c1, role: supports}
+  - {id: eyal2008.l4, from: eyal2008.f4, to: eyal2008.c2, role: supports}
+  - {id: eyal2008.l5, from: eyal2008.c1, to: eyal2008.c2, role: supports}

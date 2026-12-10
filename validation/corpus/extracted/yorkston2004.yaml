@@ -1,0 +1,138 @@
+# Layer 1: Yorkston and Menon (2004), Journal of Consumer Research. No licence
+# is stated on the copy, so only numbers and short quotes are kept. Extracted
+# from the original only, for the validation test (validation/PLAN.md). The
+# PDF's text layer prints "=" as "p" and "<" as "!"; test values were read off
+# the page images (pp. 46-48).
+source: yorkston2004
+kind: paper
+year: 2004
+extracted:
+  by: claude-opus-5-5 (Anthropic), working by hand in a Claude Code session
+  date: 2026-12-10
+  checked_by_person: false
+  note: >-
+    FReD case P1-047 (f1). The test and n match FReD (F(1, 121) = 4.34,
+    126). f1 is a simple-effects 2 x 2 ANCOVA within the condition where the
+    test-or-true information came with the name, yet its df (1, 121) fit all
+    126 people in a four-cell model with one covariate, not the half in that
+    condition; the paper doesn't say how many were in it, so no df design is
+    recorded for f1. f2 and f3 are terms of the full 2 x 2 x 2 ANCOVA (seven
+    terms plus the covariate) and f4 of study 2's 2 x 2 x 2 ANOVA (seven
+    terms), coded as regression terms with that many predictors. Both studies
+    are between-subjects; how people were assigned isn't described (assignment
+    not described). Both three-way interactions (f3, f4) are printed as
+    F = 3.84 with p < .05 (checked on the page images), though F = 3.84 on
+    117 or 103 df gives p of about .052. No preregistration is mentioned. No
+    group sizes, SDs or effect sizes are printed.
+
+samples:
+  - id: yorkston2004.s1
+    n: 126
+    population: {as_written: "undergraduate students in a large northeastern university (partial course credit)", concept: undergraduates}
+    place: US
+    lab: yorkston-menon
+    receipt:
+      quote: {exact: "One hundred and twenty-six undergraduate students in a large northeastern university participated in the study for partial course credit."}
+  - id: yorkston2004.s2
+    n: 111
+    population: {as_written: "undergraduate students in a large West Coast university (partial course credit)", concept: undergraduates}
+    place: US
+    lab: yorkston-menon
+    receipt:
+      quote: {exact: "One hundred and eleven undergraduate students in a large West Coast university participated in the study for partial course credit."}
+
+findings:
+  - id: yorkston2004.f1
+    label: When told at once that the brand name was real, people rated Frosh creamier than Frish; when told it was a test name, they didn't (study 1, simultaneous condition)
+    sample: yorkston2004.s1
+    estimand:
+      outcome: {as_written: "Attribute Perception Index (creaminess, richness, smoothness)", concept: yorkston2004-attribute-perception}
+      intervention: {as_written: "true name vs test name, given simultaneously with the brand name (by Frosh vs Frish)", concept: yorkston2004-name-said-diagnostic}
+      population: {as_written: "undergraduate students", concept: undergraduates}
+    test: {kind: F, statistic: "4.34", df: [1, 121], p: "<.05"}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: >-
+      Brand name x diagnosticity interaction. Main effect of brand name in this condition
+      F(1, 121) = 10.07, p < .01. True name: Frosh 5.06 vs Frish 4.25, contrast F(1, 122) =
+      4.43, p < .05. Test name: Frish 4.36 vs Frosh 4.08, contrast F < 1.
+    where:
+      - {form: text, section: "Study 1 > Results > Hypotheses Tests > Attribute Perception Index"}
+      - {form: figure, figure: 1}
+    receipt:
+      quote: {exact: "This ANCOVA revealed a significant two-way interaction"}
+
+  - id: yorkston2004.f2
+    label: People rated the ice cream creamier, richer and smoother when it was called Frosh rather than Frish (study 1)
+    sample: yorkston2004.s1
+    estimand:
+      outcome: {as_written: "Attribute Perception Index", concept: yorkston2004-attribute-perception}
+      intervention: {as_written: "Frosh", concept: yorkston2004-back-vowel-name}
+      comparison: {as_written: "Frish", concept: yorkston2004-front-vowel-name}
+      population: {as_written: "undergraduate students", concept: undergraduates}
+    test: {kind: F, statistic: "9.51", df: [1, 117], p: "<.01", design: {kind: regression_term, predictors: 8}}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: >-
+      Main effect of brand name in the 2 x 2 x 2 ANCOVA (involvement in the category as
+      covariate). When the information came after the name: Frosh 5.00 vs Frish 4.09,
+      F(1, 118) = 9.94, p < .01.
+    where:
+      - {form: text, section: "Study 1 > Results > Hypotheses Tests > Attribute Perception Index"}
+      - {form: figure, figure: 1}
+    receipt:
+      quote: {exact: "the main effect of brand name was significant"}
+
+  - id: yorkston2004.f3
+    label: Being told the name was only a test name removed the Frosh-Frish difference only when told at once, not afterwards (study 1)
+    sample: yorkston2004.s1
+    estimand:
+      outcome: {as_written: "Attribute Perception Index", concept: yorkston2004-attribute-perception}
+      intervention: {as_written: "brand name x diagnosticity x timing", concept: yorkston2004-discounting-pattern}
+      population: {as_written: "undergraduate students", concept: undergraduates}
+    test: {kind: F, statistic: "3.84", df: [1, 117], p: "<.05", design: {kind: regression_term, predictors: 8}}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: Three-way interaction in the 2 x 2 x 2 ANCOVA. The same three-way interaction on the Brand Evaluation Index was F(1, 118) = 4.78, p < .05.
+    where:
+      - {form: text, section: "Study 1 > Results > Hypotheses Tests > Attribute Perception Index"}
+      - {form: figure, figure: 1}
+    receipt:
+      quote: {exact: "revealed the predicted three-way interaction"}
+
+  - id: yorkston2004.f4
+    label: Under cognitive load, people could not discount a test name and still rated Frosh higher (study 2)
+    sample: yorkston2004.s2
+    estimand:
+      outcome: {as_written: "Attribute Perception Index", concept: yorkston2004-attribute-perception}
+      intervention: {as_written: "brand name x diagnosticity x cognitive capacity", concept: yorkston2004-discounting-pattern}
+      population: {as_written: "undergraduate students", concept: undergraduates}
+    test: {kind: F, statistic: "3.84", df: [1, 103], p: "<.05", design: {kind: regression_term, predictors: 7}}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: >-
+      Three-way interaction in the 2 x 2 x 2 ANOVA; main effect of brand name F(1, 103) =
+      8.03, p < .01. Normal capacity: brand x diagnosticity F(1, 107) = 4.84, p < .05.
+      Impaired capacity: only a brand name effect, Frosh 62.4 vs Frish 50.0, F(1, 107) =
+      7.81, p < .01.
+    where:
+      - {form: text, section: "Study 2 > Results > Hypotheses Tests"}
+      - {form: figure, figure: 2}
+    receipt:
+      quote: {exact: "participants were unable to actively discount the brand name information when they were cognitively impaired"}
+
+conclusions:
+  - id: yorkston2004.c1
+    says: Consumers infer product attributes from the sounds (phonemes) of a brand name and evaluate the brand accordingly.
+    scope: {intervention: yorkston2004-back-vowel-name, outcome: yorkston2004-attribute-perception, population: undergraduates}
+    where: [{form: text, section: Abstract}]
+    receipt:
+      quote: {exact: "consumers use information they gather from phonemes in brand names to infer product attributes and to evaluate brands"}
+  - id: yorkston2004.c2
+    says: The effect of a brand name's sounds is automatic, uncontrollable, outside awareness and effortless, unless the name is discredited as it is first encountered.
+    scope: {intervention: yorkston2004-name-said-diagnostic, outcome: yorkston2004-attribute-perception, population: undergraduates}
+    where: [{form: text, section: Abstract}, {form: text, section: General Discussion}]
+    receipt:
+      quote: {exact: "the manner in which phonetic effects of brand names manifest is automatic in as much as it is uncontrollable, outside awareness and effortless"}
+
+links:
+  - {id: yorkston2004.l1, from: yorkston2004.f2, to: yorkston2004.c1, role: supports}
+  - {id: yorkston2004.l2, from: yorkston2004.f1, to: yorkston2004.c2, role: supports}
+  - {id: yorkston2004.l3, from: yorkston2004.f3, to: yorkston2004.c2, role: supports}
+  - {id: yorkston2004.l4, from: yorkston2004.f4, to: yorkston2004.c2, role: supports}

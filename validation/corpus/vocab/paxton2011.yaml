@@ -1,0 +1,15 @@
+concepts:
+  - id: paxton2011-crt-first
+    label: doing the Cognitive Reflection Test before judging moral dilemmas
+  - id: paxton2011-dilemmas-first
+    label: doing the Cognitive Reflection Test after judging the dilemmas
+  - id: paxton2011-utilitarian-judgment
+    label: how acceptable people rate killing one person to save several (higher is more utilitarian)
+  - id: paxton2011-crt-utilitarian-correlation
+    label: how strongly CRT score goes with utilitarian moral judgment
+  - id: paxton2011-strong-argument-with-delay
+    label: the effect of a strong rather than weak argument when people must think about it for 2 minutes
+  - id: paxton2011-strong-argument-immediate
+    label: the same effect when people may answer straight away
+  - id: paxton2011-incest-acceptability
+    label: how morally acceptable people rate consensual incest between adult siblings

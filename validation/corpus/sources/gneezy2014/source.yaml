@@ -1,0 +1,22 @@
+# Layer 0: a pointer to the original as read for the validation test, never the paper itself.
+# Title, authors, journal and licence were checked against the copy when it was extracted.
+id: gneezy2014
+kind: paper
+doi: 10.1126/science.1253932
+title: Avoiding overhead aversion in charity
+authors:
+- Uri Gneezy
+- Elizabeth A. Keenan
+- Ayelet Gneezy
+year: 2014
+journal: Science, 346(6209), 632–635
+version: published
+licence: none stated on the copy
+files:
+- name: original.pdf
+  role: text
+  url: https://rady.ucsd.edu/_files/faculty-research/uri-gneezy/Science-2014-Gneezy-632-5.pdf
+  sha256: aedc766ee4eed103b2695c710d9aa8f21ea7ea8fd93095507a4f0b6d9218faef
+  retrieved: '2026-12-10'
+  retrieved_by: agent
+  note: 'found by a search agent; route: author_or_institution_repository; checked: PDF, 5 pages, title matches'

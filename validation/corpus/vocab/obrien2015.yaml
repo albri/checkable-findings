@@ -1,0 +1,17 @@
+concepts:
+  - id: obrien2015-post-secular
+    label: the post-secular perspective (a latent class) - favourable to both science and religion, but religious on creation and evolution
+  - id: obrien2015-traditional
+    label: the traditional perspective (a latent class) - prefers religion to science
+  - id: obrien2015-modern
+    label: the modern perspective (a latent class) - prefers science to religion
+  - id: obrien2015-accepts-evolution
+    label: answering that human beings developed from earlier species of animals
+  - id: obrien2015-science-benefits
+    label: judging that the benefits of scientific research outweigh its harms
+  - id: obrien2015-supports-abortion-rights
+    label: supporting a pregnant woman's right to obtain a legal abortion for any reason
+  - id: obrien2015-supports-stem-cell-funding
+    label: supporting government funding of research using embryonic stem cells
+  - id: obrien2015-life-issue-attitudes
+    label: attitudes on political issues where science and religion compete, such as abortion, stem cells and GM food

@@ -55,6 +55,15 @@ def test_df_must_fit_the_sample():
     assert note.status == "note" and "(4, 792)" in note.message
 
 
+def test_an_f_comparing_two_groups_has_one_numerator_df():
+    f = finding(test={"kind": "F", "statistic": "4.14", "df": [1, 198], "p": ".043",
+                      "design": {"kind": "independent"}})
+    assert checks.check_df(corpus_with(f), f).status == "ok"
+    paired = finding(test={"kind": "F", "statistic": "26.50", "df": [1, 14], "p": "<.001",
+                           "design": {"kind": "paired"}})
+    assert checks.check_df(corpus_with(paired, n=15), paired).status == "ok"
+
+
 def test_a_t_for_one_regression_term_has_one_df():
     term = finding(test={"kind": "t", "statistic": "0.163", "df": [2059], "p": ".871",
                          "design": {"kind": "regression_term", "predictors": 2}})
@@ -129,3 +138,9 @@ def test_a_meta_analysis_entry_is_compared_with_the_study_itself():
     assert entered("-0.42").status == "inconsistent"
     assert entered("0.22", positive_means="intervention_higher").status == "ok"
     assert entered("-0.22", to="other2019.f1").status == "note"
+
+
+def test_d_from_t_skips_a_t_with_no_printed_statistic():
+    r = finding(groups={"a": {"n": 40}, "b": {"n": 40}}, test={"kind": "t", "p": "<.05"},
+                estimate={"measure": "cohens_d", "value": "0.5"})
+    assert checks.check_d_from_t(r) is None

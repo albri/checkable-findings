@@ -1,0 +1,7 @@
+concepts:
+  - id: vanboven2007-anticipation
+    label: thinking about an emotional event that is (or is framed as) in the future
+  - id: vanboven2007-retrospection
+    label: thinking about the same kind of event when it is (or is framed as) in the past
+  - id: vanboven2007-current-emotion
+    label: how intense an emotion people report feeling right now while thinking about the event

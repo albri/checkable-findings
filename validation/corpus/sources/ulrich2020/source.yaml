@@ -1,0 +1,22 @@
+# Layer 0: a pointer to the original as read for the validation test, never the paper itself.
+# Title, authors, journal and licence were checked against the copy when it was extracted.
+id: ulrich2020
+kind: paper
+doi: 10.3758/s13414-020-02150-8
+title: "A bimodal extension of the Eriksen flanker task"
+authors:
+- "Rolf Ulrich"
+- "Laura Prislan"
+- "Jeff Miller"
+year: 2020
+journal: "Attention, Perception, & Psychophysics, 83(2), 790–799"
+version: published
+licence: CC BY 4.0
+files:
+- name: original.xml
+  role: text
+  url: https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7884581/fullTextXML
+  sha256: 7f4e2b71fdae5c48538e2acb3e604f63878957c84c6ec5ff63d66058dd740e9d
+  retrieved: '2026-12-10'
+  retrieved_by: agent
+  note: 'found by a search agent; route: europe_pmc; checked: XML 1.0 document text, 77 kB, title matches'

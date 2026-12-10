@@ -1,0 +1,165 @@
+# Layer 1: Zhao, Bülthoff and Bülthoff (2015/2016), Psychological Science.
+# The copy carries a CC BY-NC badge with no version; that is not CC BY, so
+# only numbers and short quotes are kept. Extracted from the original only,
+# for the validation test (validation/PLAN.md).
+source: zhao2015
+kind: paper
+year: 2015
+extracted:
+  by: claude-opus-5-5 (Anthropic), working by hand in a Claude Code session
+  date: 2026-12-10
+  checked_by_person: false
+  note: >-
+    FReD case P1-079 (f1). Congruency and alignment vary within people, trials
+    in random order (task order counterbalanced), so the within-person findings
+    are coded randomised_experiment. The paper's "Cohen's d" for the paired t
+    tests equals t divided by the square root of n (5.95 / sqrt 22 = 1.27), a
+    within-subject dz, so it goes in also_reported, not as an estimate; FReD's
+    d = 1.27 is this dz. f4 compares line patterns (Experiments 1a and 1b) with
+    dot patterns (Experiment 2): different people in different experiments, so
+    quasi_experiment. Its printed d = 0.74 is smaller than t and the group sizes
+    give (about 0.79). The authors planned 20 people per experiment and stopped
+    after testing everyone who registered (22 places); no preregistration is
+    mentioned.
+
+samples:
+  - id: zhao2015.s1
+    n: 22
+    population: {as_written: "people (10 males and 12 females; mean age = 26 years)", concept: participants-unspecified}
+    place: DE-BW
+    lab: bulthoff-tuebingen
+    receipt:
+      quote: {exact: "Twenty-two people participated in this experiment (10 males and 12 females; mean age = 26 years, SD = 4)."}
+  - id: zhao2015.s2
+    n: 20
+    population: {as_written: "people (8 males and 12 females; mean age = 29 years)", concept: participants-unspecified}
+    place: DE-BW
+    lab: bulthoff-tuebingen
+    receipt:
+      quote: {exact: "Twenty people participated in this experiment (8 males and 12 females; mean age = 29 years"}
+  - id: zhao2015.s3
+    n: 22
+    population: {as_written: "people (9 males and 13 females; mean age = 25 years)", concept: participants-unspecified}
+    place: DE-BW
+    lab: bulthoff-tuebingen
+    receipt:
+      quote: {exact: "Twenty-two people participated in this experiment (9 males and 13 females; mean age = 25 years, SD = 4)."}
+  - id: zhao2015.s4
+    n: 42
+    population: {as_written: "Experiments 1a and 1b combined", concept: participants-unspecified}
+    combines: [zhao2015.s1, zhao2015.s2]
+    lab: bulthoff-tuebingen
+    receipt:
+      quote: {exact: "Experiments 1a and 1b combined"}
+  - id: zhao2015.s5
+    n: 64
+    population: {as_written: "line patterns (Experiments 1a and 1b combined) and dot patterns (Experiment 2)", concept: participants-unspecified}
+    combines: [zhao2015.s1, zhao2015.s2, zhao2015.s3]
+    lab: bulthoff-tuebingen
+    receipt:
+      quote: {exact: "We found a larger holisticprocessing effect for line patterns"}
+
+findings:
+  - id: zhao2015.f1
+    label: Untrained people process line patterns holistically, like faces (aligned congruency effect, Experiment 1a)
+    sample: zhao2015.s1
+    estimand:
+      outcome: {as_written: "response sensitivity (d′) to the top part of aligned line patterns", concept: zhao2015-top-part-sensitivity}
+      intervention: {as_written: "congruent condition (bottom parts agree with the top-part relation)", concept: zhao2015-congruent-bottom}
+      comparison: {as_written: "incongruent condition", concept: zhao2015-incongruent-bottom}
+      population: {as_written: people, concept: participants-unspecified}
+    test: {kind: t, statistic: "5.95", df: [21], p: "<.001", design: {kind: paired}}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: >-
+      Printed as Cohen's d = 1.27 (equals t / sqrt(n), a within-subject dz). Not significant in the
+      misaligned condition, t(21) = 0.96, p = .348, d = 0.20; congruency by alignment interaction for line
+      patterns F(1, 21) = 22.80, p < .001, partial eta squared .52.
+    where:
+      - {form: text, section: "Experiment 1a > Results"}
+      - {form: figure, figure: 2}
+    receipt:
+      quote: {exact: "Again, a significant congruency effect was observed in the aligned condition"}
+
+  - id: zhao2015.f2
+    label: Line patterns are again processed holistically when faces and patterns are tested two months apart (Experiment 1b)
+    sample: zhao2015.s2
+    estimand:
+      outcome: {as_written: "response sensitivity (d′) to the top part of aligned line patterns", concept: zhao2015-top-part-sensitivity}
+      intervention: {as_written: "congruent condition", concept: zhao2015-congruent-bottom}
+      comparison: {as_written: "incongruent condition", concept: zhao2015-incongruent-bottom}
+      population: {as_written: people, concept: participants-unspecified}
+    test: {kind: t, statistic: "8.39", df: [19], p: "<.001", design: {kind: paired}}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: >-
+      Printed as Cohen's d = 1.88 (t / sqrt(n), a dz). Congruency by alignment interaction for line patterns
+      F(1, 19) = 85.53, p < .001, partial eta squared .82; the paper prints the misaligned line-pattern test as
+      t(21) = 0.85, though Experiment 1b had 20 people.
+    where:
+      - {form: text, section: "Experiment 1b > Results"}
+      - {form: figure, figure: 3}
+    receipt:
+      quote: {exact: "These results provide convincing evidence that line patterns with salient Gestalt information suffice to elicit facelike holistic processing."}
+
+  - id: zhao2015.f3
+    label: The holistic-processing effect is larger for line patterns than for faces in the same people (Experiments 1a and 1b)
+    sample: zhao2015.s4
+    estimand:
+      outcome: {as_written: "holistic-processing effect (congruency effect aligned minus misaligned, in d′)", concept: zhao2015-holistic-processing}
+      intervention: {as_written: "line patterns", concept: zhao2015-line-patterns}
+      comparison: {as_written: "human faces", concept: zhao2015-faces}
+      population: {as_written: people, concept: participants-unspecified}
+    test: {kind: t, statistic: "3.60", df: [41], p: "<.001", design: {kind: paired}}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: >-
+      Printed as Cohen's d = 0.56 (t / sqrt(n), a dz). Line patterns M = 1.20, SE = 0.13; faces M = 0.51
+      (1a) and 0.50 (1b). In Experiment 1a the alignment by congruency by task interaction was not significant,
+      F(1, 21) = 3.80, p = .065.
+    where:
+      - {form: text, section: "Experiment 2 > Results"}
+      - {form: figure, figure: 6}
+    receipt:
+      quote: {exact: "but smaller than that for the line patterns"}
+
+  - id: zhao2015.f4
+    label: Replacing lines with dots, which weakens the Gestalt cues, reduces holistic processing
+    sample: zhao2015.s5
+    estimand:
+      outcome: {as_written: "holistic-processing effect (congruency effect aligned minus misaligned, in d′)", concept: zhao2015-holistic-processing}
+      intervention: {as_written: "dot patterns (lines replaced with dots; Experiment 2)", concept: zhao2015-dot-patterns}
+      comparison: {as_written: "line patterns (Experiments 1a and 1b combined)", concept: zhao2015-line-patterns}
+      population: {as_written: people, concept: participants-unspecified}
+    groups:
+      dot patterns: {n: 22, mean: "0.50"}
+      line patterns: {n: 42, mean: "1.20"}
+    test: {kind: t, statistic: "3.00", df: [62], p: ".004", design: {kind: independent}}
+    estimate:
+      measure: cohens_d
+      value: "0.74"
+      direction: intervention_lower
+    design: {kind: quasi_experiment, preregistered: unclear}
+    also_reported: Line patterns SE = 0.13; dot patterns SE = 0.20. In Experiment 2 the dot patterns still showed holistic processing (aligned congruency effect t(21) = 4.00, p < .001).
+    where:
+      - {form: text, section: "Experiment 2 > Results"}
+      - {form: figure, figure: 6}
+    receipt:
+      quote: {exact: "weakening the connectedness, closure, and continuity information in line patterns reduces holistic processing of those patterns"}
+
+conclusions:
+  - id: zhao2015.c1
+    says: Nonface line patterns with salient Gestalt information are processed as holistically as faces, without any training.
+    scope: {intervention: zhao2015-line-patterns, outcome: zhao2015-holistic-processing, population: participants-unspecified}
+    where: [{form: text, section: Abstract}, {form: text, section: General Discussion}]
+    receipt:
+      quote: {exact: "can be processed as holistically as faces without any training"}
+  - id: zhao2015.c2
+    says: Weakening the Gestalt information in these patterns reduces holistic processing of them, so Gestalt information plays a crucial role.
+    scope: {intervention: zhao2015-dot-patterns, outcome: zhao2015-holistic-processing, population: participants-unspecified}
+    where: [{form: text, section: Abstract}]
+    receipt:
+      quote: {exact: "weakening the saliency of Gestalt information in these patterns reduced holistic processing of them"}
+
+links:
+  - {id: zhao2015.l1, from: zhao2015.f1, to: zhao2015.c1, role: supports}
+  - {id: zhao2015.l2, from: zhao2015.f2, to: zhao2015.c1, role: supports}
+  - {id: zhao2015.l3, from: zhao2015.f3, to: zhao2015.c1, role: supports}
+  - {id: zhao2015.l4, from: zhao2015.f4, to: zhao2015.c2, role: supports}

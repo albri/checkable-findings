@@ -1,0 +1,84 @@
+# Layer 1: Dai, Wertenbroch and Brendl (2008), Psychological Science. No licence
+# is stated on the copy, so only numbers and short quotes are kept. Extracted
+# from the original only, for the validation test (validation/PLAN.md). The
+# PDF's text layer turns the chi-square sign into "w" and "=" into "5"; the test
+# values were read off the page image.
+source: dai2008
+kind: paper
+year: 2008
+extracted:
+  by: claude-opus-5-5 (Anthropic), working by hand in a Claude Code session
+  date: 2026-12-10
+  checked_by_person: false
+  note: >-
+    FReD case P1-121 (f1). The odds ratio (3.28) matches FReD. FReD's n is 63
+    (68 recruited, 5 excluded); the chi-square itself is on 56 people, because
+    the 7 who estimated equal numbers were left out (footnote 2), so f1 sits on
+    a 56-person part of the 63. The category was set by a coin flip, so it is
+    coded randomised_experiment. No preregistration is mentioned. The two
+    further experiments in the Results are described without numbers and are
+    not extracted.
+
+samples:
+  - id: dai2008.s1
+    n: 63
+    population: {as_written: "Sorbonne University undergraduates", concept: undergraduates}
+    place: FR
+    lab: dai-wertenbroch-insead
+    excluded: Five participants who misunderstood which category was endowed.
+    receipt:
+      quote: {exact: "Five participants were excluded from the analysis because they misunderstood which category was endowed"}
+  - id: dai2008.s2
+    n: 56
+    population: {as_written: "participants who did not estimate equal numbers of birds and flowers", concept: undergraduates}
+    part_of: dai2008.s1
+    place: FR
+    lab: dai-wertenbroch-insead
+    excluded: Seven participants who estimated equal numbers of the two categories (4 flowers endowed, 3 birds endowed, from Fig. 1).
+    receipt:
+      quote: {exact: "we excluded participants who estimated equal numbers of birds and flowers"}
+
+findings:
+  - id: dai2008.f1
+    label: People paid for bird pictures were more likely to judge birds the less frequent category than people paid for flower pictures
+    sample: dai2008.s2
+    estimand:
+      outcome: {as_written: "underestimating the number of bird pictures relative to flower pictures", concept: dai2008-underestimate-endowed-category}
+      intervention: {as_written: "expected payment for bird pictures (birds endowed)", concept: dai2008-category-endowed}
+      comparison: {as_written: "expected payment for flower pictures (flowers endowed)", concept: dai2008-other-category-endowed}
+      population: {as_written: "Sorbonne University undergraduates", concept: undergraduates}
+    test: {kind: none, p: ".037"}
+    estimate:
+      measure: odds_ratio
+      value: "3.28"
+      direction: intervention_higher
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: >-
+      Chi-square(1, N = 56) = 4.51, p = .037, p-rep = .93. Birds endowed: 21 of 32 judged
+      birds fewer, 8 judged flowers fewer; flowers endowed: 15 of 31 judged flowers fewer,
+      12 judged birds fewer. Randomness ratings did not correlate with the ratio of
+      estimates (r = -.047, N = 63, p = .712). An ordinal regression on all cells gave
+      "similar results" (no numbers printed).
+    where:
+      - {form: text, section: Results}
+      - {form: figure, figure: 1}
+    receipt:
+      quote: {exact: "they were more likely to underestimate the number of bird pictures relative to flower pictures when they expected payment for bird pictures"}
+
+conclusions:
+  - id: dai2008.c1
+    says: People use the value of a class of objects to infer how frequent it is, judging more valuable classes to be less frequent.
+    scope: {intervention: dai2008-category-endowed, outcome: dai2008-underestimate-endowed-category, population: undergraduates}
+    where: [{form: text, section: Discussion}]
+    receipt:
+      quote: {exact: "People use the value of a class of objects to infer the frequency of that class."}
+  - id: dai2008.c2
+    says: The value heuristic works when frequencies are retrieved, not when the objects are encoded, since value was assigned only after the pictures were seen.
+    scope: {intervention: dai2008-category-endowed, outcome: dai2008-underestimate-endowed-category, population: undergraduates}
+    where: [{form: text, section: Discussion}]
+    receipt:
+      quote: {exact: "Our results implicate a judgment process at the stimulus-retrieval stage, rather than at the encoding stage"}
+
+links:
+  - {id: dai2008.l1, from: dai2008.f1, to: dai2008.c1, role: supports}
+  - {id: dai2008.l2, from: dai2008.f1, to: dai2008.c2, role: supports}

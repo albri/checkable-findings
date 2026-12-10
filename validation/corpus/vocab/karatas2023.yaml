@@ -1,0 +1,9 @@
+concepts:
+  - id: karatas2023-god-salience
+    label: being reminded of God, by writing about what God means in one's life
+  - id: karatas2023-low-god-salience
+    label: writing about one's day instead
+  - id: karatas2023-prefer-human-recommender
+    label: preferring a human's recommendation over an algorithm's (AI's), on a 0 to 100 scale
+  - id: karatas2023-ai-mysterious
+    label: having AI described as a black box whose decisions can't be explained, rather than as a system following rules its developers gave it

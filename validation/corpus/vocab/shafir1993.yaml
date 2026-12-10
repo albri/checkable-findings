@@ -1,0 +1,11 @@
+concepts:
+  - id: shafir1993-choose-frame
+    label: being asked which of two options to choose (award, prefer, vote for)
+  - id: shafir1993-reject-frame
+    label: being asked which of the same two options to reject (deny, cancel, give up, not vote for)
+  - id: shafir1993-ends-with-enriched
+    label: share of people whose decision leaves them with the enriched option (more pros and more cons)
+  - id: shafir1993-choose-plus-reject-share
+    label: the enriched option's share of choices plus its share of rejections, against the 100% that consistent preferences give
+  - id: shafir1993-feature-weighting
+    label: how much weight options' advantages and disadvantages get in a decision

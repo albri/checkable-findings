@@ -1,0 +1,17 @@
+concepts:
+  - id: bauer2012-consumer-cues
+    label: being exposed to consumer cues (luxury goods, "consumer" framing, materialistic words)
+  - id: bauer2012-neutral-cues
+    label: the same task with neutral cues ("individual" or "citizen" framing, neutral pictures or words)
+  - id: bauer2012-felt-responsibility
+    label: how responsible people feel for dealing with a shared-resource crisis
+  - id: bauer2012-depressed-affect
+    label: depressed mood on PANAS items
+  - id: bauer2012-self-enhancement-approach
+    label: automatic approach to words about wealth, image, success and power (EMA score)
+  - id: bauer2012-competitiveness
+    label: wanting to outdo other people (self-report)
+  - id: bauer2012-wellbeing-and-social-engagement
+    label: personal well-being and engagement with other people
+  - id: bauer2012-cooperation
+    label: cooperative engagement with other people

@@ -1,0 +1,141 @@
+# Layer 1: Shafir (1993), Memory & Cognition. No licence is stated on the
+# copy, so only numbers and short quotes are kept. Extracted from the original
+# only, for the validation test (validation/PLAN.md). Test values were read off
+# the page images: the scanned text layer garbles the Π symbols and some p
+# values (".(01)" is ".001" on the page).
+source: shafir1993
+kind: paper
+year: 1993
+extracted:
+  by: claude-opus-5-5 (Anthropic), working by hand in a Claude Code session
+  date: 2026-12-10
+  checked_by_person: false
+  note: >-
+    FReD cases P1-032 (f1) and P1-044 (f2). Each problem was given in two
+    versions (choose or reject) to two halves of the subjects; the paper doesn't
+    say how people were split, so these are coded randomised_experiment with
+    assignment not described. Group sizes per version aren't printed, only each
+    problem's N. Tests are z tests: kind none, with z in also_reported. No
+    effect size is printed; the percentages are in also_reported. Each subject
+    answered two or three problems on average, so the samples for different
+    problems may overlap; the paper doesn't say which problems went together.
+    In Problem 7 the elect-versus-reject comparison (21% vs 8%, z = 3.68) and
+    the share test (21 + 92 = 113, z = 2.31) test the same 13-point gap but are
+    printed with different z; only the FReD comparison is extracted. No
+    preregistration is mentioned.
+
+samples:
+  - id: shafir1993.s1
+    n: 398
+    population: {as_written: "Princeton University undergraduate volunteers, who were paid for their participation", concept: undergraduates}
+    place: US-NJ
+    lab: shafir-princeton
+    receipt:
+      quote: {exact: "Problem 7 (N = 398)"}
+  - id: shafir1993.s2
+    n: 279
+    population: {as_written: "Princeton University undergraduate volunteers, who were paid for their participation", concept: undergraduates}
+    place: US-NJ
+    lab: shafir-princeton
+    receipt:
+      quote: {exact: "Problem 4 (N = 279)"}
+  - id: shafir1993.s3
+    n: 170
+    population: {as_written: "Princeton University undergraduate volunteers, who were paid for their participation", concept: undergraduates}
+    place: US-NJ
+    lab: shafir-princeton
+    receipt:
+      quote: {exact: "Problem I (N = 170)"}
+  - id: shafir1993.s4
+    n: 172
+    population: {as_written: "Princeton University undergraduate volunteers, who were paid for their participation", concept: undergraduates}
+    place: US-NJ
+    lab: shafir-princeton
+    receipt:
+      quote: {exact: "Problem 2 (N = 172)"}
+
+findings:
+  - id: shafir1993.f1
+    label: The enriched candidate is chosen more often when people decide whom to vote for than when they decide whom not to vote for (Problem 7)
+    sample: shafir1993.s1
+    estimand:
+      outcome: {as_written: "share of subjects whose decision leaves the enriched candidate (Candidate B) elected", concept: shafir1993-ends-with-enriched}
+      intervention: {as_written: "asked which candidate to vote for", concept: shafir1993-choose-frame}
+      comparison: {as_written: "asked which candidate not to vote for", concept: shafir1993-reject-frame}
+      population: {as_written: undergraduates, concept: undergraduates}
+    test: {kind: none, p: "<.001"}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: 21% vs. 8%, z = 3.68. Candidate B was picked by 21% of those voting for and by 92% of those voting against.
+    where:
+      - {form: text, section: "Tests of choosing versus rejecting > Binary problems > Accentuating rejection (Problem 7)"}
+    receipt:
+      quote: {exact: "Candidate B's chances of being elected were more than two and a half times greater when subjects were deciding whom to elect"}
+
+  - id: shafir1993.f2
+    label: The enriched lottery is both chosen and given up more often than its fair share, summing to more than 100% (Problem 4)
+    sample: shafir1993.s2
+    estimand:
+      outcome: {as_written: "enriched lottery's share of choices plus rejections, against 100%", concept: shafir1993-choose-plus-reject-share}
+      intervention: {as_written: "choose version", concept: shafir1993-choose-frame}
+      comparison: {as_written: "give-up version", concept: shafir1993-reject-frame}
+      population: {as_written: undergraduates, concept: undergraduates}
+    test: {kind: none, p: "<.005"}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: Lottery 2 (80% to win $150, 20% to lose $10) chosen by 75% and given up by 50%, a share of 125; z = 4.12.
+    where:
+      - {form: text, section: "Tests of choosing versus rejecting > Binary problems > A simple recipe"}
+    receipt:
+      quote: {exact: "exceeds 100 in both cases (z = 4.12 and 2.83, respectively, p < .005 in both cases.)"}
+
+  - id: shafir1993.f3
+    label: The enriched parent is both awarded and denied custody more often than its fair share (Problem 1)
+    sample: shafir1993.s3
+    estimand:
+      outcome: {as_written: "Parent B's share of awards plus denials, against 100%", concept: shafir1993-choose-plus-reject-share}
+      intervention: {as_written: "award version", concept: shafir1993-choose-frame}
+      comparison: {as_written: "deny version", concept: shafir1993-reject-frame}
+      population: {as_written: undergraduates, concept: undergraduates}
+    test: {kind: none, p: "<.02"}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: Parent B awarded custody by 64% and denied it by 55%, a share of 119; z = 2.48. Award vs deny, 64% vs 45% end with Parent B, z = 2.49, p < .02.
+    where:
+      - {form: text, section: "Tests of choosing versus rejecting > Binary problems"}
+    receipt:
+      quote: {exact: "is significantly greater than the 100 that we would expect if choosing and rejecting were complementary"}
+
+  - id: shafir1993.f4
+    label: The enriched vacation spot is both preferred and cancelled more often than its fair share (Problem 2)
+    sample: shafir1993.s4
+    estimand:
+      outcome: {as_written: "Spot B's share of preferences plus cancellations, against 100%", concept: shafir1993-choose-plus-reject-share}
+      intervention: {as_written: "prefer version", concept: shafir1993-choose-frame}
+      comparison: {as_written: "cancel version", concept: shafir1993-reject-frame}
+      population: {as_written: undergraduates, concept: undergraduates}
+    test: {kind: none, p: "<.05"}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: Spot B preferred by 67% and cancelled by 48%, a share of 115; z = 2.05. Prefer vs cancel, 67% vs 52% end in Spot B, z = 2.0, p < .05.
+    where:
+      - {form: text, section: "Tests of choosing versus rejecting > Binary problems"}
+    receipt:
+      quote: {exact: "share of being preferred and rejected exceeds the expected 100"}
+
+conclusions:
+  - id: shafir1993.c1
+    says: An option with more positive and more negative features than another tends to be both chosen and rejected more often than it.
+    scope: {intervention: shafir1993-choose-frame, outcome: shafir1993-choose-plus-reject-share, population: undergraduates}
+    where: [{form: text, section: Abstract}]
+    receipt:
+      quote: {exact: "the enriched option tends to be chosen and rejected relatively more often than the impoverished option"}
+  - id: shafir1993.c2
+    says: Advantages weigh more when people choose than when they reject, and disadvantages weigh more when they reject than when they choose.
+    scope: {intervention: shafir1993-choose-frame, outcome: shafir1993-feature-weighting, population: undergraduates}
+    where: [{form: text, section: Concluding remarks}]
+    receipt:
+      quote: {exact: "advantages are weighted more heavily in choosing than in rejecting, and disadvantages weigh more heavily in rejecting than in choosing"}
+
+links:
+  - {id: shafir1993.l1, from: shafir1993.f2, to: shafir1993.c1, role: supports}
+  - {id: shafir1993.l2, from: shafir1993.f3, to: shafir1993.c1, role: supports}
+  - {id: shafir1993.l3, from: shafir1993.f4, to: shafir1993.c1, role: supports}
+  - {id: shafir1993.l4, from: shafir1993.f1, to: shafir1993.c2, role: supports}
+  - {id: shafir1993.l5, from: shafir1993.f2, to: shafir1993.c2, role: supports}

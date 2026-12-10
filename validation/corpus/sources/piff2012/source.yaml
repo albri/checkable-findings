@@ -1,0 +1,24 @@
+# Layer 0: a pointer to the original as read for the validation test, never the paper itself.
+# Title, authors, journal and licence were checked against the copy when it was extracted.
+id: piff2012
+kind: paper
+doi: 10.1073/pnas.1118373109
+title: Higher social class predicts increased unethical behavior
+authors:
+- Paul K. Piff
+- Daniel M. Stancato
+- Stéphane Côté
+- Rodolfo Mendoza-Denton
+- Dacher Keltner
+year: 2012
+journal: Proceedings of the National Academy of Sciences, 109(11), 4086–4091
+version: published
+licence: none stated on the copy
+files:
+- name: original.pdf
+  role: text
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3306667/
+  sha256: 99a7ad4c6d6b71756ae13cdac3f0d2bcc3eea4f73fefb51c9f076e4ebe1c4d4e
+  retrieved: '2026-12-10'
+  retrieved_by: agent
+  note: 'collected by Alex''s agents (inbox log); route: pmc; checked: PDF, 6 pages, title matches'

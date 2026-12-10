@@ -1,0 +1,21 @@
+# Layer 0: a pointer to the original as read for the validation test, never the paper itself.
+# Title, authors, journal and licence were checked against the copy when it was extracted.
+id: roozenbeek2019
+kind: paper
+doi: 10.1057/s41599-019-0279-9
+title: "Fake news game confers psychological resistance against online misinformation"
+authors:
+- "Jon Roozenbeek"
+- "Sander van der Linden"
+year: 2019
+journal: "Palgrave Communications, 5:65"
+version: published
+licence: "CC BY 4.0"
+files:
+- name: original.pdf
+  role: text
+  url: https://www.nature.com/articles/s41599-019-0279-9.pdf
+  sha256: 2e40659f7e36f4e588a3c57c3e5072e4dc03e69727c7db6e147a20465d095a1e
+  retrieved: '2026-12-10'
+  retrieved_by: agent
+  note: 'found by a search agent; route: publisher_oa; checked: PDF, 10 pages, title matches'

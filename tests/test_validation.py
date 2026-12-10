@@ -57,6 +57,12 @@ def test_a_freeze_is_written_once_and_must_still_match(root):
     assert "validation/PLAN.md has changed since the freeze" in validation.check_freeze(root, "v0")
 
 
+def test_a_freeze_pins_the_scoring_code_too(root):
+    """The pass test (Brier interval, AUC) must not change once outcomes are seen."""
+    pinned = validation.fingerprints(root, "v0")["code_sha256"]
+    assert {"confidence.py", "checks.py", "validation.py", "fred.py"} <= set(pinned)
+
+
 def test_predictions_made_under_other_rules_are_refused(root):
     predictions = validation.predict(root, SAMPLE, "v0")
     predictions[0]["rules_sha256"] = "0" * 64

@@ -1,0 +1,147 @@
+# Layer 1: Laugeson, Frankel, Mogil and Dillon (2009, published online 2008),
+# Journal of Autism and Developmental Disorders. No licence is stated on the
+# copy, so only numbers and short quotes are kept. Extracted from the original
+# only, for the validation test (validation/PLAN.md). The text layer prints
+# "<" as "\" and ">" as "["; values were read off the page images.
+source: laugeson2008
+kind: paper
+year: 2008
+extracted:
+  by: claude-opus-5-5 (Anthropic), working by hand in a Claude Code session
+  date: 2026-12-10
+  checked_by_person: false
+  note: >-
+    FReD case P1-076 (f1). f1 is the teen-reported hosted get-togethers (QPQ
+    Host) condition by time interaction, F(1,31) = 9.42, n = 33, as FReD
+    lists. The copy prints p < 0.025 for it (Table 4 likewise), though F(1,31)
+    = 9.42 implies about p = .004. Teens were randomly assigned to treatment
+    (17) or a delayed-treatment control (16); the comparison is the change
+    from week 1 to week 12. Each test is a follow-up ANOVA after a MANOVA on
+    the teen and parent measures, and the paper says 4 of 12 outcome measures
+    improved, so analyses_tried is 12. The copy is dated 2009 (volume 39) and
+    published online 2008. No trial registration is mentioned.
+
+declared:
+  funding:
+    status: funded
+    funders:
+      - {name: National Institutes of Health, grant: "T32-MH17140"}
+      - {name: National Institute of Mental Health, grant: "1U54MH068172"}
+    quote: "This research was supported by NIH Training Grant"
+
+samples:
+  - id: laugeson2008.s1
+    n: 33
+    population: {as_written: "teens between 13 and 17 years of age with ASD", concept: adolescents}
+    place: US-CA
+    lab: laugeson-frankel-ucla
+    excluded: three teens dropped out before completing the study
+    receipt:
+      quote: {exact: "Thirty-three teens between 13 and 17 years of age with ASD participated in and completed this study with their parents"}
+
+findings:
+  - id: laugeson2008.f1
+    label: Teens with autism in the PEERS programme hosted more get-togethers with friends than waiting-list controls
+    sample: laugeson2008.s1
+    estimand:
+      outcome: {as_written: "QPQ Host (teen report): hosted get-togethers over the previous month", concept: laugeson2008-hosted-get-togethers}
+      intervention: {as_written: "Treatment Group (PEERS)", concept: laugeson2008-peers-training}
+      comparison: {as_written: "Delayed Treatment Control Group", concept: laugeson2008-delayed-treatment}
+      population: {as_written: "teens with ASD", concept: adolescents}
+    groups:
+      treatment: {n: 17}
+      delayed_treatment_control: {n: 16}
+    test: {kind: F, statistic: "9.42", df: [1, 31], p: "<0.025", design: {kind: mixed_interaction, groups: 2, levels: 2}}
+    design: {kind: randomised_experiment, preregistered: unclear, analyses_tried: 12}
+    also_reported: >-
+      Condition by time interaction. Treatment pre 1.1 (SD 1.4), post 3.2
+      (2.2); control pre 0.6 (0.9), post 1.1 (1.3). Post hoc: treatment rose
+      (q3 = 9.37, p < 0.01), control did not (q3 = 2.23, ns). Parent-reported
+      hosted get-togethers are not among the significant results.
+    where:
+      - {form: text, section: Results}
+      - {form: table, table: 4, cell: "QPQ Host"}
+    receipt:
+      quote: {exact: "The Treatment Group showed a significant increase in hosted get-togethers"}
+
+  - id: laugeson2008.f2
+    label: Teens in the PEERS programme learned more of the social rules taught than waiting-list controls
+    sample: laugeson2008.s1
+    estimand:
+      outcome: {as_written: "Test of Adolescent Social Skills Knowledge (TASSK)", concept: laugeson2008-social-skills-knowledge}
+      intervention: {as_written: "Treatment Group (PEERS)", concept: laugeson2008-peers-training}
+      comparison: {as_written: "Delayed Treatment Control Group", concept: laugeson2008-delayed-treatment}
+      population: {as_written: "teens with ASD", concept: adolescents}
+    groups:
+      treatment: {n: 17}
+      delayed_treatment_control: {n: 16}
+    test: {kind: F, statistic: "30.62", df: [1, 31], p: "<0.0001", design: {kind: mixed_interaction, groups: 2, levels: 2}}
+    design: {kind: randomised_experiment, preregistered: unclear, analyses_tried: 12}
+    also_reported: >-
+      Treatment pre 13.3 (2.4), post 19.6 (1.4); control pre 12.6 (3.6), post
+      13.3 (3.8). The test was developed for this study (alpha 0.56).
+    where:
+      - {form: text, section: Results}
+      - {form: table, table: 4, cell: "TASSK"}
+    receipt:
+      quote: {exact: "the treatment group significantly improved in knowledge of social skills on the TASSK"}
+
+  - id: laugeson2008.f3
+    label: Teen-reported best-friendship quality differed in change between PEERS and waiting-list groups
+    sample: laugeson2008.s1
+    estimand:
+      outcome: {as_written: "Friendship Qualities Scale (FQS), teen report", concept: laugeson2008-friendship-quality}
+      intervention: {as_written: "Treatment Group (PEERS)", concept: laugeson2008-peers-training}
+      comparison: {as_written: "Delayed Treatment Control Group", concept: laugeson2008-delayed-treatment}
+      population: {as_written: "teens with ASD", concept: adolescents}
+    groups:
+      treatment: {n: 17}
+      delayed_treatment_control: {n: 16}
+    test: {kind: F, statistic: "4.38", df: [1, 31], p: "<0.05", design: {kind: mixed_interaction, groups: 2, levels: 2}}
+    design: {kind: randomised_experiment, preregistered: unclear, analyses_tried: 12}
+    also_reported: >-
+      Treatment pre 16.8 (3.4), post 17.2 (4.0), not a significant rise (q3 =
+      2.11, ns); control pre 18.1 (3.9), post 16.6 (4.6), a significant fall
+      (q3 = 3.80, p < 0.05).
+    where:
+      - {form: text, section: Results}
+      - {form: table, table: 4, cell: "FQS"}
+    receipt:
+      quote: {exact: "Friendship quality declined significantly in the Delayed Treatment Control Group"}
+
+  - id: laugeson2008.f4
+    label: Parents of teens in the PEERS programme rated their social skills as improved more than control parents did
+    sample: laugeson2008.s1
+    estimand:
+      outcome: {as_written: "SSRS Social Skills scale, parent report", concept: laugeson2008-parent-rated-social-skills}
+      intervention: {as_written: "Treatment Group (PEERS)", concept: laugeson2008-peers-training}
+      comparison: {as_written: "Delayed Treatment Control Group", concept: laugeson2008-delayed-treatment}
+      population: {as_written: "teens with ASD", concept: adolescents}
+    groups:
+      treatment: {n: 17}
+      delayed_treatment_control: {n: 16}
+    test: {kind: F, statistic: "4.24", df: [1, 31], p: "<0.05", design: {kind: mixed_interaction, groups: 2, levels: 2}}
+    design: {kind: randomised_experiment, preregistered: unclear, analyses_tried: 12}
+    authors_caveat: Parent ratings may be biased because parents took part in the intervention; teacher ratings, returned for only 13 of 33 teens, did not differ significantly.
+    also_reported: >-
+      Treatment pre 80.2 (8.8), post 89.7 (12.1); control pre 77.9 (12.1),
+      post 79.8 (11.7).
+    where:
+      - {form: text, section: Results}
+      - {form: table, table: 4, cell: "SSRS social skills"}
+    receipt:
+      quote: {exact: "The Condition X Time interaction for the SSRS social skills scale was the only parent reported scale to reach significance"}
+
+conclusions:
+  - id: laugeson2008.c1
+    says: Compared with a delayed-treatment control group, teens with autism in the PEERS programme improved their knowledge of social skills, hosted more get-togethers and were rated by parents as more socially skilled.
+    scope: {intervention: laugeson2008-peers-training, outcome: laugeson2008-friendship-and-social-skills, population: adolescents}
+    where: [{form: text, section: Abstract}, {form: text, section: Discussion}]
+    receipt:
+      quote: {exact: "the treatment group significantly improved their knowledge of social skills, increased frequency of hosted get-togethers, and improved overall social skills as reported by parents"}
+
+links:
+  - {id: laugeson2008.l1, from: laugeson2008.f1, to: laugeson2008.c1, role: supports}
+  - {id: laugeson2008.l2, from: laugeson2008.f2, to: laugeson2008.c1, role: supports}
+  - {id: laugeson2008.l3, from: laugeson2008.f3, to: laugeson2008.c1, role: supports}
+  - {id: laugeson2008.l4, from: laugeson2008.f4, to: laugeson2008.c1, role: supports}

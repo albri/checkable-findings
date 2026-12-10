@@ -1,0 +1,130 @@
+# Layer 1: Shariff, Greene, Karremans, Luguri, Clark, Schooler, Baumeister and
+# Vohs (2014), Psychological Science. The copy (a repository copy of the
+# publisher's version) states only that it is published under article 25fa of
+# the Dutch copyright act, so only numbers and short quotes are kept.
+# Extracted from the original only, for the validation test
+# (validation/PLAN.md).
+source: shariff2014
+kind: paper
+year: 2014
+extracted:
+  by: claude-opus-5-5 (Anthropic), working by hand in a Claude Code session
+  date: 2026-12-10
+  checked_by_person: false
+  note: >-
+    FReD case P1-109 (f1), with FReD's numbers (d = 0.45, n = 88). The copy
+    opens with the authors' 2017 corrigendum: the b path in the Study 3
+    mediation figure should be +0.50, not -0.50, the coefficients are
+    unstandardised, and the Study 3 manipulation check used the older FAD
+    scale. None of the extracted numbers is changed by it. Study 3 doesn't
+    say how people were assigned to the two sets of articles (assignment not
+    described); Study 2 says they were randomly assigned. Group sizes are not
+    printed in either study. No preregistration is mentioned; the materials
+    are public (osf.io/dy3pm).
+
+declared:
+  funding:
+    status: funded
+    funders:
+      - {name: John D. and Catherine T. MacArthur Foundation, grant: Award 07-89249-000-HCD}
+      - {name: Regents of the University of California}
+      - {name: John Templeton Foundation}
+    quote: "This project was supported in part by the John D. and Catherine"
+  conflicts:
+    status: none_declared
+    quote: "The authors declared that they had no conflicts of interest"
+  data:
+    status: not_stated
+    detail: The materials, not the data, are said to be public at osf.io/dy3pm.
+
+samples:
+  - id: shariff2014.s1
+    n: 88
+    population: {as_written: "undergraduates participated for partial course credit", concept: undergraduates}
+    lab: shariff-greene-vohs
+    excluded: 4 of 91 (3 for suspicion, 1 for admitted intoxication)
+    receipt:
+      quote: {exact: "which left a final sample of 88 participants"}
+  - id: shariff2014.s2
+    n: 46
+    population: {as_written: "students participated for partial course credit", concept: undergraduates}
+    lab: shariff-greene-vohs
+    receipt:
+      quote: {exact: "Forty-six students (30 female; mean age"}
+
+findings:
+  - id: shariff2014.f1
+    label: Reading about mechanistic neuroscience led to shorter recommended prison sentences (Study 3)
+    sample: shariff2014.s1
+    estimand:
+      intervention: {as_written: "neuroscience articles (brain-imaging studies dissociating motor actions from conscious intention)", concept: shariff2014-neuroscience-articles}
+      comparison: {as_written: "neutral articles on nuclear power and natural headache remedies", concept: shariff2014-neutral-articles}
+      outcome: {as_written: "recommended prison sentence (1-7) for a rehabilitated offender", concept: shariff2014-retributive-punishment}
+      population: {as_written: undergraduates, concept: undergraduates}
+    test: {kind: t, statistic: "2.09", df: [86], p: ".04", design: {kind: independent}}
+    estimate: {measure: cohens_d, value: "0.45", direction: intervention_lower}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: M = 3.10 (SD = 1.48) neuroscience vs M = 3.83 (SD = 1.77) neutral; group sizes not printed.
+    where:
+      - {form: text, section: "Study 3 > Results > Punishment and blameworthiness"}
+      - {form: figure, figure: 1}
+    receipt:
+      quote: {exact: "participants who read the neuroscience articles recommended significantly shorter prison sentences than did participants who read the other science articles"}
+
+  - id: shariff2014.f2
+    label: Reading an anti-free-will passage led to lighter recommended prison sentences (Study 2)
+    sample: shariff2014.s2
+    estimand:
+      intervention: {as_written: "anti-free-will passage from Crick's The Astonishing Hypothesis", concept: shariff2014-anti-free-will-passage}
+      comparison: {as_written: "neutral passage", concept: shariff2014-neutral-passage}
+      outcome: {as_written: "recommended prison sentence (1-7) for a rehabilitated offender", concept: shariff2014-retributive-punishment}
+      population: {as_written: students, concept: undergraduates}
+    test: {kind: t, statistic: "2.71", df: [44], p: "<.05", design: {kind: independent}}
+    estimate: {measure: cohens_d, value: "0.82", direction: intervention_lower}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: M = 2.91 (SD = 1.08) anti-free-will vs M = 3.96 (SD = 1.49) neutral; group sizes not printed.
+    where:
+      - {form: text, section: "Study 2 > Results"}
+      - {form: figure, figure: 1}
+    receipt:
+      quote: {exact: "participants who read the anti-free-will passage recommended significantly lighter prison sentences"}
+
+  - id: shariff2014.f3
+    label: Reading about mechanistic neuroscience made an offender seem less blameworthy (Study 3)
+    sample: shariff2014.s1
+    estimand:
+      intervention: {as_written: "neuroscience articles", concept: shariff2014-neuroscience-articles}
+      comparison: {as_written: "neutral articles", concept: shariff2014-neutral-articles}
+      outcome: {as_written: "the offender's blameworthiness (1-7)", concept: shariff2014-blameworthiness}
+      population: {as_written: undergraduates, concept: undergraduates}
+    test: {kind: t, statistic: "2.40", df: [86], p: ".02", design: {kind: independent}}
+    estimate: {measure: cohens_d, value: "0.52", direction: intervention_lower}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: >-
+      M = 5.48 (SD = 1.17) neuroscience vs M = 6.03 (SD = 0.92) neutral.
+      Blameworthiness mediated the effect on sentences (bootstrap 95% CI
+      [-0.68, -0.03]).
+    where: [{form: text, section: "Study 3 > Results > Punishment and blameworthiness"}]
+    receipt:
+      quote: {exact: "and blamed the transgressor less"}
+
+conclusions:
+  - id: shariff2014.c1
+    says: Moving people away from belief in free will, toward a mechanistic view of human behaviour, reduces their support for retributive punishment.
+    scope: {intervention: shariff2014-mechanistic-view, outcome: shariff2014-retributive-punishment, population: undergraduates}
+    where: [{form: text, section: General Discussion}]
+    receipt:
+      quote: {exact: "shifting from a belief in free will toward a mechanistic view of human behavior reduces support for retributive punishment"}
+
+  - id: shariff2014.c2
+    says: Reading about mechanistic neuroscience lowers how blameworthy an offender seems, and this accounts for the lighter sentences.
+    scope: {intervention: shariff2014-neuroscience-articles, outcome: shariff2014-blameworthiness, population: undergraduates}
+    where: [{form: text, section: "Study 3 > Results > Mediation"}]
+    receipt:
+      quote: {exact: "perceived blameworthiness mediated the effect of condition on sentencing recommendations"}
+
+links:
+  - {id: shariff2014.l1, from: shariff2014.f1, to: shariff2014.c1, role: supports}
+  - {id: shariff2014.l2, from: shariff2014.f2, to: shariff2014.c1, role: supports}
+  - {id: shariff2014.l3, from: shariff2014.f3, to: shariff2014.c2, role: supports}
+  - {id: shariff2014.l4, from: shariff2014.f1, to: shariff2014.c2, role: supports}

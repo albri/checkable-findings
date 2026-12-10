@@ -1,0 +1,22 @@
+# Layer 0: a pointer to the original as read for the validation test, never the paper itself.
+# Title, authors, journal and licence were checked against the copy when it was extracted.
+id: nelson2009
+kind: paper
+doi: 10.1086/597030
+title: Enhancing the Television-Viewing Experience through Commercial Interruptions
+authors:
+- Leif D. Nelson
+- Tom Meyvis
+- Jeff Galak
+year: 2009
+journal: Journal of Consumer Research, 36(2), 160–172
+version: published (the typeset journal version, though the collection log called it an accepted manuscript)
+licence: none stated on the copy
+files:
+- name: original.pdf
+  role: text
+  url: https://interruptions.net/literature/Nelson-JConsumRes09.pdf
+  sha256: 881cbb8fbe067dbd07fc687c45e1b973cc1a730a307827ff103fb9f7166d1dd7
+  retrieved: '2026-12-10'
+  retrieved_by: agent
+  note: 'found by a search agent; route: other_repository; checked: PDF, 13 pages, title matches'

@@ -1,0 +1,66 @@
+# Layer 1: Pigott et al., "Outcome-Reporting Bias in Education Research"
+# (Educational Researcher, 2013). The copy is a
+# pre-publication author manuscript with a repository cover page, licensed
+# CC BY-NC-ND 3.0; quotes are kept short anyway. Extracted from the copy only,
+# for the validation test.
+source: pigott2013
+kind: paper
+year: 2013
+extracted:
+  by: claude-opus-5-5 (Anthropic), working by hand in a Claude Code session
+  date: 2026-12-10
+  checked_by_person: false
+  note: >-
+    FReD cases P1-007 (f1). The Mantel-Haenszel odds ratio 2.41 over 79
+    dissertation-publication pairs. n (79) counts dissertation-publication
+    pairs, not people; the pooled analysis covers 1,599 outcomes. No
+    shared-vocabulary population fits documents, so the sample uses a
+    paper-specific concept. Coded meta_analysis because the estimate pools
+    per-study 2 x 2 tables (stratified by study, with a homogeneity test); the
+    data are the authors' own coding of dissertations and articles, with no
+    manipulation. No test statistic or p is printed for the pooled odds ratio.
+    No preregistration is mentioned.
+
+samples:
+  - id: pigott2013.s1
+    n: 79
+    population: {as_written: "dissertations on education interventions with pre-K to grade 12 students that were subsequently published", concept: pigott2013-education-intervention-dissertations}
+    place: US
+    period: dissertations 2001-2005; published versions searched until May 2011
+    lab: pigott-loyola
+    receipt:
+      quote: {exact: "we identified 79 that were subsequently published"}
+
+findings:
+  - id: pigott2013.f1
+    label: Significant dissertation outcomes are more likely than non-significant ones to appear in the published article
+    sample: pigott2013.s1
+    estimand:
+      outcome: {as_written: "outcome appearing in the published version", concept: pigott2013-outcome-published}
+      exposure: {as_written: "statistically significant outcome in a dissertation", concept: pigott2013-significant-outcome}
+      comparison: {as_written: "non-statistically significant outcome", concept: pigott2013-nonsignificant-outcome}
+      population: {as_written: "dissertation-published paper matched pairs", concept: pigott2013-education-intervention-dissertations}
+    estimate: {measure: odds_ratio, value: "2.41", interval: ["1.79", "3.25"], direction: intervention_higher}
+    design: {kind: meta_analysis, preregistered: unclear}
+    also_reported: >-
+      Mantel-Haenszel weighted odds ratio over 79 pairs and 1,599 outcomes.
+      Risk ratio 1.30 (non-significant outcomes less likely to appear);
+      probability of being published .71 if significant, .29 if not.
+      Homogeneity not rejected, Q(78) = 72.3, p = .66. No moderator
+      (time to publication, sample size, number of tests, outcome type) was
+      significant, all p > .20 (Table 3).
+    where:
+      - {form: text, section: Results}
+    receipt:
+      quote: {exact: "The mean odds ratio was 2.41 (with a 95% confidence interval ranging from a low of 1.79 to a high of 3.25)"}
+
+conclusions:
+  - id: pigott2013.c1
+    says: Education researchers selectively leave non-significant outcomes out when they publish their dissertation studies.
+    scope: {exposure: pigott2013-significant-outcome, outcome: pigott2013-outcome-published, population: pigott2013-education-intervention-dissertations}
+    where: [{form: text, section: Abstract}]
+    receipt:
+      quote: {exact: "We find that non-significant outcomes were 30% more likely to be omitted from a published study than statistically significant ones."}
+
+links:
+  - {id: pigott2013.l1, from: pigott2013.f1, to: pigott2013.c1, role: supports}

@@ -1,0 +1,22 @@
+# Layer 0: a pointer to the original as read for the validation test, never the paper itself.
+# Title, authors, journal and licence were checked against the copy when it was extracted.
+id: mazar2008
+kind: paper
+doi: 10.1509/jmkr.45.6.633
+title: 'The Dishonesty of Honest People: A Theory of Self-Concept Maintenance'
+authors:
+- Nina Mazar
+- On Amir
+- Dan Ariely
+year: 2008
+journal: Journal of Marketing Research, 45(6), 633–644
+version: published
+licence: none stated on the copy
+files:
+- name: original.pdf
+  role: text
+  url: https://people.duke.edu/~dandan/webfiles/PapersDisHonesty/The%20Dishonesty%20of.pdf
+  sha256: a6a7c19feba5bd26e77f25965b3f1618b86175d1cda732998f82d54da501c3fd
+  retrieved: '2026-12-10'
+  retrieved_by: agent
+  note: 'found by a search agent; route: author_or_institution_repository; checked: PDF, 13 pages, title matches'

@@ -1,0 +1,150 @@
+# Layer 1: Semrow, Zou, Liu and Cheryan, Social Psychological and Personality
+# Science 11(3) (online 2019). The copy is the publisher's version from the
+# lab's site. No licence is stated on the copy, so only numbers and short
+# quotes are kept. Extracted from the copy only, for the validation test. The
+# text layer turns "=" into "¼" and drops the multiplication sign; test values
+# were read off the page images.
+source: semrow2019
+kind: paper
+year: 2019
+extracted:
+  by: claude-opus-5-5 (Anthropic), working by hand in a Claude Code session
+  date: 2026-12-10
+  checked_by_person: false
+  note: >-
+    FReD cases P1-103 (f1). Study 4, the sexual orientation x country-of-origin
+    interaction, F(1, 98) = 22.39. The paper gives N = 101 (as does FReD), but
+    df 98 in a 2 (between) x 2 (within) mixed ANOVA fit 100 people, and the
+    manipulation checks print t(99); no exclusion is described. n is kept at
+    the paper's 101. In Study 4 the within-subject factor was fully
+    counterbalanced, but how people were assigned to read about gay or straight
+    targets is not described. Studies 1, 2 and 4 say sample sizes, hypotheses
+    and analyses were preregistered; the Study 4 interaction is the stated
+    hypothesis. f2 (Study 1) and f3 (Study 2) are extra findings the main
+    conclusion rests on. Study 1's t has Welch df (342.95), which the schema
+    can't hold as an integer, so df are left out.
+
+declared:
+  funding:
+    status: none
+    quote: "The author(s) received no financial support for the research, authorship, and/or publication of this article."
+  conflicts:
+    status: none_declared
+    quote: "The author(s) declared no potential conflicts of interest with respect to the research, authorship, and/or publication of this article."
+  data:
+    status: public
+    where: https://osf.io/nt9mf/
+    quote: "Materials, data, and codebooks for all studies are available"
+
+samples:
+  - id: semrow2019.s1
+    n: 101
+    population: {as_written: "students recruited as part of the psychology subject pool (n = 44) or on campus (n = 57)", concept: university-students}
+    place: US-WA
+    lab: cheryan-uw
+    receipt:
+      quote: {exact: "were recruited as part of the psychology subject pool"}
+  - id: semrow2019.s2
+    n: 345
+    population: {as_written: "participants recruited in public places on campus", concept: participants-unspecified}
+    place: US-WA
+    lab: cheryan-uw
+    receipt:
+      quote: {exact: "recruited in public places on campus"}
+  - id: semrow2019.s3
+    n: 991
+    population: {as_written: "students in the psychology subject pool, in the lab (612) or online (379)", concept: undergraduates}
+    place: US-WA
+    lab: cheryan-uw
+    receipt:
+      quote: {exact: "Students in the psychology subject pool"}
+
+findings:
+  - id: semrow2019.f1
+    label: Gay, but not straight, men are seen as more American when their possible home country is less accepting of gay people (Study 4)
+    sample: semrow2019.s1
+    estimand:
+      outcome: {as_written: "American identity (1 = very Bodenian/Thamenian to 7 = very American)", concept: semrow2019-american-identity}
+      intervention: {as_written: "country of origin less accepting of gay people than the United States, for gay vs straight targets", concept: semrow2019-less-accepting-origin}
+      comparison: {as_written: "country of origin equally accepting of gay people", concept: semrow2019-equally-accepting-origin}
+      population: {as_written: students, concept: university-students}
+    test: {kind: F, statistic: "22.39", df: [1, 98], p: "<.001", design: {kind: mixed_interaction, groups: 2, levels: 2}}
+    design: {kind: randomised_experiment, preregistered: true}
+    also_reported: >-
+      Sexual orientation (between) x country of origin (within) interaction.
+      Gay targets: less accepting M = 4.82 (SD = 1.08) vs equally accepting
+      M = 4.03 (SD = 0.45), F(1, 98) = 28.86, p < .001, d_av = .95. Straight
+      targets: M = 3.89 vs 4.09, F(1, 98) = 1.74, p = .19. No effect size is
+      printed for the interaction.
+    where:
+      - {form: text, section: "Study 4 > Results and Discussion > Perceptions of American Identity"}
+      - {form: figure, figure: 3}
+    receipt:
+      quote: {exact: "gay targets were perceived as significantly more American when their potential country of origin was less accepting of gay people"}
+
+  - id: semrow2019.f2
+    label: A gay Asian American man is seen as more American than one whose orientation isn't given (Study 1)
+    sample: semrow2019.s2
+    estimand:
+      outcome: {as_written: "how American (nine items, 1-7)", concept: semrow2019-american-identity}
+      intervention: {as_written: "a gay Asian American man", concept: semrow2019-gay-target}
+      comparison: {as_written: "an Asian American man whose sexual orientation was unspecified", concept: semrow2019-orientation-unspecified}
+      population: {as_written: "people recruited on campus", concept: participants-unspecified}
+    test: {kind: t, statistic: "2.37", p: ".02"}
+    estimate: {measure: cohens_d, value: ".26", direction: intervention_higher}
+    design: {kind: randomised_experiment, preregistered: true}
+    also_reported: >-
+      Gay M = 5.40 (SD = 0.74), unspecified M = 5.21 (SD = 0.76);
+      t(342.95), df corrected for unequal variances. Group sizes not printed
+      (manipulation-check counts give 167 and 171 who answered it).
+    where:
+      - {form: text, section: "Study 1 > Results and Discussion > Perceptions of American Identity"}
+    receipt:
+      quote: {exact: "a gay Asian American man was perceived as significantly more American"}
+
+  - id: semrow2019.f3
+    label: Gay Asian Americans are seen as more American than Asian Americans whose orientation isn't given; no such effect for Whites (Study 2)
+    sample: semrow2019.s3
+    estimand:
+      outcome: {as_written: "American identity (1-7)", concept: semrow2019-american-identity}
+      intervention: {as_written: "gay Asian American targets", concept: semrow2019-gay-target}
+      comparison: {as_written: "Asian American targets whose sexual orientation was unspecified", concept: semrow2019-orientation-unspecified}
+      population: {as_written: "students in the psychology subject pool", concept: undergraduates}
+    test: {kind: F, statistic: "8.93", df: [1, 987], p: ".003"}
+    estimate: {measure: cohens_d, value: ".27", direction: intervention_higher}
+    design: {kind: randomised_experiment, preregistered: true}
+    also_reported: >-
+      Simple effect within the predicted race x sexual orientation ANOVA
+      (interaction F(1, 987) = 6.25, p = .01). Gay Asian M = 5.22 (SD = 0.82),
+      unspecified M = 4.99 (SD = 0.89). White targets: M = 5.75 vs 5.79,
+      F(1, 987) = 0.30, p = .58. Mini meta-analysis of Studies 1, 2 and an MTurk
+      study: d = .14, 95% CI [.05, .24].
+    authors_caveat: >-
+      A footnote reports a preregistered follow-up on MTurk, identical to the
+      online version of Study 2, that found no effect of sexual orientation and
+      no interaction; the authors suggest it may be a failure to replicate or
+      differ in perceived acceptance.
+    where:
+      - {form: text, section: "Study 2 > Results > Perceptions of American Identity"}
+      - {form: figure, figure: 1}
+    receipt:
+      quote: {exact: "Gay Asian American targets were significantly more likely to be seen as American"}
+
+conclusions:
+  - id: semrow2019.c1
+    says: Gay Asian Americans are seen as more American, and less foreign, than Asian Americans presumed to be straight.
+    scope: {intervention: semrow2019-gay-target, outcome: semrow2019-american-identity}
+    where: [{form: text, section: General Discussion}]
+    receipt:
+      quote: {exact: "gay Asian Americans are less likely to be perceived as foreign than are presumed straight Asian Americans"}
+  - id: semrow2019.c2
+    says: Gay Asian Americans are seen as more American because American culture is seen as more accepting of gay people than Asian culture.
+    scope: {intervention: semrow2019-perceived-cultural-acceptance, outcome: semrow2019-american-identity}
+    where: [{form: text, section: General Discussion}]
+    receipt:
+      quote: {exact: "American culture is perceived as more accepting of gay people compared to Asian culture"}
+
+links:
+  - {id: semrow2019.l1, from: semrow2019.f2, to: semrow2019.c1, role: supports}
+  - {id: semrow2019.l2, from: semrow2019.f3, to: semrow2019.c1, role: supports}
+  - {id: semrow2019.l3, from: semrow2019.f1, to: semrow2019.c2, role: supports}

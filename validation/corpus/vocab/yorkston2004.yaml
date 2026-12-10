@@ -1,0 +1,11 @@
+concepts:
+  - id: yorkston2004-back-vowel-name
+    label: an ice cream brand name with a back vowel (Frosh) rather than a front vowel (Frish)
+  - id: yorkston2004-front-vowel-name
+    label: the same brand name with a front vowel (Frish)
+  - id: yorkston2004-name-said-diagnostic
+    label: being told, as the name is first seen, whether the brand name is the real one or only a test name
+  - id: yorkston2004-attribute-perception
+    label: rated creaminess, richness and smoothness of the ice cream (Attribute Perception Index)
+  - id: yorkston2004-discounting-pattern
+    label: whether information that the name is only a test name removes its sound-symbolism effect, by when it comes or by cognitive load

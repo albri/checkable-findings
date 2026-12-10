@@ -1,0 +1,25 @@
+# Layer 0: a pointer to the original as read for the validation test, never the paper itself.
+# Title, authors, journal and licence were checked against the copy when it was extracted.
+id: shah2012
+kind: paper
+ids:
+  other:
+  - scheme: doi of the published version
+    value: 10.1126/science.1222426
+title: "Some Consequences of Having Too Little"
+authors:
+- "Anuj K. Shah"
+- "Eldar Shafir"
+- "Sendhil Mullainathan"
+year: 2012
+journal: Science, 338(6107), 682–685
+version: preprint
+licence: "none stated on the copy"
+files:
+- name: original.pdf
+  role: text
+  url: https://www.kellogg.northwestern.edu/Departments/marketing/~/media/D83E3BB92AD94D6DA8862F9EE2E42BA1.ashx
+  sha256: 1c952260d32b4556adda7f8a7fa74a623e95b3a7629dbeaa5a181f43ba3bf1f4
+  retrieved: '2026-12-10'
+  retrieved_by: agent
+  note: 'found by a search agent; route: author_or_institution_repository; checked: PDF, 18 pages, title matches'

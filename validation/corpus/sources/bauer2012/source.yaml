@@ -1,0 +1,24 @@
+# Layer 0: a pointer to the original as read for the validation test, never the paper itself.
+# Title, authors, journal and licence were checked against the copy when it was extracted.
+id: bauer2012
+kind: paper
+doi: 10.1177/0956797611429579
+title: "Cuing Consumerism: Situational Materialism Undermines Personal and Social Well-Being"
+authors:
+- "Monika A. Bauer"
+- "James E. B. Wilkie"
+- "Jung K. Kim"
+- "Galen V. Bodenhausen"
+year: 2012
+journal: "Psychological Science, 23(5), 517–523"
+version: published
+licence: "none stated on the copy"
+files:
+- name: original.pdf
+  role: text
+  url: https://ink.library.smu.edu.sg/context/lkcsb_research/article/5945/viewcontent/0956797611429579__1_.pdf
+  sha256: 6da290f2476166ef4d75c3bdcd88a42bf245172675724f860f04764cb448e2b5
+  retrieved: '2026-12-10'
+  retrieved_by: agent
+  note: 'collected by Alex''s agents (inbox log); route: author_or_institution_repository; checked: PDF, 8 pages,
+    title matches; publisher''s version, with a repository cover page'

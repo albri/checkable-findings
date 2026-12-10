@@ -1,0 +1,11 @@
+concepts:
+  - id: browniannuzzi2016-welfare-recipient-image
+    label: the average face built from what people picked as looking like a welfare recipient
+  - id: browniannuzzi2016-non-recipient-image
+    label: the average face for someone who does not receive welfare
+  - id: browniannuzzi2016-rated-race
+    label: how African American (rather than White American) naive raters judge a face to be
+  - id: browniannuzzi2016-support-benefits
+    label: support for giving the pictured person food stamps and cash assistance
+  - id: browniannuzzi2016-welfare-policy-attitudes
+    label: attitudes toward welfare and redistributive policies

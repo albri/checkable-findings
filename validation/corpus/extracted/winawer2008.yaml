@@ -1,0 +1,129 @@
+# Layer 1: Winawer, Huk and Boroditsky (2008), Psychological Science. No
+# licence is stated on the copy, so only numbers and short quotes are kept.
+# Extracted from the original only, for the validation test (validation/PLAN.md).
+# Test values were read off the page image: the text layer prints "=" as "5"
+# and drops "±".
+source: winawer2008
+kind: paper
+year: 2008
+extracted:
+  by: claude-opus-5-5 (Anthropic), working by hand in a Claude Code session
+  date: 2026-12-10
+  checked_by_person: false
+  note: >-
+    FReD case P1-020 (f1). All three experiments are within-subject: each person
+    was adapted to both directions of implied motion, with the direction varied
+    at random across blocks, so they are coded randomised_experiment. Tests are
+    two-tailed paired t tests on the shift of the point of perceived null motion.
+    The analysed n is not printed: it is worked out from the numbers recruited
+    (26, 19, 32) minus those excluded (7, 1, 3), giving 19, 18 and 29, which fits
+    the df. The "±" values are standard errors (the figure's error bars are SEs).
+    p is printed as ".000". Subjects came from the MIT community and were paid;
+    coded university-students, though the paper doesn't say they were all
+    students. No preregistration is mentioned.
+
+samples:
+  - id: winawer2008.s1
+    n: 19
+    population: {as_written: "recruited from the Massachusetts Institute of Technology community", concept: university-students}
+    place: US-MA
+    lab: winawer-boroditsky
+    excluded: Of 26 recruited, 2 whose baseline motion sensitivity was too poor and 5 who did no better than chance at the dot task.
+    receipt:
+      quote: {exact: "All subjects (26, 19, and 32 for Experiments 1–3, respectively) were naive to the purpose of the experiments"}
+  - id: winawer2008.s2
+    n: 18
+    population: {as_written: "recruited from the Massachusetts Institute of Technology community", concept: university-students}
+    place: US-MA
+    lab: winawer-boroditsky
+    excluded: Of 19 recruited, 1 whose baseline motion sensitivity was too poor.
+    receipt:
+      quote: {exact: "1 subject from the second experiment, and 3 subjects from the third experiment performed poorly on the baseline motion-sensitivity task"}
+  - id: winawer2008.s3
+    n: 29
+    population: {as_written: "recruited from the Massachusetts Institute of Technology community", concept: university-students}
+    place: US-MA
+    lab: winawer-boroditsky
+    excluded: Of 32 recruited, 3 whose baseline motion sensitivity was too poor.
+    receipt:
+      quote: {exact: "These subjects were excluded from analysis."}
+
+findings:
+  - id: winawer2008.f1
+    label: Photos implying inward or outward motion make real dots seem to move the opposite way (Experiment 3)
+    sample: winawer2008.s3
+    estimand:
+      outcome: {as_written: "shift in the point of perceived null motion (units of normalized motion coherence)", concept: winawer2008-motion-aftereffect}
+      intervention: {as_written: "viewing photographs with implied inward or outward motion", concept: winawer2008-implied-motion-adaptation}
+      comparison: {as_written: "the opposite direction of implied-motion adaptation", concept: winawer2008-opposite-implied-motion}
+      population: {as_written: subjects from the MIT community, concept: university-students}
+    test: {kind: t, statistic: "4.98", df: [28], p: ".000", design: {kind: paired}}
+    estimate:
+      measure: mean_difference
+      value: "0.17"
+      direction: intervention_higher
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: Shift 0.17 ± 0.04 (SE) units of normalized coherence; in actual coherence 5.7 ± 1.0%, t(28) = 5.48, p = .000, p-rep = .99. Positive values are a shift in the direction predicted by adaptation.
+    where:
+      - {form: text, section: Results}
+      - {form: figure, figure: 3}
+    receipt:
+      quote: {exact: "Subjects in the third experiment showed significant adaptation to inward and outward implied motion."}
+
+  - id: winawer2008.f2
+    label: Photos implying leftward or rightward motion make real dots seem to move the opposite way (Experiment 1)
+    sample: winawer2008.s1
+    estimand:
+      outcome: {as_written: "difference between the points of perceived null motion (units of normalized motion coherence)", concept: winawer2008-motion-aftereffect}
+      intervention: {as_written: "viewing photographs with implied leftward or rightward motion", concept: winawer2008-implied-motion-adaptation}
+      comparison: {as_written: "the opposite direction of implied-motion adaptation", concept: winawer2008-opposite-implied-motion}
+      population: {as_written: subjects from the MIT community, concept: university-students}
+    test: {kind: t, statistic: "3.82", df: [18], p: ".001", design: {kind: paired}}
+    estimate:
+      measure: mean_difference
+      value: "0.22"
+      direction: intervention_higher
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: Shift 0.22 ± 0.06 (SE) units of normalized coherence, p-rep = .99; in actual coherence 8.7 ± 2.5%, t(18) = 3.48, p = .003.
+    where:
+      - {form: text, section: Results}
+      - {form: figure, figure: 3}
+    receipt:
+      quote: {exact: "In the first experiment, the point of perceived null motion differed by"}
+
+  - id: winawer2008.f3
+    label: The same aftereffect with faster photo presentation and no delay before the test (Experiment 2)
+    sample: winawer2008.s2
+    estimand:
+      outcome: {as_written: "shift of the null point (units of normalized coherence), no-delay condition", concept: winawer2008-motion-aftereffect}
+      intervention: {as_written: "viewing photographs with implied leftward or rightward motion", concept: winawer2008-implied-motion-adaptation}
+      comparison: {as_written: "the opposite direction of implied-motion adaptation", concept: winawer2008-opposite-implied-motion}
+      population: {as_written: subjects from the MIT community, concept: university-students}
+    test: {kind: t, statistic: "6.47", df: [17], p: ".000", design: {kind: paired}}
+    estimate:
+      measure: mean_difference
+      value: "0.27"
+      direction: intervention_higher
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: >-
+      Shift 0.27 ± 0.09 (SE) units of normalized coherence; in actual coherence 8.9 ± 1.9%, t(17) = 4.74,
+      p = .000. With a 3-s delay before the test the shift was smaller (0.10 ± 0.06), and the no-delay
+      versus delay difference was significant, t(17) = 2.75, p = .013.
+    where:
+      - {form: text, section: Results}
+      - {form: figure, figure: 3}
+    receipt:
+      quote: {exact: "The results of the no-delay condition in the second experiment closely replicated the result of the first experiment"}
+
+conclusions:
+  - id: winawer2008.c1
+    says: Seeing still photographs that imply motion adapts the same direction-selective circuits that process real motion.
+    scope: {intervention: winawer2008-implied-motion-adaptation, outcome: winawer2008-direction-selective-motion-signals, population: university-students}
+    where: [{form: text, section: Abstract}, {form: text, section: Discussion}]
+    receipt:
+      quote: {exact: "the perception of implied motion activates direction-selective circuits that are also involved in processing real motion"}
+
+links:
+  - {id: winawer2008.l1, from: winawer2008.f1, to: winawer2008.c1, role: supports}
+  - {id: winawer2008.l2, from: winawer2008.f2, to: winawer2008.c1, role: supports}
+  - {id: winawer2008.l3, from: winawer2008.f3, to: winawer2008.c1, role: supports}

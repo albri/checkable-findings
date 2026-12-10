@@ -125,6 +125,8 @@ def check_df(corpus: Corpus, result: dict) -> CheckResult | None:
     expected = _expected_df(kind, design, n)
     if expected is None:
         return None
+    if test["kind"] == "F" and len(expected) == 1:
+        expected = [1, *expected]  # F(1, df) is the square of a t with df degrees of freedom
     shown = ", ".join(map(str, test["df"]))
     want = ", ".join(map(str, expected))
     unit = "places" if design["kind"] == "places" else "people"
@@ -163,7 +165,7 @@ def check_d_from_means(result: dict) -> CheckResult | None:
 
 def check_d_from_t(result: dict) -> CheckResult | None:
     est, groups, test = result.get("estimate"), _two_groups(result), result.get("test") or {}
-    if not est or est["measure"] != "cohens_d" or not groups or test.get("kind") != "t":
+    if not est or est["measure"] != "cohens_d" or not groups or test.get("kind") != "t" or "statistic" not in test:
         return None
     if (test.get("design") or {}).get("kind", "independent") != "independent":
         return None

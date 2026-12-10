@@ -1,0 +1,25 @@
+# Layer 0: a pointer to the original as read for the validation test, never the paper itself.
+# Title, authors, journal and licence were checked against the copy when it was extracted.
+id: forwood2013
+kind: paper
+doi: 10.1371/journal.pone.0071475
+title: 'Underestimating Calorie Content When Healthy Foods Are Present: An Averaging Effect or a Reference-Dependent
+  Anchoring Effect?'
+authors:
+- Suzanna E. Forwood
+- Amy Ahern
+- Gareth J. Hollands
+- Paul C. Fletcher
+- Theresa M. Marteau
+year: 2013
+journal: PLoS ONE, 8(8), e71475
+version: published
+licence: CC BY 4.0
+files:
+- name: original.xml
+  role: text
+  url: https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3743811/fullTextXML
+  sha256: 6d7b9969113ea748d04eba9a73a57feba8b4cd8ce8c406bc322f313f78b8480e
+  retrieved: '2026-12-10'
+  retrieved_by: agent
+  note: 'found by a search agent; route: europe_pmc; checked: exported SGML document text, 85 kB, title matches'

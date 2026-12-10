@@ -1,0 +1,21 @@
+# Layer 0: a pointer to the original as read for the validation test, never the paper itself.
+# Title, authors, journal and licence were checked against the copy when it was extracted.
+id: atir2018
+kind: paper
+doi: 10.1073/pnas.1805284115
+title: How gender determines the way we speak about professionals
+authors:
+- Stav Atir
+- Melissa J. Ferguson
+year: 2018
+journal: Proceedings of the National Academy of Sciences, 115(28), 7278–7283
+version: published
+licence: PNAS license
+files:
+- name: original.pdf
+  role: text
+  url: https://europepmc.org/articles/PMC6048538
+  sha256: 8994e8a1efe0208899ea1b959a0fea97abf7c2d51af232cc2ec5c85f96db576e
+  retrieved: '2026-12-10'
+  retrieved_by: agent
+  note: 'collected by Alex''s agents (inbox log); route: europe_pmc; checked: PDF, 6 pages, title matches'

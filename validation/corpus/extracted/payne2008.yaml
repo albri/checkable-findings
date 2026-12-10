@@ -1,0 +1,104 @@
+# Layer 1: Payne, Burkley and Stokes (2008), Journal of Personality and
+# Social Psychology. No licence is stated on the copy, so only numbers and
+# short quotes are kept. Extracted from the original only, for the validation
+# test (validation/PLAN.md). The text layer prints "=" and "<" as other
+# glyphs; Study 4 numbers were checked on the page image (p. 28).
+source: payne2008
+kind: paper
+year: 2008
+extracted:
+  by: claude-opus-5-5 (Anthropic), working by hand in a Claude Code session
+  date: 2026-12-10
+  checked_by_person: false
+  note: >-
+    FReD case P1-149 (f1), with FReD's numbers (t(67) = 3.08, n = 71). The
+    paper prints the interaction as beta = -.31 with an unsigned t(67) = 3.08;
+    the t is recorded as printed. The two simple correlations, r(35) = .71 and
+    r(36) = .31, have df that imply 75 people rather than 71. Figure 3, which
+    shows Study 4, is captioned as Study 3. Social pressure was randomly
+    assigned; indirect ratings were measured, so the interaction crosses a
+    manipulated factor with a measured one. Study 1's correlation (f2) is
+    printed without df. No preregistration is mentioned.
+
+declared:
+  funding:
+    status: funded
+    funders:
+      - {name: National Science Foundation, grant: "0615478"}
+    quote: "This research was supported by the National Science Foundation Grant"
+
+samples:
+  - id: payne2008.s1
+    n: 71
+    population: {as_written: "undergraduates who participated for partial course credit", concept: undergraduates}
+    lab: payne-unc
+    receipt:
+      quote: {exact: "Participants were 71 undergraduates (53 women and 18 men)"}
+  - id: payne2008.s2
+    n: 75
+    population: {as_written: "undergraduates who participated for partial course credit", concept: undergraduates}
+    lab: payne-unc
+    receipt:
+      quote: {exact: "Participants were seventy-five undergraduates (62 women and"}
+
+findings:
+  - id: payne2008.f1
+    label: Pressure to avoid showing prejudice weakened the link between implicit and explicit race ratings (Study 4)
+    sample: payne2008.s1
+    estimand:
+      intervention: {as_written: "high social pressure (warned to avoid racial bias)", concept: payne2008-high-social-pressure}
+      comparison: {as_written: "low social pressure (encouraged to respond honestly)", concept: payne2008-low-social-pressure}
+      outcome: {as_written: "direct ratings as a function of indirect ratings (Indirect x Social Pressure interaction)", concept: payne2008-implicit-explicit-correspondence}
+      population: {as_written: undergraduates, concept: undergraduates}
+    test: {kind: t, statistic: "3.08", df: [67], p: "<.01", design: {kind: regression_term, predictors: 3}}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: >-
+      Standardized beta = -.31. Indirect and direct ratings correlated
+      r(35) = .71, p < .001 under low pressure and r(36) = .31, p = .06 under
+      high pressure. Adding the interaction raised R squared,
+      F(3, 70) = 13.06, p < .001, total R squared .37.
+    where:
+      - {form: text, section: "Study 4 > Results"}
+      - {form: figure, figure: 3}
+    receipt:
+      quote: {exact: "the effect of social pressure to avoid prejudice depended on participants’ automatic biases"}
+
+  - id: payne2008.f2
+    label: Implicit and explicit race evaluations made in the same format were strongly correlated (Study 1)
+    sample: payne2008.s2
+    estimand:
+      exposure: {as_written: "indirect AMP ratings", concept: payne2008-indirect-amp}
+      outcome: {as_written: "direct AMP ratings", concept: payne2008-direct-amp}
+      population: {as_written: undergraduates, concept: undergraduates}
+    test: {kind: r, statistic: ".64", p: "<.001", design: {kind: correlation}}
+    estimate: {measure: correlation, value: ".64", interval: [".49", ".77"], direction: intervention_higher}
+    design: {kind: observational, preregistered: unclear}
+    also_reported: >-
+      The indirect and direct ratings correlated only .24 to .26 with the
+      Attitudes Toward Blacks and Modern Racism scales; r = .64 was not
+      different from the two scales' correlation with each other (.68) and
+      both were greater than the other four (all ps < .05).
+    where:
+      - {form: table, table: 1, cell: "Indirect AMP, Direct AMP"}
+      - {form: text, section: "Study 1 > Results > Correlations"}
+    receipt:
+      quote: {exact: "was nearly as large as the correlation between the ATB and MRS scales"}
+
+conclusions:
+  - id: payne2008.c1
+    says: Implicit and explicit attitude tests correlate much more strongly when they are matched in structure.
+    scope: {exposure: payne2008-indirect-amp, outcome: payne2008-direct-amp, population: undergraduates}
+    where: [{form: text, section: General Discussion}]
+    receipt:
+      quote: {exact: "when implicit and explicit tests equate these features, the correlations can be quite high, even on the topic of racial attitudes"}
+
+  - id: payne2008.c2
+    says: Social pressure to avoid prejudice pushes explicit race ratings toward neutral, weakening their link with implicit ratings.
+    scope: {intervention: payne2008-high-social-pressure, outcome: payne2008-implicit-explicit-correspondence, population: undergraduates}
+    where: [{form: text, section: "Study 4 > Discussion"}]
+    receipt:
+      quote: {exact: "direct and indirect ratings were strongly correlated when social pressure was minimized but weakly correlated when social pressure was heightened"}
+
+links:
+  - {id: payne2008.l1, from: payne2008.f2, to: payne2008.c1, role: supports}
+  - {id: payne2008.l2, from: payne2008.f1, to: payne2008.c2, role: supports}

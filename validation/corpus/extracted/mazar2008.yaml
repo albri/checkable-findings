@@ -1,0 +1,110 @@
+# Layer 1: Mazar, Amir and Ariely (2008), Journal of Marketing Research,
+# read in a JSTOR scan. No licence is stated on the copy, so only numbers and
+# short quotes are kept. Extracted from the original only, for the validation
+# test (validation/PLAN.md). The text layer is OCR with words run together and
+# lines out of order; every number was read off the page images (pp. 636-637),
+# and quotes keep the OCR's spelling so they can be found.
+source: mazar2008
+kind: paper
+year: 2008
+extracted:
+  by: claude-opus-5-5 (Anthropic), working by hand in a Claude Code session
+  date: 2026-12-10
+  checked_by_person: false
+  note: >-
+    FReD case P1-147 (f1), with FReD's numbers (F(1, 225) = 5.24, n = 229).
+    Experiment 1 was a 2 (reminder) by 2 (ability to cheat) between-subjects
+    design and Experiment 2 a 2 by 3 one; each F is a contrast with error df
+    of n minus the number of cells, which the schema's df kinds don't
+    describe, so no test design is given. How people were assigned to cells is
+    not described. No group sizes, SDs or effect sizes are printed. In
+    Experiment 1 the interaction is printed as F(3, 225) = 4.52, p = .036. No
+    preregistration is mentioned.
+
+samples:
+  - id: mazar2008.s1
+    n: 229
+    population: {as_written: students, concept: university-students}
+    lab: mazar-amir-ariely
+    receipt:
+      quote: {exact: "Two hundred twenty-nine students participated in this"}
+  - id: mazar2008.s2
+    n: 207
+    population: {as_written: "students at two institutions without an honor code system (MIT and Yale)", concept: university-students}
+    place: [US-MA, US-CT]
+    lab: mazar-amir-ariely
+    receipt:
+      quote: {exact: "Two hundred seven students participated in Experiment"}
+
+findings:
+  - id: mazar2008.f1
+    label: After recalling the Ten Commandments, people who could cheat did not overclaim, unlike those who recalled books (Experiment 1)
+    sample: mazar2008.s1
+    estimand:
+      intervention: {as_written: "Ten Commandments recall task (moral reminder), then a chance to cheat", concept: mazar2008-moral-reminder}
+      comparison: {as_written: "recalling ten books read in high school (no moral reminder), then a chance to cheat", concept: mazar2008-no-moral-reminder}
+      outcome: {as_written: "number of matrices reported solved", concept: mazar2008-overclaiming}
+      population: {as_written: students, concept: university-students}
+    test: {kind: F, statistic: "5.24", df: [1, 225], p: ".023"}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: >-
+      Means 2.8 (Ten Commandments, recycle) vs 4.2 (books, recycle); both
+      control conditions 3.1. The Ten Commandments recycle condition did not
+      differ from the controls, F(1, 225) = .49, p = .48.
+    where: [{form: text, section: "Experiment 1 > Results and Discussion"}]
+    receipt:
+      quote: {exact: "Following the book recall task, however, respondents cheated when theywere given the"}
+
+  - id: mazar2008.f2
+    label: Signing an honor code before the task removed overclaiming (Experiment 2)
+    sample: mazar2008.s2
+    estimand:
+      intervention: {as_written: "recycle + honor code conditions (signed honor-code statement on the test sheet)", concept: mazar2008-moral-reminder}
+      comparison: {as_written: "recycle conditions without the honor code", concept: mazar2008-no-moral-reminder}
+      outcome: {as_written: "number of matrices reported solved", concept: mazar2008-overclaiming}
+      population: {as_written: students, concept: university-students}
+    test: {kind: F, statistic: "19.69", df: [1, 201], p: "<.001"}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: Means 3.0 (recycle + honor code) vs 5.5 (recycle); controls 3.3, not different from the honor code conditions, F(1, 201) = .19, p = .66. Payment per matrix ($.50 or $2) was crossed with the conditions.
+    where:
+      - {form: text, section: "Experiment 2 > Results and Discussion"}
+      - {form: figure, figure: 2}
+    receipt:
+      quote: {exact: "Most important forExperiment 2, we found that the two recycle + honor code conditions"}
+
+  - id: mazar2008.f3
+    label: Given the chance, people overclaimed, but by only a small fraction of what they could have (Experiment 2)
+    sample: mazar2008.s2
+    estimand:
+      intervention: {as_written: "recycle conditions (ability to cheat)", concept: mazar2008-opportunity-to-cheat}
+      comparison: {as_written: "control conditions (experimenter verified answers)", concept: mazar2008-answers-checked}
+      outcome: {as_written: "number of matrices reported solved", concept: mazar2008-overclaiming}
+      population: {as_written: students, concept: university-students}
+    test: {kind: F, statistic: "15.99", df: [1, 201], p: "<.001"}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: Means 5.5 (recycle) vs 3.3 (control), out of 20; participants cheated 13.5% of the possible average magnitude.
+    where:
+      - {form: text, section: "Experiment 2 > Results and Discussion"}
+      - {form: figure, figure: 2}
+    receipt:
+      quote: {exact: "participants cheated only 13.5% of the possible average magnitude"}
+
+conclusions:
+  - id: mazar2008.c1
+    says: Reminding people of moral standards at the moment of temptation reduces cheating.
+    scope: {intervention: mazar2008-moral-reminder, outcome: mazar2008-overclaiming, population: university-students}
+    where: [{form: text, section: General Discussion}]
+    receipt:
+      quote: {exact: "the level of dishonesty dropped when people paid more attention to honesty standards"}
+
+  - id: mazar2008.c2
+    says: Given the chance, people cheat, but only by a small amount that lets them keep seeing themselves as honest.
+    scope: {intervention: mazar2008-opportunity-to-cheat, outcome: mazar2008-overclaiming, population: university-students}
+    where: [{form: text, section: Abstract}]
+    receipt:
+      quote: {exact: "people behave dishonestly enough to profit but honestly enough to delude themselves of their own integrity"}
+
+links:
+  - {id: mazar2008.l1, from: mazar2008.f1, to: mazar2008.c1, role: supports}
+  - {id: mazar2008.l2, from: mazar2008.f2, to: mazar2008.c1, role: supports}
+  - {id: mazar2008.l3, from: mazar2008.f3, to: mazar2008.c2, role: supports}

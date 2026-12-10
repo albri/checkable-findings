@@ -1,0 +1,15 @@
+concepts:
+  - id: reis2018-responsive-prime
+    label: being led to see a partner as responsive (describing an ideally responsive partner, or listing just 2 kind things one's partner did last week)
+  - id: reis2018-unresponsive-prime
+    label: being led to see a partner as unresponsive (asked to list 10 kind things one's partner did last week, which is hard)
+  - id: reis2018-control-or-unresponsive
+    label: either the neutral control task (describing an acquaintance) or the unresponsive prime
+  - id: reis2018-global-focus
+    label: choosing the overall shape over the matching details in a global-local visual task
+  - id: reis2018-self-serving-bias
+    label: self-serving bias (rating oneself above average, overclaiming household work, hindsight bias)
+  - id: reis2018-perceived-responsiveness
+    label: how responsive a person feels the people around them were that day
+  - id: reis2018-openness
+    label: how open a person was that day to views that might differ from their own

@@ -1,0 +1,24 @@
+# Layer 0: a pointer to the original as read for the validation test, never the paper itself.
+# Title, authors, journal and licence were checked against the copy when it was extracted.
+id: riccelli2017
+kind: paper
+doi: 10.1093/scan/nsw175
+title: "Surface-based morphometry reveals the neuroanatomical basis of the five-factor model of personality"
+authors:
+- "Roberta Riccelli"
+- "Nicola Toschi"
+- "Salvatore Nigro"
+- "Antonio Terracciano"
+- "Luca Passamonti"
+year: 2017
+journal: "Social Cognitive and Affective Neuroscience, 12(4), 671–684"
+version: published
+licence: CC BY-NC 4.0
+files:
+- name: original.xml
+  role: text
+  url: https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5390726/fullTextXML
+  sha256: 638b2e7ee002807f12c19f888b6bfdb073b8c732ca3fb7de61f3a7f40eb8cf7d
+  retrieved: '2026-12-10'
+  retrieved_by: agent
+  note: 'found by a search agent; route: europe_pmc; checked: exported SGML document text, 184 kB, title matches'

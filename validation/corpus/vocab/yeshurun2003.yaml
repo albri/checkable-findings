@@ -1,0 +1,9 @@
+concepts:
+  - id: yeshurun2003-peripheral-cue
+    label: a brief cue just above where the target will appear, drawing attention to that location (transient spatial attention)
+  - id: yeshurun2003-neutral-cue
+    label: a cue that marks when the target will appear but not where
+  - id: yeshurun2003-temporal-gap-detection
+    label: accuracy (d') at telling two flashes in quick succession from one continuous flash
+  - id: yeshurun2003-spatial-gap-detection
+    label: accuracy at telling which side of a small circle has a gap

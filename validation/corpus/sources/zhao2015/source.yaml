@@ -1,0 +1,22 @@
+# Layer 0: a pointer to the original as read for the validation test, never the paper itself.
+# Title, authors, journal and licence were checked against the copy when it was extracted.
+id: zhao2015
+kind: paper
+doi: 10.1177/0956797615617779
+title: 'Beyond Faces and Expertise: Facelike Holistic Processing of Nonface Objects in the Absence of Expertise'
+authors:
+- Mintao Zhao
+- Heinrich H. Bülthoff
+- Isabelle Bülthoff
+year: 2015
+journal: Psychological Science, 27(2), 213–222
+version: published
+licence: CC BY-NC (badge on the first page; no version stated)
+files:
+- name: original.pdf
+  role: text
+  url: https://ueaeprints.uea.ac.uk/id/eprint/64749/1/Published_manuscript.pdf
+  sha256: 42d4d11f3eb6374a50e47490ead1f825078685e1accab723f3e55e6e27abf963
+  retrieved: '2026-12-10'
+  retrieved_by: agent
+  note: 'found by a search agent; route: author_or_institution_repository; checked: PDF, 10 pages, title matches'

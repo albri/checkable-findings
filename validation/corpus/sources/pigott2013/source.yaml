@@ -1,0 +1,28 @@
+# Layer 0: a pointer to the original as read for the validation test, never the paper itself.
+# Title, authors, journal and licence were checked against the copy when it was extracted.
+id: pigott2013
+kind: paper
+ids:
+  other:
+  - scheme: doi of the published version
+    value: 10.3102/0013189x13507104
+title: "Outcome-Reporting Bias in Education Research"
+authors:
+- "Terri D. Pigott"
+- "Joshua R. Polanin"
+- "Jeffery C. Valentine"
+- "Ryan T. Williams"
+- "Dericka D. Canada"
+year: 2013
+journal: "Educational Researcher, 42(8), 424-432"
+version: preprint
+licence: "CC BY-NC-ND 3.0"
+files:
+- name: original.pdf
+  role: text
+  url: https://ecommons.luc.edu/education_facpubs/53
+  sha256: 5d53c7fbfae937bf9a1ccc167e93d654462fee7afa4bbf4449e7fca633cafaec
+  retrieved: '2026-12-10'
+  retrieved_by: agent
+  note: 'collected by Alex''s agents (inbox log); route: author_or_institution_repository; checked: PDF, 28 pages,
+    title matches; author manuscript; the repository doesn''t say whether accepted'

@@ -1,0 +1,25 @@
+# Layer 0: a pointer to the original as read for the validation test, never the paper itself.
+# Title, authors, journal and licence were checked against the copy when it was extracted.
+id: liao2014
+kind: paper
+ids:
+  other:
+  - scheme: doi of the published version
+    value: 10.1093/aesthj/ayu027
+title: Empirically Investigating Imaginative Resistance
+authors:
+- Shen-yi Liao
+- Nina Strohminger
+- Chandra Sekhar Sripada
+year: 2014
+journal: British Journal of Aesthetics, 54(3), 339–355
+version: accepted manuscript
+licence: none stated on the copy
+files:
+- name: original.pdf
+  role: text
+  url: https://eprints.whiterose.ac.uk/87807/20/liaoetal-xphiresistance.pdf
+  sha256: 1675b0c82e500eb1f646095706430f5b520b8e57ac1aaf95e34eb57caabd8f34
+  retrieved: '2026-12-10'
+  retrieved_by: agent
+  note: 'found by a search agent; route: author_or_institution_repository; checked: PDF, 20 pages, title matches'

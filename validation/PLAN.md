@@ -149,7 +149,10 @@ findings.
    2026). Under 100 readable findings means reporting that, not topping up from a
    second draw (see "The draw" above).*
 2. Extract the original papers into the corpus, then review them
-   (`groundwork review`).
+   (`groundwork review`). *Extracted 10 December 2026, into
+   `validation/corpus/` (its own corpus). 61 of the 66 findings collected are
+   readable; `validation/corpus/cases.csv` gives each case's finding, or why
+   there is none. Not yet reviewed by a person.*
 3. **Freeze**: a person picks v0 or v1 and runs
    `groundwork freeze --rules v0 --confirm --by NAME` (or `--rules v1`).
 4. `groundwork predict --sample validation/sample.csv`

@@ -1,0 +1,159 @@
+# Layer 1: Roozenbeek and van der Linden (2019), Palgrave Communications 5:65.
+# The copy is the publisher's version, CC BY 4.0, marked "Corrected" and "last
+# modified publication 2026"; it doesn't say what was corrected. Extracted from
+# the copy only, for the validation test. The text layer keeps the test values;
+# the MANOVA line was checked against the page image.
+source: roozenbeek2019
+kind: paper
+year: 2019
+extracted:
+  by: claude-opus-5-5 (Anthropic), working by hand in a Claude Code session
+  date: 2026-12-10
+  checked_by_person: false
+  note: >-
+    FReD cases P1-071 (f1). The one-way repeated-measures MANOVA on the five
+    items, F(5, 13559) = 980.65, eta squared 0.27. The paper doesn't print the
+    MANOVA's n; it says it analysed between 14,163 and 14,266 paired pre-post
+    responses per item. FReD's n (13,564) is what the df imply, and the paper
+    prints the effect size as eta squared (1 - Wilks' lambda = 0.27), not
+    partial eta squared, so it is in also_reported. The samples for f1-f3 are
+    worked out from each test's df and filed as parts of the 14,266 completes.
+    The design is a non-randomised pre-post comparison without a control group
+    (the authors say so), coded quasi_experiment; the ideology comparison (f3)
+    is observational. The sample is self-selected players reached through a
+    press release; ages include under 18. No preregistration is mentioned.
+    f2 (the average effect on the fake items) and f3 (no difference between
+    liberals and conservatives) are extra findings the two conclusions rest on.
+
+declared:
+  funding:
+    status: funded
+    funders: [{name: Economic and Social Research Council (ESRC)}]
+    quote: "We thank the Economic and Social Research Council (ESRC) for funding this research"
+  conflicts:
+    status: none_declared
+    quote: "Competing interests: The authors declare no competing interests."
+  data:
+    status: public
+    where: https://doi.org/10.6084/m9.figshare.8269763
+    quote: "The data that support the findings of this study are available from"
+
+samples:
+  - id: roozenbeek2019.s1
+    n: 14266
+    population: {as_written: "players of the Bad News game who opted into an in-game survey (self-selected convenience sample)", concept: online-panel-adults}
+    period: Feb-April 2018
+    lab: vanderlinden-cambridge
+    receipt:
+      quote: {exact: "which included n = 14,266 completed paired pre-post responses"}
+  - id: roozenbeek2019.s2
+    n: 13564
+    population: {as_written: "players with complete pre-post ratings on the five items (n implied by the MANOVA's df)", concept: online-panel-adults}
+    part_of: roozenbeek2019.s1
+    lab: vanderlinden-cambridge
+    receipt:
+      quote: {exact: "A one-way repeated measures MANOVA on the five measures revealed a significant main effect"}
+  - id: roozenbeek2019.s3
+    n: 13788
+    population: {as_written: "respondents who completed pre-post assessments for the included fake news badges (n implied by df)", concept: online-panel-adults}
+    part_of: roozenbeek2019.s1
+    lab: vanderlinden-cambridge
+    receipt:
+      quote: {exact: "among those respondents who completed pre-post assessments for the included fake news badges"}
+  - id: roozenbeek2019.s4
+    n: 11676
+    population: {as_written: "liberal and conservative players (n implied by df)", concept: online-panel-adults}
+    part_of: roozenbeek2019.s1
+    lab: vanderlinden-cambridge
+    receipt:
+      quote: {exact: "although conservatives rated fake headlines more reliable than liberals at pre-test"}
+
+findings:
+  - id: roozenbeek2019.f1
+    label: Ratings of the five headlines change from before to after playing the fake news game (MANOVA)
+    sample: roozenbeek2019.s2
+    estimand:
+      outcome: {as_written: "reliability ratings of six headlines and tweets (five measures, incl. two real-news controls)", concept: roozenbeek2019-fake-item-reliability}
+      intervention: {as_written: "after playing the Bad News game", concept: roozenbeek2019-bad-news-game}
+      comparison: {as_written: "before playing", concept: roozenbeek2019-before-playing}
+      population: {as_written: "self-selected online players", concept: online-panel-adults}
+    test: {kind: F, statistic: "980.65", df: [5, 13559], p: "<0.001"}
+    design: {kind: quasi_experiment, preregistered: unclear}
+    also_reported: >-
+      Wilks' lambda = 0.73, eta squared = 0.27 (as printed, not partial).
+      Follow-up paired t-tests with Bonferroni alpha .01: impersonation
+      t(14224) = -43.42, d = -0.36; conspiracy t(14217) = -41.83, d = -0.35;
+      deflection t(14162) = -35.94, d = -0.30; real-news controls
+      t(14204) = 3.78, d = 0.03 and t(14265) = -5.13, d = -0.04.
+    authors_caveat: >-
+      No randomised control group, so alternative explanations cannot be ruled
+      out; the sample is self-selected and not representative.
+    where:
+      - {form: text, section: "Results > Main effects of the intervention"}
+      - {form: figure, figure: 5}
+    receipt:
+      quote: {exact: "A one-way repeated measures MANOVA on the five measures revealed a significant main effect"}
+
+  - id: roozenbeek2019.f2
+    label: Misleading items are rated less reliable after playing than before (average of the fake-news items)
+    sample: roozenbeek2019.s3
+    estimand:
+      outcome: {as_written: "reliability rating of fake tweets and headlines, averaged across items (1-7)", concept: roozenbeek2019-fake-item-reliability}
+      intervention: {as_written: "post-gameplay", concept: roozenbeek2019-bad-news-game}
+      comparison: {as_written: "pre-gameplay", concept: roozenbeek2019-before-playing}
+      population: {as_written: "self-selected online players", concept: online-panel-adults}
+    test: {kind: t, statistic: "-61.21", df: [13787], p: "<0.001", design: {kind: paired}}
+    estimate: {measure: hedges_g, value: "-0.43", direction: intervention_lower}
+    design: {kind: quasi_experiment, preregistered: unclear}
+    also_reported: >-
+      Mpre = 2.61, Mpost = 2.06, Mdiff = -0.55, 95% CI [-0.53, -0.57] as
+      printed; Cohen's d = -0.52 (the paper says its d is dz); Hedges' g is
+      g_av by the paper's account. Largest change for those most susceptible
+      at pre-test (median split, d = -0.89).
+    where:
+      - {form: text, section: "Results > Subgroup analyses"}
+    receipt:
+      quote: {exact: "the average inoculation effect was relatively high"}
+
+  - id: roozenbeek2019.f3
+    label: Liberals and conservatives learn about equally from the game
+    sample: roozenbeek2019.s4
+    estimand:
+      outcome: {as_written: "post-pre change in reliability ratings of fake items", concept: roozenbeek2019-rating-change}
+      exposure: {as_written: "conservatives", concept: roozenbeek2019-conservative}
+      comparison: {as_written: "liberals", concept: roozenbeek2019-liberal}
+      population: {as_written: "self-selected online players", concept: online-panel-adults}
+    test: {kind: t, statistic: "-1.77", df: [11674], p: "0.08", design: {kind: independent}}
+    estimate: {measure: cohens_d, value: "-0.02", direction: intervention_lower}
+    design: {kind: observational, preregistered: unclear}
+    also_reported: >-
+      Change for liberals -0.55, conservatives -0.59, Mdiff = -0.04, 95% CI
+      [-0.08, 0.04]. Other subgroups: age t(13666) = 4.37, p < 0.001,
+      d = -0.04; education t(13675) = -0.87, p = 0.38; cognitive reflection
+      t(13713) = -0.52, p = 0.60; gender t(13340) = 6.07, p < 0.001, d = -0.05.
+    where:
+      - {form: text, section: "Results > Political ideology"}
+      - {form: figure, figure: 7}
+    receipt:
+      quote: {exact: "the average learning effect in post-pre scores between liberals and conservatives did not differ significantly"}
+
+conclusions:
+  - id: roozenbeek2019.c1
+    says: Playing the fake news game improves people's ability to spot and resist misinformation.
+    hedged: true
+    scope: {intervention: roozenbeek2019-bad-news-game, outcome: roozenbeek2019-misinformation-resistance, population: online-panel-adults}
+    where: [{form: text, section: Abstract}]
+    receipt:
+      quote: {exact: "We provide initial evidence that people’s ability to spot and resist misinformation improves after gameplay"}
+  - id: roozenbeek2019.c2
+    says: The game's effect does not differ meaningfully across gender, education, age group or political ideology.
+    denies: true
+    scope: {exposure: roozenbeek2019-demographic-groups, outcome: roozenbeek2019-rating-change, population: online-panel-adults}
+    where: [{form: text, section: Discussion}]
+    receipt:
+      quote: {exact: "we find no (practically) meaningful differences in inoculation-effects across genders, education levels, age groups, or political ideologies"}
+
+links:
+  - {id: roozenbeek2019.l1, from: roozenbeek2019.f1, to: roozenbeek2019.c1, role: supports}
+  - {id: roozenbeek2019.l2, from: roozenbeek2019.f2, to: roozenbeek2019.c1, role: supports}
+  - {id: roozenbeek2019.l3, from: roozenbeek2019.f3, to: roozenbeek2019.c2, role: supports}

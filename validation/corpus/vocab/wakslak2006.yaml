@@ -1,0 +1,13 @@
+concepts:
+  - id: wakslak2006-low-probability
+    label: being told an event or task is unlikely to happen to one (for example, a 5% chance)
+  - id: wakslak2006-high-probability
+    label: being told the same event or task is likely to happen to one (for example, a 95% chance)
+  - id: wakslak2006-visual-abstraction
+    label: success at recognising objects hidden in noise or fragmented pictures (Snowy Pictures and Gestalt Completion tests)
+  - id: wakslak2006-number-of-groups
+    label: how many groups a person sorts a set of objects into
+  - id: wakslak2006-inclusive-categorisation
+    label: how far a person rates atypical exemplars as members of a category
+  - id: wakslak2006-high-level-construal
+    label: representing an event by its abstract, general, central features rather than concrete details

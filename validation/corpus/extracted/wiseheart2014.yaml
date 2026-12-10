@@ -1,0 +1,106 @@
+# Layer 1: Wiseheart, Viswanathan and Bialystok (2016; FReD dates it 2014),
+# Bilingualism: Language and Cognition, read as the NIH author manuscript. No
+# licence is stated on the copy, so only numbers and short quotes are kept.
+# Extracted from the original only, for the validation test
+# (validation/PLAN.md). The text layer keeps "=", "<" and "η2p"; Table 2 was
+# read off the page image.
+source: wiseheart2014
+kind: paper
+year: 2014
+extracted:
+  by: claude-opus-5-5 (Anthropic), working by hand in a Claude Code session
+  date: 2026-12-10
+  checked_by_person: false
+  note: >-
+    FReD case P1-085 (f1). f1 is the block type by language status
+    interaction for median RTs (global switch cost), F(1,64) = 4.9, p = .03,
+    partial eta squared .07, as FReD lists. FReD's n is 68, the number
+    recruited; two monolinguals were removed for error rates over 25%, so 66
+    were analysed, which is what the df fit. Table 1 gives 37 monolinguals
+    and 31 bilinguals before the exclusion; the analysed group sizes aren't
+    printed. Language status is pre-existing and block type varies within
+    people, so the findings are coded quasi_experiment. f2 (local switch
+    cost) prints only "Fs < 1" with no p, so it has no test. The copy says it
+    was published in final form in 2016, 19(1), 141-146; the year here
+    follows the source id. No preregistration is mentioned.
+
+declared:
+  funding:
+    status: funded
+    funders:
+      - {name: US National Institutes of Health, grant: "R01HD052523"}
+      - {name: Natural Sciences and Engineering Research Council of Canada, grant: "A2559"}
+    quote: "This work was partially supported by grant R01HD052523 from the US National Institutes of Health"
+
+samples:
+  - id: wiseheart2014.s1
+    n: 66
+    population: {as_written: "young adults recruited through a university participant pool for introductory psychology students", concept: undergraduates}
+    place: CA-ON
+    lab: bialystok-york
+    excluded: two monolingual participants, for error rates above 25% in a cell
+    receipt:
+      quote: {exact: "Two participants (both monolingual) were removed because of error rates in a cell greater than 25%."}
+
+findings:
+  - id: wiseheart2014.f1
+    label: Bilingual young adults show a smaller global switch cost (mixing cost) than monolinguals
+    sample: wiseheart2014.s1
+    estimand:
+      outcome: {as_written: "global switch cost: median RT, non-switch trials in switch blocks vs. non-switch block trials", concept: wiseheart2014-global-switch-cost}
+      intervention: {as_written: "bilinguals", concept: wiseheart2014-bilingual}
+      comparison: {as_written: "monolinguals", concept: wiseheart2014-monolingual}
+      population: {as_written: "young adults", concept: undergraduates}
+    test: {kind: F, statistic: "4.9", df: [1, 64], p: ".03", design: {kind: mixed_interaction, groups: 2, levels: 2}}
+    estimate: {measure: partial_eta_squared, value: ".07", direction: intervention_lower}
+    design: {kind: quasi_experiment, preregistered: unclear}
+    also_reported: >-
+      Table 2, median RT global switch cost: monolingual 337 ms (SD 155),
+      bilingual 251 ms (SD 161). Main effect of block type F(1,64) = 228.4,
+      p < .001; no main effect of language status (F < 1). Bilinguals did not
+      differ on either kind of trial alone (t(64) = 1.1, p = .261; t(64) =
+      0.9, p = .381). Mean RTs gave "nearly identical F-values".
+    where:
+      - {form: text, section: Results}
+      - {form: table, table: 2, cell: "GSC, Median RT"}
+    receipt:
+      quote: {exact: "an interaction between block type and language status"}
+
+  - id: wiseheart2014.f2
+    label: Bilingual and monolingual young adults show the same local switch cost
+    sample: wiseheart2014.s1
+    estimand:
+      outcome: {as_written: "local switch cost: median RT, switch vs. non-switch trials within switch blocks", concept: wiseheart2014-local-switch-cost}
+      intervention: {as_written: "bilinguals", concept: wiseheart2014-bilingual}
+      comparison: {as_written: "monolinguals", concept: wiseheart2014-monolingual}
+      population: {as_written: "young adults", concept: undergraduates}
+    design: {kind: quasi_experiment, preregistered: unclear}
+    also_reported: >-
+      Language status main effect and switch status by language status
+      interaction both "Fs < 1"; no p printed. Table 2, median RT local
+      switch cost: monolingual 61 ms (SD 72), bilingual 61 ms (SD 64).
+    where:
+      - {form: text, section: Results}
+      - {form: table, table: 2, cell: "LSC, Median RT"}
+    receipt:
+      quote: {exact: "Neither the language status main effect nor the interaction reached significance"}
+
+conclusions:
+  - id: wiseheart2014.c1
+    says: Bilingual young adults have a smaller global switch cost than monolinguals but no advantage in local switch cost.
+    scope: {intervention: wiseheart2014-bilingual, outcome: wiseheart2014-global-switch-cost, population: undergraduates}
+    where: [{form: text, section: Abstract}, {form: text, section: Discussion}]
+    receipt:
+      quote: {exact: "our study found that young adult bilinguals displayed a GSC advantage, but no LSC advantage"}
+  - id: wiseheart2014.c2
+    says: Regular practice using more than one language may give a broader executive function advantage, seen as more flexible task switching.
+    hedged: true
+    scope: {intervention: wiseheart2014-bilingual, outcome: wiseheart2014-task-switching-flexibility, population: undergraduates}
+    where: [{form: text, section: Abstract}]
+    receipt:
+      quote: {exact: "These results suggest that regular practice using multiple languages confers a broader executive function advantage shown as improved flexibility in task switching."}
+
+links:
+  - {id: wiseheart2014.l1, from: wiseheart2014.f1, to: wiseheart2014.c1, role: supports}
+  - {id: wiseheart2014.l2, from: wiseheart2014.f2, to: wiseheart2014.c1, role: supports}
+  - {id: wiseheart2014.l3, from: wiseheart2014.f1, to: wiseheart2014.c2, role: supports}

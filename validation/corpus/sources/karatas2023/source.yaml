@@ -1,0 +1,21 @@
+# Layer 0: a pointer to the original as read for the validation test, never the paper itself.
+# Title, authors, journal and licence were checked against the copy when it was extracted.
+id: karatas2023
+kind: paper
+doi: 10.1073/pnas.2218961120
+title: "Thinking about God increases acceptance of artificial intelligence in decision-making"
+authors:
+- "Mustafa Karataş"
+- "Keisha M. Cutright"
+year: 2023
+journal: "Proceedings of the National Academy of Sciences, 120(33), e2218961120"
+version: published
+licence: CC BY-NC-ND 4.0
+files:
+- name: original.pdf
+  role: text
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10438833/pdf/pnas.202218961.pdf
+  sha256: 036137ae46e3600073d8363f501ce342e8e2a638fc8e851bbd48814b049aa4c1
+  retrieved: '2026-12-10'
+  retrieved_by: agent
+  note: 'collected by Alex''s agents (inbox log); route: pmc; checked: PDF, 10 pages, title matches'

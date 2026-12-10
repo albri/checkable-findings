@@ -1,0 +1,15 @@
+concepts:
+  - id: shariff2014-neuroscience-articles
+    label: reading popular-science articles on brain research implying behaviour is caused mechanistically
+  - id: shariff2014-neutral-articles
+    label: reading popular-science articles on unrelated topics (nuclear power, headache remedies)
+  - id: shariff2014-anti-free-will-passage
+    label: reading a passage that rejects free will and argues for a mechanistic view of behaviour
+  - id: shariff2014-neutral-passage
+    label: reading a passage from the same book that is unrelated to free will
+  - id: shariff2014-mechanistic-view
+    label: being moved away from belief in free will toward a mechanistic view of human behaviour
+  - id: shariff2014-retributive-punishment
+    label: recommended prison term for an offender already rehabilitated, so punishment serves only retribution (1-7)
+  - id: shariff2014-blameworthiness
+    label: how much an offender is judged to deserve blame (1-7)

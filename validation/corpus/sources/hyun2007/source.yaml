@@ -1,0 +1,21 @@
+# Layer 0: a pointer to the original as read for the validation test, never the paper itself.
+# Title, authors, journal and licence were checked against the copy when it was extracted.
+id: hyun2007
+kind: paper
+doi: 10.3758/bf03194043
+title: Visual working memory as the substrate for mental rotation
+authors:
+- J.-S. Hyun
+- S. J. Luck
+year: 2007
+journal: Psychonomic Bulletin & Review, 14(1), 154–158
+version: published
+licence: none stated on the copy
+files:
+- name: original.pdf
+  role: text
+  url: https://link.springer.com/content/pdf/10.3758/BF03194043.pdf
+  sha256: c53202c60421a596fbb42f274adf59ef4363efa0d1619c892f16e15ab16abea3
+  retrieved: '2026-12-10'
+  retrieved_by: agent
+  note: 'collected by Alex''s agents (inbox log); route: publisher; checked: PDF, 5 pages, title matches'

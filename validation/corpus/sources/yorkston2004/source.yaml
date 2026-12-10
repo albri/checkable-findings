@@ -1,0 +1,21 @@
+# Layer 0: a pointer to the original as read for the validation test, never the paper itself.
+# Title, authors, journal and licence were checked against the copy when it was extracted.
+id: yorkston2004
+kind: paper
+doi: 10.1086/383422
+title: "A Sound Idea: Phonetic Effects of Brand Names on Consumer Judgments"
+authors:
+- "Eric Yorkston"
+- "Geeta Menon"
+year: 2004
+journal: "Journal of Consumer Research, Vol. 31, June 2004, 43–51"
+version: published
+licence: none stated on the copy
+files:
+- name: original.pdf
+  role: text
+  url: https://linguist62n.stanford.edu/yorkston.pdf
+  sha256: 408af21e85c779f22a8c36fb94c65b4266dcd79c311e58da549e05f7d8f29304
+  retrieved: '2026-12-10'
+  retrieved_by: agent
+  note: 'found by a search agent; route: author_or_institution_repository; checked: PDF, 9 pages, title matches'

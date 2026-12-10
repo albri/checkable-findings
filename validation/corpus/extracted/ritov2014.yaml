@@ -1,0 +1,179 @@
+# Layer 1: Ritov and Zamir (2014), Organizational Behavior and Human Decision
+# Processes, read as the SSRN preprint. No licence is stated on the copy, so
+# only numbers and short quotes are kept. Extracted from the original only,
+# for the validation test (validation/PLAN.md). The text layer keeps "=",
+# "<" and "η2".
+source: ritov2014
+kind: paper
+year: 2014
+extracted:
+  by: claude-opus-5-5 (Anthropic), working by hand in a Claude Code session
+  date: 2026-12-10
+  checked_by_person: false
+  note: >-
+    FReD case P1-018 (f1). FReD gives no study number; its n = 109 matches
+    Experiment 2, support for the identifiable against the unidentifiable
+    admission procedure, t(107) = 3.624. This copy prints eta squared .110,
+    not d; FReD's d = 0.694 is what t(107) = 3.624 gives with two equal
+    groups (2t / sqrt(N)), and the copy doesn't print group sizes. The paper
+    labels its effect sizes "η2", but every one equals F / (F + error df),
+    or t squared / (t squared + df), so they are recorded as partial eta
+    squared. The analysed samples are those who passed comprehension checks
+    (109 of 156 in Experiment 2, 233 of 392 in Experiment 1); the paper says
+    the whole samples gave similar results. The factorial ANOVA effects (f3,
+    f4) are checked as one term of a regression with one predictor per
+    effect (7 and 3); their printed error df are larger than the samples
+    allow (176 for 183 people in 8 cells, 232 for 233 in 4 cells). People
+    were randomly assigned in every experiment. No preregistration is
+    mentioned.
+
+declared:
+  funding:
+    status: funded
+    funders:
+      - {name: Israel Science Foundation, grant: "100/11, 1449/11, 1821/12"}
+      - {name: I-CORE Program of the Planning and Budgeting Committee}
+    quote: "This research was supported by the Israel Science Foundation"
+
+samples:
+  - id: ritov2014.s1
+    n: 109
+    population: {as_written: "students at the Hebrew University of Jerusalem who answered all three comprehension questions correctly", concept: university-students}
+    place: IL
+    lab: ritov-zamir-huji
+    excluded: 47 of 156 who failed one or more comprehension questions
+    receipt:
+      quote: {exact: "We report the analyses of the data from the 109 respondents who answered correctly all three questions."}
+  - id: ritov2014.s2
+    n: 181
+    population: {as_written: "students at the Hebrew University of Jerusalem", concept: university-students}
+    place: IL
+    lab: ritov-zamir-huji
+    receipt:
+      quote: {exact: "A total of 181 students at the Hebrew University of Jerusalem participated in the study"}
+  - id: ritov2014.s3
+    n: 183
+    population: {as_written: "students from the Hebrew University of Jerusalem, mostly law students", concept: university-students}
+    place: IL
+    lab: ritov-zamir-huji
+    receipt:
+      quote: {exact: "A total of 183 students from the Hebrew University of Jerusalem participated in the study"}
+  - id: ritov2014.s4
+    n: 233
+    population: {as_written: "Amazon Mechanical-Turk workers from the United States who passed the comprehension check", concept: online-panel-adults}
+    place: US
+    lab: ritov-zamir-huji
+    excluded: 159 of 392 who answered the comprehension question wrongly
+    receipt:
+      quote: {exact: "Of the 392 respondents, 233 selected the correct"}
+
+findings:
+  - id: ritov2014.f1
+    label: An admission procedure whose losers are identifiable gets less support than an equivalent one whose losers are not (Experiment 2)
+    sample: ritov2014.s1
+    estimand:
+      outcome: {as_written: "support of the procedure (1 Definitely against to 9 Definitely support)", concept: ritov2014-support-for-procedure}
+      intervention: {as_written: "Identifiable version: 10 applicants drawn at random are removed from the shortlist", concept: ritov2014-identifiable-procedure}
+      comparison: {as_written: "Unidentifiable version: the shortlist is expanded and 50 drawn from 110", concept: ritov2014-unidentifiable-procedure}
+      population: {as_written: "students at the Hebrew University of Jerusalem", concept: university-students}
+    test: {kind: t, statistic: "3.624", df: [107], p: "<.001", design: {kind: independent}}
+    estimate: {measure: partial_eta_squared, value: ".110", direction: intervention_lower}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: >-
+      Printed as eta squared (.110); t(107) = 3.624 gives about .109. Group
+      sizes and means aren't printed in the text (Figure 2 shows the means).
+      Whole sample of 156: t(154) = 3.710, p < .001, eta squared .082. Causality
+      ratings partly accounted for the effect (bootstrapped mediation).
+    where:
+      - {form: text, section: "Experiment 2 > Results"}
+      - {form: figure, figure: 2}
+    receipt:
+      quote: {exact: "Ratings of support for the procedure yielded a significant difference between the two procedures"}
+
+  - id: ritov2014.f2
+    label: The same identifiability effect on support with a different identifiable admission procedure (Experiment 3)
+    sample: ritov2014.s2
+    estimand:
+      outcome: {as_written: "support rating (1-9)", concept: ritov2014-support-for-procedure}
+      intervention: {as_written: "Identifiable version: a new draw from an expanded list when needed", concept: ritov2014-identifiable-procedure}
+      comparison: {as_written: "Unidentifiable version: 15 applicants added before a single draw", concept: ritov2014-unidentifiable-procedure}
+      population: {as_written: "students at the Hebrew University of Jerusalem", concept: university-students}
+    test: {kind: t, statistic: "3.912", df: [179], p: "<.001", design: {kind: independent}}
+    estimate: {measure: partial_eta_squared, value: ".079", direction: intervention_lower}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: >-
+      Printed as eta squared. Fairness t(179) = 3.179, p < .01; causality
+      t(179) = 3.306, p = .001. Causality did not fully account for the
+      effect.
+    where:
+      - {form: text, section: "Experiment 3 > Results"}
+      - {form: figure, figure: 3}
+    receipt:
+      quote: {exact: "Ratings of support for the procedure replicated the findings of the previous experiment"}
+
+  - id: ritov2014.f3
+    label: Identifiable losers lower support for selection procedures, for affirmative action and for balancing biologists and chemists alike (Experiment 4)
+    sample: ritov2014.s3
+    estimand:
+      outcome: {as_written: "support rating", concept: ritov2014-support-for-procedure}
+      intervention: {as_written: "Identifiable selection procedure", concept: ritov2014-identifiable-procedure}
+      comparison: {as_written: "Unidentifiable selection procedure", concept: ritov2014-unidentifiable-procedure}
+      population: {as_written: "students from the Hebrew University of Jerusalem", concept: university-students}
+    test: {kind: F, statistic: "15.038", df: [1, 176], p: "<.001", design: {kind: regression_term, predictors: 7}}
+    estimate: {measure: partial_eta_squared, value: ".079", direction: intervention_lower}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: >-
+      Printed as eta squared. Main effect in a 2 (identifiability) x 2 (goal)
+      x 2 (domain) between-subjects ANOVA; no interactions with identifiability.
+      Mean support 6.010 (unidentifiable) vs. 4.852 (identifiable). AA
+      procedures alone F(1,91) = 11.840, p < .01; biologists and chemists
+      alone F(1,85) = 4.476, p < .05.
+    where:
+      - {form: text, section: "Experiment 4 > Results"}
+      - {form: figure, figure: 4}
+    receipt:
+      quote: {exact: "yielded a highly significant effect of identifiability"}
+
+  - id: ritov2014.f4
+    label: A hiring procedure that removes identifiable non-minority candidates gets less support, even when both procedures' harm is stated (Experiment 1)
+    sample: ritov2014.s4
+    estimand:
+      outcome: {as_written: "position regarding this plan (1 Strongly oppose to 9 Strongly support)", concept: ritov2014-support-for-procedure}
+      intervention: {as_written: "Identifiable version: lowest ranked non-minority candidates removed and replaced", concept: ritov2014-identifiable-procedure}
+      comparison: {as_written: "Unidentifiable version: best 5 minority candidates selected first", concept: ritov2014-unidentifiable-procedure}
+      population: {as_written: "Amazon Mechanical-Turk workers from the United States", concept: online-panel-adults}
+    test: {kind: F, statistic: "4.304", df: [1, 232], p: ".039", design: {kind: regression_term, predictors: 3}}
+    estimate: {measure: partial_eta_squared, value: ".018", direction: intervention_lower}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: >-
+      Printed as eta squared. Main effect in a 2 (identifiability) x 2
+      (salience of the harm) ANOVA; salience F(1,232) = 3.686, p = .056;
+      interaction p = .870. With general position on AA as a covariate,
+      F(1,228) = 8.120, p = .005.
+    where:
+      - {form: text, section: "Experiment 1 > Results"}
+      - {form: figure, figure: 1}
+    receipt:
+      quote: {exact: "ANOVA of support rating by the two independent factors yielded a significant effect of identifiability"}
+
+conclusions:
+  - id: ritov2014.c1
+    says: When those adversely affected by a selection policy are identifiable, people support the policy less, for affirmative action and for similar procedures unrelated to civil rights.
+    scope: {intervention: ritov2014-identifiable-procedure, outcome: ritov2014-support-for-procedure, population: university-students}
+    where: [{form: text, section: Abstract}, {form: text, section: Discussion}]
+    receipt:
+      quote: {exact: "the identifiability of those adversely affected reduces support for AA policies and for similar procedures that are unrelated to civil rights issues"}
+  - id: ritov2014.c2
+    says: The lower support for procedures with identifiable victims does not come from greater awareness of the procedure's adverse consequences.
+    denies: true
+    scope: {intervention: ritov2014-identifiable-procedure, outcome: ritov2014-support-for-procedure, population: online-panel-adults}
+    where: [{form: text, section: "Experiment 1 > Results"}]
+    receipt:
+      quote: {exact: "We conclude that the decreased support for the procedure with identifiable victims does not stem from increased awareness of the adverse consequences"}
+
+links:
+  - {id: ritov2014.l1, from: ritov2014.f1, to: ritov2014.c1, role: supports}
+  - {id: ritov2014.l2, from: ritov2014.f2, to: ritov2014.c1, role: supports}
+  - {id: ritov2014.l3, from: ritov2014.f3, to: ritov2014.c1, role: supports}
+  - {id: ritov2014.l4, from: ritov2014.f4, to: ritov2014.c1, role: supports}
+  - {id: ritov2014.l5, from: ritov2014.f4, to: ritov2014.c2, role: supports}

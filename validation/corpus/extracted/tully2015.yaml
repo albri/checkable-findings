@@ -1,0 +1,122 @@
+# Layer 1: Tully, Hershfield and Meyvis (2015), Journal of Consumer
+# Research, read in the publisher's PDF posted on SSRN. No licence is stated
+# on the copy ("All rights reserved"), so only numbers and short quotes are
+# kept. Extracted from the original only, for the validation test
+# (validation/PLAN.md). The text layer prints "=" as a fraction sign; Study 5
+# numbers were checked on the page image (p. 69).
+source: tully2015
+kind: paper
+year: 2015
+extracted:
+  by: claude-opus-5-5 (Anthropic), working by hand in a Claude Code session
+  date: 2026-12-10
+  checked_by_person: false
+  note: >-
+    FReD case P1-081 (f1), with FReD's numbers (F(1, 375) = 10.02, n = 377).
+    The financial-constraint manipulation was between subjects, but how people
+    were assigned to it is not described (assignment not described); the
+    preference measure was repeated over five scenarios. Study 6's
+    interaction (f3) is between two between-subject factors in a
+    repeated-measures ANOVA, with error df of n minus the four cells, which
+    the schema's df kinds don't describe, so no test design is given. No
+    preference means or effect sizes are printed, only figures. No
+    preregistration is mentioned.
+
+declared:
+  data:
+    status: public
+    where: http://doi.org/10.3886/E25044V1
+    quote: "Data sets for the reported studies are available online"
+
+samples:
+  - id: tully2015.s1
+    n: 377
+    population: {as_written: "MTurk participants who passed the instructional manipulation check", concept: online-panel-adults}
+    lab: tully-meyvis-nyu
+    excluded: 30 of 407 failed the IMC
+    receipt:
+      quote: {exact: "leaving a final sample of 377 participants"}
+  - id: tully2015.s2
+    n: 370
+    population: {as_written: "MTurk participants who passed the instructional manipulation check", concept: online-panel-adults}
+    lab: tully-meyvis-nyu
+    excluded: 34 of 404 failed the IMC
+    receipt:
+      quote: {exact: "leaving a final sample of 370 participants"}
+
+findings:
+  - id: tully2015.f1
+    label: Thinking about one's financial constraints increased preference for material goods over experiences (Study 5)
+    sample: tully2015.s1
+    estimand:
+      intervention: {as_written: "asked to think about the factors contributing to their financial constraints", concept: tully2015-financial-constraint-salience}
+      comparison: {as_written: "control condition: list 10 facts they knew to be true", concept: tully2015-neutral-writing}
+      outcome: {as_written: "preference between a material good and an experience serving the same goal, five scenarios (7-point scale)", concept: tully2015-material-preference}
+      population: {as_written: MTurk participants, concept: online-panel-adults}
+    test: {kind: F, statistic: "10.02", df: [1, 375], p: ".002", design: {kind: independent}}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: The effect did not differ across the five scenario pairs, F(4, 1500) = 1.24. Means appear only in Figure 4.
+    where:
+      - {form: text, section: "Study 5 > Results and Discussion > Preference"}
+      - {form: figure, figure: 4}
+    receipt:
+      quote: {exact: "participants who were asked to consider their financial constraints were more likely to prefer the material options than were participants in the control condition"}
+
+  - id: tully2015.f2
+    label: Thinking about financial constraints made people cite how long an option lasts as a reason more often (Study 5)
+    sample: tully2015.s1
+    estimand:
+      intervention: {as_written: "financial constraint condition", concept: tully2015-financial-constraint-salience}
+      comparison: {as_written: "control condition", concept: tully2015-neutral-writing}
+      outcome: {as_written: "number of times longevity was selected as a reason for the choice", concept: tully2015-longevity-concern}
+      population: {as_written: MTurk participants, concept: online-panel-adults}
+    test: {kind: F, statistic: "7.15", df: [1, 375], p: ".008", design: {kind: independent}}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: >-
+      M = 3.54 (SD = 1.40) vs 3.14 (SD = 1.49); group sizes not printed.
+      Longevity concern predicted preference for material goods (beta = 0.40,
+      t(375) = 8.39, p < .001) and mediated the effect (bootstrap 95% CI 0.03
+      to 0.23).
+    where: [{form: text, section: "Study 5 > Results and Discussion > Reasons"}]
+    receipt:
+      quote: {exact: "were more likely to select longevity as a reason for their choice"}
+
+  - id: tully2015.f3
+    label: Financial constraints raised preference for long-lasting but not short-lived material goods (Study 6 interaction)
+    sample: tully2015.s2
+    estimand:
+      intervention: {as_written: "financial constraint condition (same procedure as Study 5), by material longevity", concept: tully2015-financial-constraint-salience}
+      comparison: {as_written: "control condition", concept: tully2015-neutral-writing}
+      outcome: {as_written: "preference between the material good and the experience, four scenarios", concept: tully2015-material-preference}
+      population: {as_written: MTurk participants, concept: online-panel-adults}
+    test: {kind: F, statistic: "12.58", df: [1, 366], p: "<.001"}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: >-
+      Long-lasting material option: financial constraints increased preference
+      for it, F(1, 366) = 9.16, p = .003. Short-lived material option: they
+      reduced it, F(1, 366) = 3.95, p = .048.
+    where:
+      - {form: text, section: "Study 6 > Results and Discussion > Preference"}
+      - {form: figure, figure: 5}
+    receipt:
+      quote: {exact: "revealed a significant interaction of financial constraint and material longevity"}
+
+conclusions:
+  - id: tully2015.c1
+    says: Considering one's financial constraints shifts preferences toward material goods rather than experiences.
+    scope: {intervention: tully2015-financial-constraint-salience, outcome: tully2015-material-preference, population: online-panel-adults}
+    where: [{form: text, section: Abstract}]
+    receipt:
+      quote: {exact: "the consideration of financial constraints shifts consumers’ preferences toward material goods (rather than experiences)"}
+
+  - id: tully2015.c2
+    says: The shift happens because financial constraints raise concern about how long a purchase will last.
+    scope: {intervention: tully2015-financial-constraint-salience, outcome: tully2015-longevity-concern, population: online-panel-adults}
+    where: [{form: text, section: Abstract}]
+    receipt:
+      quote: {exact: "this systematic shift is due to an increased concern about the longevity of the purchase"}
+
+links:
+  - {id: tully2015.l1, from: tully2015.f1, to: tully2015.c1, role: supports}
+  - {id: tully2015.l2, from: tully2015.f2, to: tully2015.c2, role: supports}
+  - {id: tully2015.l3, from: tully2015.f3, to: tully2015.c2, role: supports}

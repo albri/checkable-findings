@@ -1,0 +1,15 @@
+concepts:
+  - id: damisch2010-superstition-activated
+    label: a good-luck superstition made active before a task (a "lucky" ball, a fingers-crossed phrase, or one's own lucky charm at hand)
+  - id: damisch2010-neutral-control
+    label: the same task with a neutral remark, or with one's lucky charm taken away
+  - id: damisch2010-putting-hits
+    label: putts holed out of 10 from 100 cm
+  - id: damisch2010-dexterity-time
+    label: time to tilt 36 balls into holes in a closed plastic cube
+  - id: damisch2010-memory-game-performance
+    label: time and turns needed to finish a pairs memory game (combined score)
+  - id: damisch2010-anagram-words
+    label: words found from a set of eight letters
+  - id: damisch2010-task-performance
+    label: performance on a motor or cognitive task

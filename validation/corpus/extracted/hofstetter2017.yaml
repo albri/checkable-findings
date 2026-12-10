@@ -1,0 +1,148 @@
+# Layer 1: Hofstetter, Rüppell and John (2017), PNAS. The copy is CC BY-NC-ND
+# 4.0, not CC BY, so only numbers and short quotes are kept. Extracted from the
+# original only, for the validation test (validation/PLAN.md). The PDF's text
+# layer keeps "=", "<" and the minus signs; chi-square is split as "χ 2(1)".
+source: hofstetter2017
+kind: paper
+year: 2017
+extracted:
+  by: claude-opus-5-5 (Anthropic), working by hand in a Claude Code session
+  date: 2026-12-10
+  checked_by_person: false
+  note: >-
+    FReD case P1-136 (f1), matched on n. FReD lists study 9 with d = 0.347 and
+    n = 323, and quotes the Significance statement. The paper has nine studies
+    (1, 2, 3, 4, 5, 6A, 6B, 7A, 7B); the ninth, 7B, has 499 people and d =
+    -0.59. Only study 2's judgment comparison fits n = 323 (t(321)); the paper
+    prints d = -0.30 for it, not 0.347, and study 2's disinhibition result (f2)
+    prints d = 0.32 with 428 people. The 323 is not printed: it is what t(321)
+    implies, and agrees with the compliance rates (74.64% and 76.26% of 428);
+    the selfies were rated by a separate group of 71 MTurkers. f2 to f4 are the
+    results the two conclusions rest on. Study 1 assigned people by alternating
+    the script, not at random, so f3 is coded quasi_experiment. The copy says
+    stopping rules were preset; no preregistration is mentioned.
+
+samples:
+  - id: hofstetter2017.s1
+    n: 296
+    population: {as_written: "people approached on a university campus (mean age 25 y, 55% female)", concept: community-adults}
+    lab: hofstetter-john
+    receipt:
+      quote: {exact: "Two research assistants approached people (n = 296; mean age = 25 y, SD = 5.4 y; 55% female) on a university campus"}
+  - id: hofstetter2017.s2
+    n: 428
+    population: {as_written: "US users of the Amazon Mechanical Turk website", concept: online-panel-adults}
+    place: US
+    lab: hofstetter-john
+    receipt:
+      quote: {exact: "n = 428 US users of the Amazon Mechanical Turk website"}
+  - id: hofstetter2017.s3
+    n: 323
+    population: {as_written: "study 2 participants who took and shared a selfie (n implied by t(321))", concept: online-panel-adults}
+    place: US
+    lab: hofstetter-john
+    part_of: hofstetter2017.s2
+    receipt:
+      quote: {exact: "74.64% in the permanent-sharing condition, 76.26% in the temporary-sharing condition"}
+  - id: hofstetter2017.s4
+    n: 339
+    population: {as_written: "students at the same university as in study 1", concept: university-students}
+    lab: hofstetter-john
+    receipt:
+      quote: {exact: "Participants (n = 339, mean age = 26 y, SD = 5.1 y; 52% female) were students"}
+
+findings:
+  - id: hofstetter2017.f1
+    label: People who share a selfie temporarily are judged to have worse judgment than those who share permanently (study 2)
+    sample: hofstetter2017.s3
+    estimand:
+      outcome: {as_written: "sharers' quality of judgment, rated 1-7 by other MTurkers", concept: hofstetter2017-perceived-judgment}
+      intervention: {as_written: "temporary-sharing condition (raters could view the photograph only once, for a maximum of 10 seconds)", concept: hofstetter2017-temporary-sharing}
+      comparison: {as_written: "permanent-sharing condition (raters could view it for as long as they want)", concept: hofstetter2017-permanent-sharing}
+      population: {as_written: US MTurkers who shared a selfie, concept: online-panel-adults}
+    test: {kind: t, statistic: "2.68", df: [321], p: "<0.01", design: {kind: independent}}
+    estimate: {measure: cohens_d, value: "-0.30", interval: ["-0.52", "-0.08"], direction: intervention_lower}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: >-
+      Temporary M = 3.59, SD = 1.20; permanent M = 3.93, SD = 1.12 (group sizes not printed). Held with rater
+      fixed effects (beta -0.35, cluster robust SE 0.12, P < 0.01) and with ratings standardised within raters.
+    where: [{form: text, section: "Results and Discussion > Study 2"}]
+    receipt:
+      quote: {exact: "Temporary sharers were viewed as having worse judgment than permanent sharers"}
+
+  - id: hofstetter2017.f2
+    label: People told their selfie will be shared temporarily take more uninhibited selfies (study 2)
+    sample: hofstetter2017.s2
+    estimand:
+      outcome: {as_written: "selfie coded as uninhibited (intent-to-treat)", concept: hofstetter2017-uninhibited-selfie}
+      intervention: {as_written: "temporary-sharing condition", concept: hofstetter2017-temporary-sharing}
+      comparison: {as_written: "permanent condition", concept: hofstetter2017-permanent-sharing}
+      population: {as_written: US MTurkers, concept: online-panel-adults}
+    test: {kind: none, p: "<0.005"}
+    estimate: {measure: cohens_d, value: "0.32", interval: ["0.13", "0.52"], direction: intervention_higher}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: >-
+      chi-square(1) = 11.01; 45.21% against 29.67% uninhibited. Temporariness lowered privacy concerns
+      (beta -0.70, SE 0.22, P < 0.005), and the bootstrapped indirect effect through privacy concerns was
+      0.04, 95% CI (0.01, 0.08).
+    where: [{form: text, section: "Results and Discussion > Study 2"}]
+    receipt:
+      quote: {exact: "participants were 1.52 times more likely to depict disinhibition in the temporarysharing condition than in the permanent condition"}
+
+  - id: hofstetter2017.f3
+    label: Passers-by told their selfie will be shown for only an hour take more uninhibited selfies (study 1, field)
+    sample: hofstetter2017.s1
+    estimand:
+      outcome: {as_written: "uninhibited selfie (intent-to-treat, including those who did not take a selfie)", concept: hofstetter2017-uninhibited-selfie}
+      intervention: {as_written: "temporary-sharing solicitation script (selfies posted for 1 h)", concept: hofstetter2017-temporary-sharing}
+      comparison: {as_written: "control solicitation script", concept: hofstetter2017-permanent-sharing}
+      population: {as_written: people on a university campus, concept: community-adults}
+    test: {kind: none, p: "<0.005"}
+    estimate: {measure: cohens_d, value: "0.84", interval: ["0.60", "1.08"], direction: intervention_higher}
+    design: {kind: quasi_experiment, preregistered: unclear}
+    also_reported: >-
+      chi-square(1) = 43.60; 52.00% against 15.11%. Compliance 70.00% against 57.55%, chi-square(1) = 4.85,
+      P < 0.05. Coders rated temporary sharers' judgment lower, F(1, 183) = 34.86, d = -0.87.
+    where: [{form: text, section: "Results and Discussion > Study 1"}]
+    receipt:
+      quote: {exact: "an intent-to-treat analysis including participants who did not take a selfie indicated that temporariness made people 3.44 times more likely to take"}
+
+  - id: hofstetter2017.f4
+    label: Observers judge the sharer of an uninhibited selfie more harshly, whether it was shared temporarily or permanently (study 4)
+    sample: hofstetter2017.s4
+    estimand:
+      outcome: {as_written: "sharer's judgment, rated 1-7", concept: hofstetter2017-perceived-judgment}
+      intervention: {as_written: "viewed an uninhibited selfie", concept: hofstetter2017-uninhibited-selfie}
+      comparison: {as_written: "viewed a control selfie", concept: hofstetter2017-control-selfie}
+      population: {as_written: students, concept: university-students}
+    test: {kind: F, statistic: "24.59", df: [1, 337], p: "<0.005", design: {kind: mixed_interaction_contrast, groups: 2}}
+    estimate: {measure: cohens_d, value: "-0.54", interval: ["-0.76", "-0.32"], direction: intervention_lower}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: >-
+      Uninhibited M = 3.68, SD = 1.52; control M = 4.50, SD = 1.49 (group sizes not printed). Judgments did not
+      depend on the platform (temporary or permanent), F(1, 335) = 0.05, NS.
+    where:
+      - {form: text, section: "Results and Discussion > Study 4"}
+      - {form: figure, figure: 2}
+    receipt:
+      quote: {exact: "Participants deemed sharers who appeared uninhibited as having worse judgment than those not appearing uninhibited"}
+
+conclusions:
+  - id: hofstetter2017.c1
+    says: Sharing that is only temporary lowers people's privacy concerns and so leads them to share more uninhibited selfies.
+    scope: {intervention: hofstetter2017-temporary-sharing, outcome: hofstetter2017-uninhibited-selfie}
+    where: [{form: text, section: Significance}]
+    receipt:
+      quote: {exact: "Temporary sharing reduces privacy concerns, in turn increasing disclosure of potentially compromising information"}
+  - id: hofstetter2017.c2
+    says: Because observers judge sharers by what the selfie shows and ignore that it was temporary, temporary sharing leaves sharers looking as if they have worse judgment.
+    scope: {intervention: hofstetter2017-temporary-sharing, outcome: hofstetter2017-perceived-judgment}
+    where: [{form: text, section: Conclusion}]
+    receipt:
+      quote: {exact: "Temporary sharing can exacerbate the challenge of self-presentation in the digital age"}
+
+links:
+  - {id: hofstetter2017.l1, from: hofstetter2017.f2, to: hofstetter2017.c1, role: supports}
+  - {id: hofstetter2017.l2, from: hofstetter2017.f3, to: hofstetter2017.c1, role: supports}
+  - {id: hofstetter2017.l3, from: hofstetter2017.f1, to: hofstetter2017.c2, role: supports}
+  - {id: hofstetter2017.l4, from: hofstetter2017.f4, to: hofstetter2017.c2, role: supports}

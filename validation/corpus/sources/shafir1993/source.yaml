@@ -1,0 +1,20 @@
+# Layer 0: a pointer to the original as read for the validation test, never the paper itself.
+# Title, authors, journal and licence were checked against the copy when it was extracted.
+id: shafir1993
+kind: paper
+doi: 10.3758/bf03197186
+title: 'Choosing versus rejecting: Why some options are both better and worse than others'
+authors:
+- Eldar Shafir
+year: 1993
+journal: Memory & Cognition, 21(4), 546–556
+version: published
+licence: none stated on the copy
+files:
+- name: original.pdf
+  role: text
+  url: https://link.springer.com/content/pdf/10.3758/BF03197186.pdf
+  sha256: d15cab9f9426c1b979f3093e313237184465ce8be21665c0b3889c5c6f26bee8
+  retrieved: '2026-12-10'
+  retrieved_by: agent
+  note: 'collected by Alex''s agents (inbox log); route: publisher; checked: PDF, 11 pages, title matches'

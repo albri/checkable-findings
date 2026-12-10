@@ -1,0 +1,117 @@
+# Layer 1: Yeshurun and Levy (2003), Psychological Science. No licence is
+# stated on the copy, so only numbers and short quotes are kept. Extracted from
+# the original only, for the validation test (validation/PLAN.md). The PDF's
+# text layer drops "=", "<=" and "x"; test values were read off the page images
+# (pp. 227-229).
+source: yeshurun2003
+kind: paper
+year: 2003
+extracted:
+  by: claude-opus-5-5 (Anthropic), working by hand in a Claude Code session
+  date: 2026-12-10
+  checked_by_person: false
+  note: >-
+    FReD case P1-074 (f1). The test and n match FReD (F(1, 17) = 8.01, 18
+    observers). The page prints "p <= .01", although F(1, 17) = 8.01 gives
+    p of about .012. All three experiments are within-observer: cued and
+    neutral trials were mixed in a randomised order, so they are coded
+    randomised_experiment. The observers are described only as having normal
+    or corrected-to-normal vision. No preregistration is mentioned. No effect
+    size is printed.
+
+samples:
+  - id: yeshurun2003.s1
+    n: 18
+    population: {as_written: "observers with normal or corrected-to-normal vision", concept: participants-unspecified}
+    lab: yeshurun-haifa
+    receipt:
+      quote: {exact: "Eighteen observers with normal or corrected-to-normal vision"}
+  - id: yeshurun2003.s2
+    n: 13
+    population: {as_written: "observers", concept: participants-unspecified}
+    lab: yeshurun-haifa
+    receipt:
+      quote: {exact: "Thirteen observers viewed 416 trials each"}
+  - id: yeshurun2003.s3
+    n: 9
+    population: {as_written: "observers", concept: participants-unspecified}
+    lab: yeshurun-haifa
+    receipt:
+      quote: {exact: "Each of the 9 observers viewed 816 trials."}
+
+findings:
+  - id: yeshurun2003.f1
+    label: People were worse at detecting a brief gap between two flashes when a cue had drawn attention to the flash's location (Experiment 1)
+    sample: yeshurun2003.s1
+    estimand:
+      outcome: {as_written: "accuracy (d') at detecting the temporal gap", concept: yeshurun2003-temporal-gap-detection}
+      intervention: {as_written: "cued trials", concept: yeshurun2003-peripheral-cue}
+      comparison: {as_written: "neutral trials", concept: yeshurun2003-neutral-cue}
+      population: {as_written: "observers", concept: participants-unspecified}
+    test: {kind: F, statistic: "8.01", df: [1, 17], p: "<=.01", design: {kind: mixed_within, groups: 1, levels: 2}}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: >-
+      Cuing main effect in a cuing x eccentricity x ISI within-observer ANOVA. d' about 2.6
+      cued vs 2.9 neutral (Figure 2a, read by eye). Response bias also differed, F(1, 17) =
+      27.14, p <= .0001. RT effects were not significant.
+    where:
+      - {form: text, section: "Experiment 1 > Results and Discussion"}
+      - {form: figure, figure: 2}
+    receipt:
+      quote: {exact: "performance was significantly less accurate in the cued than the neutral trials"}
+
+  - id: yeshurun2003.f2
+    label: The same cue made people better at detecting a small spatial gap (Experiment 2)
+    sample: yeshurun2003.s2
+    estimand:
+      outcome: {as_written: "accuracy at reporting the side of the gap", concept: yeshurun2003-spatial-gap-detection}
+      intervention: {as_written: "cued trials", concept: yeshurun2003-peripheral-cue}
+      comparison: {as_written: "neutral trials", concept: yeshurun2003-neutral-cue}
+      population: {as_written: "observers", concept: participants-unspecified}
+    test: {kind: F, statistic: "34.29", df: [1, 12], p: "<=.0001", design: {kind: mixed_within, groups: 1, levels: 2}}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: Cuing main effect in a cuing x eccentricity within-observer ANOVA; the benefit was present at all eccentricities.
+    where:
+      - {form: text, section: "Experiment 2 > Results and Discussion"}
+      - {form: figure, figure: 3}
+    receipt:
+      quote: {exact: "performance was significantly more accurate in the cued than the neutral trials"}
+
+  - id: yeshurun2003.f3
+    label: With a tiny flash, where spatial summation is negligible, cued trials were still less accurate at detecting the temporal gap (Experiment 3)
+    sample: yeshurun2003.s3
+    estimand:
+      outcome: {as_written: "accuracy at detecting the temporal gap (0.3 degree disk)", concept: yeshurun2003-temporal-gap-detection}
+      intervention: {as_written: "cued trials", concept: yeshurun2003-peripheral-cue}
+      comparison: {as_written: "neutral trials", concept: yeshurun2003-neutral-cue}
+      population: {as_written: "observers", concept: participants-unspecified}
+    test: {kind: F, statistic: "17.13", df: [1, 8], p: "<=.005", design: {kind: mixed_within, groups: 1, levels: 2}}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: The decrement was larger at the 34-ms than the 23-ms ISI, F(1, 8) = 6.02, p <= .05.
+    where:
+      - {form: text, section: "Experiment 3 > Results and Discussion"}
+      - {form: figure, figure: 4}
+    receipt:
+      quote: {exact: "Performance was still significantly less accurate in the cued than the neutral trials"}
+
+conclusions:
+  - id: yeshurun2003.c1
+    says: Drawing transient spatial attention to a location lowers temporal resolution there, the opposite of its effect on spatial resolution.
+    scope: {intervention: yeshurun2003-peripheral-cue, outcome: yeshurun2003-temporal-gap-detection, population: participants-unspecified}
+    where: [{form: text, section: General Discussion}]
+    receipt:
+      quote: {exact: "these experiments demonstrate that in contrast to its effects on spatial resolution, attention lowered observers’ temporal resolution"}
+  - id: yeshurun2003.c2
+    says: The attentional loss of temporal resolution is not due to reduced spatial summation.
+    hedged: true
+    denies: true
+    scope: {intervention: yeshurun2003-peripheral-cue, outcome: yeshurun2003-temporal-gap-detection, population: participants-unspecified}
+    where: [{form: text, section: "Experiment 3 > Results and Discussion"}]
+    receipt:
+      quote: {exact: "suggests that this decrement in temporal resolution is not due to a decrement in the extent of spatial summation"}
+
+links:
+  - {id: yeshurun2003.l1, from: yeshurun2003.f1, to: yeshurun2003.c1, role: supports}
+  - {id: yeshurun2003.l2, from: yeshurun2003.f2, to: yeshurun2003.c1, role: supports}
+  - {id: yeshurun2003.l3, from: yeshurun2003.f3, to: yeshurun2003.c1, role: supports}
+  - {id: yeshurun2003.l4, from: yeshurun2003.f3, to: yeshurun2003.c2, role: supports}

@@ -1,0 +1,140 @@
+# Layer 1: Hart, Dillon, Marantan, Cardenas, Spelke and Mahadevan (2018),
+# Scientific Reports 8:12906. The copy is the publisher's version, CC BY 4.0,
+# without its supplementary information. Extracted from the copy only, for the
+# validation test.
+source: hart2018
+kind: paper
+year: 2018
+extracted:
+  by: claude-opus-5-5 (Anthropic), working by hand in a Claude Code session
+  date: 2026-12-10
+  checked_by_person: false
+  note: >-
+    FReD cases P1-145 (f1). Experiment 2, 100 MTurk participants, the
+    sub-linear scaling of the spread of vertex guesses with triangle size.
+    FReD's d = 0.6354 is not in this copy: the main text gives only the scaling
+    exponent (sigma ~ L^0.65) and points to SI Fig. S4, which isn't part of the
+    copy; no test, interval or effect size is printed for Experiment 2. The
+    findings are psychophysical scaling exponents, which the schema's estimate
+    measures can't hold, so they are in also_reported. Triangle size varied
+    within participants (Experiment 1 shows the triangles in random order;
+    Experiment 2 "repeated the same task"), coded randomised_experiment.
+    Experiment 5's test (f3) is a Mann-Whitney test printed as
+    "t(16282) = 1,264,960" over about 16,284 responses, not people; the
+    statistic is left in also_reported. No preregistration is mentioned.
+    f2 (Experiment 1) and f3 (Experiment 5) are extra findings the two
+    conclusions rest on.
+
+declared:
+  funding:
+    status: funded
+    funders:
+      - {name: "Harvard Mind, Brain, and Behavior inter-faculty initiative"}
+      - {name: "Center for Brain, Mind and Machines", grant: "NSF STC award CCF-1231216"}
+    quote: "We thank the Harvard Mind, Brain, and Behavior inter-faculty initiative and the Center for Brain, Mind and Machines (NSF STC award CCF - 1231216) for partial financial support."
+  conflicts:
+    status: none_declared
+    quote: "Competing Interests: The authors declare no competing interests."
+
+samples:
+  - id: hart2018.s1
+    n: 100
+    population: {as_written: "educated adult participants using Amazon Mechanical Turk", concept: online-panel-adults}
+    lab: mahadevan-harvard
+    receipt:
+      quote: {exact: "we repeated the same task as in the lab experiment with 100 participants, divided into two groups"}
+  - id: hart2018.s2
+    n: 40
+    population: {as_written: "educated U.S. adults, tested in the lab", concept: participants-unspecified}
+    place: US
+    lab: mahadevan-harvard
+    receipt:
+      quote: {exact: "In Experiment 1, we asked educated U.S. adults (N = 40) to indicate the location of the missing vertex"}
+  - id: hart2018.s3
+    n: 407
+    population: {as_written: "adult participants on Amazon Mechanical Turk, aged 18-72", concept: online-panel-adults}
+    lab: mahadevan-harvard
+    receipt:
+      quote: {exact: "Four-hundred-seven participants completed the experiment"}
+
+findings:
+  - id: hart2018.f1
+    label: The spread of guesses at a triangle's missing corner grows more slowly than the triangle (Experiment 2, online)
+    sample: hart2018.s1
+    estimand:
+      outcome: {as_written: "standard deviation of the y-coordinate localization estimates", concept: hart2018-localization-spread}
+      intervention: {as_written: "longer triangle side length (25-fold range)", concept: hart2018-larger-triangle}
+      comparison: {as_written: "shorter side length", concept: hart2018-smaller-triangle}
+      population: {as_written: "educated adults on Mechanical Turk", concept: online-panel-adults}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: >-
+      Scaling exponent sigma ~ L^0.65 (sub-linear; straight Euclidean lines
+      with noise would give an exponent of 1 or more), plus a bias toward the
+      base. No test, interval or effect size is printed in the main text; the
+      details are in SI Fig. S4, which is not in this copy.
+    where:
+      - {form: text, section: Results}
+    receipt:
+      quote: {exact: "bias toward the base of the triangle and a sub-linear scaling of its standard deviation"}
+
+  - id: hart2018.f2
+    label: The spread of guesses at a triangle's missing corner grows more slowly than the triangle (Experiment 1, lab)
+    sample: hart2018.s2
+    estimand:
+      outcome: {as_written: "standard deviation of the y-coordinate location estimates", concept: hart2018-localization-spread}
+      intervention: {as_written: "longer triangle side length (75-fold range)", concept: hart2018-larger-triangle}
+      comparison: {as_written: "shorter side length", concept: hart2018-smaller-triangle}
+      population: {as_written: "educated U.S. adults", concept: participants-unspecified}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: >-
+      sigma ~ L^0.77, median exponent 0.77, 95% CI [0.73, 0.82] (min-max
+      0.65-1.04); 15 triangles shown 10 times each in random order. Response
+      times were longer for larger triangles (Spearman r = 0.53, p < 0.005).
+    where:
+      - {form: text, section: Results}
+      - {form: figure, figure: 1}
+    receipt:
+      quote: {exact: "the standard deviation of the y-coordinate location estimates scaled sub-linearly with side length"}
+
+  - id: hart2018.f3
+    label: Verbal judgments about a triangle's missing corner are more accurate when the triangle shrinks than when it grows (Experiment 5)
+    sample: hart2018.s3
+    estimand:
+      outcome: {as_written: "accuracy on the categorical questions", concept: hart2018-categorical-accuracy}
+      intervention: {as_written: "transformations that decreased the side lengths", concept: hart2018-shrinking-transformation}
+      comparison: {as_written: "transformations that increased them", concept: hart2018-growing-transformation}
+      population: {as_written: "Mechanical Turk participants", concept: online-panel-adults}
+    test: {kind: wilcoxon, p: "<0.01"}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: >-
+      Decrease 57 +/- 1% vs increase 53 +/- 1% correct (mean +/- standard
+      error). Printed as "Mann-Whitney test: t(16282) = 1,264,960, p < 0.01,
+      effect size = 0.05" (kind of effect size not stated). Response times
+      16 vs 18 s, same test, p < 0.02. The test counts responses, not people;
+      the eight questions came in random order.
+    where:
+      - {form: text, section: Results}
+      - {form: figure, figure: 3}
+    receipt:
+      quote: {exact: "participants responded more accurately and in less time after they were asked to make judgments about triangles whose side lengths got shorter vs. longer"}
+
+conclusions:
+  - id: hart2018.c1
+    says: Intuitive reasoning about elementary Euclidean geometry relies on a noisy, simulation-like physical process rather than on idealised straight lines.
+    hedged: true
+    scope: {intervention: hart2018-larger-triangle, outcome: hart2018-geometric-reasoning}
+    where: [{form: text, section: Abstract}]
+    receipt:
+      quote: {exact: "Taken together, our findings suggest a critical role for noisy physical processes in our reasoning about elementary Euclidean geometry."}
+  - id: hart2018.c2
+    says: When answering verbal questions about triangles, people mentally simulate complete triangles instead of applying Euclidean rules.
+    hedged: true
+    scope: {outcome: hart2018-categorical-accuracy, population: online-panel-adults}
+    where: [{form: text, section: Discussion}]
+    receipt:
+      quote: {exact: "Participants’ answers to and response times for the categorical task associated with shape changes suggest that they simulated the properties of complete triangles."}
+
+links:
+  - {id: hart2018.l1, from: hart2018.f1, to: hart2018.c1, role: supports}
+  - {id: hart2018.l2, from: hart2018.f2, to: hart2018.c1, role: supports}
+  - {id: hart2018.l3, from: hart2018.f3, to: hart2018.c2, role: supports}

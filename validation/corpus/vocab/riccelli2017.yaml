@@ -1,0 +1,11 @@
+concepts:
+  - id: riccelli2017-neuroticism
+    label: neuroticism score on the NEO Five-Factor Inventory
+  - id: riccelli2017-openness
+    label: openness score on the NEO Five-Factor Inventory
+  - id: riccelli2017-big-five-traits
+    label: the five-factor (Big Five) personality traits
+  - id: riccelli2017-cortical-thickness
+    label: cortical thickness, vertex by vertex, from structural MRI
+  - id: riccelli2017-cortical-anatomy
+    label: cortical anatomy measured by surface-based morphometry (thickness, surface area, folding)

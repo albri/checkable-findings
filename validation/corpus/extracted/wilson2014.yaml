@@ -1,0 +1,100 @@
+# Layer 1: Wilson et al. (2014), Science (NIH author manuscript). No licence is
+# stated on the copy, so only numbers and short quotes are kept. Extracted from
+# the original only, for the validation test (validation/PLAN.md). Table 1 was
+# read off the page image: the text layer scrambles it.
+source: wilson2014
+kind: paper
+year: 2014
+extracted:
+  by: claude-opus-5-5 (Anthropic), working by hand in a Claude Code session
+  date: 2026-12-10
+  checked_by_person: false
+  note: >-
+    FReD case P1-125 (f1). The copy is the NIH author manuscript, not the typeset
+    Science article. Study 8 assigned people at random to just thinking or to
+    external activities at home; n = 15 per group as in Table 1. Table 1 labels
+    its rows "SD" then "M", but only the reverse reading fits the text (overall
+    enjoyment mean 4.94 to 4.97) and the t test, so the larger number is taken
+    as the mean. d for f1 is worked out from t; the paper prints none. f2 (study
+    10, self-administered shocks) has no test; its share is worked out from the
+    printed counts. No preregistration is mentioned.
+
+samples:
+  - id: wilson2014.s1
+    n: 30
+    population: {as_written: "college-student participants", concept: undergraduates}
+    lab: wilson-virginia
+    receipt:
+      quote: {exact: "In study 8, we randomly assigned participants to entertain themselves with their own thoughts or to engage in external activities"}
+  - id: wilson2014.s2
+    n: 42
+    population: {as_written: "participants who had reported that they would pay to avoid being shocked again", concept: undergraduates}
+    lab: wilson-virginia
+    excluded: Only people who had said they would pay to avoid another shock are counted; the paper's main text doesn't give how many took part in study 10 in all.
+    receipt:
+      quote: {exact: "Note that these results only include participants who had reported that they would pay to avoid being shocked again."}
+
+findings:
+  - id: wilson2014.f1
+    label: People enjoy doing external activities at home much more than being left alone just to think (study 8)
+    sample: wilson2014.s1
+    estimand:
+      outcome: {as_written: "enjoyment of the period (mean of three nine-point items)", concept: wilson2014-enjoyment}
+      intervention: {as_written: "engage in external activities (such as reading a book, listening to music, or surfing the Web)", concept: wilson2014-external-activity}
+      comparison: {as_written: "entertain themselves with their own thoughts", concept: wilson2014-just-thinking}
+      population: {as_written: college students, concept: undergraduates}
+    groups:
+      external activities: {n: 15, mean: "6.87", sd: "1.91"}
+      standard thought instructions: {n: 15, mean: "3.20", sd: "2.23"}
+    test: {kind: t, statistic: "4.83", df: [28], p: "<0.001", design: {kind: independent}}
+    estimate:
+      measure: cohens_d
+      value: "1.76"
+      direction: intervention_higher
+      worked_out: d from t(28) = 4.83 with 15 and 15 people, d = t * sqrt(1/15 + 1/15)
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: External-activity participants also found it easier to concentrate [t(28) = 4.16] and reported less mind wandering [t(28) = 3.61].
+    where:
+      - {form: text, section: "Main text, study 8"}
+      - {form: table, table: 1, cell: "Enjoyment; Study 8: At home, standard thought instructions and external activities"}
+    receipt:
+      quote: {exact: "participants enjoyed the external activities much more than just thinking"}
+
+  - id: wilson2014.f2
+    label: Many people gave themselves an electric shock they had said they would pay to avoid, rather than sit alone with their thoughts (study 10)
+    sample: wilson2014.s2
+    estimand:
+      outcome: {as_written: "gave themselves at least one shock during the thinking period", concept: wilson2014-self-shock}
+      population: {as_written: participants in the laboratory, concept: undergraduates}
+    estimate:
+      measure: proportion
+      value: "0.43"
+      worked_out: 18 of 42 people, from 12 of 18 men (printed 67%) and 6 of 24 women (printed 25%)
+    design: {kind: observational, preregistered: unclear}
+    also_reported: >-
+      Men: 67% (12 of 18), range 0 to 4 shocks, M = 1.47, SD = 1.46, leaving out one man who gave himself
+      190 shocks. Women: 25% (6 of 24), range 0 to 9, M = 1.00, SD = 2.32. No test is reported.
+    authors_caveat: The authors put the gender difference down to men's higher sensation-seeking; the share is reported by gender only.
+    where: [{form: text, section: "Main text, study 10"}]
+    receipt:
+      quote: {exact: "67% of men (12 of 18) gave themselves at least one shock during the thinking period"}
+
+conclusions:
+  - id: wilson2014.c1
+    says: People enjoy doing mundane external activities much more than spending time alone with nothing to do but think.
+    scope: {intervention: wilson2014-external-activity, outcome: wilson2014-enjoyment, population: undergraduates}
+    where: [{form: text, section: Abstract}]
+    receipt:
+      quote: {exact: "they enjoyed doing mundane external activities much more"}
+  - id: wilson2014.c2
+    says: Most people seem to prefer doing something to doing nothing, even when the something is unpleasant.
+    hedged: true
+    scope: {intervention: wilson2014-external-activity, outcome: wilson2014-preference-for-doing, population: undergraduates}
+    where: [{form: text, section: Abstract}]
+    receipt:
+      quote: {exact: "Most people seem to prefer to be doing something rather than nothing, even if that something is negative."}
+
+links:
+  - {id: wilson2014.l1, from: wilson2014.f1, to: wilson2014.c1, role: supports}
+  - {id: wilson2014.l2, from: wilson2014.f1, to: wilson2014.c2, role: supports}
+  - {id: wilson2014.l3, from: wilson2014.f2, to: wilson2014.c2, role: supports}

@@ -1,0 +1,127 @@
+# Layer 1: Okan, Garcia-Retamero, Cokely and Maldonado (2018), Quarterly
+# Journal of Experimental Psychology. The copy is the publisher's version from
+# a repository under a "Deposit Licence (No Redistribution - no modifications)",
+# not CC BY, so only numbers and short quotes are kept. Extracted from the
+# original only, for the validation test (validation/PLAN.md).
+source: okan2018
+kind: paper
+year: 2018
+extracted:
+  by: claude-opus-5-5 (Anthropic), working by hand in a Claude Code session
+  date: 2026-12-10
+  checked_by_person: false
+  note: >-
+    FReD case P1-142 (f1), with differences. FReD's description says the dot
+    plot condition showed a non-significant bias, with d = 0.863 and n = 611.
+    The paper prints no test of the bias within the dot plot condition: it
+    gives the two means and SDs (4.41, SD 2.21, below the mean; 2.72, SD 1.67,
+    above it) and calls it "a tendency in the same direction". Those means and
+    SDs give d = 0.86 with the average of the two SDs, which is where FReD's
+    0.863 comes from; it is a within-person comparison, so it is kept in
+    also_reported. That condition had 202 people; 611 is the whole experiment.
+    f2 and f3 are the results the conclusions rest on. People were randomly
+    assigned to the three displays; each rated both values, in counterbalanced
+    order. f2's t has no df printed; df 605 is taken from the model's printed
+    F(5, 605). No preregistration is mentioned.
+
+samples:
+  - id: okan2018.s1
+    n: 611
+    population: {as_written: "U.S. residents recruited via Amazon's Mechanical Turk", concept: online-panel-adults}
+    place: US
+    lab: okan-garcia-retamero
+    excluded: 1 of 612 who completed (reported an age of 5 years)
+    receipt:
+      quote: {exact: "The final sample included 611 participants"}
+  - id: okan2018.s2
+    n: 202
+    population: {as_written: "participants in the dot plot condition", concept: online-panel-adults}
+    place: US
+    lab: okan-garcia-retamero
+    part_of: okan2018.s1
+    receipt:
+      quote: {exact: "participants in the dot plot condition (n = 202) were presented with a redesigned version of the original bar graph"}
+  - id: okan2018.s3
+    n: 202
+    population: {as_written: "participants in the bars condition", concept: online-panel-adults}
+    place: US
+    lab: okan-garcia-retamero
+    part_of: okan2018.s1
+    receipt:
+      quote: {exact: "In the bars condition, participants (n = 202) were presented with the original bar graph"}
+
+findings:
+  - id: okan2018.f1
+    label: With a dot plot instead of bars, a value below the mean is still rated somewhat more likely than one equally far above it (Experiment 3)
+    sample: okan2018.s2
+    estimand:
+      outcome: {as_written: "likelihood rating (7-point) that a female aged 20-39 consumed the given kilocalories of added sugars", concept: okan2018-likelihood-rating}
+      intervention: {as_written: "value below the mean (125 kcal)", concept: okan2018-value-below-mean}
+      comparison: {as_written: "value above the mean (425 kcal)", concept: okan2018-value-above-mean}
+      population: {as_written: U.S. MTurk participants, concept: online-panel-adults}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: >-
+      No test printed for this condition. Below the mean M = 4.41, SD = 2.21; above M = 2.72, SD = 1.67 (the same
+      202 people). These give d = 0.86 using the average of the two SDs (within-person). Table condition: 4.25
+      (SD 2.05) against 3.01 (SD 1.60).
+    where:
+      - {form: text, section: "Experiment 3 > Results"}
+      - {form: figure, figure: 5}
+    receipt:
+      quote: {exact: "A tendency in the same direction was also observed"}
+
+  - id: okan2018.f2
+    label: Replacing bars with dots reduces the bias toward values inside the bar (Experiment 3)
+    sample: okan2018.s1
+    estimand:
+      outcome: {as_written: "bias in likelihood ratings (rating below the mean minus rating above it)", concept: okan2018-within-the-bar-bias}
+      intervention: {as_written: "dot plot condition", concept: okan2018-dot-plot}
+      comparison: {as_written: "bars condition (reference category)", concept: okan2018-bar-graph}
+      population: {as_written: U.S. MTurk participants, concept: online-panel-adults}
+    test: {kind: t, statistic: "3.66", df: [605], p: "<.001", design: {kind: regression_term, predictors: 5}}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: >-
+      Standardised beta = -.17 in a linear regression with display type (dummy coded, bars as reference), graph
+      literacy and their interaction; model R2 = .05, F(5, 605) = 6.57, p < .001. Table vs bars beta = -.20,
+      t = 4.42, p < .001.
+    where:
+      - {form: text, section: "Experiment 3 > Results"}
+      - {form: figure, figure: 5}
+    receipt:
+      quote: {exact: "dot plots significantly reduced the bias"}
+
+  - id: okan2018.f3
+    label: People shown a real CDC bar graph rate a value inside the bar as much more likely than one equally far outside it (Experiment 3)
+    sample: okan2018.s3
+    estimand:
+      outcome: {as_written: "likelihood rating (7-point)", concept: okan2018-likelihood-rating}
+      intervention: {as_written: "value below the mean, inside the rising bar (125 kcal)", concept: okan2018-value-below-mean}
+      comparison: {as_written: "value above the mean (425 kcal)", concept: okan2018-value-above-mean}
+      population: {as_written: U.S. MTurk participants, concept: online-panel-adults}
+    test: {kind: t, statistic: "14.06", df: [201], p: "<.001", design: {kind: paired}}
+    design: {kind: randomised_experiment, preregistered: unclear}
+    also_reported: >-
+      Below M = 5.26, SD = 1.82; above M = 2.62, SD = 1.62. Within-person d = 1.40, 95% CI [1.15, 1.62].
+      Graph literacy correlated with the bias only in the bars condition (r = .22, p = .001).
+    where: [{form: text, section: "Experiment 3 > Results"}]
+    receipt:
+      quote: {exact: "revealing a large, significant influence of the within-the-bar bias"}
+
+conclusions:
+  - id: okan2018.c1
+    says: Bar graphs showing means bias people's judgments, making values inside the bar seem more likely, including on real public health graphs.
+    scope: {intervention: okan2018-bar-graph, outcome: okan2018-within-the-bar-bias, population: online-panel-adults}
+    where: [{form: text, section: General discussion}]
+    receipt:
+      quote: {exact: "bar graphs depicting means can systematically result in misinterpretation, thereby biasing people’s judgements and causing decision vulnerabilities"}
+  - id: okan2018.c2
+    says: Replacing bars with dot plots makes people's reading of the graph more accurate.
+    scope: {intervention: okan2018-dot-plot, outcome: okan2018-within-the-bar-bias, population: online-panel-adults}
+    where: [{form: text, section: Abstract}]
+    receipt:
+      quote: {exact: "the use of dot plots to replace bars improved the accuracy of interpretations"}
+
+links:
+  - {id: okan2018.l1, from: okan2018.f3, to: okan2018.c1, role: supports}
+  - {id: okan2018.l2, from: okan2018.f2, to: okan2018.c2, role: supports}
+  - {id: okan2018.l3, from: okan2018.f1, to: okan2018.c2, role: supports}

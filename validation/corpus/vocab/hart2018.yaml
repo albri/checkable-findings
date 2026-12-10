@@ -1,0 +1,15 @@
+concepts:
+  - id: hart2018-larger-triangle
+    label: a larger fragmented triangle (longer sides) in a triangle-completion task
+  - id: hart2018-smaller-triangle
+    label: a smaller fragmented triangle in the same task
+  - id: hart2018-localization-spread
+    label: spread (standard deviation) of people's guesses at where a triangle's missing corner is
+  - id: hart2018-shrinking-transformation
+    label: a question about a triangle whose base corners move closer or whose base angles shrink
+  - id: hart2018-growing-transformation
+    label: a question about a triangle whose base corners move apart or whose base angles grow
+  - id: hart2018-categorical-accuracy
+    label: accuracy of verbal judgments about how a triangle's missing corner changes
+  - id: hart2018-geometric-reasoning
+    label: intuitive reasoning about elementary Euclidean geometry

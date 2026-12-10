@@ -1,0 +1,26 @@
+# Layer 0: a pointer to the original as read for the validation test, never the paper itself.
+# Title, authors, journal and licence were checked against the copy when it was extracted.
+id: kristofferson2016
+kind: paper
+ids:
+  other:
+  - scheme: doi of the published version
+    value: 10.1093/jcr/ucw056
+title: "The Dark Side of Scarcity Promotions: How Exposure to Limited-Quantity Promotions Can Induce Aggression"
+authors:
+- "Kirk Kristofferson"
+- "Brent McFerran"
+- "Andrea C. Morales"
+- "Darren W. Dahl"
+year: 2016
+journal: Journal of Consumer Research, ucw056
+version: accepted manuscript
+licence: "none stated on the copy"
+files:
+- name: original.pdf
+  role: text
+  url: https://summit.sfu.ca/_flysystem/fedora/sfu_migrate/17331/scarcity-aggression_jcr_accepted_manuscript_-_submission_file_acm.pdf
+  sha256: 193a1e9f368739739d2814bf76cdadc1f3cbe4f8191bb6f87f76b029856dc2fe
+  retrieved: '2026-12-10'
+  retrieved_by: agent
+  note: 'found by a search agent; route: openalex_location; checked: PDF, 72 pages, title matches'

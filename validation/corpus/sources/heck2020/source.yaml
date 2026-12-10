@@ -1,0 +1,23 @@
+# Layer 0: a pointer to the original as read for the validation test, never the paper itself.
+# Title, authors, journal and licence were checked against the copy when it was extracted.
+id: heck2020
+kind: paper
+doi: 10.1073/pnas.2009030117
+title: Objecting to experiments even while approving of the policies or treatments they compare
+authors:
+- Patrick R. Heck
+- Christopher F. Chabris
+- Duncan J. Watts
+- Michelle N. Meyer
+year: 2020
+journal: Proceedings of the National Academy of Sciences of the United States of America, 117(32), 18948–18950
+version: published
+licence: CC BY-NC-ND 4.0
+files:
+- name: original.xml
+  role: text
+  url: https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7430984/fullTextXML
+  sha256: 65b8cf48af8370c075f485681f96b6c4c9dcf099b4f364e98a0feabfb62f95d8
+  retrieved: '2026-12-10'
+  retrieved_by: agent
+  note: 'found by a search agent; route: europe_pmc; checked: XML 1.0 document text, 43 kB, title matches'

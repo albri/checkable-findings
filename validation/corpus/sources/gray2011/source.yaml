@@ -1,0 +1,24 @@
+# Layer 0: a pointer to the original as read for the validation test, never the paper itself.
+# Title, authors, journal and licence were checked against the copy when it was extracted.
+id: gray2011
+kind: paper
+doi: 10.1037/a0025883
+title: "More Than a Body: Mind Perception and the Nature of Objectification"
+authors:
+- "Kurt Gray"
+- "Joshua Knobe"
+- "Mark Sheskin"
+- "Paul Bloom"
+- "Lisa Feldman Barrett"
+year: 2011
+journal: "Journal of Personality and Social Psychology, 101(6), 1207–1220"
+version: published
+licence: none stated on the copy
+files:
+- name: original.pdf
+  role: text
+  url: https://kurtgray-lab.squarespace.com/s/more-than-a-body.pdf
+  sha256: fb7cb8886aed35368f3e728b5cd044d43cdffa1dd204a66e85692da4388a855f
+  retrieved: '2026-12-10'
+  retrieved_by: agent
+  note: 'found by a search agent; route: author_or_institution_repository; checked: PDF, 14 pages, title matches'

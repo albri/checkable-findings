@@ -1,0 +1,13 @@
+concepts:
+  - id: okan2018-bar-graph
+    label: means shown as bars rising from the axis
+  - id: okan2018-dot-plot
+    label: the same means shown as dots, with no bars
+  - id: okan2018-value-below-mean
+    label: a data value below the plotted mean (inside a rising bar)
+  - id: okan2018-value-above-mean
+    label: a data value the same distance above the plotted mean (outside the bar)
+  - id: okan2018-likelihood-rating
+    label: rated likelihood that a member of the group shown had a given value
+  - id: okan2018-within-the-bar-bias
+    label: how much more likely a value below the mean is rated than one equally far above it

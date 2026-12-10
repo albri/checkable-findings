@@ -1,0 +1,19 @@
+concepts:
+  - id: nook2017-reappraise
+    label: rethinking the meaning of a negative image to make it less negative (cognitive reappraisal)
+  - id: nook2017-look-negative
+    label: looking at a negative image and letting oneself feel whatever it makes one feel
+  - id: nook2017-negative-affect-rating
+    label: self-rated bad feeling after writing about an image (1-7)
+  - id: nook2017-reappraisal-success
+    label: how much less bad someone felt when reappraising than when just looking (reappraisal success)
+  - id: nook2017-negative-affect-words-change
+    label: change in the share of negative emotion words written when reappraising rather than just looking
+  - id: nook2017-linguistic-distancing
+    label: writing that is less personal and less focused on the here and now (fewer I-words and present-tense verbs)
+  - id: nook2017-linguistic-distancing-change
+    label: how much more distanced someone's writing became when reappraising rather than just looking
+  - id: nook2017-distant-language
+    label: being told to write about an image in psychologically distant language (not here, not I, not now)
+  - id: nook2017-close-language
+    label: being told to write about an image in psychologically close language (here, I, now)

@@ -1,0 +1,23 @@
+# Layer 0: a pointer to the original as read for the validation test, never the paper itself.
+# Title, authors, journal and licence were checked against the copy when it was extracted.
+id: tully2015
+kind: paper
+doi: 10.1093/jcr/ucv007
+title: 'Seeking Lasting Enjoyment with Limited Money: Financial Constraints Increase Preference for Material Goods over Experiences'
+authors:
+- Stephanie M. Tully
+- Hal E. Hershfield
+- Tom Meyvis
+year: 2015
+journal: Journal of Consumer Research, 42, 59–75
+version: published
+licence: none stated on the copy
+files:
+- name: original.pdf
+  role: text
+  url: https://papers.ssrn.com/sol3/Delivery.cfm/SSRN_ID2311322.pdf?abstractid=2311322&mirid=1
+  sha256: b75e90dd363530d55e8d8bafb326e7298a7aff67efccf78f0afa48a14c9e7a10
+  retrieved: '2026-12-10'
+  retrieved_by: agent
+  note: 'collected by Alex''s agents (inbox log); route: other_repository; checked: PDF, 17 pages, title matches;
+    publisher''s PDF, posted on SSRN'
