@@ -343,16 +343,24 @@ effect size FReD can't convert to r, so it can't score them either.
 
 The 150 findings come from 123 papers. Search agents saw only each paper's
 citation and DOI, and kept to open routes that robots.txt allows. They found a
-free copy of 31 papers (37 findings):
-- 27 publisher's versions
-- 7 accepted manuscripts
-- 3 preprints
+free copy of 31 papers, covering 37 findings. By finding:
+- 27 from the publisher's version
+- 7 from accepted manuscripts
+- 3 from preprints
 
 Most of the rest are behind a paywall. For some that are open, robots.txt or a
 bot check stopped the automated fetch: ScienceDirect, Oxford Academic, PNAS,
 Sage, Wiley and APA PsycNet. OpenAlex lists an open copy for 30 of the 92
-missing papers, so a person in a browser may get those quickly. `validation/not-found.csv` is
-the list for people. The copies are kept out of the repository.
+missing papers, so a person in a browser may get those quickly. Alex's agents
+then collected 25 more papers, each checked the same way. That makes 56 of the
+123 papers and 66 of the 150 findings. By finding:
+- 47 from the publisher's version
+- 12 from accepted manuscripts
+- 7 from preprints or author manuscripts, whose numbers may differ from the
+  published version
+
+That is 34 short of the 100 the plan needs. `validation/not-found.csv` lists the
+67 papers still missing. The copies are kept out of the repository.
 
 ## What's next
 

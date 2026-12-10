@@ -138,11 +138,12 @@ findings.
    `validation/sample.yaml` with the release, its sha256 and the seed. *Done
    10 December 2026. `validation/collection.csv` lists where each original's
    free copy came from. The copies themselves stay private, in
-   `.cache/originals/`. 31 of the 123 papers (37 of the 150 findings) had a
-   free, legal copy that could be fetched. The other 92 papers (113 findings)
-   are listed for people to find in `validation/not-found.csv`. Under 100
-   readable findings means reporting that, not topping up from a second draw
-   (see "The draw" above).*
+   `.cache/originals/`. Search agents fetched a free, legal copy of 31 of the
+   123 papers. Alex's agents then collected 25 more, each checked the same
+   way, which makes 56 papers and 66 of the 150 findings. The other 67 papers
+   (84 findings) are listed for people to find in `validation/not-found.csv`.
+   Under 100 readable findings means reporting that, not topping up from a
+   second draw (see "The draw" above).*
 2. Extract the original papers into the corpus, then review them
    (`groundwork review`).
 3. **Freeze**: a person picks v0 or v1 and runs
