@@ -12,9 +12,9 @@ This repo is a small, working version: a record format, a checker, scoring rules
 
 ## How a finding gets stronger without new evidence
 
-The pattern looks something like this (the papers are made up):
+Say a small study of 72 students finds that self-control seems to run out the more you use it. Then other papers build on it, and the pattern looks something like this (the papers are made up):
 
-![Three made-up papers stacked like a tower on one small block of 72 students. Paper A says "these results suggest self-control runs out with use" and sounds a little sure. Paper B cites A and says "earlier work shows self-control runs out with use", and sounds fairly sure. Paper C cites B and says "because willpower runs out, schedule hard decisions early in the day", and sounds completely sure. What's underneath all three is still the same 72 students.](docs/figures/paper-chain.svg)
+![Three made-up papers, read top to bottom. Paper A says "these results suggest self-control runs out with use", sounds a little sure, and has 72 students underneath. Paper B cites A and says "earlier work shows self-control runs out with use", sounds fairly sure, and has the same 72 underneath. Paper C cites B and says "because willpower runs out, schedule hard decisions early in the day", sounds completely sure, and still has the same 72 underneath, drawn faintly. The words suggest, shows and because are highlighted.](docs/figures/paper-chain.svg)
 
 I don't think anyone does anything wrong here. Each author summarises the one before slightly more confidently, which is just what people do, but the evidence underneath never changes, and by Paper C you can't see the 72 students any more.
 
@@ -85,7 +85,7 @@ The numbers aren't probabilities, at least not yet. They're scores from publishe
 
 Back to AI. There are structured places a model can look up facts about _things_, like Wikidata, and papers and who cites who, like OpenAlex. I'm not sure there's one for findings in general, with what was measured, how strongly, and what later work builds on it, although there are pieces for single fields, like FReD for psychology replications. With one, a model could say how sure it is about a finding and point to exactly why, instead of passing on how confident the papers sounded.
 
-There's another benefit too, and I think it's a big one. A lot of what we know is stuck in dark corners: tables in supplementary PDFs, data portals with their own column names, papers that haven't been opened in twenty years. Or it's been absorbed into training data, which is a bit like having read something once and half remembering it. I'd hypothesise that having it all in one place, in one consistent shape, would make it much easier for a model to find things nobody has connected yet: a finding from one field that matters in another, or the gaps, like things that have never been measured together, or questions where every study comes from the same lab. I can't show that yet, and the dataset tool is a first, rough way of testing it.
+There's another benefit too, and I think it's a big one. A lot of what we know is stuck in dark corners: tables in supplementary PDFs, data portals with their own column names, papers that haven't been opened in twenty years. Or it's been absorbed into training data, which is a bit like having read something once and half remembering it. I'd hypothesise that having it all in one place, in one consistent shape, would make it much easier for a model to find things nobody has connected yet: a finding from one field that matters in another, or the gaps, like things that have never been measured together, or questions where every study comes from the same lab. I can't show that yet.
 
 ## What already exists
 
@@ -97,7 +97,7 @@ As far as I can tell, what's missing is the join: findings with their real depen
 
 The hardest part is the words. Deciding that "willpower" in one paper and "ego strength" in another mean the same thing is where this could go wrong without anyone noticing. Sometimes the mapping is what people are actually arguing about: a lot of the ego depletion debate comes down to whether ignoring words that pop up during a video really uses self-control. So every mapping between words carries its own confidence and the reason for it, and the contested ones are marked as contested, with the quote that makes them so.
 
-Joining everything up also makes it very easy to find things that aren't there. The dataset tool once found that natural disasters seemed to reduce mental illness. They don't: the figure was mental illness as a _share_ of all ill health and early death, and disasters push that total up. A lot of consistent records would make that kind of mistake easier to make, so any discovery has to go through the same checks the dataset tool uses, held-out data and a placebo test.
+Joining everything up also makes it very easy to find things that aren't there. The dataset tool once found that natural disasters seemed to reduce mental illness. They don't: the figure was mental illness as a _share_ of all ill health and early death, and disasters push that total up. A lot of consistent records would make that kind of mistake easier to make, so any discovery has to be checked the way any data-mined result should be: found on one half of the data, confirmed on the other half, and shown not to turn up in shuffled data, where there's nothing real to find.
 
 AI will misread papers sometimes. That's why every record quotes the words it came from and why the statistics get recomputed. The next step is a person checking a random sample, with the error rate published. How sure the extraction is and how sure the finding is are kept separate.
 

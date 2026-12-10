@@ -16,6 +16,7 @@ from __future__ import annotations
 import argparse
 import math
 import random
+import re
 from pathlib import Path
 from xml.sax.saxutils import escape
 
@@ -36,6 +37,7 @@ BLUE_FILL = "#d0ebff"
 RED_FILL = "#ffe3e3"
 GREEN_FILL = "#d3f9d8"
 GREY_FILL = "#f4f4f2"
+HIGHLIGHT = "#a5d8ff"
 
 ARROW = "→"  # not in Virgil, so drawn as a stroke
 
@@ -237,11 +239,24 @@ class Sketch:
         self._stroke(d, color, sw)
         self.body.append("</g>")
 
-    def dot(self, x, y, r, color=INK) -> None:
+    def dot(self, x, y, r, color=INK, opacity=1.0) -> None:
+        fade = f' fill-opacity="{opacity:g}"' if opacity < 1 else ""
         self.body.append(
             f'<circle cx="{num(x + self.j(0.8))}" cy="{num(y + self.j(0.8))}" '
-            f'r="{num(r + self.j(0.4))}" fill="{color}"/>'
+            f'r="{num(r + self.j(0.4))}" fill="{color}"{fade}/>'
         )
+
+    def marker(self, x, y, w, size, color) -> None:
+        """A highlighter stroke behind a word. y is the word's baseline."""
+        top, bottom = y - size * 0.82, y + size * 0.25
+        pad, o = size * 0.18, size * 0.06
+        pts = [
+            (x - pad + self.j(o), top + self.j(o)),
+            (x + w + pad + self.j(o), top - size * 0.05 + self.j(o)),
+            (x + w + pad * 0.7 + self.j(o), bottom + self.j(o)),
+            (x - pad * 0.6 + self.j(o), bottom + size * 0.04 + self.j(o)),
+        ]
+        self.body.append(f'<path d="M{self._pts(pts)}Z" fill="{color}"/>')
 
     def begin(self, rotate: float, cx: float, cy: float) -> None:
         self.body.append(f'<g transform="rotate({num(rotate)} {num(cx)} {num(cy)})">')
@@ -331,15 +346,26 @@ class Sketch:
         anchor="start",
         lh=1.3,
         max_lines=None,
+        marks: tuple[str, ...] = (),
     ) -> float:
-        """Wrapped lettering. y is the first baseline; returns the last one."""
+        """Wrapped lettering. y is the first baseline; returns the last one.
+
+        Words in `marks` get a highlighter stroke behind them.
+        """
         lines = self.wrap(text, width, size)
         if max_lines and len(lines) > max_lines:
             raise ValueError(
                 f"{text!r} needs {len(lines)} lines, more than {max_lines}"
             )
+        if marks and anchor != "start":
+            raise ValueError("highlighted words need left-aligned lettering")
         for i, line in enumerate(lines):
-            self.spans(x, y + i * size * lh, [(line, color)], size, anchor)
+            ly = y + i * size * lh
+            for word in marks:
+                for m in re.finditer(rf"\b{re.escape(word)}\b", line):
+                    wx = x + self.f.width(line[: m.start()], size)
+                    self.marker(wx, ly, self.f.width(word, size), size, HIGHLIGHT)
+            self.spans(x, ly, [(line, color)], size, anchor)
         return y + (len(lines) - 1) * size * lh
 
     # -- output ----------------------------------------------------------------
@@ -371,73 +397,88 @@ def paper_chain(font: Font) -> Sketch:
     s = Sketch(
         font,
         880,
-        470,
+        410,
         seed=11,
         title="How a finding gets stronger without new evidence",
         desc=(
-            "Three made-up papers stacked like a tower on one small block of 72 students. "
-            "Paper A: 'these results suggest self-control runs out with use', sounds a little sure. "
-            "Paper B cites A: 'earlier work shows self-control runs out with use', sounds fairly sure. "
-            "Paper C cites B: 'because willpower runs out, schedule hard decisions early in the day', "
-            "sounds completely sure. What's underneath all three is still the same 72 students."
+            "Three made-up papers, read top to bottom. "
+            "Paper A: 'these results suggest self-control runs out with use'; "
+            "sounds a little sure; underneath, 72 students. "
+            "Paper B cites A: 'earlier work shows self-control runs out with use'; "
+            "sounds fairly sure; underneath, the same 72. "
+            "Paper C cites B: 'because willpower runs out, schedule hard decisions "
+            "early in the day'; sounds completely sure; underneath, still the same 72, "
+            "drawn faintly. The words suggest, shows and because are highlighted."
         ),
     )
-    cx, top, bh = 285, 62, 96
-    meter_x, meter_w = 640, 200
-    s.spans(
-        meter_x + meter_w / 2, top - 24, [("how sure it sounds", GREY)], 18, "middle"
-    )
+    card_x, card_w, bh, gap, top = 20, 440, 96, 18, 58
+    meter_x, meter_w = 490, 160
+    ev_x, ev_w = 680, 180
+    s.spans(meter_x + meter_w / 2, 38, [("how sure it sounds", GREY)], 18, "middle")
+    s.spans(ev_x + ev_w / 2, 38, [("what's underneath", GREY)], 18, "middle")
     rows = [
         (
-            "Paper C",
-            "cites B",
-            "because willpower runs out, schedule hard decisions early in the day",
-            500,
-            8,
-            -0.7,
+            "Paper A",
+            "",
+            "these results suggest self-control runs out with use",
+            "suggest",
+            3,
+            "72 students",
+            1.0,
+            -0.4,
         ),
         (
             "Paper B",
             "cites A",
             "earlier work shows self-control runs out with use",
-            430,
+            "shows",
             6,
+            "the same 72",
             0.6,
+            0.5,
         ),
         (
-            "Paper A",
-            "",
-            "these results suggest self-control runs out with use",
-            360,
-            3,
-            -0.4,
+            "Paper C",
+            "cites B",
+            "because willpower runs out, schedule hard decisions early in the day",
+            "because",
+            8,
+            "still the same 72",
+            0.3,
+            -0.6,
         ),
     ]
-    for i, (name, cites, quote, w, eighths, tilt) in enumerate(rows):
-        y = top + i * bh
-        x = cx - w / 2
-        s.begin(tilt, cx, y + bh / 2)
-        s.rect(x, y, w, bh, fill=YELLOW_FILL)
+    for i, (name, cites, quote, word, eighths, under, fade, tilt) in enumerate(rows):
+        y = top + i * (bh + gap)
+        s.begin(tilt, card_x + card_w / 2, y + bh / 2)
+        s.rect(card_x, y, card_w, bh, fill=YELLOW_FILL)
         s.spans(
-            x + 18,
+            card_x + 18,
             y + 30,
             [(name, INK)] + ([("    " + cites, GREY)] if cites else []),
             20,
         )
-        s.para(x + 18, y + 59, f"“{quote}”", w - 36, 19, max_lines=2)
+        s.para(
+            card_x + 18,
+            y + 59,
+            f"“{quote}”",
+            card_w - 36,
+            19,
+            max_lines=2,
+            marks=(word,),
+        )
         s.end()
+
         my = y + bh / 2 - 13
         s.hachure(meter_x, my, meter_w * eighths / 8, 26, BLUE)
         s.rect(meter_x, my, meter_w, 26, sw=1.6)
-    by, bw, bh2 = top + 3 * bh, 220, 84
-    bx = cx - bw / 2
-    s.rect(bx, by, bw, bh2, fill=GREY_FILL)
-    s.spans(cx, by + 28, [("72 students", INK)], 19, "middle")
-    for r in range(4):
-        for c in range(18):
-            s.dot(bx + 21 + c * 10.5, by + 44 + r * 9, 2.4)
-    s.spans(bx + bw + 34, by + 36, [("what's underneath all three:", GREY)], 18)
-    s.spans(bx + bw + 34, by + 62, [("still the same 72", INK)], 19)
+
+        ey = y + 10
+        s.rect(ev_x, ey, ev_w, 76, fill=GREY_FILL)
+        s.spans(ev_x + ev_w / 2, ey + 26, [(under, INK)], 17, "middle")
+        for r in range(4):
+            for c in range(18):
+                s.dot(ev_x + 22 + c * 8, ey + 40 + r * 8, 2.1, opacity=fade)
     return s
 
 
