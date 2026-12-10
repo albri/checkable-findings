@@ -398,6 +398,14 @@ Following the design doc's milestones:
    the rule set to be frozen, once collection closes on 17 December 2026; the
    plan says why, and what we expect, before any prediction.
 
+## Funding and interests
+
+The format asks every source what funded it and what conflicts its authors
+declare. This project's own answers, as Alex Bristow states them:
+
+- **Funding:** self-funded.
+- **Conflicts of interest:** none.
+
 ## Licences
 
 The repository has two parts under two licences.
