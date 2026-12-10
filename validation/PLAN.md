@@ -50,6 +50,30 @@ psychology with replications of them, with both effect sizes and sample sizes.
    instead of topping up from a second draw. Every row dropped after the draw
    is listed with its reason before scoring.
 
+**How the draw was done (10 December 2026).** `groundwork draw` drew from FReD
+2026.11.2 (Zenodo record 24475962). `validation/sample.yaml` records the file's
+sha256, the counts at each step and the 150 findings.
+
+- **No outcome was read.** Only the original's columns were read.
+  `es_value_r` and `n_r` were read only to check that they are filled in, and
+  `year_r` and `entry_id` only to order the replications.
+- **The earliest replication was picked first, then checked.** If a finding's
+  earliest replication lacks an effect size or sample size, the finding is out.
+  A later replication doesn't stand in for it.
+- **"Significant" means what FReD's own outcome code needs.** Its
+  `significance_r` criterion, as the FReD Explorer calls it, tests p < .05
+  from the original's effect size converted to r and its n.
+  `src/groundwork/fred.py` ports that conversion from the FReD R package.
+  - 736 originals are out because FReD can't convert their effect size to r
+    (standardised betas and partial eta squared, for example), so it can't
+    score them either.
+  - 182 are out because FReD codes them "OS not significant".
+  - 867 findings were eligible.
+- **The 150 findings come from 123 papers.** Twenty papers give more than one
+  finding, up to four. Findings from one paper aren't independent. The
+  bootstrap above resamples findings, so it may give too narrow an interval.
+  Resampling papers instead is a choice to settle before the freeze.
+
 ## What is predicted
 
 - **The unit is the original finding**, not a conclusion. It is the record of
@@ -111,7 +135,10 @@ findings.
 ## Steps
 
 1. Draw the sample from the pinned FReD release, and write
-   `validation/sample.yaml` with the release, its sha256 and the seed.
+   `validation/sample.yaml` with the release, its sha256 and the seed. *Done
+   10 December 2026. The originals' free copies are listed in
+   `validation/collection.csv`. The copies themselves stay private, in
+   `.cache/originals/`.*
 2. Extract the original papers into the corpus, then review them
    (`groundwork review`).
 3. **Freeze**: a person picks v0 or v1 and runs

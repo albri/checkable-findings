@@ -1,0 +1,1816 @@
+# Written by `groundwork draw`. Don't edit by hand. No replication outcome is in this file.
+release:
+  database: FORRT Replication Database (FReD)
+  version: 2026.11.2
+  zenodo_record: '24475962'
+  concept_doi: 10.5281/zenodo.24461606
+  file: fred.csv
+  url: https://zenodo.org/api/records/24475962/files/fred.csv/content
+  md5: f62b5d9047e17d9d25972db233b0fa3c
+  sha256: 134b99bb98bb41ff72fdaf43e79dde2097e18f33d0b5d621042c589b81735a40
+  licence: CC BY 4.0
+draw:
+  date: '2026-12-10'
+  seed: 20261209
+  size: 150
+  python: 3.13.12
+  how:
+  - 'Read only these columns of fred.csv: effect_uid, entry_id, doi_o, ref_o, study_o, description, n_o, es_value_o,
+    es_type_o, es_not_convertible_o, title_o, author_o, journal_o, year_o, volume_o, issue_o, pages_o, language_o;
+    es_value_r, n_r only to see whether they are filled in; and year_r and entry_id only to order replications.'
+  - An original finding is one paper, study, sample size and effect size (doi_o, study_o, n_o, es_value_o). Keep
+    only its earliest replication (by year_r, then entry_id).
+  - 'Eligible: both effect sizes and both sample sizes are filled in, and the FReD package''s significance_r criterion,
+    called as the FReD Explorer calls it, finds the original significant (p < .05 from its effect size as r and
+    its n). Originals it can''t judge are not eligible.'
+  - Sort the eligible findings by effect_uid and draw with Python's random.Random(seed).sample(eligible, size).
+    The draw order gives the ids.
+  - Whether each original can be read in full is judged after collection; every row dropped then is listed with
+    its reason (validation/PLAN.md).
+  counts:
+    rows: 2175
+    findings: 1866
+    later_replications_dropped: 309
+    not_eligible:
+      FReD can't tell whether the original was significant (no effect size as r, or N of 2 or less): 736
+      'the original was not significant (FReD: OS not significant)': 182
+      the original's effect size or sample size is missing: 58
+      the replication's effect size or sample size is missing: 23
+    eligible: 867
+findings:
+- id: P1-001
+  effect_uid: fe02212
+  doi: 10.3758/bf03194043
+  reference: Hyun, J.-S., & Luck, S. J. (2007). Visual working memory as the substrate for mental rotation. Psychonomic
+    Bulletin & Review, 14(1), 154–158. https://doi.org/10.3758/bf03194043
+  study: '1'
+  description: object working memory is employed during mental rotation
+  effect_size:
+    value: F(1, 14) = 26.50
+    type: test statistic
+  n: '15'
+- id: P1-002
+  effect_uid: fe05301
+  doi: 10.1016/j.cortex.2014.02.013
+  reference: Yu, R., Mobbs, D., Seymour, B., Rowe, J. B., & Calder, A. J. (2014). The neural signature of escalating
+    frustration in humans. Cortex, 54, 165–178. https://doi.org/10.1016/j.cortex.2014.02.013
+  study: '1'
+  description: Motivation on Effort effect 3/4, 2/3, 1/2 3.88
+  effect_size:
+    value: F(1, 26) = 27.50
+    type: test statistic
+  n: '27'
+- id: P1-003
+  effect_uid: score_zNEm_single-trace
+  doi: 10.1016/j.cognition.2010.11.011
+  reference: Lai, J., & Poletiek, F. H. (2011). The impact of adjacent-dependencies and staged-input on the learnability
+    of center-embedded hierarchical structures. Cognition, 118(2), 265–273. https://doi.org/10.1016/j.cognition.2010.11.011
+  study: null
+  description: null
+  effect_size:
+    value: '1.48918'
+    type: Cohen's d
+  n: '27'
+- id: P1-004
+  effect_uid: fe04851
+  doi: 10.1016/0010-0285(73)90033-9
+  reference: 'Tversky, A., & Kahneman, D. (1973). Availability: A heuristic for judging frequency and probability.
+    Cognitive Psychology, 5(2), 207–232. https://doi.org/10.1016/0010-0285(73)90033-9'
+  study: '3'
+  description: The replication tested whether individuals overestimate the frequency or likelihood of events that
+    are more easily retrievable from memory, demonstrating the availability heuristic. For example, participants
+    judged more frequent exposure to names of famous people compared to less famous individuals.
+  effect_size:
+    value: '0.82'
+    type: d
+  n: '152'
+- id: P1-005
+  effect_uid: fe02639
+  doi: 10.1093/jcr/ucw056
+  reference: 'Kristofferson, K., McFerran, B., Morales, A. C., & Dahl, D. W. (2016). The Dark Side of Scarcity Promotions:
+    How Exposure to Limited-Quantity Promotions Can Induce Aggression. Journal of Consumer Research, ucw056. https://doi.org/10.1093/jcr/ucw056'
+  study: '5'
+  description: 'This study predicts that there will be higher preferences for violent experiences after exposure
+    to the limited-quantity scarcity promotion (vs. control) among participants who did not reduce the competitive
+    threat via the affiliation task (perceived competitive threat: high). This study also predicts an attenuation
+    of the scarcity-aggression link among participants who did reduce the competitive threat via the affiliation
+    task (perceived competitive threat: low).'
+  effect_size:
+    value: F(1, 156) = 4.14
+    type: test statistic
+  n: '160'
+- id: P1-006
+  effect_uid: fe02850
+  doi: 10.1016/j.learninstruc.2014.08.004
+  reference: Loibl, K., & Rummel, N. (2014). Knowing what you don’t know makes failure productive. Learning and
+    Instruction, 34, 74–85. https://doi.org/10.1016/j.learninstruc.2014.08.004
+  study: '1'
+  description: effect of type of instruction on procedural skills
+  effect_size:
+    value: '0.09'
+    type: etasq
+  n: '98'
+- id: P1-007
+  effect_uid: fe03678
+  doi: 10.3102/0013189x13507104
+  reference: Pigott, T. D., Valentine, J. C., Polanin, J. R., Williams, R. T., & Canada, D. D. (2013). Outcome-Reporting
+    Bias in Education Research. Educational Researcher, 42(8), 424–432. https://doi.org/10.3102/0013189x13507104
+  study: '1'
+  description: Overall odds ratio that significant and nonsignificant findings reported in special education dissertations
+    would also be reported in corresponding journal publications
+  effect_size:
+    value: '2.41'
+    type: OR
+  n: '79'
+- id: P1-008
+  effect_uid: fe05203
+  doi: 10.1016/j.obhdp.2010.10.001
+  reference: Wiltermuth, S. S. (2011). Cheating more when the spoils are split. Organizational Behavior and Human
+    Decision Processes, 115(2), 157–168. https://doi.org/10.1016/j.obhdp.2010.10.001
+  study: '2'
+  description: Cheating more when the spoils are split
+  effect_size:
+    value: X2(1, N = 127) = 5.59
+    type: test statistic
+  n: '127'
+- id: P1-009
+  effect_uid: fe02160
+  doi: 10.1037/0022-3514.86.5.680
+  reference: 'Hsee, C. K., & Zhang, J. (2004). Distinction Bias: Misprediction and Mischoice Due to Joint Evaluation.
+    Journal of Personality and Social Psychology, 86(5), 680–695. https://doi.org/10.1037/0022-3514.86.5.680'
+  study: '2'
+  description: JE-predicted- experience condition for 25 negative compared to 10 negative words
+  effect_size:
+    value: t(39) = 3.74
+    type: test statistic
+  n: '40'
+- id: P1-010
+  effect_uid: fe04426
+  doi: 10.1037/0022-3514.94.1.116
+  reference: 'Shnabel, N., & Nadler, A. (2008). A needs-based model of reconciliation: Satisfying the differential
+    emotional needs of victim and perpetrator as a key to promoting reconciliation. Journal of Personality and Social
+    Psychology, 94(1), 116–132. https://doi.org/10.1037/0022-3514.94.1.116'
+  study: null
+  description: identifying as victim or perpetrator changes whether one needs power or social acceptance more
+  effect_size:
+    value: '0.08'
+    type: etasq
+  n: '103'
+- id: P1-011
+  effect_uid: fe04404
+  doi: 10.1177/0956797616651973
+  reference: Sharif, M. A., & Oppenheimer, D. M. (2016). The Effect of Relative Encoding on Memory-Based Judgments.
+    Psychological Science, 27(8), 1136–1145. https://doi.org/10.1177/0956797616651973
+  study: '1'
+  description: Participants' evaluations of the target singer persist despite changes in the comparison set
+  effect_size:
+    value: '0.212'
+    type: r
+  n: '90'
+- id: P1-012
+  effect_uid: fe04283
+  doi: 10.1111/j.1467-9280.2008.02049.x
+  reference: Palmer, S. E., & Ghose, T. (2008). Extremal Edge. Psychological Science, 19(1), 77–83. https://doi.org/10.1111/j.1467-9280.2008.02049.x
+  study: '2'
+  description: Surfaces with a single EE along the shared contour were perceived as closer than surfaces with two
+    EE's orthogonal to the shared contour
+  effect_size:
+    value: t(7) = 4.45
+    type: test statistic
+  n: '8'
+- id: P1-013
+  effect_uid: fe05303
+  doi: 10.1016/j.cortex.2014.02.013
+  reference: Yu, R., Mobbs, D., Seymour, B., Rowe, J. B., & Calder, A. J. (2014). The neural signature of escalating
+    frustration in humans. Cortex, 54, 165–178. https://doi.org/10.1016/j.cortex.2014.02.013
+  study: '1'
+  description: Motivation on Effort effect 2/4, 1/3
+  effect_size:
+    value: F(1, 26) = 20.47
+    type: test statistic
+  n: '27'
+- id: P1-014
+  effect_uid: fe02519
+  doi: 10.1093/scan/nsw175
+  reference: Riccelli, R., Toschi, N., Nigro, S., Terracciano, A., & Passamonti, L. (2017). Surface-based morphometry
+    reveals the neuroanatomical basis of the five-factor model of personality. Social Cognitive and Affective Neuroscience,
+    nsw175. https://doi.org/10.1093/scan/nsw175
+  study: '1'
+  description: different cognitive mechanisms drive the responding of different psychophysiological measures.
+  effect_size:
+    value: '0.25'
+    type: cohen's f
+  n: '109'
+- id: P1-015
+  effect_uid: fe04758
+  doi: 10.1177/0956797616667459
+  reference: Tarampi, M. R., Heydari, N., & Hegarty, M. (2016). A Tale of Two Types of Perspective Taking. Psychological
+    Science, 27(11), 1507–1516. https://doi.org/10.1177/0956797616667459
+  study: '1'
+  description: Performance on the spatial-orientation test differs significantly between the social and spatial
+    conditions
+  effect_size:
+    value: '0.67'
+    type: d
+  n: '139'
+- id: P1-016
+  effect_uid: fe05447
+  doi: 10.1126/science.1222426
+  reference: Shah, A. K., Mullainathan, S., & Shafir, E. (2012). Some Consequences of Having Too Little. Science,
+    338(6107), 682–685. https://doi.org/10.1126/science.1222426
+  study: '2'
+  description: Scarcity leads to greater focus.
+  effect_size:
+    value: '0.635'
+    type: d
+  n: '68'
+- id: P1-017
+  effect_uid: fe00196
+  doi: 10.1037/h0055756
+  reference: Asch, S. E. (1946). Forming impressions of personality. The Journal of Abnormal and Social Psychology,
+    41(3), 258–290. https://doi.org/10.1037/h0055756
+  study: '1'
+  description: including "warm" vs "cold" in a list of character qualities leads to assumptions of different secondary
+    character qualitties
+  effect_size:
+    value: '5.571429'
+    type: OR
+  n: '166'
+- id: P1-018
+  effect_uid: score_d24p_single-trace
+  doi: 10.1016/j.obhdp.2014.04.002
+  reference: 'Ritov, I., & Zamir, E. (2014). Affirmative action and other group tradeoff policies: Identifiability
+    of those adversely affected. Organizational Behavior and Human Decision Processes, 125(1), 50–60. https://doi.org/10.1016/j.obhdp.2014.04.002'
+  study: null
+  description: null
+  effect_size:
+    value: '0.694261709452654'
+    type: Cohen's d
+  n: '109'
+- id: P1-019
+  effect_uid: fe01807
+  doi: 10.1037/a0031047
+  reference: 'Gray, K., Ward, A. F., & Norton, M. I. (2014). Paying it forward: Generalized reciprocity and the
+    limits of generosity. Journal of Experimental Psychology: General, 143(1), 247–254. https://doi.org/10.1037/a0031047'
+  study: 4b
+  description: generalized reciprocity and the limits of generosity
+  effect_size:
+    value: '0.4144624725'
+    type: d
+  n: '165'
+- id: P1-020
+  effect_uid: fe05210
+  doi: 10.1111/j.1467-9280.2008.02080.x
+  reference: Winawer, J., Huk, A. C., & Boroditsky, L. (2008). A Motion Aftereffect From Still Photographs Depicting
+    Motion. Psychological Science, 19(3), 276–283. https://doi.org/10.1111/j.1467-9280.2008.02080.x
+  study: '3'
+  description: Motion aftereffects were present following the presentation of a still photograph depicting motion
+  effect_size:
+    value: t(28) = 4.98
+    type: test statistic
+  n: '29'
+- id: P1-021
+  effect_uid: fe01346
+  doi: 10.1111/j.1467-9280.2006.01704.x
+  reference: Epley, N., & Gilovich, T. (2006). The Anchoring-and-Adjustment Heuristic. Psychological Science, 17(4),
+    311–318. https://doi.org/10.1111/j.1467-9280.2006.01704.x
+  study: 2a
+  description: The magnitude of adjustment-based anchoring is moderated by the need for cognition with low NFC leading
+    to less adjustment from self-generated anchors
+  effect_size:
+    value: '-0.49'
+    type: d
+  n: '81'
+- id: P1-022
+  effect_uid: fe05162
+  doi: 10.1037/0278-7393.34.1.204
+  reference: 'White, P. A. (2008). Accounting for occurrences: A new view of the use of contingency information
+    in causal judgment. Journal of Experimental Psychology: Learning, Memory, and Cognition, 34(1), 204–218. https://doi.org/10.1037/0278-7393.34.1.204'
+  study: '3'
+  description: The predicted values are higher for B and lower for A when the prevalence of B is high than when
+    it is low
+  effect_size:
+    value: F(1, 36) = 22.88
+    type: test statistic
+  n: '37'
+- id: P1-023
+  effect_uid: fe01344
+  doi: 10.1111/j.1467-9280.2006.01704.x
+  reference: Epley, N., & Gilovich, T. (2006). The Anchoring-and-Adjustment Heuristic. Psychological Science, 17(4),
+    311–318. https://doi.org/10.1111/j.1467-9280.2006.01704.x
+  study: 2a
+  description: anchoring effect
+  effect_size:
+    value: '0.49'
+    type: d
+  n: '81'
+- id: P1-024
+  effect_uid: fe01745
+  doi: 10.1126/science.1253932
+  reference: Gneezy, U., Keenan, E. A., & Gneezy, A. (2014). Avoiding overhead aversion in charity. Science, 346(6209),
+    632–635. https://doi.org/10.1126/science.1253932
+  study: '1'
+  description: Avoiding overhead aversion in charity
+  effect_size:
+    value: '0.389'
+    type: OR
+  n: '178'
+- id: P1-025
+  effect_uid: fe01879
+  doi: 10.1073/pnas.1722664115
+  reference: Guilbeault, D., Becker, J., & Centola, D. (2018). Social learning and partisan bias in the interpretation
+    of climate trends. Proceedings of the National Academy of Sciences, 115(39), 9714–9719. https://doi.org/10.1073/pnas.1722664115
+  study: '1'
+  description: belief exchange in structured bipartisan networks can significantly improve the ability of both conservatives
+    and liberals to interpret climate data, eliminating belief polarization. We also find that social learning can
+    be reduced, and polarization maintained, when the sa-lience of partisanship is increased, either through exposure
+    to the logos of political parties or through exposure to political identity markers.
+  effect_size:
+    value: Z = 3.207, N = 24
+    type: test statistic
+  n: '24'
+- id: P1-026
+  effect_uid: fe01022
+  doi: 10.1037/0022-3514.45.4.782
+  reference: 'Croyle, R. T., & Cooper, J. (1983). Dissonance arousal: Physiological evidence. Journal of Personality
+    and Social Psychology, 45(4), 782–791. https://doi.org/10.1037/0022-3514.45.4.782'
+  study: '1'
+  description: induced-compliance
+  effect_size:
+    value: F(1, 27) = 50.17
+    type: test statistic
+  n: '29'
+- id: P1-027
+  effect_uid: fe02011
+  doi: 10.1073/pnas.2009030117
+  reference: Heck, P. R., Chabris, C. F., Watts, D. J., & Meyer, M. N. (2020). Objecting to experiments even while
+    approving of the policies or treatments they compare. Proceedings of the National Academy of Sciences, 117(32),
+    18948–18950. https://doi.org/10.1073/pnas.2009030117
+  study: '2'
+  description: Objecting to experiments even while approving of the policies or treatments they compare
+  effect_size:
+    value: '0.39'
+    type: d
+  n: '301'
+- id: P1-028
+  effect_uid: fe01189
+  doi: 10.1037/0003-066x.54.6.408
+  reference: 'Eagly, A. H., & Wood, W. (1999). The origins of sex differences in human behavior: Evolved dispositions
+    versus social roles. American Psychologist, 54(6), 408–423. https://doi.org/10.1037/0003-066x.54.6.408'
+  study: null
+  description: As the Gender Empowerment Measure increased, the tendency decreased for men to place greater emphasis
+    than women on a potential spouse's domestic skills (ranking data)
+  effect_size:
+    value: '-0.62'
+    type: r
+  n: '33'
+- id: P1-029
+  effect_uid: fe05176
+  doi: wiebe_2004
+  reference: 'Wiebe, R. P. (2004). Delinquent behavior and the Five-Factor Model: Hiding in the adaptive landscape.
+    Individual Differences Research, 2, 38-62.'
+  study: '3'
+  description: Criminial behavior is negatively correlated with agreeableness.
+  effect_size:
+    value: '-0.25'
+    type: r
+  n: '197'
+- id: P1-030
+  effect_uid: fe02873
+  doi: 10.3758/bf03211160
+  reference: Longoni, A. M., Richardson, J. T. E., & Aiello, A. (1993). Articulatory rehearsal and phonological
+    storage in working memory. Memory & Cognition, 21(1), 11–22. https://doi.org/10.3758/bf03211160
+  study: '3'
+  description: effect of unattended speech [...] on percentage of items correctly recalled
+  effect_size:
+    value: F(1, 22) = 30.8
+    type: test statistic
+  n: '24'
+- id: P1-031
+  effect_uid: fe04863
+  doi: 10.3758/s13414-020-02150-8
+  reference: Ulrich, R., Prislan, L., & Miller, J. (2020). A bimodal extension of the Eriksen flanker task. Attention,
+    Perception, & Psychophysics, 83(2), 790–799. https://doi.org/10.3758/s13414-020-02150-8
+  study: '2'
+  description: For auditory flankers, correct responses are significantly faster in the perceptual-congruent condition
+    than in the response-congruent and incongruent conditions, with no difference in response times between the
+    latter two conditions.
+  effect_size:
+    value: '0.57'
+    type: etasq
+  n: '36'
+- id: P1-032
+  effect_uid: fe04354
+  doi: 10.3758/bf03197186
+  reference: 'Shafir, E. (1993). Choosing versus rejecting: Why some options are both better and worse than others.
+    Memory & Cognition, 21(4), 546–556. https://doi.org/10.3758/bf03197186'
+  study: '1'
+  description: More subjects chose the enriched alternative when asked to elect than when asked to reject in Problem
+    7
+  effect_size:
+    value: Z = 3.68, N = 398
+    type: test statistic
+  n: '398'
+- id: P1-033
+  effect_uid: fe00281
+  doi: 10.1177/0956797611432497
+  reference: Banerjee, P., Chatterjee, P., & Sinha, J. (2012). Is It Light or Dark? Recalling Moral Behavior Changes
+    Perception of Brightness. Psychological Science, 23(4), 407–409. https://doi.org/10.1177/0956797611432497
+  study: '1'
+  description: Recalling unethical deeds darkens perceived room brightness
+  effect_size:
+    value: '1.23'
+    type: d
+  n: '74'
+- id: P1-034
+  effect_uid: fe02155
+  doi: 10.1037/0022-3514.86.5.680
+  reference: 'Hsee, C. K., & Zhang, J. (2004). Distinction Bias: Misprediction and Mischoice Due to Joint Evaluation.
+    Journal of Personality and Social Psychology, 86(5), 680–695. https://doi.org/10.1037/0022-3514.86.5.680'
+  study: '1'
+  description: SE prediction in the 80-buyer scenario compared to no-buyer scenario
+  effect_size:
+    value: t(98) = 16.15
+    type: test statistic
+  n: '100'
+- id: P1-035
+  effect_uid: fe04635
+  doi: 10.1016/0030-5073(76)90005-2
+  reference: 'Staw, B. M. (1976). Knee-deep in the big muddy: a study of escalating commitment to a chosen course
+    of action. Organizational Behavior and Human Performance, 16(1), 27–44. https://doi.org/10.1016/0030-5073(76)90005-2'
+  study: null
+  description: Effects of personal responsibility on escalating commitment
+  effect_size:
+    value: F(1, 235) = 14.40
+    type: test statistic
+  n: '239'
+- id: P1-036
+  effect_uid: fe03841
+  doi: 10.1016/j.jesp.2018.05.006
+  reference: Reis, H. T., Lee, K. Y., O’Keefe, S. D., & Clark, M. S. (2018). Perceived partner responsiveness promotes
+    intellectual humility. Journal of Experimental Social Psychology, 79, 21–33. https://doi.org/10.1016/j.jesp.2018.05.006
+  study: '5'
+  description: Responsive conditions increase global focus
+  effect_size:
+    value: '0.373'
+    type: d
+  n: '350'
+- id: P1-037
+  effect_uid: fe02746
+  doi: 10.1002/jcpy.1028
+  reference: Lee, S., Baumgartner, H., & Winterich, K. P. (2018). Did They Earn It? Observing Unearned Luxury Consumption
+    Decreases Brand Attitude When Observers Value Fairness. Journal of Consumer Psychology, 28(3), 412–436. Portico.
+    https://doi.org/10.1002/jcpy.1028
+  study: '4'
+  description: Unearned luxury consumption will lead to lower brand attitude than earned luxury consumption when
+    consumers' fairness concerns are salient, but less so when fairness concerns are not salient (effect of consumption
+    resources)
+  effect_size:
+    value: '0.029'
+    type: etasq
+  n: '251'
+- id: P1-038
+  effect_uid: fe02889
+  doi: 10.1075/resla.17019.loz
+  reference: Lozano, C., & Díaz-Negrillo, A. (2019). Using learner corpus methods in L2 acquisition                    research.
+    Revista Española de Lingüística Aplicada/Spanish Journal of Applied Linguistics, 32(1), 82–124. Portico. https://doi.org/10.1075/resla.17019.loz
+  study: '1'
+  description: Auxiliary be. The annotation covers OCs of auxiliary be, specifically in progressive and passive
+    contexts.
+  effect_size:
+    value: X2(1, N = 88) = 24.444
+    type: test statistic
+  n: '40'
+- id: P1-039
+  effect_uid: fe01886
+  doi: 10.1093/jos/ffr009
+  reference: 'Hackl, M., Koster-Hale, J., & Varvoutis, J. (2012). Quantification and ACD: Evidence from Real-Time
+    Sentence Processing. Journal of Semantics, 29(2), 145–206. https://doi.org/10.1093/jos/ffr009'
+  study: Experiment 1
+  description: Ellipsis vs Verb at Word 17
+  effect_size:
+    value: F(1, 43) = 5.619
+    type: test statistic
+  n: '44'
+- id: P1-040
+  effect_uid: fe02826
+  doi: 10.1177/0956797618788882
+  reference: Lin, C., Adolphs, R., & Alvarez, R. M. (2018). Inferring Whether Officials Are Corruptible From Looking
+    at Their Faces. Psychological Science, 29(11), 1807–1823. https://doi.org/10.1177/0956797618788882
+  study: '1'
+  description: Inferring whether officials are corruptible from looking at their faces
+  effect_size:
+    value: '0.82'
+    type: d
+  n: '82'
+- id: P1-041
+  effect_uid: fe02103
+  doi: 10.1073/pnas.1516047113
+  reference: Hoffman, K. M., Trawalter, S., Axt, J. R., & Oliver, M. N. (2016). Racial bias in pain assessment and
+    treatment recommendations, and false beliefs about biological differences between blacks and whites. Proceedings
+    of the National Academy of Sciences, 113(16), 4296–4301. https://doi.org/10.1073/pnas.1516047113
+  study: '2'
+  description: The present work examines beliefs associated with racial bias in pain management, a critical health
+    care domain with well-docu-mented racial disparities. Specifically, this work reveals that a substantial number
+    of white laypeople and medical students and residents hold false beliefs about biological differences between
+    blacks and whites and demonstrates that these beliefs predict racial bias in pain perception and treatment recommendation
+    accuracy. It also provides the first evidence that racial bias in pain perception is associated with racial
+    bias in pain treatment rec-ommendations.
+  effect_size:
+    value: '0.05'
+    type: etasq
+  n: '92'
+- id: P1-042
+  effect_uid: fe01800
+  doi: 10.1037/a0013748
+  reference: 'Gray, K., & Wegner, D. M. (2009). Moral typecasting: Divergent perceptions of moral agents and moral
+    patients. Journal of Personality and Social Psychology, 96(3), 505–520. https://doi.org/10.1037/a0013748'
+  study: 1a
+  description: how much pain is felt by the victim
+  effect_size:
+    value: t(68) = 3.49
+    type: test statistic
+  n: '69'
+- id: P1-043
+  effect_uid: fe02863
+  doi: 10.1016/j.learninstruc.2014.08.004
+  reference: Loibl, K., & Rummel, N. (2014). Knowing what you don’t know makes failure productive. Learning and
+    Instruction, 34, 74–85. https://doi.org/10.1016/j.learninstruc.2014.08.004
+  study: '2'
+  description: interaction of timing and type of instruction on conceptual knowledge
+  effect_size:
+    value: '0.02'
+    type: etasq
+  n: '240'
+- id: P1-044
+  effect_uid: fe04349
+  doi: 10.3758/bf03197186
+  reference: 'Shafir, E. (1993). Choosing versus rejecting: Why some options are both better and worse than others.
+    Memory & Cognition, 21(4), 546–556. https://doi.org/10.3758/bf03197186'
+  study: '1'
+  description: The enriched alternatives share exceeded 100% in Problem 4
+  effect_size:
+    value: Z = 4.12, N = 279
+    type: test statistic
+  n: '279'
+- id: P1-045
+  effect_uid: fe00954
+  doi: 10.1037/0278-7393.34.3.524
+  reference: 'Couture, M., Lafond, D., & Tremblay, S. (2008). Learning correct responses and errors in the Hebb
+    repetition effect: Two faces of the same coin. Journal of Experimental Psychology: Learning, Memory, and Cognition,
+    34(3), 524–532. https://doi.org/10.1037/0278-7393.34.3.524'
+  study: '1'
+  description: Prior occurances of the erroneous remembered item lead to increase in error rates (error are more
+    probable as they occured previously)
+  effect_size:
+    value: '1.51'
+    type: d
+  n: '24'
+- id: P1-046
+  effect_uid: fe02921
+  doi: 10.1111/1467-6494.t01-1-00094
+  reference: 'MacDonald, D. A. (2000). Spirituality: Description, Measurement, and Relation to the Five Factor Model
+    of Personality. Journal of Personality, 68(1), 153–197. Portico. https://doi.org/10.1111/1467-6494.t01-1-00094'
+  study: '2'
+  description: Religious beliefs and behavior are positively correlated with conscientiousness.
+  effect_size:
+    value: '0.21'
+    type: r
+  n: '595'
+- id: P1-047
+  effect_uid: fe05269
+  doi: 10.1086/383422
+  reference: 'Yorkston, E., & Menon, G. (2004). A Sound Idea: Phonetic Effects of Brand Names on Consumer Judgments.
+    Journal of Consumer Research, 31(1), 43–51. https://doi.org/10.1086/383422'
+  study: '1'
+  description: Attribute Perception Index (2-way interaction)
+  effect_size:
+    value: F(1, 121) = 4.34
+    type: test statistic
+  n: '126'
+- id: P1-048
+  effect_uid: fe03931
+  doi: 10.1080/10584609.1994.9963030
+  reference: 'Roberts, M., & Mccombs, M. (1994). Agenda setting and political advertising: Origins of the news agenda.
+    Political Communication, 11(3), 249–262. https://doi.org/10.1080/10584609.1994.9963030'
+  study: null
+  description: The newspaper agenda contributes to setting the television agenda
+  effect_size:
+    value: '0.734'
+    type: r
+  n: '12'
+- id: P1-049
+  effect_uid: score_5JE_single-trace
+  doi: 10.1093/jcr/ucx067
+  reference: 'Rozenkrants, B., Wheeler, S. C., & Shiv, B. (2017). Self-Expression Cues in Product Rating Distributions:
+    When People Prefer Polarizing Products. Journal of Consumer Research, 44(4), 759–777. https://doi.org/10.1093/jcr/ucx067'
+  study: null
+  description: null
+  effect_size:
+    value: '0.0375813'
+    type: Cohen's f^2
+  n: '127'
+- id: P1-050
+  effect_uid: fe04020
+  doi: 10.1023/a:1019923923537
+  reference: Royzman, E. B., & Baron, J. (2002). The Preference for Indirect Harm. Social Justice Research, 15(2),
+    165–184. https://doi.org/10.1023/a:1019923923537
+  study: '1'
+  description: People judge actions that produce harm as a by- product to be more moral than actions that produce
+    harm directly
+  effect_size:
+    value: t(7) = 3.47
+    type: test statistic
+  n: '54'
+- id: P1-051
+  effect_uid: fe00774
+  doi: escholarship.orgucitem39d347bk
+  reference: 'Chopra, S., Tessler, M. H., & Goodman, N. D. (2019, July). The first crank of the cultural ratchet:
+    Learning and transmitting concepts through language. In Proceedings of the 41st Annual Conference of the Cognitive
+    Science Society (pp. 226–232). Cognitive Science Society.'
+  study: null
+  description: Teacher confidence results in stronger alignment between students and teachers
+  effect_size:
+    value: '-0.75'
+    type: r
+  n: '202'
+- id: P1-052
+  effect_uid: fe00690
+  doi: 10.1111/j.1467-9280.2008.02159.x
+  reference: Caruso, E. M., Gilbert, D. T., & Wilson, T. D. (2008). A Wrinkle in Time. Psychological Science, 19(8),
+    796–801. https://doi.org/10.1111/j.1467-9280.2008.02159.x
+  study: '1'
+  description: Temporal location on monetary judgement
+  effect_size:
+    value: '0.41'
+    type: d
+  n: '121'
+- id: P1-053
+  effect_uid: fe01597
+  doi: 10.1371/journal.pone.0071475
+  reference: 'Forwood, S. E., Ahern, A., Hollands, G. J., Fletcher, P. C., & Marteau, T. M. (2013). Underestimating
+    Calorie Content When Healthy Foods Are Present: An Averaging Effect or a Reference-Dependent Anchoring Effect?
+    PLoS ONE, 8(8), e71475. https://doi.org/10.1371/journal.pone.0071475'
+  study: '3'
+  description: 'Underestimating calorie content when healthy foods are present: an averaging effect or a reference-dependent
+    anchoring effect (reference food on calorie estimates)'
+  effect_size:
+    value: F(1, 431) = 5.24
+    type: test statistic
+  n: '430'
+- id: P1-054
+  effect_uid: fe02651
+  doi: 10.1093/jcr/ucw056
+  reference: 'Kristofferson, K., McFerran, B., Morales, A. C., & Dahl, D. W. (2016). The Dark Side of Scarcity Promotions:
+    How Exposure to Limited-Quantity Promotions Can Induce Aggression. Journal of Consumer Research, ucw056. https://doi.org/10.1093/jcr/ucw056'
+  study: '5'
+  description: 'This study predicts that there will be higher preferences for violent experiences after exposure
+    to the limited-quantity scarcity promotion (vs. control) among participants who did not reduce the competitive
+    threat via the affiliation task (perceived competitive threat: high). This study also predicts an attenuation
+    of the scarcity-aggression link among participants who did reduce the competitive threat via the affiliation
+    task (perceived competitive threat: low) (differences between scarcity–high–threat condition and scarcity-low-threat
+    condition)'
+  effect_size:
+    value: F(1, 156) = 8.24
+    type: test statistic
+  n: '160'
+- id: P1-055
+  effect_uid: fe02375
+  doi: 10.1111/j.1744-6570.1999.tb00174.x
+  reference: Judge, T. A., Higgins, C. A., Thoresen, C. J., & Barrick, M. R. (1999). THE BIG FIVE PERSONALITY TRAITS,
+    GENERAL MENTAL ABILITY, AND CAREER SUCCESS ACROSS THE LIFE SPAN. Personnel Psychology, 52(3), 621–652. Portico.
+    https://doi.org/10.1111/j.1744-6570.1999.tb00174.x
+  study: '1'
+  description: Intrinsic success is positively correlated with conscientiousness.
+  effect_size:
+    value: '0.2'
+    type: r
+  n: '194'
+- id: P1-056
+  effect_uid: fe00211
+  doi: 10.1037/h0055756
+  reference: Asch, S. E. (1946). Forming impressions of personality. The Journal of Abnormal and Social Psychology,
+    41(3), 258–290. https://doi.org/10.1037/h0055756
+  study: '1'
+  description: including "warm" vs "cold" in a list of character qualities leads to assumptions of different secondary
+    character qualitties
+  effect_size:
+    value: '3.12766'
+    type: OR
+  n: '166'
+- id: P1-057
+  effect_uid: fe00400
+  doi: 10.1017/epi.2013.23
+  reference: Beebe, J. R., & Shea, J. (2013). GETTIERIZED KNOBE EFFECTS. Episteme, 10(3), 219–240. https://doi.org/10.1017/epi.2013.23
+  study: '1'
+  description: People are more likely to attribute knowledge in familiar Gettier cases when the would-be knowers
+    are performing actions that are negative in some way (e.g. harmful, blameworthy, norm-violating) than when they
+    are performing positive or neutral actions
+  effect_size:
+    value: '0.28'
+    type: r
+  n: '376'
+- id: P1-058
+  effect_uid: fe03933
+  doi: 10.1080/10584609.1994.9963030
+  reference: 'Roberts, M., & Mccombs, M. (1994). Agenda setting and political advertising: Origins of the news agenda.
+    Political Communication, 11(3), 249–262. https://doi.org/10.1080/10584609.1994.9963030'
+  study: null
+  description: The agenda of television advertising contributes to setting the newspaper news agenda
+  effect_size:
+    value: '0.638'
+    type: r
+  n: '12'
+- id: P1-059
+  effect_uid: fe01129
+  doi: 10.1016/j.jesp.2009.05.003
+  reference: 'Nathan DeWall, C., & Bushman, B. J. (2009). Hot under the collar in a lukewarm environment: Words
+    associated with hot temperature increase aggressive thoughts and hostile perceptions. Journal of Experimental
+    Social Psychology, 45(4), 1045–1047. https://doi.org/10.1016/j.jesp.2009.05.003'
+  study: '2'
+  description: Heat-Priming is associated with increased hostile perceptions
+  effect_size:
+    value: '0.63'
+    type: d
+  n: '72'
+- id: P1-060
+  effect_uid: fe00093
+  doi: 10.5840/jphil20111081238
+  reference: Alicke, M. D., Rose, D., & Bloom, D. (2011). Causation, Norm Violation, and Culpable Control. Journal
+    of Philosophy, 108(12), 670–696. https://doi.org/10.5840/jphil20111081238
+  study: '1'
+  description: null
+  effect_size:
+    value: F(1, 313) = 23.92
+    type: test statistic
+  n: '217'
+- id: P1-061
+  effect_uid: fe03454
+  doi: 10.1080/0951508042000202354
+  reference: 'Nichols, S. (2004). After objectivity: an empirical study of moral judgment. Philosophical Psychology,
+    17(1), 3–26. https://doi.org/10.1080/0951508042000202354'
+  study: '3'
+  description: moral judgement
+  effect_size:
+    value: F(1, 8) = 21.333
+    type: test statistic
+  n: '10'
+- id: P1-062
+  effect_uid: fe00713
+  doi: 10.1086/669476
+  reference: 'Chae, B., & Hoegg, J. (2013). The Future Looks “Right”: Effects of the Horizontal Location of Advertising
+    Images on Product Attitude. Journal of Consumer Research, 40(2), 223–238. https://doi.org/10.1086/669476'
+  study: '2'
+  description: Modern conditions increase favorable responses to product image on the right than on the left
+  effect_size:
+    value: t(173) = -2.80
+    type: test statistic
+  n: '179'
+- id: P1-063
+  effect_uid: fe03999
+  doi: 10.1111/1467-9280.00334
+  reference: 'Rottenstreich, Y., & Hsee, C. K. (2001). Money, Kisses, and Electric Shocks: On the Affective Psychology
+    of Risk. Psychological Science, 12(3), 185–190. https://doi.org/10.1111/1467-9280.00334'
+  study: '1'
+  description: Whether to prefer an affectively attractive option (a kiss from a favorite movie star) or a financially
+    attractive option ($50) depends on certainty
+  effect_size:
+    value: '4.333333333'
+    type: OR
+  n: '40'
+- id: P1-064
+  effect_uid: fe04875
+  doi: 10.1037/0096-3445.136.2.289
+  reference: 'Van Boven, L., & Ashworth, L. (2007). Looking forward, looking back: Anticipation is more evocative
+    than retrospection. Journal of Experimental Psychology: General, 136(2), 289–300. https://doi.org/10.1037/0096-3445.136.2.289'
+  study: '2'
+  description: People would report more intense emotional reactions to anticipation of negative routine emotional
+    event than to retrospection about the same emotional event (menstruation)
+  effect_size:
+    value: '0.66'
+    type: d
+  n: '49'
+- id: P1-065
+  effect_uid: fe01333
+  doi: 10.1086/661531
+  reference: 'Elder, R. S., & Krishna, A. (2012). The “Visual Depiction Effect” in Advertising: Facilitating Embodied
+    Mental Simulation through Product Orientation. Journal of Consumer Research, 38(6), 988–1003. https://doi.org/10.1086/661531'
+  study: '4'
+  description: Visual product depictions within advertisements, such as the manipulation of orienting a product
+    toward a participant’s dominant hand, facilitate purchase intention; Mental simulation
+  effect_size:
+    value: F(1, 76) = 4.87
+    type: test statistic
+  n: '78'
+- id: P1-066
+  effect_uid: fe03674
+  doi: 10.1073/pnas.1118373109
+  reference: Piff, P. K., Stancato, D. M., Côté, S., Mendoza-Denton, R., & Keltner, D. (2012). Higher social class
+    predicts increased unethical behavior. Proceedings of the National Academy of Sciences, 109(11), 4086–4091.
+    https://doi.org/10.1073/pnas.1118373109
+  study: '7'
+  description: Participants primed with positive features of greed expressed more favorable attitudes toward greed
+  effect_size:
+    value: '0.58'
+    type: d
+  n: '90'
+- id: P1-067
+  effect_uid: fe02538
+  doi: 10.1023/a:1008184423824
+  reference: 'Klink, R. R. (2000). Creating Brand Names With Meaning: The Use of Sound Symbolism. Marketing Letters,
+    11(1), 5–20. https://doi.org/10.1023/a:1008184423824'
+  study: '1'
+  description: 'Products with brand names containing front vowel sounds, as opposed to back vowel sounds, are perceived
+    as: (h) more bitter'
+  effect_size:
+    value: '0.23'
+    type: r
+  n: '171'
+- id: P1-068
+  effect_uid: fe03469
+  doi: 10.1037/xge0000263
+  reference: 'Nook, E. C., Schleider, J. L., & Somerville, L. H. (2017). A linguistic signature of psychological
+    distancing in emotion regulation. Journal of Experimental Psychology: General, 146(3), 337–346. https://doi.org/10.1037/xge0000263'
+  study: '1'
+  description: Participants reported feeling less negative when writing about images in the Reappraise Negative
+    conditionm than in Look Negative
+  effect_size:
+    value: t(106) = -11.78
+    type: test statistic
+  n: '107'
+- id: P1-069
+  effect_uid: fe01339
+  doi: 10.1037/a0019689
+  reference: 'Elliot, A. J., Niesta Kayser, D., Greitemeyer, T., Lichtenfeld, S., Gramzow, R. H., Maier, M. A.,
+    & Liu, H. (2010). Red, rank, and romance in women viewing men. Journal of Experimental Psychology: General,
+    139(3), 399–417. https://doi.org/10.1037/a0019689'
+  study: '3'
+  description: effect of red on attractiveness perceptions
+  effect_size:
+    value: '0.86'
+    type: d
+  n: '33'
+- id: P1-070
+  effect_uid: fe02612
+  doi: 10.1037/0022-3514.90.4.543
+  reference: Kozak, M. N., Marsh, A. A., & Wegner, D. M. (2006). What do i think you’re doing? Action identification
+    and mind attribution. Journal of Personality and Social Psychology, 90(4), 543–555. https://doi.org/10.1037/0022-3514.90.4.543
+  study: '1'
+  description: Action identification is positively correlated with mind attribution.
+  effect_size:
+    value: '0.3'
+    type: r
+  n: '50'
+- id: P1-071
+  effect_uid: fe03962
+  doi: 10.1057/s41599-019-0279-9
+  reference: Roozenbeek, J., & van der Linden, S. (2019). Fake news game confers psychological resistance against
+    online misinformation. Palgrave Communications, 5(1). https://doi.org/10.1057/s41599-019-0279-9
+  study: null
+  description: Fake news game confers psychological resistance against online misinformation
+  effect_size:
+    value: '0.27'
+    type: etasq
+  n: '13564'
+- id: P1-072
+  effect_uid: fe00591
+  doi: 10.1177/0956797616674999
+  reference: Brown-Iannuzzi, J. L., Dotsch, R., Cooley, E., & Payne, B. K. (2016). The Relationship Between Mental
+    Representations of Welfare Recipients and Attitudes Toward Welfare. Psychological Science, 28(1), 92–103. https://doi.org/10.1177/0956797616674999
+  study: null
+  description: Framing the policy differently does not significantly affect support for basic income policies
+  effect_size:
+    value: '0.31'
+    type: etasq
+  n: '229'
+- id: P1-073
+  effect_uid: fe02207
+  doi: 10.3758/bf03194043
+  reference: Hyun, J.-S., & Luck, S. J. (2007). Visual working memory as the substrate for mental rotation. Psychonomic
+    Bulletin & Review, 14(1), 154–158. https://doi.org/10.3758/bf03194043
+  study: '1'
+  description: object working memory is employed during mental rotation
+  effect_size:
+    value: F(1, 14) = 8.38
+    type: test statistic
+  n: '15'
+- id: P1-074
+  effect_uid: fe05260
+  doi: 10.1111/1467-9280.02436
+  reference: Yeshurun, Y., & Levy, L. (2003). Transient Spatial Attention Degrades Temporal Resolution. Psychological
+    Science, 14(3), 225–231. https://doi.org/10.1111/1467-9280.02436
+  study: '1'
+  description: Transient spatial attention degrades temporal resolution
+  effect_size:
+    value: F(1, 17) = 8.01
+    type: test statistic
+  n: '18'
+- id: P1-075
+  effect_uid: fe05377
+  doi: 10.1016/j.biopsycho.2018.08.007
+  reference: 'Zhang, X., Bachmann, P., Schilling, T. M., Naumann, E., Schächinger, H., & Larra, M. F. (2018). Emotional
+    stress regulation: The role of relative frontal alpha asymmetry in shaping the stress response. Biological Psychology,
+    138, 231–239. https://doi.org/10.1016/j.biopsycho.2018.08.007'
+  study: '1'
+  description: Frontal EEG asymmetry has been proposed as an index of emotional regulation, reflecting both state
+    and trait components, and there is evidence that these factors influence the cortisol response to stress. Here,
+    we asked whether cold pressor stress modulates frontal asymmetry and whether this is predictive of the neuroendocrine
+    stress response.
+  effect_size:
+    value: '-0.512'
+    type: r
+  n: '24'
+- id: P1-076
+  effect_uid: fe02729
+  doi: 10.1007/s10803-008-0664-5
+  reference: Laugeson, E. A., Frankel, F., Mogil, C., & Dillon, A. R. (2008). Parent-Assisted Social Skills Training
+    to Improve Friendships in Teens with Autism Spectrum Disorders. Journal of Autism and Developmental Disorders,
+    39(4), 596–606. https://doi.org/10.1007/s10803-008-0664-5
+  study: null
+  description: in comparison with the control group the treatment group significantly improved tincreased frequency
+    of hosted get-togethers
+  effect_size:
+    value: F(1, 31) = 9.42
+    type: test statistic
+  n: '33'
+- id: P1-077
+  effect_uid: fe04833
+  doi: 10.1016/j.jml.2010.11.002
+  reference: Tullis, J. G., & Benjamin, A. S. (2011). On the effectiveness of self-paced learning. Journal of Memory
+    and Language, 64(2), 109–118. https://doi.org/10.1016/j.jml.2010.11.002
+  study: '1'
+  description: Performance on the item level was greater for self-paced subjects
+  effect_size:
+    value: t(159) = 4.25
+    type: test statistic
+  n: '148'
+- id: P1-078
+  effect_uid: fe00861
+  doi: 10.1016/s0272-6963(97)00033-8
+  reference: Collins, R. S., Cordon, C., & Julien, D. (1998). An empirical test of the rigid flexibility model.
+    Journal of Operations Management, 16(2–3), 133–146. Portico. https://doi.org/10.1016/s0272-6963(97)00033-8
+  study: null
+  description: The variable in the regression model of simplicity over inventory management is relatively low in
+    the UK sample
+  effect_size:
+    value: '0.271'
+    type: r-squared
+  n: '213'
+- id: P1-079
+  effect_uid: fe05389
+  doi: 10.1177/0956797615617779
+  reference: Zhao, M., Bülthoff, H. H., & Bülthoff, I. (2015). Beyond Faces and Expertise. Psychological Science,
+    27(2), 213–222. https://doi.org/10.1177/0956797615617779
+  study: 1a
+  description: Congruency significantly affects performance in the aligned condition across line task
+  effect_size:
+    value: '1.27'
+    type: d
+  n: '22'
+- id: P1-080
+  effect_uid: fe01107
+  doi: 10.1037/0033-2909.124.2.197
+  reference: 'DeNeve, K. M., & Cooper, H. (1998). The happy personality: A meta-analysis of 137 personality traits
+    and subjective well-being. Psychological Bulletin, 124(2), 197–229. https://doi.org/10.1037/0033-2909.124.2.197'
+  study: '1'
+  description: Subjective well-being is positively correlated with extraversion.
+  effect_size:
+    value: '0.17'
+    type: r
+  n: '9131'
+- id: P1-081
+  effect_uid: fe04061
+  doi: 10.1093/jcr/ucv007
+  reference: 'Tully, S. M., Hershfield, H. E., & Meyvis, T. (2015). Seeking Lasting Enjoyment with Limited Money:
+    Financial Constraints Increase Preference for Material Goods over Experiences. Journal of Consumer Research,
+    42(1), 59–75. https://doi.org/10.1093/jcr/ucv007'
+  study: '5'
+  description: The consideration of financial constraints shifts consumers’ preferences toward material goods rather
+    than experiences. (I.e. Inducing financial scarcity will lead individuals to prefer purchasing material goods
+    over experiences.
+  effect_size:
+    value: F(1, 375) = 10.02
+    type: test statistic
+  n: '377'
+- id: P1-082
+  effect_uid: fe03441
+  doi: 10.1177/01461672211025423
+  reference: Nguyen, T., Togawa, T., Scholer, A. A., Miele, D. B., & Fujita, K. (2021). A Cross-Cultural Investigation
+    of Metamotivational Beliefs About Regulatory Focus Task-Motivation Fit. Personality and Social Psychology Bulletin,
+    48(5), 807–820. https://doi.org/10.1177/01461672211025423
+  study: '3'
+  description: There would be a significant Task x Incentive Structure interaction effect, showing that participants
+    believed gain-framed incentives would be more useful for one task than the other, and that loss-framed incentives
+    would be more useful for the other task than the one. Experiment 3 Task x Incentive Structure interaction effect
+    (significance of overall interaction)
+  effect_size:
+    value: '0.61'
+    type: d
+  n: '452'
+- id: P1-083
+  effect_uid: fe02164
+  doi: 10.1037/0022-3514.86.5.680
+  reference: 'Hsee, C. K., & Zhang, J. (2004). Distinction Bias: Misprediction and Mischoice Due to Joint Evaluation.
+    Journal of Personality and Social Psychology, 86(5), 680–695. https://doi.org/10.1037/0022-3514.86.5.680'
+  study: '2'
+  description: JE-predicted- experience condition for 10 positive compared to 25 positive words
+  effect_size:
+    value: t(39) = 4.71
+    type: test statistic
+  n: '40'
+- id: P1-084
+  effect_uid: fe04396
+  doi: 10.1038/s41586-022-04452-3
+  reference: Shah, A. K., & LaForest, M. (2022). Knowledge about others reduces one’s own sense of anonymity. Nature,
+    603(7900), 297–301. https://doi.org/10.1038/s41586-022-04452-3
+  study: 2A
+  description: 'H2: Participants in the information condition will report significantly higher responses to how
+    well they believe they know their ‘partner’. (entire sample)'
+  effect_size:
+    value: '0.72'
+    type: d
+  n: '462'
+- id: P1-085
+  effect_uid: fe05213
+  doi: 10.1017/s1366728914000273
+  reference: 'WISEHEART, M., VISWANATHAN, M., & BIALYSTOK, E. (2014). Flexibility in task switching by monolinguals
+    and bilinguals. Bilingualism: Language and Cognition, 19(1), 141–146. https://doi.org/10.1017/s1366728914000273'
+  study: '1'
+  description: This interaction effect investigates how block type (switch vs. non-switch) and language status interact
+    to affect global switch costs (global switch cost condition)
+  effect_size:
+    value: '0.07'
+    type: etasq
+  n: '68'
+- id: P1-086
+  effect_uid: fe00741
+  doi: 10.1037/0022-3514.76.6.893
+  reference: 'Chartrand, T. L., & Bargh, J. A. (1999). The chameleon effect: The perception–behavior link and social
+    interaction. Journal of Personality and Social Psychology, 76(6), 893–910. https://doi.org/10.1037/0022-3514.76.6.893'
+  study: Experiment 1
+  description: Participants smiled more times per minute when with the smiling confederate than with the neutral
+    confederate
+  effect_size:
+    value: F(1, 34) = 20.31
+    type: test statistic
+  n: '35'
+- id: P1-087
+  effect_uid: fe04832
+  doi: 10.1016/j.jml.2010.11.002
+  reference: Tullis, J. G., & Benjamin, A. S. (2011). On the effectiveness of self-paced learning. Journal of Memory
+    and Language, 64(2), 109–118. https://doi.org/10.1016/j.jml.2010.11.002
+  study: '1'
+  description: Self-paced subjects revealed significantly higher performance
+  effect_size:
+    value: t(73) = 2.20
+    type: test statistic
+  n: '148'
+- id: P1-088
+  effect_uid: fe01348
+  doi: 10.1111/j.1467-9280.2006.01704.x
+  reference: Epley, N., & Gilovich, T. (2006). The Anchoring-and-Adjustment Heuristic. Psychological Science, 17(4),
+    311–318. https://doi.org/10.1111/j.1467-9280.2006.01704.x
+  study: 2c
+  description: The magnitude of adjustment-based anchoring is moderated by the cognitive load with high cognitive
+    load leading to less adjustment from self-generated anchors
+  effect_size:
+    value: '0.66'
+    type: d
+  n: '94'
+- id: P1-089
+  effect_uid: fe02078
+  doi: 10.1177/0956797611402514
+  reference: Helzer, E. G., & Pizarro, D. A. (2011). Dirty Liberals! Psychological Science, 22(4), 517–522. https://doi.org/10.1177/0956797611402514
+  study: null
+  description: Individuals in a public setting who were given a reminder of physical cleansing reported being more
+    politically conservative than did individuals who were not given such a reminder (R1).
+  effect_size:
+    value: '0.89'
+    type: d
+  n: '52'
+- id: P1-090
+  effect_uid: fe02682
+  doi: 10.1016/j.appet.2016.07.009
+  reference: 'Kunst, J. R., & Hohle, S. M. (2016). Meat eaters by dissociation: How we present, prepare and talk
+    about meat increases willingness to eat meat by reducing empathy and disgust. Appetite, 105, 758–774. https://doi.org/10.1016/j.appet.2016.07.009'
+  study: '3'
+  description: Presenting a living animal in a meat advertisement increased empathy and reduced willingness to eat
+    meat.
+  effect_size:
+    value: t(185) = -3.33
+    type: test statistic
+  n: '187'
+- id: P1-091
+  effect_uid: fe01055
+  doi: 10.1177/0956797610372631
+  reference: Damisch, L., Stoberock, B., & Mussweiler, T. (2010). Keep Your Fingers Crossed! Psychological Science,
+    21(7), 1014–1020. https://doi.org/10.1177/0956797610372631
+  study: '1'
+  description: People perform better when playing with a "lucky" ball
+  effect_size:
+    value: '0.83'
+    type: d
+  n: '28'
+- id: P1-092
+  effect_uid: score_eg1q_single-trace
+  doi: 10.1086/597030
+  reference: Nelson, L. D., Meyvis, T., & Galak, J. (2009). Enhancing the Television-Viewing Experience through
+    Commercial Interruptions. Journal of Consumer Research, 36(2), 160–172. https://doi.org/10.1086/597030
+  study: null
+  description: null
+  effect_size:
+    value: '0.4812117'
+    type: Cohen's d
+  n: '102'
+- id: P1-093
+  effect_uid: fe00234
+  doi: 10.1073/pnas.1805284115
+  reference: Atir, S., & Ferguson, M. J. (2018). How gender determines the way we speak about professionals. Proceedings
+    of the National Academy of Sciences, 115(28), 7278–7283. https://doi.org/10.1073/pnas.1805284115
+  study: '8'
+  description: Across eight studies combining archival and experimental methods, we report evidence for a gender
+    bias in how people speak about professionals. Men and women were, on average across studies, more than twice
+    as likely to describe a male (vs. female) professional by surname in domains, such as science, literature, and
+    politics. We find that this simple difference in reference affects judgments of eminence, with participants
+    judging those professionals described by surname as more emi-nent and 14% more deserving of a career award.
+    This gender bias may contribute to the gender gap in perceived eminence as well as in actual recognition and
+    may partially explain the persistent state of women’s underrepresentation in high-status fields, in-cluding
+    science, technology, engineering, and math.
+  effect_size:
+    value: F(1, 551) = 4.61
+    type: test statistic
+  n: '554'
+- id: P1-094
+  effect_uid: fe00898
+  doi: 10.1016/s0272-6963(97)00033-8
+  reference: Collins, R. S., Cordon, C., & Julien, D. (1998). An empirical test of the rigid flexibility model.
+    Journal of Operations Management, 16(2–3), 133–146. Portico. https://doi.org/10.1016/s0272-6963(97)00033-8
+  study: null
+  description: The variable in the regression model of simplicity over inventory management is relatively low in
+    the Netherlands sample
+  effect_size:
+    value: '0.413'
+    type: r-squared
+  n: '63'
+- id: P1-095
+  effect_uid: fe02595
+  doi: 10.1037/0021-843x.115.4.798
+  reference: Kosson, D. S., Lorenz, A. R., & Newman, J. P. (2006). Effects of comorbid psychopathy on criminal offending
+    and emotion processing in male offenders with antisocial personality disorder. Journal of Abnormal Psychology,
+    115(4), 798–806. https://doi.org/10.1037/0021-843x.115.4.798
+  study: null
+  description: ASPD+PSY diagnosis predicts greater criminal versatility than ASPD-only.
+  effect_size:
+    value: '0.59'
+    type: d
+  n: '278'
+- id: P1-096
+  effect_uid: fe03843
+  doi: 10.1016/j.jesp.2018.05.006
+  reference: Reis, H. T., Lee, K. Y., O’Keefe, S. D., & Clark, M. S. (2018). Perceived partner responsiveness promotes
+    intellectual humility. Journal of Experimental Social Psychology, 79, 21–33. https://doi.org/10.1016/j.jesp.2018.05.006
+  study: '5'
+  description: Responsive conditions increase global focus when the mood was considered as a factor
+  effect_size:
+    value: '0.029'
+    type: etasq
+  n: '350'
+- id: P1-097
+  effect_uid: fe02556
+  doi: 10.1111/j.1467-8284.2004.00481.x
+  reference: Knobe, J. (2004). Intention, intentional action and moral considerations. Analysis, 64(2), 181–187.
+    https://doi.org/10.1093/analys/64.2.181
+  study: '1'
+  description: To better understanding of people’s concept of intentional action, drawing on ordinary language as
+    a key source of evidence.
+  effect_size:
+    value: t(77) = 2.65
+    type: test statistic
+  n: '77'
+- id: P1-098
+  effect_uid: fe03468
+  doi: 10.1037/xge0000263
+  reference: 'Nook, E. C., Schleider, J. L., & Somerville, L. H. (2017). A linguistic signature of psychological
+    distancing in emotion regulation. Journal of Experimental Psychology: General, 146(3), 337–346. https://doi.org/10.1037/xge0000263'
+  study: '1'
+  description: Reappraisal is negatively correlated with negative affect words
+  effect_size:
+    value: '-0.32'
+    type: r
+  n: '107'
+- id: P1-099
+  effect_uid: fe03231
+  doi: 10.1037/0278-7393.34.3.495
+  reference: 'Yap, M. J., Balota, D. A., Tse, C.-S., & Besner, D. (2008). On the additive effects of stimulus quality
+    and word frequency in lexical decision: Evidence for opposing interactive influences revealed by RT distributional
+    analyses. Journal of Experimental Psychology: Learning, Memory, and Cognition, 34(3), 495–513. https://doi.org/10.1037/0278-7393.34.3.495'
+  study: '4'
+  description: Significant stimulus quality and word frequency interaction with larger frequency effects for the
+    degraded words
+  effect_size:
+    value: '0.14'
+    type: etasq
+  n: '32'
+- id: P1-100
+  effect_uid: fe00841
+  doi: 10.1016/s0272-6963(97)00033-8
+  reference: Collins, R. S., Cordon, C., & Julien, D. (1998). An empirical test of the rigid flexibility model.
+    Journal of Operations Management, 16(2–3), 133–146. Portico. https://doi.org/10.1016/s0272-6963(97)00033-8
+  study: null
+  description: The variable in the regression model of discipline over product cycle time is relatively low in the
+    Germany sample
+  effect_size:
+    value: '0.094'
+    type: r-squared
+  n: '126'
+- id: P1-101
+  effect_uid: fe02319
+  doi: 10.1073/pnas.1516868113
+  reference: John, L. K., Barasz, K., & Norton, M. I. (2016). Hiding personal information reveals the worst. Proceedings
+    of the National Academy of Sciences, 113(4), 954–959. https://doi.org/10.1073/pnas.1516868113
+  study: '7'
+  description: 'Seven experiments explore people’s decisions to withhold or disclose personal information—and the
+    wisdom of such decisions. Declining a request to disclose often makes a worse impression even than divulging
+    unsavory personal information. Moreover, those who withhold fail to intuit this negative consequence: people
+    withhold even when they would make a better impression by “coming clean.” In short, people should be aware not
+    just of the risk of revealing, but the risk of hiding.'
+  effect_size:
+    value: '0.387'
+    type: d
+  n: '142'
+- id: P1-102
+  effect_uid: fe05126
+  doi: 10.1037/0096-3445.135.4.641
+  reference: 'Wakslak, C. J., Trope, Y., Liberman, N., & Alony, R. (2006). Seeing the forest when entry is unlikely:
+    Probability and the mental representation of events. Journal of Experimental Psychology: General, 135(4), 641–653.
+    https://doi.org/10.1037/0096-3445.135.4.641'
+  study: '5'
+  description: Low likehood have effect on abstract construal (Trial 2)
+  effect_size:
+    value: '0.27'
+    type: etasq
+  n: '34'
+- id: P1-103
+  effect_uid: fe04295
+  doi: 10.1177/1948550619849426
+  reference: Semrow, M., Zou, L. X., Liu, S., & Cheryan, S. (2019). Gay Asian Americans Are Seen as More American
+    Than Asian Americans Who Are Presumed Straight. Social Psychological and Personality Science, 11(3), 336–344.
+    https://doi.org/10.1177/1948550619849426
+  study: '4'
+  description: The relationship between sexual orientation and perceptions of American identity depends on the level
+    of acceptance associated with one's country of origin
+  effect_size:
+    value: F(1, 98) = 22.39
+    type: test statistic
+  n: '101'
+- id: P1-104
+  effect_uid: fe03780
+  doi: 10.1126/science.1199427
+  reference: Ramirez, G., & Beilock, S. L. (2011). Writing About Testing Worries Boosts Exam Performance in the
+    Classroom. Science, 331(6014), 211–213. https://doi.org/10.1126/science.1199427
+  study: '1'
+  description: Writing about testing worries boosts exam performance in the classroom
+  effect_size:
+    value: F(1, 18) = 30.53
+    type: test statistic
+  n: '20'
+- id: P1-105
+  effect_uid: fe03935
+  doi: 10.1111/1467-6494.05028
+  reference: 'Robins, R. W., Caspi, A., & Moffitt, T. E. (2002). It’s Not Just Who You’re With, It’s Who You Are:
+    Personality and Relationship Experiences Across Multiple Relationships. Journal of Personality, 70(6), 925–964.
+    Portico. https://doi.org/10.1111/1467-6494.05028'
+  study: '1'
+  description: Romantic conflict is positvely correlated with negative emotionality.
+  effect_size:
+    value: '0.32'
+    type: r
+  n: '712'
+- id: P1-106
+  effect_uid: fe01410
+  doi: 10.1037/0022-3514.94.3.495
+  reference: 'Exline, J. J., Baumeister, R. F., Zell, A. L., Kraft, A. J., & Witvliet, C. V. O. (2008). Not so innocent:
+    Does seeing one’s own capability for wrongdoing predict forgiveness? Journal of Personality and Social Psychology,
+    94(3), 495–515. https://doi.org/10.1037/0022-3514.94.3.495'
+  study: '7'
+  description: Seeing one's own capability for wrongdoing predicts forgiveness
+  effect_size:
+    value: F(1, 151) = 9.40
+    type: test statistic
+  n: '155'
+- id: P1-107
+  effect_uid: fe05296
+  doi: 10.1016/j.cortex.2014.02.013
+  reference: Yu, R., Mobbs, D., Seymour, B., Rowe, J. B., & Calder, A. J. (2014). The neural signature of escalating
+    frustration in humans. Cortex, 54, 165–178. https://doi.org/10.1016/j.cortex.2014.02.013
+  study: '1'
+  description: confirm RT on Proximity effect 3/4, 3/3
+  effect_size:
+    value: F(1, 26) = 5.16
+    type: test statistic
+  n: '27'
+- id: P1-108
+  effect_uid: fe03594
+  doi: 10.1111/j.1551-6709.2011.01210.x
+  reference: Paxton, J. M., Ungar, L., & Greene, J. D. (2011). Reflection and Reasoning in Moral Judgment. Cognitive
+    Science, 36(1), 163–177. Portico. https://doi.org/10.1111/j.1551-6709.2011.01210.x
+  study: '1'
+  description: The relationships between the variables are not equal since the correlation coefficients are different
+  effect_size:
+    value: Z = 2.6, N = 150
+    type: test statistic
+  n: '150'
+- id: P1-109
+  effect_uid: fe04406
+  doi: 10.1177/0956797614534693
+  reference: 'Shariff, A. F., Greene, J. D., Karremans, J. C., Luguri, J. B., Clark, C. J., Schooler, J. W., Baumeister,
+    R. F., & Vohs, K. D. (2014). Free Will and Punishment: A Mechanistic View of Human Nature Reduces Retribution.
+    Psychological Science, 25(8), 1563–1570. https://doi.org/10.1177/0956797614534693'
+  study: '3'
+  description: Participants who read the neuroscience articles recommended significantly shorter prison sentences
+  effect_size:
+    value: '0.45'
+    type: d
+  n: '88'
+- id: P1-110
+  effect_uid: fe03014
+  doi: 10.1002/smj.2585
+  reference: McCann, B. T., & Bahl, M. (2016). The influence of competition from informal firms on new product development.
+    Strategic Management Journal, 38(7), 1518–1535. Portico. https://doi.org/10.1002/smj.2585
+  study: '1'
+  description: influence of competition from informal firms on new product development
+  effect_size:
+    value: '0.06'
+    type: r
+  n: '9522'
+- id: P1-111
+  effect_uid: fe04673
+  doi: 10.1177/0956797614559285
+  reference: Storm, B. C., & Stone, S. M. (2014). Saving-Enhanced Memory. Psychological Science, 26(2), 182–188.
+    https://doi.org/10.1177/0956797614559285
+  study: '3'
+  description: Participants recalled significantly more words on save trials than no-save trials in the eight-word
+    condition
+  effect_size:
+    value: '2.91'
+    type: d
+  n: '48'
+- id: P1-112
+  effect_uid: fe03743
+  doi: 10.1037/0022-3514.90.2.197
+  reference: 'Pronin, E., & Ross, L. (2006). Temporal differences in trait self-ascription: When the self is seen
+    as an other. Journal of Personality and Social Psychology, 90(2), 197–209. https://doi.org/10.1037/0022-3514.90.2.197'
+  study: '1'
+  description: participants would ascribe a greater number of traits, and a lesser number of ascriptions to situational
+    variability when assessing their friends compared to their present selve
+  effect_size:
+    value: F(1, 61) = 7.42
+    type: test statistic
+  n: '123'
+- id: P1-113
+  effect_uid: fe02420
+  doi: 10.1073/pnas.2218961120
+  reference: Karataş, M., & Cutright, K. M. (2023). Thinking about God increases acceptance of artificial intelligence
+    in decision-making. Proceedings of the National Academy of Sciences, 120(33). https://doi.org/10.1073/pnas.2218961120
+  study: '5'
+  description: God salience weakens algorithm aversion across mysterious and non-mysterious conditions.
+  effect_size:
+    value: F(1, 236) = 9.25
+    type: test statistic
+  n: '240'
+- id: P1-114
+  effect_uid: fe02486
+  doi: 10.1126/science.1239918
+  reference: Kidd, D. C., & Castano, E. (2013). Reading Literary Fiction Improves Theory of Mind. Science, 342(6156),
+    377–380. https://doi.org/10.1126/science.1239918
+  study: '5'
+  description: Reading literary fiction can led to better performance on tests of affective theory of mind compared
+    to reading popular fiction
+  effect_size:
+    value: '0.303'
+    type: d
+  n: '356'
+- id: P1-115
+  effect_uid: fe00363
+  doi: 10.1177/0956797611429579
+  reference: Bauer, M. A., Wilkie, J. E. B., Kim, J. K., & Bodenhausen, G. V. (2012). Cuing Consumerism. Psychological
+    Science, 23(5), 517–523. https://doi.org/10.1177/0956797611429579
+  study: '4'
+  description: Effects of consumer cues on feelings of responsibility
+  effect_size:
+    value: '0.47'
+    type: d
+  n: '77'
+- id: P1-116
+  effect_uid: fe02090
+  doi: 10.1111/j.0956-7976.2004.00757.x
+  reference: Heyman, J., & Ariely, D. (2004). Effort for Payment. Psychological Science, 15(11), 787–793. https://doi.org/10.1111/j.0956-7976.2004.00757.x
+  study: '1'
+  description: 1a
+  effect_size:
+    value: F(1, 607) = 5.03
+    type: test statistic
+  n: '614'
+- id: P1-117
+  effect_uid: fe00435
+  doi: 10.1111/j.1467-9280.2007.01909.x
+  reference: Birch, S. A. J., & Bloom, P. (2007). The Curse of Knowledge in Reasoning About False Beliefs. Psychological
+    Science, 18(5), 382–386. https://doi.org/10.1111/j.1467-9280.2007.01909.x
+  study: '1'
+  description: curse of knowledge (blue container versus ignorance condition)
+  effect_size:
+    value: '0.459'
+    type: d
+  n: '155'
+- id: P1-118
+  effect_uid: fe01892
+  doi: 10.1093/jos/ffr009
+  reference: 'Hackl, M., Koster-Hale, J., & Varvoutis, J. (2012). Quantification and ACD: Evidence from Real-Time
+    Sentence Processing. Journal of Semantics, 29(2), 145–206. https://doi.org/10.1093/jos/ffr009'
+  study: Experiment 2
+  description: Determiner vs Ellipsis interaction
+  effect_size:
+    value: F(1, 47) = 4.52
+    type: test statistic
+  n: '48'
+- id: P1-119
+  effect_uid: fe00813
+  doi: 10.1207/s15327795jra0303_2
+  reference: 'Clancy, S. M., & Dollinger, S. J. (1993). Identity, Self, and Personality: I. Identity Status and
+    the Five-Factor Model of Personality. Journal of Research on Adolescence, 3(3), 227–245. https://doi.org/10.1207/s15327795jra0303_2'
+  study: '1'
+  description: Identity achievement is positively correlated with conscientiousness.
+  effect_size:
+    value: '0.3'
+    type: r
+  n: '198'
+- id: P1-120
+  effect_uid: fe05456
+  doi: 10.1126/science.1222426
+  reference: Shah, A. K., Mullainathan, S., & Shafir, E. (2012). Some Consequences of Having Too Little. Science,
+    338(6107), 682–685. https://doi.org/10.1126/science.1222426
+  study: '4'
+  description: Scarcity leads to over-borrowing.
+  effect_size:
+    value: '0.1'
+    type: etasq
+  n: '118'
+- id: P1-121
+  effect_uid: fe01047
+  doi: 10.1111/j.1467-9280.2008.02039.x
+  reference: Dai, X., Wertenbroch, K., & Brendl, C. M. (2008). The Value Heuristic in Judgments of Relative Frequency.
+    Psychological Science, 19(1), 18–19. https://doi.org/10.1111/j.1467-9280.2008.02039.x
+  study: '1'
+  description: The value heuristic in judgments of relative frequency (birds endowed)
+  effect_size:
+    value: '3.28'
+    type: OR
+  n: '63'
+- id: P1-122
+  effect_uid: fe01804
+  doi: 10.1037/a0025883
+  reference: 'Gray, K., Knobe, J., Sheskin, M., Bloom, P., & Barrett, L. F. (2011). More than a body: Mind perception
+    and the nature of objectification. Journal of Personality and Social Psychology, 101(6), 1207–1220. https://doi.org/10.1037/a0025883'
+  study: '4'
+  description: Perceived agency in Sexual Condition being lower than Clothed Condition
+  effect_size:
+    value: '-0.59'
+    type: d
+  n: '66'
+- id: P1-123
+  effect_uid: fe01680
+  doi: 10.1073/pnas.1701916114
+  reference: Genschow, O., Rigoni, D., & Brass, M. (2017). Belief in free will affects causal attributions when
+    judging others’ behavior. Proceedings of the National Academy of Sciences, 114(38), 10071–10076. https://doi.org/10.1073/pnas.1701916114
+  study: '6'
+  description: In six studies, we tested whether believing in free will is related to the correspondence bias—that
+    is, people’s automatic tendency to overestimate the influence of internal as compared to external factors when
+    interpreting others’ behavior. Overall, we demonstrate that believing in free will increases the correspondence
+    bias and predicts prescribed punishment and reward behavior.
+  effect_size:
+    value: '0.19'
+    type: d
+  n: '504'
+- id: P1-124
+  effect_uid: fe01450
+  doi: 10.1257/aer.103.4.1325
+  reference: 'Fehr, E., Herz, H., & Wilkening, T. (2013). The Lure of Authority: Motivation and Incentive Effects
+    of Power. American Economic Review, 103(4), 1325–1359. https://doi.org/10.1257/aer.103.4.1325'
+  study: '1'
+  description: Individuals often retain authority even when its delegation is in their material interest—suggesting
+    that authority has nonpecuniary consequences for utility.
+  effect_size:
+    value: '2.899'
+    type: OR
+  n: '60'
+- id: P1-125
+  effect_uid: fe05200
+  doi: 10.1126/science.1250830
+  reference: 'Wilson, T. D., Reinhard, D. A., Westgate, E. C., Gilbert, D. T., Ellerbeck, N., Hahn, C., Brown, C.
+    L., & Shaked, A. (2014). Just think: The challenges of the disengaged mind. Science, 345(6192), 75–77. https://doi.org/10.1126/science.1250830'
+  study: '8'
+  description: Participants enjoy external activities much more than just thinking
+  effect_size:
+    value: t(28) = 4.83
+    type: test statistic
+  n: '30'
+- id: P1-126
+  effect_uid: fe00711
+  doi: 10.1086/669476
+  reference: 'Chae, B., & Hoegg, J. (2013). The Future Looks “Right”: Effects of the Horizontal Location of Advertising
+    Images on Product Attitude. Journal of Consumer Research, 40(2), 223–238. https://doi.org/10.1086/669476'
+  study: '2'
+  description: Antique conditions increase favorable responses to product image on the left than on the right
+  effect_size:
+    value: t(173) = 2.28
+    type: test statistic
+  n: '179'
+- id: P1-127
+  effect_uid: fe01412
+  doi: 10.1016/j.jesp.2008.03.012
+  reference: Eyal, T., Liberman, N., & Trope, Y. (2008). Judging near and distant virtue and vice. Journal of Experimental
+    Social Psychology, 44(4), 1204–1209. https://doi.org/10.1016/j.jesp.2008.03.012
+  study: '3'
+  description: people judge immoral acts as more offensive and moral acts as more virtuous when the acts are psychologically
+    distant than near (replication of original study 3 (only Serbian sample; not pooled sample))
+  effect_size:
+    value: '0.35'
+    type: r
+  n: '40'
+- id: P1-128
+  effect_uid: fe04779
+  doi: 10.1037/0033-2909.129.6.914
+  reference: 'Thoresen, C. J., Kaplan, S. A., Barsky, A. P., Warren, C. R., & de Chermont, K. (2003). The Affective
+    Underpinnings of Job Perceptions and Attitudes: A Meta-Analytic Review and Integration. Psychological Bulletin,
+    129(6), 914–945. https://doi.org/10.1037/0033-2909.129.6.914'
+  study: '1'
+  description: Occupational satisfaction is positively correlated with extraversion.
+  effect_size:
+    value: '0.18'
+    type: r
+  n: '12023'
+- id: P1-129
+  effect_uid: fe02866
+  doi: 10.3758/bf03211160
+  reference: Longoni, A. M., Richardson, J. T. E., & Aiello, A. (1993). Articulatory rehearsal and phonological
+    storage in working memory. Memory & Cognition, 21(1), 11–22. https://doi.org/10.3758/bf03211160
+  study: '1'
+  description: effects of articulatory suppression [...] upon the number of sequences recalled
+  effect_size:
+    value: F(1, 22) = 17.62
+    type: test statistic
+  n: '24'
+- id: P1-130
+  effect_uid: fe00449
+  doi: 10.1016/j.poetic.2015.07.001
+  reference: Black, J. E., & Barnes, J. L. (2015). The effects of reading material on social and non-social cognition.
+    Poetics, 52, 32–43. https://doi.org/10.1016/j.poetic.2015.07.001
+  study: null
+  description: The effects of reading material on transportation
+  effect_size:
+    value: '0.69'
+    type: d
+  n: '60'
+- id: P1-131
+  effect_uid: fe04581
+  doi: 10.4324/9780203496398-9
+  reference: 'Srull, T. K., & Wyer, Jr., R. S. (2004). The Role of Category Accessibility in the Interpretation
+    of Information About Persons: Some Determinants and Implications. Social Cognition, 154–166. https://doi.org/10.4324/9780203496398-9'
+  study: '1'
+  description: Exposing participants to more hostility-related stimuli caused them subsequently to interpret ambiguous
+    behaviours as more hostile
+  effect_size:
+    value: F(1, 72) = 590.67
+    type: test statistic
+  n: '43'
+- id: P1-132
+  effect_uid: fe02669
+  doi: 10.1016/s0022-1031(03)00065-9
+  reference: Kruger, J., Wirtz, D., Van Boven, L., & Altermatt, T. W. (2004). The effort heuristic. Journal of Experimental
+    Social Psychology, 40(1), 91–98. https://doi.org/10.1016/s0022-1031(03)00065-9
+  study: '2'
+  description: The painting will be evaluated more positively if the artist is perceived as having put in greater
+    effort
+  effect_size:
+    value: F(1, 62) = 5.99
+    type: test statistic
+  n: '66'
+- id: P1-133
+  effect_uid: fe02727
+  doi: 10.1111/j.1467-9280.2008.02040.x
+  reference: Lau, G. P., Kay, A. C., & Spencer, S. J. (2008). Loving Those Who Justify Inequality. Psychological
+    Science, 19(1), 20–21. https://doi.org/10.1111/j.1467-9280.2008.02040.x
+  study: '1'
+  description: Male participants whose faith in the federal system was threatened showed greater romantic interest
+    in women who embody benevolent sexist ideals than in women who do not embody these ideals
+  effect_size:
+    value: F(1, 34) = 5.89
+    type: test statistic
+  n: '36'
+- id: P1-134
+  effect_uid: fe01543
+  doi: 10.1037/0022-3514.94.3.382
+  reference: 'Fischer, P., Greitemeyer, T., & Frey, D. (2008). Self-regulation and selective exposure: The impact
+    of depleted self-regulation resources on confirmatory information processing. Journal of Personality and Social
+    Psychology, 94(3), 382–395. https://doi.org/10.1037/0022-3514.94.3.382'
+  study: '2'
+  description: Reduced self regulation resources are associated with increased biases in confirmatory information
+    processing
+  effect_size:
+    value: '0.09'
+    type: etasq
+  n: '85'
+- id: P1-135
+  effect_uid: fe00590
+  doi: 10.1177/0956797616674999
+  reference: Brown-Iannuzzi, J. L., Dotsch, R., Cooley, E., & Payne, B. K. (2016). The Relationship Between Mental
+    Representations of Welfare Recipients and Attitudes Toward Welfare. Psychological Science, 28(1), 92–103. https://doi.org/10.1177/0956797616674999
+  study: null
+  description: Framing the policy differently does not significantly affect support for basic income policies
+  effect_size:
+    value: '0.26'
+    type: etasq
+  n: '234'
+- id: P1-136
+  effect_uid: fe02107
+  doi: 10.1073/pnas.1706913114
+  reference: Hofstetter, R., Rüppell, R., & John, L. K. (2017). Temporary sharing prompts unrestrained disclosures
+    that leave lasting negative impressions. Proceedings of the National Academy of Sciences, 114(45), 11902–11907.
+    https://doi.org/10.1073/pnas.1706913114
+  study: '9'
+  description: Relative to traditional, offline forms of communication, there is an enhanced permanence to digital
+    sharing. Digital disclosures can come back to haunt, making it challenging for people to manage the impressions
+    they make upon others. Nine studies show that, paradoxically, these challenges can be exacerbated by temporary-sharing
+    technologies. Temporary sharing reduces pri-vacy concerns, in turn increasing disclosure of potentially com-promising
+    information (in the form of uninhibited selfies).
+  effect_size:
+    value: '0.34720288'
+    type: d
+  n: '323'
+- id: P1-137
+  effect_uid: fe01656
+  doi: 10.1002/acp.1376
+  reference: 'Garry, M., French, L., Kinzett, T., & Mori, K. (2007). Eyewitness memory following discussion: using
+    the MORI technique with a Western sample. Applied Cognitive Psychology, 22(4), 431–439. Portico. https://doi.org/10.1002/acp.1376'
+  study: null
+  description: Discussion affect memory for an ostensibly shared event
+  effect_size:
+    value: '1.11'
+    type: d
+  n: '40'
+- id: P1-138
+  effect_uid: fe02534
+  doi: 10.1023/a:1008184423824
+  reference: 'Klink, R. R. (2000). Creating Brand Names With Meaning: The Use of Sound Symbolism. Marketing Letters,
+    11(1), 5–20. https://doi.org/10.1023/a:1008184423824'
+  study: '1'
+  description: 'Products with brand names containing front vowel sounds, as opposed to back vowel sounds, are perceived
+    as: (f) faster'
+  effect_size:
+    value: '0.411'
+    type: r
+  n: '171'
+- id: P1-139
+  effect_uid: score_7X54_single-trace
+  doi: 10.1177/0003122414558919
+  reference: O’Brien, T. L., & Noy, S. (2015). Traditional, Modern, and Post-Secular Perspectives on Science and
+    Religion in the United States. American Sociological Review, 80(1), 92–115. https://doi.org/10.1177/0003122414558919
+  study: null
+  description: null
+  effect_size:
+    value: '0.75066826632851'
+    type: Cohen's d
+  n: '1860'
+- id: P1-140
+  effect_uid: fe02654
+  doi: 10.1093/jcr/ucw056
+  reference: 'Kristofferson, K., McFerran, B., Morales, A. C., & Dahl, D. W. (2016). The Dark Side of Scarcity Promotions:
+    How Exposure to Limited-Quantity Promotions Can Induce Aggression. Journal of Consumer Research, ucw056. https://doi.org/10.1093/jcr/ucw056'
+  study: '5'
+  description: 'This study predicts that there will be higher preferences for violent experiences after exposure
+    to the limited-quantity scarcity promotion (vs. control) among participants who did not reduce the competitive
+    threat via the affiliation task (perceived competitive threat: high). This study also predicts an attenuation
+    of the scarcity-aggression link among participants who did reduce the competitive threat via the affiliation
+    task (perceived competitive threat: low) (differences between scarcity–high–threat condition against the average
+    of the other three conditions)'
+  effect_size:
+    value: F(1, 156) = 8.49
+    type: test statistic
+  n: '160'
+- id: P1-141
+  effect_uid: fe00202
+  doi: 10.1037/h0055756
+  reference: Asch, S. E. (1946). Forming impressions of personality. The Journal of Abnormal and Social Psychology,
+    41(3), 258–290. https://doi.org/10.1037/h0055756
+  study: '1'
+  description: including "warm" vs "cold" in a list of character qualities leads to assumptions of different secondary
+    character qualitties
+  effect_size:
+    value: '0.158249'
+    type: OR
+  n: '166'
+- id: P1-142
+  effect_uid: fe03512
+  doi: 10.1177/1747021817744546
+  reference: 'Okan, Y., Garcia-Retamero, R., Cokely, E. T., & Maldonado, A. (2018). Biasing and debiasing health
+    decisions with bar graphs: Costs and benefits of graph literacy. Quarterly Journal of Experimental Psychology,
+    71(12), 2506–2519. https://doi.org/10.1177/1747021817744546'
+  study: '3'
+  description: Within-the-dot condition resulted in a non-significant bias in rating
+  effect_size:
+    value: '0.863'
+    type: d
+  n: '611'
+- id: P1-143
+  effect_uid: fe04819
+  doi: 10.1515/ling.2011.016
+  reference: Tribushinina, E. (2011). Once again on norms and comparison classes. Linguistics, 49(3). https://doi.org/10.1515/ling.2011.016
+  study: '1'
+  description: Participants more frequently categorized stimuli into the "klein" range compared to the "groot" range
+  effect_size:
+    value: Z = 3.1, N = 10
+    type: test statistic
+  n: '20'
+- id: P1-144
+  effect_uid: fe02636
+  doi: 10.1093/jcr/ucw056
+  reference: 'Kristofferson, K., McFerran, B., Morales, A. C., & Dahl, D. W. (2016). The Dark Side of Scarcity Promotions:
+    How Exposure to Limited-Quantity Promotions Can Induce Aggression. Journal of Consumer Research, ucw056. https://doi.org/10.1093/jcr/ucw056'
+  study: '5'
+  description: 'This study predicts that there will be higher preferences for violent experiences after exposure
+    to the limited-quantity scarcity promotion (vs. control) among participants who did not reduce the competitive
+    threat via the affiliation task (perceived competitive threat: high). This study also predicts an attenuation
+    of the scarcity-aggression link among participants who did reduce the competitive threat via the affiliation
+    task (perceived competitive threat: low).'
+  effect_size:
+    value: F(1, 156) = 209.4
+    type: test statistic
+  n: '160'
+- id: P1-145
+  effect_uid: fe01953
+  doi: 10.1038/s41598-018-30314-y
+  reference: Hart, Y., Dillon, M. R., Marantan, A., Cardenas, A. L., Spelke, E., & Mahadevan, L. (2018). The statistical
+    shape of geometric reasoning. Scientific Reports, 8(1). https://doi.org/10.1038/s41598-018-30314-y
+  study: '2'
+  description: statistical shape of geometric reasoning
+  effect_size:
+    value: '0.6354'
+    type: d
+  n: '100'
+- id: P1-146
+  effect_uid: fe02786
+  doi: 10.1093/aesthj/ayu027
+  reference: Liao, S. -y., Strohminger, N., & Sripada, C. S. (2014). Empirically Investigating Imaginative Resistance.
+    The British Journal of Aesthetics, 54(3), 339–355. https://doi.org/10.1093/aesthj/ayu027
+  study: '1'
+  description: '"Imaginative resistance refers to a phenomenon in which people resist engaging in particular prompted
+    imaginative activities." (p.1)'
+  effect_size:
+    value: '0.54'
+    type: r
+  n: '30'
+- id: P1-147
+  effect_uid: fe03009
+  doi: 10.1509/jmkr.45.6.633
+  reference: 'Mazar, N., Amir, O., & Ariely, D. (2008). The Dishonesty of Honest People: A Theory of Self-Concept
+    Maintenance. Journal of Marketing Research, 45(6), 633–644. https://doi.org/10.1509/jmkr.45.6.633'
+  study: '1'
+  description: Moral Priming
+  effect_size:
+    value: F(1, 225) = 5.24
+    type: test statistic
+  n: '229'
+- id: P1-148
+  effect_uid: fe03369
+  doi: 10.1080/13869790600641905
+  reference: 'Nadelhoffer, T. (2006). Bad acts, blameworthy agents, and intentional actions: Some problems for juror
+    impartiality. Philosophical Explorations, 9(2), 203–219. https://doi.org/10.1080/13869790600641905'
+  study: '1'
+  description: '"bad" actors are more likely to be deemed to have brought about a bad outcome intentionally'
+  effect_size:
+    value: X2(1, 126) = 12.94
+    type: test statistic
+  n: '126'
+- id: P1-149
+  effect_uid: fe03610
+  doi: 10.1037/0022-3514.94.1.16
+  reference: Payne, B. K., Burkley, M. A., & Stokes, M. B. (2008). Why do implicit and explicit attitude tests diverge?
+    The role of structural fit. Journal of Personality and Social Psychology, 94(1), 16–31. https://doi.org/10.1037/0022-3514.94.1.16
+  study: '4'
+  description: Relationship between authors' direct and indirect procedures is moderated by percieved pressure to
+    respond in a socially desirable manner
+  effect_size:
+    value: t(67) = 3.08
+    type: test statistic
+  n: '71'
+- id: P1-150
+  effect_uid: fe01799
+  doi: 10.1037/a0013748
+  reference: 'Gray, K., & Wegner, D. M. (2009). Moral typecasting: Divergent perceptions of moral agents and moral
+    patients. Journal of Personality and Social Psychology, 96(3), 505–520. https://doi.org/10.1037/a0013748'
+  study: 1a
+  description: how intentional the act is
+  effect_size:
+    value: t(68) = 2.20
+    type: test statistic
+  n: '69'

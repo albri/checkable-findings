@@ -10,6 +10,7 @@
   groundwork review <source>      a person confirms or corrects each extracted card
   groundwork upgrade              move records in the first shape to findings, conclusions and links
   groundwork export               write each finding and conclusion as a nanopublication (JSON-LD)
+  groundwork draw                 draw the validation sample from FReD (no outcomes read)
   groundwork freeze               show (or, with --confirm, record) the fingerprints that fix a rule set
   groundwork predict              confidence for sampled findings, as of the year before each replication
   groundwork score                compare predictions with replication outcomes (only after a freeze)
@@ -345,6 +346,65 @@ def cmd_freeze(args) -> int:
     return 0
 
 
+def cmd_draw(args) -> int:
+    import hashlib
+    import platform
+
+    from . import fred
+
+    rows = fred.read(args.fred)
+    drawn, counts = fred.draw(rows, args.size, args.seed)
+    data = Path(args.fred).read_bytes()
+    payload = {
+        "release": {
+            "database": "FORRT Replication Database (FReD)",
+            "version": args.release,
+            "zenodo_record": args.zenodo_record,
+            "concept_doi": fred.CONCEPT_DOI,
+            "file": "fred.csv",
+            "url": f"https://zenodo.org/api/records/{args.zenodo_record}/files/fred.csv/content",
+            "md5": hashlib.md5(data).hexdigest(),
+            "sha256": hashlib.sha256(data).hexdigest(),
+            "licence": "CC BY 4.0",
+        },
+        "draw": {
+            "date": args.date,
+            "seed": args.seed,
+            "size": args.size,
+            "python": platform.python_version(),
+            "how": [
+                "Read only these columns of fred.csv: " + ", ".join(fred.ORIGINAL)
+                + "; " + ", ".join(fred.PRESENCE_ONLY) + " only to see whether they are filled in; and "
+                + ", ".join(fred.ORDER_ONLY) + " and entry_id only to order replications.",
+                ("An original finding is one paper, study, sample size and effect size (doi_o, study_o, n_o, "
+                 "es_value_o). Keep only its earliest replication (by year_r, then entry_id)."),
+                ("Eligible: both effect sizes and both sample sizes are filled in, and the FReD package's "
+                 "significance_r criterion, called as the FReD Explorer calls it, finds the original significant "
+                 "(p < .05 from its effect size as r and its n). Originals it can't judge are not eligible."),
+                ("Sort the eligible findings by effect_uid and draw with Python's "
+                 "random.Random(seed).sample(eligible, size). The draw order gives the ids."),
+                ("Whether each original can be read in full is judged after collection; every row dropped then "
+                 "is listed with its reason (validation/PLAN.md)."),
+            ],
+            "counts": counts,
+        },
+        "findings": [
+            {"id": f"P1-{i:03d}", "effect_uid": row["effect_uid"], "doi": row["doi_o"], "reference": row["ref_o"],
+             "study": row["study_o"] or None, "description": row["description"] or None,
+             "effect_size": {"value": row["es_value_o"], "type": row["es_type_o"] or None},
+             "n": row["n_o"]}
+            for i, row in enumerate(drawn, start=1)
+        ],
+    }
+    print(yaml.safe_dump(payload["draw"]["counts"], sort_keys=False, width=100))
+    if args.write:
+        out = Path(args.root) / "validation" / "sample.yaml"
+        out.write_text("# Written by `groundwork draw`. Don't edit by hand. No replication outcome is in this file.\n"
+                       + yaml.safe_dump(payload, sort_keys=False, allow_unicode=True, width=110), encoding="utf-8")
+        print(f"Wrote {len(drawn)} findings to {out}")
+    return 0
+
+
 def cmd_predict(args) -> int:
     sample = validation.read_csv(args.sample)
     rows = validation.predict(args.root, sample, args.rules)
@@ -441,6 +501,16 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--confirm", action="store_true", help="record the freeze (a person's decision)")
     p.add_argument("--by", help="who agreed to the freeze")
     p.set_defaults(run=cmd_freeze)
+
+    p = sub.add_parser("draw", help="draw the validation sample from FReD, without reading replication outcomes")
+    p.add_argument("--fred", required=True, help="the pinned release's fred.csv")
+    p.add_argument("--release", required=True, help="the release's version, e.g. 2026.11.2")
+    p.add_argument("--zenodo-record", required=True, help="the release's Zenodo record id")
+    p.add_argument("--date", required=True, help="the date of the draw, YYYY-MM-DD")
+    p.add_argument("--size", type=int, default=150)
+    p.add_argument("--seed", type=int, default=20261209)
+    p.add_argument("--write", action="store_true", help="write validation/sample.yaml")
+    p.set_defaults(run=cmd_draw)
 
     p = sub.add_parser("predict", help="confidence for sampled findings, as of the year before each replication")
     p.add_argument("--sample", required=True, help="CSV: case, finding, replication_year, replication")
