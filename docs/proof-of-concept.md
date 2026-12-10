@@ -335,6 +335,25 @@ uv run groundwork why studyr2017.c1 --root tests/fixtures/toy
   mutual contradictions can't loop.
 - **Receipts use a `date` field, not `on`:** YAML reads a bare `on` as "true".
 
+**The replication test's sample (drawn 10 December 2026).** `groundwork draw`
+took 150 findings from FReD 2026.11.2 without reading any replication
+outcome; [validation/PLAN.md](../validation/PLAN.md) says how. 867 of FReD's
+1,866 original findings were eligible. Most of the rest are originals whose
+effect size FReD can't convert to r, so it can't score them either.
+
+The 150 findings come from 123 papers. Search agents saw only each paper's
+citation and DOI, and kept to open routes that robots.txt allows. They found a
+free copy of 31 papers (37 findings):
+- 27 publisher's versions
+- 7 accepted manuscripts
+- 3 preprints
+
+Most of the rest are behind a paywall. For some that are open, robots.txt or a
+bot check stopped the automated fetch: ScienceDirect, Oxford Academic, PNAS,
+Sage, Wiley and APA PsycNet. OpenAlex lists an open copy for 30 of the 92
+missing papers, so a person in a browser may get those quickly. `validation/not-found.csv` is
+the list for people. The copies are kept out of the repository.
+
 ## What's next
 
 Following the design doc's milestones:

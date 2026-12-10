@@ -136,9 +136,13 @@ findings.
 
 1. Draw the sample from the pinned FReD release, and write
    `validation/sample.yaml` with the release, its sha256 and the seed. *Done
-   10 December 2026. The originals' free copies are listed in
-   `validation/collection.csv`. The copies themselves stay private, in
-   `.cache/originals/`.*
+   10 December 2026. `validation/collection.csv` lists where each original's
+   free copy came from. The copies themselves stay private, in
+   `.cache/originals/`. 31 of the 123 papers (37 of the 150 findings) had a
+   free, legal copy that could be fetched. The other 92 papers (113 findings)
+   are listed for people to find in `validation/not-found.csv`. Under 100
+   readable findings means reporting that, not topping up from a second draw
+   (see "The draw" above).*
 2. Extract the original papers into the corpus, then review them
    (`groundwork review`).
 3. **Freeze**: a person picks v0 or v1 and runs
