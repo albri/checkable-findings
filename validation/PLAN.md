@@ -7,7 +7,9 @@ by running `cfx freeze --confirm --by "Alex Bristow"`. That writes
 `validation/freeze.yaml`, which records the date and fingerprints the
 rulebook, the code that applies and scores it, this file, the corpus the
 predictions come from (`validation/corpus/`) and the sample
-(`validation/sample.csv`). While that record exists and still matches, none of
+(`validation/sample.csv`). That file sits in a repository its author
+controls, so its sha256 is also posted on OSF when it's written, which gives
+the freeze a date nobody can change afterwards. While that record exists and still matches, none of
 them can change without starting again on a fresh draw. Until it exists,
 `cfx score` refuses to run, and nobody reads a replication outcome.
 

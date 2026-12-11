@@ -16,7 +16,7 @@ here, or an answer doesn't hold, please open an issue.
 | 8 | It only knows what's been recorded, and most papers can't be read | Open |
 | 9 | Matching measures across papers is the real problem | Open; a way to score it is proposed |
 | 10 | The extracting model will misread papers, and has read about the replications | Partly answered |
-| 11 | The rules will be overfitted to famous failures | Answered: rules are fixed before any outcome is read |
+| 11 | The rules will be overfitted to famous failures | Partly answered: they were shaped on known cases; the pilot is the first unseen test |
 | 12 | A model can already read the papers | Open; testable |
 | 13 | This has been tried and stayed small | Partly answered |
 | 14 | Join everything up and you'll find things that aren't there | Answered by method |
@@ -24,6 +24,7 @@ here, or an answer doesn't hold, please open an issue.
 | 16 | Is it legal to publish records from papers that aren't open? | Current practice stated; not legal advice |
 | 17 | The essay cites sources it hasn't held to its own rules | Done as a register; records still to make |
 | 18 | The rules were changed after seeing what they did to the essay's own sources | Conceded; each change has its own reason |
+| 19 | A failed replication is treated as a probability | Conceded |
 
 ## 1. Science isn't maths
 
@@ -201,10 +202,18 @@ with effect sizes coded by meta-analysts.
 
 ## 11. The rules will be overfitted to famous failures
 
-**Answer.** The famous cases are the demonstration, not the test. Rules are
-frozen before any outcome is read. New rules are fitted on one random draw and
-tested on another that's set aside first, and the training data has to include
-findings that held up, or the rules only learn that everything fails.
+**Answer.** Partly true already. The rules were changed wherever they gave
+answers that looked plainly wrong on cases whose outcomes I know: the
+ego-depletion papers and four other topics ([RULES.md](../RULES.md) says which
+change came from which case). On minimum wages, one rule was kept partly
+because the alternative put Card and Krueger the reverse of where that
+exchange landed. So the famous cases shaped the rules, and the FReD pilot is
+the first test on findings they weren't shaped around: none of its outcomes is
+read until the rules are frozen. The freeze is a file in this repository, so
+its fingerprint is also posted on OSF when it's made, where its date can't be
+changed afterwards. Rules fitted later are fitted on one random draw and
+tested on another that's set aside first, and the training data has to
+include findings that held up, or the rules only learn that everything fails.
 
 **What would settle it.** How the rules do on findings they've never seen.
 
@@ -273,20 +282,25 @@ them and the reader just couldn't see it. So the essay's own sources are held
 to its rules: `essay/claims.yaml` lists every claim taken from elsewhere and
 `scripts/essay_audit.py` scores them.
 
-The first pass, on 11 December 2026, found three things. The idea the essay
-opens with rested on one traced case, which the rules put at the floor. One
-number (a 14% fall in citations) was being used to say correction is small
-when its authors read it as science correcting itself. And four sources that
-looked separate stood on the same 2015 replication project. The essay was
-changed: the opening claim now rests on four separate lines of evidence, the
-14% is cited as the evidence on the other side, and the claim that failures
-go unnoticed now draws on retractions and on economics as well as that one
-project. Where a study points the other way it is named beside the claim.
+Earlier passes changed earlier drafts: an opening idea that rested on one
+traced case was dropped, a 14% fall in citations is now cited the way its
+authors read it (as science correcting itself), and sources that looked
+separate but stood on the same 2015 replication project no longer count as
+separate support.
 
-What is still true: 23 of the 31 sources behind the essay's evidence were read
-no further than the abstract, three only on an organisation's own page, and
-one has a full record. Four descriptions (Lean, software advisories, GRADE and
-the list of existing tools) name no source at all.
+On the essay as it stands (the register was brought in line with it on
+11 December 2026), the audit finds this. Fourteen claims use another source as
+evidence, and twelve rest on that one source alone, including each of the
+beliefs at the top; the trial behind the fifth belief wasn't read. Two claims
+have two separate lines under them: citations and press releases saying more
+than their sources, and lucky results getting published. Where a study points
+the other way it is named beside the claim: on news coverage (Pei and
+Jurgens, 2021) and on whether science corrects itself (Clark, Connor and
+Isch, 2023). Of the 18 sources behind the essay's evidence, 12 were read no
+further than the abstract, three only on an organisation's own page and one
+only through other papers, and one has a full record. Four descriptions (Lean,
+software advisories, GRADE and the list of existing tools) name no source at
+all.
 
 **What would settle it.** Each entry in the register replaced by a full record,
 with quotes checked against a copy of the paper.
@@ -312,5 +326,21 @@ records what would: who was sampled, and how well the thing was measured.
 **What would settle it.** The same test as for any rule: whether findings
 the rules score higher hold up more often, on findings they weren't
 written around.
+
+## 19. A failed replication is treated as a probability
+
+*Multiplying the original by (1 − the replication's confidence) treats how
+well the replication was run as the chance the original is false.*
+
+**Answer.** Conceded. It doesn't ask whether the two estimates actually
+disagree, which FReD's "small telescopes" criterion does (the replication test
+reports it beside the main outcome). And it only works one way: a replication
+that held moves nothing, and separate support adds at most 0.10
+([RULES.md](../RULES.md)). Both keep every step visible in a first version;
+neither is a claim about how evidence should combine.
+
+**What would settle it.** Rules that weigh a replication by how far its
+estimate is from the original's, tested against this simple version on the
+same cases.
 
 Sources are in [references.md](references.md).

@@ -52,9 +52,6 @@ confirm.
   (2021). Predicting replicability: analysis of survey and prediction market
   data from large-scale forecasting projects. *PLOS ONE*, 16(4), e0248780.
   https://doi.org/10.1371/journal.pone.0248780
-- Greenberg, S. A. (2009). How citation distortions create unfounded
-  authority: analysis of a citation network. *BMJ*, 339, b2680.
-  https://doi.org/10.1136/bmj.b2680
 - Hagger, M. S., Wood, C., Stiff, C., & Chatzisarantis, N. L. D. (2010). Ego
   depletion and the strength model of self-control: a meta-analysis.
   *Psychological Bulletin*, 136(4), 495–525.
@@ -74,10 +71,6 @@ confirm.
 - Jergas, H., & Baethge, C. (2015). Quotation accuracy in medical journal
   articles: a systematic review and meta-analysis. *PeerJ*, 3, e1364.
   https://doi.org/10.7717/peerj.1364
-- Kobak, D., González-Márquez, R., Horvát, E.-Á., & Lause, J. (2025). Delving
-  into LLM-assisted writing in biomedical publications through excess
-  vocabulary. *Science Advances*, 11(27), eadt3813.
-  https://doi.org/10.1126/sciadv.adt3813
 - Labenbacher, S., Niederer, M., Hammer, S., Bader, M., Schreiber, N., &
   Bornemann-Cimenti, H. (2026). Performance of AI tools in citing retracted
   literature: content analysis. *Journal of Medical Internet Research*, 28,
@@ -85,10 +78,6 @@ confirm.
 - Liang, W., Zhang, Y., Wu, Z., Lepp, H., and others (2025). Quantifying large
   language model usage in scientific papers. *Nature Human Behaviour*.
   https://doi.org/10.1038/s41562-025-02273-8
-- Lundh, A., Lexchin, J., Mintzes, B., Schroll, J. B., & Bero, L. (2017).
-  Industry sponsorship and research outcome. *Cochrane Database of Systematic
-  Reviews*, 2017(2), MR000033.
-  https://doi.org/10.1002/14651858.MR000033.pub3
 - Pei, J., & Jurgens, D. (2021). Measuring sentence-level and aspect-level
   (un)certainty in science communications. In *Proceedings of the 2021
   Conference on Empirical Methods in Natural Language Processing*,

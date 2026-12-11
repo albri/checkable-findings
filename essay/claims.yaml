@@ -1,4 +1,4 @@
-# The essay's own sources, held to the essay's own rules. Second pass, 11 December 2026.
+# The essay's own sources, held to the essay's own rules. Third pass, 11 December 2026.
 #
 # This is a register, not records. A record quotes the paper for every number and is checked
 # against a copy of it. This lists what each cited source is, how far it was read, and what it
@@ -19,6 +19,10 @@
 # preregistered   true, false or unclear (unclear counts as not, the way the rules do it)
 # rests_on        other entries whose results this one takes as given
 # against (claims) sources that point the other way. Listed beside the claim, not scored into it.
+#
+# claims holds every claim the README takes from somewhere else, and nothing it no longer makes.
+# sources holds what those claims stand on, plus the sources docs/ cites (objections.md, data.md,
+# RULES.md), so references.md can point here for how far each was read.
 # use (claims)    evidence     the essay relies on the result being right
 #                 subject      the essay only says what the source reported
 #                 description  what something is, in its makers' words
@@ -73,15 +77,6 @@ sources:
     unit: findings
     preregistered: unclear
     note: Read through the university's own news page about it. It found journalists tone certainty down.
-  greenberg2009:
-    cite: Greenberg (2009), BMJ. How citation distortions create unfounded authority.
-    read: essay
-    design: case_report
-    n: 1
-    unit: claims
-    unit_note: one claim, traced through the papers that cite it
-    preregistered: false
-    note: One claim followed in depth. The essay now uses it as an illustration, not as evidence.
   # ---- failures aren't noticed -----------------------------------------------------------------
   hsiao2021:
     cite: Hsiao and Schneider (2021), Quantitative Science Studies.
@@ -304,15 +299,6 @@ sources:
     preregistered: unclear
     rests_on:
     - liang-method
-  kobak2025:
-    cite: Kobak et al. (2025), Science Advances 11(27).
-    read: abstract
-    design: observational
-    question: descriptive
-    n: 15100000
-    unit: abstracts
-    preregistered: unclear
-    note: 'A different method from Liang et al.: words that became suddenly common, with no detector.'
   swanson1986:
     cite: Swanson (1986), Perspectives in Biology and Medicine 30(1), 7–18.
     read: abstract
@@ -371,15 +357,6 @@ sources:
     - camerer2016
     - camerer2018
     note: Also uses Many Labs 2, not listed here.
-  lundh2017:
-    cite: Lundh et al. (2017), Cochrane Database of Systematic Reviews.
-    read: essay
-    design: meta_analysis
-    question: descriptive
-    n: null
-    unit: studies
-    preregistered: true
-    note: A Cochrane review has a published protocol. Number of studies not confirmed.
   # ---- descriptions: what something is, mostly in its makers' words ----------------------------
   lexisnexis-shepards:
     cite: LexisNexis, history of Shepard's Citations.
@@ -414,34 +391,24 @@ sources:
 
 claims:
   - id: hardening
-    says: Claims get stronger and less accurate as they are passed on.
+    says: Citations and press releases often say more than the source behind them.
     sources:
     - jergas2015
-    - chen2025
-    - small2019
     - sumner2014
     against:
     - pei2021
     use: evidence
-  - id: greenberg-case
-    says: Greenberg traced this pattern through the citations around one claim.
+  - id: not-noticed
+    says: When a paper is retracted, later papers that cite it rarely say so.
     sources:
-    - greenberg2009
-    use: subject
+    - hsiao2021
+    against:
+    - clark2023
+    use: evidence
   - id: cited-more
     says: Papers that failed to replicate had been cited more than the ones that replicated.
     sources:
     - serra-garcia2021
-    use: evidence
-  - id: not-noticed
-    says: When a paper is retracted or fails to replicate, later papers rarely say so.
-    sources:
-    - hsiao2021
-    - vonhippel2022
-    - serra-garcia2021
-    - ankel-peters2025
-    against:
-    - clark2023
     use: evidence
   - id: depletion-review
     says: A 2010 review pooled 198 published tests and found a medium-to-large effect.
@@ -459,73 +426,55 @@ claims:
     - vohs2021
     use: evidence
   - id: lucky
-    says: Results that came out positive are far more likely to be written up and published.
+    says: Results that came out positive are far more likely to be published than the rest.
     sources:
-    - franco2014
-    - schmucker2014
     - turner2008
     - scheel2021
     use: evidence
   - id: ai-use
-    says: About four in five researchers at two large research societies used AI tools for work.
+    says: About four in five researchers at two large research societies used AI tools in their work.
     sources:
     - chugunova2026
     use: evidence
   - id: ai-discovery
-    says: About a quarter of researchers find research content with AI tools.
+    says: About a quarter of researchers use AI tools to find research.
     sources:
     - springernature2025
     use: evidence
   - id: model-predicts
-    says: GPT-4 predicted the results of 70 survey experiments about as well as pooled human forecasters.
+    says: GPT-4 predicted the results of 70 survey experiments about as well as human forecasters.
     sources:
     - ashokkumar2026
     use: evidence
   - id: no-retraction-mention
-    says: AI tools mostly don't notice that a paper has been retracted.
+    says: Asked about 217 retracted or questioned papers, ChatGPT 4o-mini never mentioned the problem.
     sources:
     - thelwall2025
-    - labenbacher2026
     use: evidence
   - id: model-written
-    says: A large and growing share of papers show signs of text revised by a language model.
+    says: By late 2024, up to 22% of computer science papers showed signs of text revised by a language model.
     sources:
     - liang2025
-    - kobak2025
     use: evidence
   - id: swanson
-    says: Swanson joined two sets of papers that no paper cited together, and a trial later supported
-      the link.
+    says: Swanson joined two sets of papers that no paper cited together.
     sources:
     - swanson1986
+    use: subject
+  - id: swanson-trial
+    says: A trial later supported the link Swanson found.
+    sources:
     - digiacomo1989
     use: evidence
-  - id: flat-guess
-    says: 36% replicated in the Open Science Collaboration's 2015 project.
-    sources:
-    - osc2015
-    use: evidence
   - id: seventy-percent
-    says: Simple models and prediction markets each call about 70% of replications correctly.
+    says: Simple models using sample size and effect size call about 70% of replications correctly.
     sources:
     - altmejd2019
-    - gordon2021
     use: evidence
   - id: retracted-trials
     says: About one in five meta-analyses changed direction or significance without the retracted trials.
     sources:
     - xu2025
-    use: evidence
-  - id: candidate-genes
-    says: 96% of first reports were significant, against 27% of attempts to repeat them.
-    sources:
-    - duncan2011
-    use: evidence
-  - id: funding
-    says: Industry-sponsored studies report favourable results more often, and the usual checks don't
-      explain why.
-    sources:
-    - lundh2017
     use: evidence
   - id: lean
     says: In Lean, each theorem names exactly what it uses and a program checks every step.
@@ -541,7 +490,7 @@ claims:
     - lexisnexis-shepards
     use: description
   - id: tagged-accounts
-    says: Since 2009 US filings tag each number with a shared concept, or a custom one.
+    says: US filings tag each number with a shared concept.
     sources:
     - sec-xbrl
     use: description
@@ -549,32 +498,27 @@ claims:
     says: GRADE gives published reasons for trusting a body of evidence more or less.
     sources: []
     use: description
-  - id: grade-prognosis
-    says: For questions of prognosis, GRADE starts a body of observational evidence as high quality.
-    sources:
-    - iorio2015
-    use: description
   - id: mycin
     says: The scoring arithmetic is close to MYCIN's, which was dropped over the independence problem.
     sources:
     - shortliffe1975
     use: description
+  - id: z-curve
+    says: z-curve estimates, from significant results alone, how many tests were probably run.
+    sources:
+    - bartos2022
+    use: description
   - id: statcheck
-    says: statcheck has been recomputing p-values from published statistics since 2016.
+    says: statcheck recomputes p-values from published statistics.
     sources:
     - nuijten2016
     use: description
   - id: other-tools
-    says: scite, nanopublications, the Open Research Knowledge Graph, SCORE and FReD do parts of this.
+    says: scite sorts citations, and DARPA's SCORE programme scored social science claims against replications.
     sources: []
     use: description
   - id: cooperation-databank
     says: The Cooperation Databank holds 2,636 studies and 13,959 effects in machine-readable form.
     sources:
     - spadaro2022
-    use: description
-  - id: z-curve
-    says: z-curve estimates, from significant results alone, how many tests were probably run.
-    sources:
-    - bartos2022
     use: description

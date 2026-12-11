@@ -12,12 +12,15 @@ when it's collected.
 
 ### 1. A finding sounds surer each time it's repeated
 
-The essay now cites four measurements of this, none of them its own: how often
-a citation misstates its source (Jergas and Baethge, 2015), how misstatements
-carry through later papers (Chen et al., 2025), how hedging falls as citations
-build up (Small et al., 2019), and how press releases go beyond their papers
-(Sumner et al., 2014). None measures the exact thing in the essay's picture:
-whether the citing sentence is surer than the sentence it cites.
+The essay cites two measurements of this, none of them its own: how often a
+citation misstates its source (Jergas and Baethge, 2015) and how press
+releases go beyond their papers (Sumner et al., 2014). It names one that points
+the other way: journalists tend to tone certainty down (Pei and Jurgens,
+2021). Two more were found and read to the abstract, and aren't cited in the
+essay: how misstatements carry through later papers (Chen et al., 2025) and
+how hedging falls as citations build up (Small et al., 2019). None measures
+the exact thing in the essay's picture: whether the citing sentence is surer
+than the sentence it cites.
 
 | Data | What it would show | Where | Status |
 | --- | --- | --- | --- |
@@ -26,10 +29,11 @@ whether the citing sentence is surer than the sentence it cites.
 
 ### 2. When a finding fails, what's built on it doesn't find out
 
-Cited in the essay: Hsiao and Schneider (2021) on retractions; Serra-Garcia
-and Gneezy (2021) and von Hippel (2022) on psychology, which share one 2015
-replication project; Ankel-Peters et al. (2025) on economics; and Clark et
-al. (2023) as the evidence that some correction does happen.
+Cited in the essay: Hsiao and Schneider (2021) on retractions, Serra-Garcia
+and Gneezy (2021) on which findings get cited more, and Clark et al. (2023) as
+the evidence that some correction does happen. Found and not cited: von Hippel
+(2022) on psychology, which shares Serra-Garcia and Gneezy's 2015 replication
+project, and Ankel-Peters et al. (2025) on economics.
 
 | Data | What it would show | Where | Status |
 | --- | --- | --- | --- |
