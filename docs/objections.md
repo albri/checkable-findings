@@ -57,7 +57,11 @@ damage:
   findings and tested on another that's set aside first.
 
 Not done yet: each number in the rule file should carry its own receipt, a
-source or the words "my guess", the way each number in a record does.
+source or the words "my guess", the way each number in a record does. And the
+small-sample thresholds were set for people. Studies treated in groups, like
+fish in tanks or policies by state, all fall under them once the groups are
+counted, so for now the step can't tell 2 tanks from 12 ([RULES.md](../RULES.md),
+"Still open").
 
 **What would settle it.** Fitted rules doing better than hand-set ones on a
 locked test set.

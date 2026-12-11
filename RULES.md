@@ -347,6 +347,17 @@ on the theory.
 - **Should 40 places count like 40 people?** Each place adds many months of
   data, and the placebo and halves checks already guard against some of what a
   small sample risks.
+- **Should 4 tanks count like 4 people?** The sample-size thresholds (under
+  100, under 50) were set for people. Counted in the units that were really
+  treated, every fish study in the ocean-acidification test corpus has fewer
+  than 50, mostly 2 to 12 tanks or sumps, so all of them take the same −0.20
+  and the step no longer tells 2 tanks from 12. Policy studies treated by
+  state would go the same way: recording that the New Jersey minimum-wage
+  studies compare 2 states takes Card and Krueger's conclusion from 0.38 to
+  0.30, and every state-level study would lose 0.20. Groups probably need
+  thresholds of their own, or to be judged by their interval alone when the
+  analysis allows for the grouping. Until that's settled, the minimum-wage
+  test corpus doesn't record its states.
 - **Should a confidence carry its own interval** instead of a single number?
 - **Should undeclared funding, a declared conflict, or unavailable data lower a
   finding?** The fields are there so a test can say.
