@@ -127,15 +127,18 @@
           "items": {
             "type": "string"
           }
+        },
+        "housing_not_reported": {
+          "description": "For a sample of animals (one with a species) that gives no experimental_unit: the imprecision step its n is read as, the worst case, in place of the step its n would get.",
+          "enum": [
+            "small",
+            "very_small"
+          ]
         }
       },
       "additionalProperties": false
     },
     "not_preregistered": {
-      "type": "number"
-    },
-    "housing_not_reported": {
-      "description": "The step for a sample of animals (one with a species) that gives no experimental_unit, so it can't show its n counts independent units.",
       "type": "number"
     },
     "decision_error": {

@@ -123,7 +123,7 @@ file). Write down what it says, with its words, and judge nothing:
   `experimental_unit`. Animals each treated on their own are recorded that
   way too: `{unit: fish, n: 24}`, with the quote that says so. If the source
   doesn't say, leave `experimental_unit` out: the rules then flag "housing
-  not reported" and step down.
+  not reported" and judge the sample as if it were very small.
 - When a source analyses two of its samples together, give the pooled analysis
   its own sample with `combines: [<id>, <id>]`. A subgroup or subset gets
   `part_of: <id>`. Never file a pooled finding under one of its parts: the

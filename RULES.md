@@ -70,17 +70,19 @@ Then step down:
   - **The experimental unit is the level at which the treatment was set
     independently.** When the CO2 is set per sump or header tank and several
     aquaria draw from it, the sump is the unit, not each aquarium.
-  - **A study of animals has to say how they were housed, or lose 0.10.** A
-    sample of non-human animals names its `species`, and gives its
-    `experimental_unit`: the tanks, or the animals themselves when each was
-    treated on its own (`{unit: fish, n: 24}`). Without it, the record can't
-    show that n counts independent animals, so the finding loses 0.10, the
-    size of the other one-level steps, and is flagged "housing not reported".
-    Its precision is still judged on the animal n. The case: once tanks were
-    recorded in the ocean test corpus, the studies that didn't say how their
-    fish were kept scored above the ones that did. With this step, Duteil et
-    al. (2016), 270 fish, goes from 0.70 to 0.60. That is still above a study
-    of 4 tanks, which loses 0.20 for so few.
+  - **A study of animals that doesn't say how they were housed is read as
+    the worst case.** A sample of non-human animals names its `species`, and
+    gives its `experimental_unit`: the tanks, or the animals themselves when
+    each was treated on its own (`{unit: fish, n: 24}`). Without it, the
+    record can't show that n counts independent animals: 270 fish could be
+    270 units or 4 tanks. So its imprecision is read as a very small sample
+    (−0.20), whatever the animal n, and the finding is flagged "housing not
+    reported". That replaces the step its n would get, so there is still only
+    one imprecision step. Not saying never scores better than saying "a few
+    tanks". The case: once tanks were recorded in the ocean test corpus, the
+    studies that didn't say how their fish were kept scored above the ones
+    that did. Duteil et al. (2016), 270 fish, went from 0.70 to 0.50, level
+    with Jutfelt et al. (2015) and its 4 tanks.
   - **A sample of research is judged by its interval alone.** A meta-analysis's
     n is a count of studies or effects, and some studies count trials, papers
     or replications (`unit` on the sample; the rule file lists which units

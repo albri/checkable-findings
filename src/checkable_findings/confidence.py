@@ -250,12 +250,22 @@ def _base(corpus: Corpus, rules: dict, finding: dict, check_results: list[CheckR
         unit = "animals" if animals else "places" if finding.get("panel") else "people"
     # A case report is one case, and its starting value already allows for that.
     one_case = kind in imprecise.get("not_for", ())
-    unjudged = by_interval and width is None and not one_case
+    # Animals often share a tank, pen or cage, and then they aren't independent. A sample of animals that
+    # doesn't say how they were kept could rest on a handful of tanks, so its imprecision is read as the
+    # worst case: never better than reporting a few tanks. It replaces the step its n would get.
+    worst = (imprecise.get("housing_not_reported") if animals and not sample.get("experimental_unit")
+             and not one_case else None)
+    unjudged = by_interval and width is None and not one_case and not worst
     if one_case:
         steps.append(Step("one case, which the starting value already allows for", 0.0, "imprecision"))
+    elif worst:
+        steps.append(Step(f"housing not reported, so read as the worst case: a {worst.replace('_', ' ')} sample "
+                          f"({_size(n, unit)})", -imprecise[worst]["step"], "imprecision"))
+        flags.append("Housing not reported: the source doesn't say whether the animals were treated one by one or "
+                     "shared tanks, pens or cages, so n may count animals that weren't treated independently.")
     elif unjudged:
         steps.append(Step(f"{_size(n, unit)} but no interval, so precision isn't judged", 0.0, "imprecision"))
-    for level in ("very_small", "small") if not (unjudged or one_case) else ():
+    for level in ("very_small", "small") if not (unjudged or one_case or worst) else ():
         rule = imprecise[level]
         too_few = n < rule["n_below"] and not by_interval
         too_wide = width is not None and width > rule["interval_wider_than"]
@@ -264,15 +274,9 @@ def _base(corpus: Corpus, rules: dict, finding: dict, check_results: list[CheckR
             steps.append(Step(f"imprecise ({why})", -rule["step"], "imprecision"))
             break
     else:
-        if not (unjudged or one_case):
+        if not (unjudged or one_case or worst):
             steps.append(Step(_size(n, unit) + (f", interval {width:.2f} wide" if width else "") + ": precise enough",
                               0.0, "imprecision"))
-    # Animals often share a tank, pen or cage, and then they aren't independent. A sample of animals that
-    # doesn't say how they were kept can't show that its n counts independent units.
-    if animals and not sample.get("experimental_unit") and rules.get("housing_not_reported"):
-        steps.append(Step("housing not reported", -rules["housing_not_reported"], "imprecision"))
-        flags.append("Housing not reported: the source doesn't say whether the animals were treated one by one or "
-                     "shared tanks, pens or cages, so n may count animals that weren't treated independently.")
     if prereg is True:
         steps.append(Step("preregistered", 0.0, "risk_of_bias"))
     else:

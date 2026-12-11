@@ -48,8 +48,12 @@ def own_score(src: dict, rules: dict) -> tuple[float | None, list[str]]:
         imprecise, src.get("unit"))
     n, unit = sample_size(imprecise, src.get("n"), src.get("unit"), src.get("experimental_unit"))
     unit = unit or ("animals" if src.get("species") else "people")
+    worst = imprecise.get("housing_not_reported") if src.get("species") and not src.get("experimental_unit") else None
     if design in imprecise.get("not_for", ()):
         pass
+    elif worst:
+        total -= imprecise[worst]["step"]
+        notes.append("housing not reported, so read as the worst case")
     elif by_interval:
         notes.append("precision not judged: no interval recorded")
     elif n is None:
@@ -60,9 +64,6 @@ def own_score(src: dict, rules: dict) -> tuple[float | None, list[str]]:
                 total -= imprecise[level]["step"]
                 notes.append(f"small sample ({n} {unit})")
                 break
-    if src.get("species") and not src.get("experimental_unit") and rules.get("housing_not_reported"):
-        total -= rules["housing_not_reported"]
-        notes.append("housing not reported")
     if src.get("preregistered") is not True:
         total -= rules["not_preregistered"]
         if src.get("preregistered") == "unclear":

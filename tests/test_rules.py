@@ -339,22 +339,25 @@ def test_what_was_treated_one_by_one_is_counted_one_by_one(tmp_path, fields, bas
     assert "housing" not in confidence.describe_steps(j.findings["studyr2017.f1"])
 
 
-@pytest.mark.parametrize("fields, size", [
-    ({"n": 120, "unit": "fish", "species": COD}, "120 fish"),
-    ({"n": 120, "species": [COD, "Pollachius virens"]}, "120 animals"),
+@pytest.mark.parametrize("fields, size, as_counted", [
+    ({"n": 120, "unit": "fish", "species": COD}, "120 fish", 0.50),
+    ({"n": 120, "species": [COD, "Pollachius virens"]}, "120 animals", 0.50),
+    ({"n": 40, "unit": "fish", "species": COD}, "40 fish", 0.30),
 ])
-def test_animals_whose_housing_is_not_reported_step_down_and_are_flagged(tmp_path, fields, size):
-    """Without an experimental unit the record can't show whether the fish shared tanks. Precision is
-    still judged on the fish, and the missing housing costs one level: 0.60 - 0.10 - 0.10."""
+def test_animals_whose_housing_is_not_reported_are_read_as_the_worst_case(tmp_path, fields, size, as_counted):
+    """Without an experimental unit the record can't show whether the fish shared a handful of tanks, so
+    its imprecision is read as a very small sample, whatever the fish n: one step of 0.20 in place of the
+    step its n would get, never both. 0.60 - 0.20 - 0.10 for 120 fish and for 40."""
     root = _toy_changed(tmp_path, "studyr2017", _sample(**fields))
     _, j = judge(root)
     finding = j.findings["studyr2017.f1"]
-    assert finding.base == pytest.approx(0.40)
-    assert f"{size}: precise enough" in confidence.describe_steps(finding)
-    assert "housing not reported -0.10" in confidence.describe_steps(finding)
+    assert finding.base == pytest.approx(0.30)
+    imprecision = [s for s in finding.steps if s.grade == "imprecision"]
+    assert [s.change for s in imprecision] == [pytest.approx(-0.20)]
+    assert imprecision[0].reason == f"housing not reported, so read as the worst case: a very small sample ({size})"
     assert any(flag.startswith("Housing not reported") for flag in finding.flags)
-    _, ignored = judge(root, without("housing_not_reported", root=root))
-    assert ignored.findings["studyr2017.f1"].base == pytest.approx(0.50)
+    _, ignored = judge(root, without("imprecision.housing_not_reported", root=root))
+    assert ignored.findings["studyr2017.f1"].base == pytest.approx(as_counted)
 
 
 def test_animals_in_shared_tanks_are_judged_on_the_tanks_and_lose_nothing_for_housing(tmp_path):
