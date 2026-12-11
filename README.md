@@ -148,11 +148,15 @@ What none of them does is put the pieces together: record what each finding is b
 
 I keep coming back to the 72 students. So much of what we take as known was shown once, maybe in the 70s, maybe on not that many people, and a surprising amount has been built on it since. I'd like there to be somewhere you can go and see how strong it really was, and what depends on it now.
 
-There's a hopeful side to this too. In 1986 Don Swanson noticed that one set of papers tied fish oil to changes in the blood, and a completely separate set tied those same changes to Raynaud's syndrome. No paper cited both (Swanson, 1986). He joined them by hand, and a trial later backed the link (DiGiacomo et al., 1989). If every finding were written down in one shape, a connection like that wouldn't depend on one person happening to read both.
+But I want more than that, and I should say so plainly. I believe everything we've found out, in every field, should be written down in one consistent shape, with its evidence attached and its connections drawn. Right now what we know is spread across millions of papers written as prose, each in its own words, and nobody can hold more than a corner of it. Put it all in one place, in one form, and it becomes something you can reason over as a whole.
 
-I actually came at this from the humanities, where evidence lives in archives and texts and is hardest of all to pin down. Numbers are the place to find out whether the idea works at all, and if it does, I'd like to take it back there.
+That's what AI is missing too. Today's models learned about the world by reading that prose, so they took in its confidence along with its facts, and they can't tell a finding that's been tested a hundred times from one that rests on 72 students. What they have is a very good impression of what's known. Give them the structure underneath, every finding with what it rests on and how strong that is, and they'd have the real thing to reason over.
 
-Where I'd most like help is in matching measures across papers and in collecting the data listed in [docs/data.md](docs/data.md). And if you think any of this is wrong, please open an issue and tell me.
+It's also where I expect new discoveries to come from. In 1986 Don Swanson noticed that one set of papers tied fish oil to changes in the blood, and a completely separate set tied those same changes to Raynaud's syndrome. No paper cited both (Swanson, 1986). He joined them by hand, and a trial later backed the link (DiGiacomo et al., 1989). There must be thousands of links like that sitting between fields right now, each waiting for someone who happens to read both sides. With every finding in one place, a model could read both sides of everything and go looking for them on purpose.
+
+I came at this from the humanities, where evidence lives in archives and texts and is hardest of all to pin down. I started with numbers because that's where you can find out whether the idea works, and if it does, I want to take it back to the humanities, and eventually to everything we know.
+
+Eight papers on ego depletion is a very small start on a very large thing. Where I'd most like help right now is in matching measures across papers and in collecting the data listed in [docs/data.md](docs/data.md). And if you think any of this is wrong, please open an issue and tell me.
 
 ---
 
