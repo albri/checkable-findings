@@ -17,13 +17,11 @@ uv run cfx why lurquin2016.c2 --rules my-rules.yaml
 Each rule below has its own key in the file, so a copy can also leave any of
 them out.
 
-**Where the rules came from.** A first draft was written on 9 December 2026,
-before any number had been worked out. It was then run on eight ego-depletion
-papers, on four other fields (minimum wage, ocean acidification, ivermectin,
-LK-99) and on the README's own sources, and changed where it gave answers that
-were plainly wrong. Each change is explained below, with the case that showed
+**Where the rules came from.** They were written before any number was worked
+out, then run on eight ego-depletion papers and on four other fields (minimum
+wage, ocean acidification, ivermectin, LK-99), and changed wherever they gave
+an answer that was plainly wrong. Each change below names the case that showed
 the need for it. No replication outcome from the test's sample was looked at.
-The earlier drafts are in the repository's history.
 
 ## 1. A finding's starting confidence comes from how it was measured
 

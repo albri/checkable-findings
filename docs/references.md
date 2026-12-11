@@ -1,18 +1,15 @@
 # References
 
-Every source cited in the essay, [objections.md](objections.md) and
-[RULES.md](../RULES.md). Each was checked on 10 or 11 December 2026, in the
-way its heading says: the authors, title, journal and DOI against a
-publisher's, library's or index's page, and the numbers the essay uses
-against the abstract. How far each was read is in
-[essay/claims.yaml](../essay/claims.yaml). For most it is the abstract, which
-is not the same as reading the paper.
+Every source cited in the essay, [objections.md](objections.md),
+[data.md](data.md) and [RULES.md](../RULES.md), grouped by how it was checked:
+the authors, title, journal and DOI against a publisher's, library's or index's
+page, and the numbers used against the abstract. Unless an entry says
+otherwise, the source was read only as far as its abstract, which is not the
+same as reading the paper.
 
-Two kinds of source are not listed here. The eight papers in the proof of
-concept each have their own file under [sources/](../sources/), with a DOI and
-a fingerprint of the copy that was read. And [data.md](data.md) names further
-papers as places to look for data, marked there as checked or still to
-confirm.
+The eight papers in the proof of concept aren't listed here. Each has its own
+file under [sources/](../sources/), with a DOI and a fingerprint of the copy
+that was read in full.
 
 ## Checked against the paper, its abstract or its publisher's page
 
@@ -20,9 +17,6 @@ confirm.
   Kirchler, M., Nave, G., & Camerer, C. (2019). Predicting the replicability
   of social science lab experiments. *PLOS ONE*, 14(12), e0225826.
   https://doi.org/10.1371/journal.pone.0225826
-- Ankel-Peters, J., Fiala, N., & Neubauer, F. (2025). Is economics
-  self-correcting? Replications in the American Economic Review. *Economic
-  Inquiry*, 63(2), 463–485. https://doi.org/10.1111/ecin.13222
 - Ashokkumar, A., Hewitt, L., Ghezae, I., & Willer, R. (2026). Large language
   models can predict the results of social science experiments. *Nature*,
   656, 115–122.
@@ -71,10 +65,6 @@ confirm.
 - Jergas, H., & Baethge, C. (2015). Quotation accuracy in medical journal
   articles: a systematic review and meta-analysis. *PeerJ*, 3, e1364.
   https://doi.org/10.7717/peerj.1364
-- Labenbacher, S., Niederer, M., Hammer, S., Bader, M., Schreiber, N., &
-  Bornemann-Cimenti, H. (2026). Performance of AI tools in citing retracted
-  literature: content analysis. *Journal of Medical Internet Research*, 28,
-  e88766. https://doi.org/10.2196/88766
 - Liang, W., Zhang, Y., Wu, Z., Lepp, H., and others (2025). Quantifying large
   language model usage in scientific papers. *Nature Human Behaviour*.
   https://doi.org/10.1038/s41562-025-02273-8
@@ -95,9 +85,6 @@ confirm.
 - Serra-Garcia, M., & Gneezy, U. (2021). Nonreplicable publications are cited
   more than replicable ones. *Science Advances*, 7(21), eabd1705.
   https://doi.org/10.1126/sciadv.abd1705
-- Small, H., Boyack, K. W., & Klavans, R. (2019). Citations and certainty: a
-  new interpretation of citation counts. *Scientometrics*, 118(3), 1079–1092.
-  https://doi.org/10.1007/s11192-019-03016-z
 - Spadaro, G., Tiddi, I., Columbus, S., Jin, S., ten Teije, A., & Balliet, D.
   (2022). The Cooperation Databank: machine-readable science accelerates
   research synthesis. *Perspectives on Psychological Science*, 17(5),
@@ -116,9 +103,6 @@ confirm.
   (2008). Selective publication of antidepressant trials and its influence on
   apparent efficacy. *New England Journal of Medicine*, 358(3), 252–260.
   https://doi.org/10.1056/NEJMsa065779
-- von Hippel, P. T. (2022). Is psychological science self-correcting? Citations
-  before and after successful and failed replications. *Perspectives on
-  Psychological Science*. https://doi.org/10.1177/17456916211072525
 - Xu, C., and others, for the VITALITY Collaborative Research Network (2025).
   Investigating the impact of trial retractions on the healthcare evidence
   ecosystem (VITALITY Study I): retrospective cohort study. *BMJ*, 389,

@@ -2,38 +2,25 @@
 
 The essay makes claims. This page lists, for each claim, the data that would
 back it or sink it, where that data is, and what has been collected. It also
-says what to collect first.
+says what to collect first. If you want to help, this is the place to start.
 
-"Checked" means the source was looked at on 10 December 2026 and says what's
-written here. "To confirm" means it's listed from memory and should be checked
-when it's collected.
+"Checked" means the source was looked at and says what's written here. "To
+confirm" means it's listed from memory and should be checked when it's
+collected.
 
 ## The claims and their data
 
 ### 1. A finding sounds surer each time it's repeated
 
-The essay cites two measurements of this, none of them its own: how often a
-citation misstates its source (Jergas and Baethge, 2015) and how press
-releases go beyond their papers (Sumner et al., 2014). It names one that points
-the other way: journalists tend to tone certainty down (Pei and Jurgens,
-2021). Two more were found and read to the abstract, and aren't cited in the
-essay: how misstatements carry through later papers (Chen et al., 2025) and
-how hedging falls as citations build up (Small et al., 2019). None measures
-the exact thing in the essay's picture: whether the citing sentence is surer
-than the sentence it cites.
+Nothing published yet measures the exact thing in the essay's picture:
+whether a citing sentence is surer than the sentence it cites.
 
 | Data | What it would show | Where | Status |
 | --- | --- | --- | --- |
 | Citing sentences next to the sentences they cite, along chains of papers | How often the citing sentence is surer than its source | PubMed Central's open-access subset has full text with in-text citations. Hsiao and Schneider (2021) pulled 48,134 citation contexts from it, and Chen et al. (2025) paired about 13 million citing sentences with the claims they cite (checked) | Not started |
-| Whether citing sentences get more cautious after a failure | The same question for failed findings | Guo and Li (2026), a preprint: 15,467 citing sentences for 110 findings from three replication projects; certainty was the same whether the finding later failed or held (checked; not peer reviewed, so not cited in the essay) | To read |
+| Whether citing sentences get more cautious after a failure | The same question for failed findings | Guo and Li (2026), a preprint: 15,467 citing sentences for 110 findings from three replication projects; certainty was the same whether the finding later failed or held (checked; not yet peer reviewed) | To read |
 
 ### 2. When a finding fails, what's built on it doesn't find out
-
-Cited in the essay: Hsiao and Schneider (2021) on retractions, Serra-Garcia
-and Gneezy (2021) on which findings get cited more, and Clark et al. (2023) as
-the evidence that some correction does happen. Found and not cited: von Hippel
-(2022) on psychology, which shares Serra-Garcia and Gneezy's 2015 replication
-project, and Ankel-Peters et al. (2025) on economics.
 
 | Data | What it would show | Where | Status |
 | --- | --- | --- | --- |
@@ -94,18 +81,6 @@ made from published results alone can be marked.
 | --- | --- | --- | --- |
 | The same findings in two forms, with a model's prediction for each | Whether structure helps a model judge a finding | The test-1 findings: the paper's own words, and the record. Outcomes from FReD | After the frozen test, so no outcome is read early |
 
-Background already found: Thelwall et al. (2025) and Labenbacher et al. (2026)
-on retractions, and Ashokkumar et al. (2026), which cuts the other way. Two
-more on retractions were found and not used, because they were read only
-through a news report or are preprints: a study of 21 chatbots (Metze et al.,
-2025) and one of three open models (Thelwall, 2026).
-
-How many researchers meet papers through AI is known only from surveys. The
-essay cites two: Chugunova et al. (2026) and Springer Nature (2025). A larger
-publisher survey, run in March 2026 with 10,480 responses, reports that
-nearly half use AI often for gathering information and editing. It was seen
-only as a press release, so it isn't cited.
-
 ### 9. One shape helps find what nobody has connected
 
 Not planned yet. Swanson's cases (1986 onwards) are known connections that
@@ -133,7 +108,7 @@ failures teaches the rules that everything fails.
 ## What to collect first
 
 1. **Finish the replication test.** Nothing new to collect. Settle the rules,
-   freeze them, then run it. Pull request 1 added the two comparison rankings.
+   freeze them, then run it.
 2. **Lock a test draw from the 717.** Before any rule is fitted, draw a test
    set from the eligible findings that weren't sampled, record its fingerprint,
    and don't open its outcomes. Then draw a training set from what's left.
