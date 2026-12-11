@@ -263,7 +263,7 @@ def load(root: Path | str, as_of: int | None = None, leave_out: set[str] | froze
         where = str(path.relative_to(root))
         if _old_shape(data):
             corpus.problems.append(f"{where}: written in the first shape (results and claims); "
-                                   "run `cfx upgrade` to move it to findings, conclusions and links")
+                                   "run `checkable upgrade` to move it to findings, conclusions and links")
             continue
         if not _validate(validators["extraction"], data, where, corpus.problems):
             continue
@@ -308,15 +308,32 @@ def load(root: Path | str, as_of: int | None = None, leave_out: set[str] | froze
     return corpus
 
 
-def rules_path(root: Path | str, name: str) -> Path:
-    """A corpus can carry its own rules/; if it doesn't, the repository's are used."""
-    path = Path(root) / "rules" / f"{name}.yaml"
-    return path if path.exists() else RULES_DIR / f"{name}.yaml"
+RULEBOOK = "rules.yaml"
 
 
-def load_rules(root: Path | str, name: str) -> dict:
-    path = rules_path(root, name)
-    data = _read_yaml(path)
+def rules_path(root: Path | str, rules: Path | str | None = None) -> Path:
+    """The rulebook: the corpus's own rules/rules.yaml if it carries one, otherwise the repository's.
+    `rules` names another rule file instead, for someone trying rules of their own."""
+    if rules is not None:
+        path = Path(rules)
+        if not path.is_file():
+            raise FileNotFoundError(f"no rule file at {path}")
+        return path
+    path = Path(root) / "rules" / RULEBOOK
+    return path if path.exists() else RULES_DIR / RULEBOOK
+
+
+def is_rulebook(root: Path | str, rules: Path | str | None) -> bool:
+    """Whether `rules` is the rulebook this corpus uses by default."""
+    return rules is None or Path(rules).resolve() == rules_path(root).resolve()
+
+
+def load_rules(root: Path | str, rules: Path | str | None = None) -> dict:
+    path = rules_path(root, rules)
+    try:
+        data = _read_yaml(path)
+    except yaml.YAMLError as error:
+        raise ValueError(f"{path} isn't readable YAML: {error}") from error
     problems: list[str] = []
     if not _validate(_validators()["rules"], data, str(path), problems):
         raise ValueError("\n".join(problems))

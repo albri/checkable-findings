@@ -55,12 +55,12 @@ def test_figure_1_error_bars_are_standard_errors(check_results):
 
 
 def test_confidence_for_lurquin2016(corpus, check_results):
-    j = confidence.judge(corpus, load_rules(ROOT, "v0"), check_results)
+    j = confidence.judge(corpus, load_rules(ROOT), check_results)
     assert j.conclusions["lurquin2016.c1"].confidence == pytest.approx(0.80)
-    # c2 rests on its own study and on three papers now in the corpus; only Carter et al. (2015) is missing.
-    # Carter 2013 and Carter 2014 share a lab, so they count once (the higher, 0.70):
-    # 1 - (1 - 0.80)(1 - 0.70)(1 - 0.50) = 0.97.
-    assert j.conclusions["lurquin2016.c2"].confidence == pytest.approx(0.97)
+    # c2 rests on its own study, on three papers now in the corpus (only Carter et al. (2015) is missing) and on
+    # the pooled findings that answer its question. The pool shares studies with the other routes, so they all
+    # count once, at the strongest: Lurquin's own study, 0.80.
+    assert j.conclusions["lurquin2016.c2"].confidence == pytest.approx(0.80)
     assert (j.conclusions["lurquin2016.c2"].read, j.conclusions["lurquin2016.c2"].total) == (4, 5)
     assert j.conclusions["lurquin2016.c3"].confidence == pytest.approx(0.50)
     assert j.conclusions["lurquin2016.c4"].confidence is None
@@ -68,13 +68,13 @@ def test_confidence_for_lurquin2016(corpus, check_results):
     assert len(waiting) == 2  # the two contradictions wait for Schmeichel (2007) and Healey et al. (2011)
 
 
-@pytest.mark.skipif(not (CACHE / "text.txt").exists(), reason="run `cfx fetch lurquin2016` first")
+@pytest.mark.skipif(not (CACHE / "text.txt").exists(), reason="run `checkable fetch lurquin2016` first")
 def test_every_quote_is_in_the_source(corpus):
     found, total, available = checks.check_quotes(corpus, "lurquin2016")
     assert available and found == total and total > 30
 
 
-@pytest.mark.skipif(not (CACHE / "figure-4.png").exists(), reason="run `cfx fetch lurquin2016` first")
+@pytest.mark.skipif(not (CACHE / "figure-4.png").exists(), reason="run `checkable fetch lurquin2016` first")
 def test_figure_rows_can_be_measured_again(corpus):
     for chart in corpus.charts():
         measured = chart.chart["measured"]

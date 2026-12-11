@@ -1,58 +1,77 @@
-# Checkable science
+# Checkable Findings
 
-_A proof of concept, and the thinking behind it. December 2026._
+_Why every research finding should carry its evidence with it, and a small working version of the idea. December 2026._
 
-Science has a shaky foundations problem. A paper builds on other papers, but the only way it says so is a citation, which is a pretty loose way of saying "this is backed up by that". It doesn't say which sentence depends on which result, or how strong that result was in the first place. So a small study gets cited, someone builds a hypothesis on top of it, someone else builds on that, and a few years later quite a lot depends on something nobody has looked at in a while.
+You've probably heard this one: make your hardest decisions early in the day, because willpower runs out as you use it. It sounds like settled science, but advice like that can rest on surprisingly little. Here's how that happens.
 
-What I'd like is for every finding to be written down in the same shape: what was measured, on whom, how precisely, the exact words it came from, and what's been built on it. Then how much to trust something could come from the evidence instead of from how sure the writing sounds, and when something near the bottom fails, everything above it would drop too.
-
-The reason I think this matters now is AI. Models reason well, but most of what they know about how strong a finding is comes from how confident the writing sounded. I'd also hypothesise that having it all in one consistent shape would help them find things nobody has connected yet.
-
-This repo is a small, working version: a record format, a checker, scoring rules, and eight real papers on one question worked through end to end.
-
-## How a finding gets stronger without new evidence
-
-Say a small study of 72 students finds that self-control seems to run out the more you use it. Then other papers build on it, and the pattern looks something like this (the papers are made up):
+Say a small study of 72 students finds that self-control seems to run out the more you use it. Other papers build on it, and the pattern looks something like this (the papers are made up):
 
 ![Three made-up papers, read top to bottom. Paper A says "these results suggest self-control runs out with use", sounds a little sure, and has 72 students underneath. Paper B cites A and says "earlier work shows self-control runs out with use", sounds fairly sure, and has the same 72 underneath. Paper C cites B and says "because willpower runs out, schedule hard decisions early in the day", sounds completely sure, and still has the same 72 underneath, drawn faintly. The words suggest, shows and because are highlighted.](docs/figures/paper-chain.svg)
 
-I don't think anyone does anything wrong here. Each author summarises the one before slightly more confidently, which is just what people do, but the evidence underneath never changes, and by Paper C you can't see the 72 students any more.
+Nobody does anything wrong here. Each author summarises the one before a little more confidently, which is just what people do. But the evidence underneath never changes, and by Paper C you can't see the 72 students any more.
 
-It doesn't work the other way round either: when a finding fails, the papers built on it mostly don't notice. In three big replication projects, the papers that failed to replicate had been cited more than the ones that replicated (Serra-Garcia and Gneezy, 2021). After a failed replication, citations of the original only drop a little, about 14% on average in one study of 228 papers (Clark, Connor and Isch, 2023), and in another, fewer than 3% of later papers citing the original also cited the replication (von Hippel, 2022).
+I want every research finding written down in a way that keeps the 72 students in view: what was measured, on whom, how precisely, and what has been built on it since. This repo is my first go at that, a proof of concept. It has a format for writing findings down, a program that checks them, rules for scoring them, and eight real papers worked through from start to finish. If you'd rather know why I'm doing this before how, [skip to the end](#why-im-putting-this-out).
 
-The made-up example is loosely based on a real one. Ego depletion is the idea that self-control gets used up the more you use it. A 2010 review pooled 198 published tests and found a medium-to-large effect (Hagger et al., 2010). In 2016 a preregistered replication across 23 labs and 2,141 people found almost nothing (Hagger et al., 2016). To be fair, that one's famous, so most people in the field (and most AI models) know about it. I'm more interested in all the smaller findings that never got a big replication, or got one that the papers built on them never noticed.
+## A citation is a loose promise
 
-## Why maths got there first
+I made those three papers up, but people have measured the real thing. When researchers checked citations in medical journals against the papers being cited, about a quarter got the source wrong in some way, and one in eight weren't supported by it at all (Jergas and Baethge, 2015). A third of university press releases made stronger causal claims than the paper behind them, and when a press release overstated, the news was far more likely to as well (Sumner et al., 2014). Journalists, on the whole, actually tone certainty down (Pei and Jurgens, 2021). But nothing in a citation records how strong the original was, so when someone does inflate it, nothing catches it.
 
-AI loves proofs, mostly because a proof can be checked. In November Levent Alpöge, working with Claude, released a Lean proof of the Riemann hypothesis, and the Lean FRO and the Mathlib Initiative certified the statement and the proof the next day ([report](https://thenextweb.com/news/lean-mathlib-certify-riemann-hypothesis-proof-alpoge-claude)). What's certified is the Lean itself, not a human write-up. From what I understand, a lot of it pulls in rarer results from random pockets of Mathlib, things someone had already proved and checked, and that's really what set this off for me. The building blocks were already there, and you could trust them without checking them again yourself.
+A citation says "this is backed up by that", and that's all it says. It won't tell you which sentence leans on which result, or how strong that result was to begin with.
 
-Science can't have that library, at least not the same one, because you can't prove a finding. You can only say how much you trust it, and why. So the closest thing is a library where every block says how much weight it can take:
+And when a finding fails, the papers built on it mostly don't find out. Of more than 13,000 passages citing a paper after it was retracted, about one in twenty mention the retraction (Hsiao and Schneider, 2021). In three big replication projects, the findings that failed had been cited more than the ones that held up (Serra-Garcia and Gneezy, 2021). Across 228 papers, a failed replication went with a 14% fall in citations to the original over fourteen years, which its authors read as science correcting itself (Clark, Connor and Isch, 2023). I'd call that slow.
 
-|              | In Lean                                 | In science                                                             |
-| ------------ | --------------------------------------- | ---------------------------------------------------------------------- |
-| Status       | proved, or not                          | a confidence from 0 to 1, with its reasons                             |
-| Lifetime     | true forever                            | measured on someone, somewhere, at some point                          |
-| Dependencies | each theorem names exactly what it uses | most citations are background; the real dependencies have to be found |
+The 72 students are loosely based on a real case. Ego depletion, the idea that self-control gets used up, was one of psychology's best-known findings. A 2010 review pooled 198 published tests and found a medium-to-large effect (Hagger et al., 2010). In 2016 a preregistered replication (one whose method and analysis were made public before any data came in) ran across 23 labs and 2,141 people and found almost nothing (Hagger et al., 2016). That result is famous, and most people in the field know about it. What I keep thinking about is the thousands of smaller findings that never got a replication at all, or got one that nothing built on them ever noticed.
+
+Some findings were also just lucky. If a hundred teams test an idea that isn't true, a few will get a result by chance, and those are the ones that get published. You can only see this where every study that was run is on record. Of 74 antidepressant trials registered with the US regulator, the published papers made 94% look positive, while the regulator's own reviews put it at 51% (Turner et al., 2008). And 96% of ordinary psychology papers report support for their main hypothesis, against 44% of Registered Reports, where the journal agrees to publish before the results are in, so a dull result gets printed too (Scheel et al., 2021).
+
+From the citing sentence alone, a finding that was lucky, or that has since failed, looks exactly like a solid one.
+
+## Why now
+
+For a long time this was a problem for specialists, the people who read the papers themselves. Now the first reader of a paper is usually a model. Researchers use one to find and summarise the literature and to draft the next paper, and the rest of us ask one what the science says.
+
+Models read well now, and they'll keep getting better, but they can only read what's there. A model meets research as prose, and prose carries the confidence of whoever wrote it last. Unless someone wrote the 72 students down next to the claim, the model never sees them. Corrections are worse off still: a retraction is a separate document, nothing links it to the papers that built on the retracted one, and their sentences go on reading exactly as they did before. However good the reader, it can't follow a connection nobody wrote down.
+
+There's also about to be a great deal more prose. Writing has become cheap and checking hasn't, so if checking stays a manual job it will fall further behind every year.
+
+It doesn't have to stay manual, because the same models make the fix affordable. Until recently, writing papers down in this much detail meant experts doing it by hand, so it only ever happened one field at a time. Now a model can read a paper and write it up this way, accurately, in minutes.
+
+So the connection nobody wrote down is what I want to fix. Anyone reading a claim, person or model, should be able to see what it rests on and how strong that was, without having to go on how sure the writing sounds.
+
+## Other fields got here first
+
+Plenty of fields depend on work that nobody has time to recheck, and several have built part of what's missing here.
+
+Mathematicians working in Lean, with its shared library Mathlib, write proofs in which each theorem names exactly what it uses and a program checks every step, so a result can be built on without anyone checking it again. Software has dependency lists and security advisories: when a flaw turns up in one library, every project that uses it is told. Lawyers have had citators since 1873, so before relying on a case they can look up whether it has since been overruled. In company accounts every figure traces back to a source document, and US filings tag each number with a shared concept, so a number in one filing can be matched with the same kind of number in another. And medicine has GRADE, a published way of rating how far to trust a body of evidence, with the reasons written down.
+
+## What science already has
+
+Bits of all of these, and I've borrowed wherever I could. statcheck recomputes p-values from published statistics. scite sorts citations into ones that support a finding and ones that contrast with it. DARPA's SCORE programme scored thousands of social science claims and checked them against replications. The closest thing to this project is the Cooperation Databank, which did by hand for one field what I'm trying to do for any: 2,636 studies and 13,959 effects, in a form a machine can analyse (Spadaro et al., 2022). Wherever a standard already existed I've used it ([docs/standards.md](docs/standards.md)), so many of the choices you might argue with aren't really mine.
+
+What none of them does is put the pieces together: record what each finding is built on, let a failure lower everything that depends on it, and check the scores against what actually replicated.
+
+Science also has a problem the other fields mostly don't. A proof is either checked or it isn't, but a finding is only ever more or less supported, because it was measured on one particular group of people and the next group might be different. So a finding can't just be marked right or wrong. It needs a degree of trust, and that's what the scores further down are.
 
 ## The idea
 
-Read a source and write down what it says in the same shape every time. There are four kinds of record:
+Write every finding down in the same shape: what was measured, on whom, how precisely, the exact words it came from, and what has been built on it since. Once findings are written like that, how far to trust one can be worked out from its evidence, and when a finding fails, everything built on it can be marked down too.
 
-![A SOURCE (a paper, dataset, trial registration, retraction...) holds FINDINGS and CONCLUSIONS. A FINDING is what was measured, on whom, how big, how precise, plus the exact words it came from. A CONCLUSION is what the authors say it means, and about who. Every arrow is a LINK record: a finding supports a conclusion; a conclusion assumes another paper's conclusion; a finding from a replication contradicts a finding; a source mentions another source, which is what most citations are.](docs/figures/record-kinds.svg)
+There are three layers to it.
 
-A real finding from the repo, trimmed a bit:
+### 1. Records, with receipts
+
+The first layer is careful note-taking: read a source and write down what it says, the same way every time. There are four kinds of record:
+
+![A SOURCE (a paper, dataset, trial registration or retraction notice) holds FINDINGS and CONCLUSIONS. A FINDING is what was measured, on whom, how big, how precise, plus the exact words it came from. A CONCLUSION is what the authors say it means, and about who. Every arrow is a LINK record: a finding supports a conclusion; a conclusion assumes another paper's conclusion; a finding from a replication contradicts a finding; a source mentions another source, which is what most citations are.](docs/figures/record-kinds.svg)
+
+Here's a real finding from the repo, trimmed:
 
 ```yaml
 - id: lurquin2016.f1
   estimand:
     outcome:
-      as_written: "OSPAN: proportion of words recalled in correct
-                   serial order"
+      as_written: "OSPAN: proportion of words recalled in correct serial order"
       concept: working-memory-span
-    intervention:
-      as_written: "video-viewing attention control task, told to
-                   ignore the words"
-      concept: video-attention-control-task
   groups:
     depletion: {n: 100, mean: ".39", sd: ".14"}
     control:   {n: 100, mean: ".36", sd: ".13"}
@@ -63,74 +82,84 @@ A real finding from the repo, trimmed a bit:
     quote: {exact: "t(198) = 1.46, p = .146, d = 0.22"}
 ```
 
-The paper's own wording sits next to a shared concept (`as_written` next to `concept`), so two papers that describe the same measure differently can still be lined up. That's actually where this started. I've been building a tool that looks for links between public datasets, and two datasets would often be about exactly the same thing and call it something completely different. One labels places by county name, the other by a five-digit FIPS code, and nothing says they're the same places. I think that's most of the problem here too.
+The receipt is the exact quote, and the checker looks for it word for word in the published paper. It also checks the numbers against each other, and this one gets flagged: t = 1.46 with 100 people in each group gives d = 0.21, not the 0.22 that's printed. (d is the size of a difference, measured in units of how much people vary; 0.2 counts as small and 0.5 as medium.) A slip that size changes nothing, but nobody checks this sort of thing by hand, and a machine can check it every time.
 
-The quote is checked word for word against the published text, and the numbers are checked against each other. This one actually gets flagged: t = 1.46 with 100 people in each group gives d = 0.21, not 0.22 (d is the size of a difference in units of how much people vary; 0.2 is small, 0.5 medium). It's probably just calculated a slightly different way and changes nothing, but it's the kind of thing nobody checks by hand.
+Checking quotes and arithmetic takes no judgement. Other parts of a record do, such as deciding what kind of study it was, and those are marked as judgement calls.
 
-Each finding starts with a score based on how it was done: 0.80 for a randomised experiment, 0.60 for an observational study, then 0.10 off for fewer than 100 people and 0.10 off for not being preregistered ([RULES.md](RULES.md) has the rest). So a small experiment like Paper A, with 72 students and no preregistration, starts at 0.60. Then there are two rules for how scores combine:
+### 2. Links, and which findings measure the same thing
 
-![Two rules. A chain is only as strong as its weakest link: links scored 0.90, 0.12 and 0.80 give 0.12. Two separate chains are harder to break than one: with chain A at 0.12 and chain B at 0.50, both fail with 0.88 × 0.50 = 0.44, so at least one holds with 1 − 0.44 = 0.56.](docs/figures/scoring-rules.svg)
+On its own, a record is just a tidier version of the paper. It gets useful once records are linked: this finding supports that conclusion, this conclusion assumes one from another paper, these two findings contradict each other. When several findings measure the same thing, they can also be pooled, the way a meta-analysis (a study of studies) does.
 
-And a failed replication lowers whatever it contradicts. In version 0 the contradicted score is multiplied by one minus the replication's own starting score, so a large preregistered replication starting at 0.80 takes a 0.60 finding down to 0.12, and everything built on it is recomputed. On a small, made-up web of conclusions, where each arrow points to a conclusion built on the one before:
+This is the hard part, and it comes down to words. If I decide that "willpower" in one paper and "ego strength" in another are the same thing and I'm wrong, everything downstream goes wrong with me, and nobody would notice. So each record keeps the paper's own wording (`as_written`) beside the shared concept it's been mapped to (`concept`), and every mapping says why.
 
-![A big preregistered replication contradicts "self-control is a limited resource", which drops from 0.60 to 0.12. Built on it, "restraint cuts later effort" drops from 0.60 to 0.12, and on that, "schedule hard decisions early" drops from 0.60 to 0.12. Also built on it, "glucose restores self-control" drops from 0.60 to 0.12, and on that, "fatigue lowers diligence", which is also built on separate field data, drops only from 0.80 to 0.56.](docs/figures/replication-cascade.svg)
+I ran into this first with a tool I've been building that looks for unexpected links between public datasets. Two datasets would often measure exactly the same thing under completely different names: one labels places by county name, another by a five-digit FIPS code, and nothing tells you they're the same places. Papers have the same problem, and more rides on getting it right.
 
-Those are the numbers the code prints for this example. The advice about scheduling decisions is two steps away from the replication and never mentions it, but it drops just as far. The fatigue one drops less, because one of its two chains never depended on the theory.
+### 3. A reading: how much to trust each one
 
-Like Lean's kernel, the scoring is deliberately dumb. It never asks whether a claim sounds plausible, only what the recorded evidence adds up to. That might be wrong, because surprising results do replicate less often, but I'd rather test whether plausibility should count than build it in from the start.
+The third layer turns the records into a score between 0 and 1. This is the part where I'd most expect people to disagree with me, so it's kept separate. The rules live in one published file, and anyone can write their own and run them over the same records, much as different analysts read the same company accounts and come to different views.
 
-The numbers aren't probabilities, at least not yet. They're scores from published rules, and the test further down is there to find out whether low scores actually pick out the findings that later fail to replicate. The rules are also deliberately simple: a strict probabilistic chain would multiply rather than take the weakest link, and the second rule assumes the chains are independent, which they often aren't (same lab, same task). Shared labs and samples are recorded so they only count once, but the rules are the part I most expect to change.
+A finding's score starts from how the study was done. A randomised experiment starts at 0.80. An observational study that's trying to show a cause starts at 0.60, but one that's only counting something starts at 0.80, because you don't need an experiment to count things. Then 0.10 comes off for having fewer than 100 people, and another 0.10 for not being preregistered, so Paper A, with its 72 students and no preregistration, starts at 0.60. The rest is in [RULES.md](RULES.md). Conclusions rest on chains of evidence, and scores combine along those chains by two rules:
 
-## Why I think it's worth doing
+![Two rules. A chain is only as strong as its weakest link: links scored 0.90, 0.12 and 0.80 give 0.12. Two separate chains are harder to break than one: chain A at 0.12 breaks with 1 − 0.12 = 0.88, chain B at 0.50 with 1 − 0.50 = 0.50, both with 0.88 × 0.50 = 0.44, so at least one holds: 1 − 0.44 = 0.56.](docs/figures/scoring-rules.svg)
 
-Back to AI. There are structured places a model can look up facts about _things_, like Wikidata, and papers and who cites who, like OpenAlex. I'm not sure there's one for findings in general, with what was measured, how strongly, and what later work builds on it, although there are pieces for single fields, like FReD for psychology replications. With one, a model could say how sure it is about a finding and point to exactly why, instead of passing on how confident the papers sounded.
+There's a cap: separate chains can lift a conclusion at most 0.10 above its strongest one, so a heap of weak evidence can never add up to strong evidence. When a replication fails, it pulls down whatever it contradicts, and everything built on that is worked out again. Here's a small, made-up web of conclusions, where each arrow points to a conclusion built on the one before:
 
-There's another benefit too, and I think it's a big one. A lot of what we know is stuck in dark corners: tables in supplementary PDFs, data portals with their own column names, papers that haven't been opened in twenty years. Or it's been absorbed into training data, which is a bit like having read something once and half remembering it. I'd hypothesise that having it all in one place, in one consistent shape, would make it much easier for a model to find things nobody has connected yet: a finding from one field that matters in another, or the gaps, like things that have never been measured together, or questions where every study comes from the same lab. I can't show that yet.
+![A big preregistered replication, scored 0.80, contradicts "self-control is a limited resource", which drops from 0.60 to 0.12. Built on it, "restraint cuts later effort" drops from 0.60 to 0.12, and on that, "schedule hard decisions early" drops from 0.60 to 0.12. Also built on it, "glucose restores self-control" drops from 0.60 to 0.12, and on that, "fatigue lowers diligence", which is also built on separate field data scored 0.50, drops only from 0.70 to 0.56.](docs/figures/replication-cascade.svg)
 
-## What already exists
+Those are the numbers the code actually prints. The scheduling advice sits two steps away from the replication and never mentions it, yet it falls just as far. "Fatigue lowers diligence" falls less, because one of its two chains never depended on the theory. It's the same sum as the two-chain example above, where 0.12 and 0.50 give 0.56.
 
-Quite a lot. statcheck has been recomputing p-values from published test statistics since 2016, which is most of what my arithmetic check does. Greenberg (2009) traced the Paper A to C pattern above through the citations around one claim in muscle disease research. scite sorts citations into supporting, contrasting and just mentioning. Nanopublications and micropublications package single claims with where they came from. The Open Research Knowledge Graph describes what papers contribute in a structured way. DARPA's SCORE programme put confidence scores on thousands of social science claims and checked them against replications, and FReD pairs over a thousand psychology findings with replications of them. GRADE has been rating medical evidence by hand for about twenty years.
+I've kept the scoring simple on purpose. It never asks whether a claim sounds right. It only adds up the evidence on record, and it shows its working for every number. The numbers in the rules are my own guesses, so I checked whether the guesses make much difference. I made 1,000 copies of the rules with every number nudged up or down, some by as much as half, and scored the same conclusions with each copy. The ranking barely moved: whichever copy I used, the same conclusions came out near the top and the same ones near the bottom. What my guesses can't tell you is how likely a claim is to be true. A score of 0.80 doesn't mean an 80% chance. For that, the numbers have to be fitted to what actually replicated, and the test further down is the first step towards it.
 
-As far as I can tell, what's missing is the join: findings with their real dependencies, confidence that comes from the evidence and passes along those dependencies, and the whole thing tested against what replications later found. Where a standard already exists I've mostly used it ([docs/standards.md](docs/standards.md) has the list), partly because there's no point reinventing it, and partly so that if someone disagrees with a choice, they're arguing with a standard they already know, not with my schema. The link types should probably map onto CiTO, the citation typing ontology, and don't yet.
+## What happened on eight real papers
 
-## How it could go wrong
+Then I tried it on eight real papers about ego depletion, working each one through from start to finish.
 
-The hardest part is the words. Deciding that "willpower" in one paper and "ego strength" in another mean the same thing is where this could go wrong without anyone noticing. Sometimes the mapping is what people are actually arguing about: a lot of the ego depletion debate comes down to whether ignoring words that pop up during a video really uses self-control. So every mapping between words carries its own confidence and the reason for it, and the contested ones are marked as contested, with the quote that makes them so.
+All 165 quotes were found word for word, and 118 of the number checks passed. Of the six that failed, four are small slips. The other two are bars in one chart that sit almost exactly a point above the paper's own table and statistics, which means the chart is wrong, and as far as I can find it has never been corrected.
 
-Joining everything up also makes it very easy to find things that aren't there. The dataset tool once found that natural disasters seemed to reduce mental illness. They don't: the figure was mental illness as a _share_ of all ill health and early death, and disasters push that total up. A lot of consistent records would make that kind of mistake easier to make, so any discovery has to be checked the way any data-mined result should be: found on one half of the data, confirmed on the other half, and shown not to turn up in shuffled data, where there's nothing real to find.
+The links did what a citation can't. Vadillo et al. (2018) went back over a 20-lab replication that found no effect, and showed it was big enough to have caught the effect one review reported, even at the low end of that review's estimate. Add their paper, and confidence in the review's estimate drops from 0.70 to 0.21. Nobody had to touch the review's record. The link between the two papers is written down, and the score follows it.
 
-AI will misread papers sometimes. That's why every record quotes the words it came from and why the statistics get recomputed. The next step is a person checking a random sample, with the error rate published. How sure the extraction is and how sure the finding is are kept separate.
+The tool also got something plainly wrong. The largest study in the set, preregistered and run in 36 labs, changed nothing at all. It never says it supports or contradicts any of the other papers, and the older papers can't cite it, so there was no path for its evidence to travel along. I changed that: findings that measure the same thing are now combined into one overall result, and every conclusion on that question is held up against it, whether or not the papers cite each other. The nine findings on whether using self-control lowers later performance pool to d = 0.01 (between −0.10 and 0.12), which is no effect, and now, when the 36-lab study goes in, a review's claim that the effect is real drops from 0.49 to 0.35.
 
-And it would be very easy to overfit the rules to the famous failures, since I already know how they turned out. So does the model doing the extraction, which has almost certainly read about the replications. The best I can do there is report the results separately for replications published after its training cut-off. The real test is 150 findings drawn at random from FReD, each recorded only from what was published before its replication, with the rules frozen in this repo before anyone looks. To pass, the scores have to beat a flat guess (36%, the share that replicated in the Open Science Collaboration's 2015 project), and rank findings better than sample size alone and p-value alone. Nothing's frozen yet, and the result goes here either way.
+That fix only works because someone, me in this case, decided by hand which findings answer the same question, which is the county-and-FIPS problem again. Most contradictions will never show up as citations. Someone has to notice that two findings measured the same thing under different descriptions; psychologists call getting this wrong the jingle-jangle problem. Everything else depends on getting it right, and it's where I'd most like help.
 
-Some things are left alone on purpose. The scores are for claims, never people. Funding is recorded but not counted, even though industry-sponsored studies do report favourable results more often and a Cochrane review found the usual risk-of-bias checks don't explain why (Lundh et al., 2017). How much it should count is something the replication test can answer, so I'd rather not guess. "Should" claims, like the scheduling advice above, are scored only on the evidence under them, because the "should" part is about values. And anyone can publish their own rules and run them on the same records side by side, the way different analysts read one set of company accounts.
+## How I'll know if I'm wrong
 
-I originally thought of this for the humanities, but that's where evidence is hardest to pin down, because it's archival and textual, not numbers. So I've started with quantitative findings, where it's possible to check whether the idea works at all, and I'd like to come back to the humanities once it does.
+The idea makes three claims I can test against things we already know, and [docs/data.md](docs/data.md) lists the data each one needs.
 
-## What's here so far
+The first is that low scores should pick out the findings that later fail. FReD is a database that pairs psychology findings with attempts to replicate them. My test draws findings from it at random, records each one using only what was published before its replication, and fixes the rules before anyone looks at how the replications went. To pass, the rules have to rank the findings that held up above the ones that failed, better than chance, and better than ranking them by sample size or p-value alone. In the first run, a pilot on 63 findings, the scores come down mostly to sample size, which makes beating sample size alone hard: the two rankings are nearly the same. It's also the first time the rules meet findings they weren't shaped around, since I tuned them on cases whose outcomes I already knew. [The plan](validation/PLAN.md) is written down before any result. When the rules are fixed, a fingerprint of them goes on the Open Science Framework, where its date can't be changed, and the result goes here whichever way it comes out.
 
-The eight papers all ask one question: does using self-control on one task make people give up sooner on the next?
+The second is that a failure should count for more the more it was holding up. Medicine is the cleanest place to test this, because a meta-analysis names every trial it rests on. When one study re-ran 3,902 meta-analyses without their retracted trials, about one in five changed direction or crossed the line for statistical significance, and the ones resting on fewer trials changed most (Xu et al., 2025). The question is whether the records alone could have picked out which fifth.
 
-- All 165 quotes were found word for word in the published papers, and 118 checks passed. Six numbers didn't match, even allowing for rounding. Four are small (three p-values and one effect size, including the d = 0.22 above) and don't change any conclusion.
-- The other two are both bars in one chart (Lurquin et al., 2016, Figure 4), which sit almost exactly a point above the paper's own table on a 0 to 9 scale. The table and the statistics agree with each other, so the chart is probably the one that's wrong.
-- Pooling the five findings that actually measure persistence gives d = 0.09, somewhere between −0.05 and 0.23, so no effect or a small one. The 198 published tests in the 2010 review pool to 0.62 or 0.68, depending on the method, and anywhere from −0.10 to 0.50 once you correct for small studies with big effects being the ones that get published. I picked these eight papers myself though, so it's a demo of the pooling, and I wouldn't read anything into it about ego depletion.
-- Vadillo et al. (2018) reanalysed Many Labs 3, where people at 20 sites happened to do a Stroop task before a persistence task, and set their null result against one review's estimate for Stroop studies. When their paper enters the record, confidence in that estimate drops from 0.50 to 0.15. Nobody touches the review's record; it drops because the link between them is written down.
+The third is that you can measure how much luck is behind a set of findings, meaning roughly how many studies were run for each significant result that got published. You can't tell that from one paper, but across a set the pattern in their statistics gives it away, and the method can be checked where every attempt is on record, as with the antidepressant trials. A first pass on the 150 findings drawn for the replication test, using a method called z-curve (Bartoš and Schimmack, 2022), comes out at about three studies run for each significant result, somewhere between 1.5 and 6. That's a wide range over a mixed bag of topics, so for now all it shows is that the estimate can be made.
 
-Two things look wrong with my own rules, and I've left them as they are for now:
+## What could go wrong
 
-- Separate chains add up too quickly. One paper's conclusion, that ego depletion may not be a reliable effect, reaches 0.97 from its own null result plus three small or bias-corrected sources, while a review that leans the other way sits at 0.70. Nothing connects the two, because neither paper says it contradicts the other.
-- Evidence only flows along links somebody wrote down. The largest study in the corpus, preregistered and run in 36 labs, doesn't change a single conclusion, because it doesn't say it supports or contradicts any of the other papers, and the older ones obviously can't cite it.
+I've collected the objections I've heard, with my answers, in [docs/objections.md](docs/objections.md). These are the ones I take most seriously.
 
-That second one is the county and FIPS problem again. Most contradictions will never be stated as citations. They have to be found by noticing that two findings measured the same thing, which means knowing when two different descriptions mean the same measure (psychologists call getting this wrong the jingle-jangle problem). I think that's probably the core of the whole thing, and it's the part I'd most like help with.
+Joining everything up makes it easy to find things that aren't there. My dataset tool once told me that natural disasters seemed to reduce mental illness. They don't. The figure was mental illness as a _share_ of all ill health, and disasters push the total up. So anything discovered here has to pass the checks any data-mined result should: it has to be found in one half of the data, hold up in the other half, and disappear when the data is shuffled so there's nothing real left to find.
 
-Next is the replication test, and trying the same records on a few very different fields to see where the shape breaks.
+Even a good model will misread the odd paper, and the model doing the reading may already know how the replications turned out. That's why every record quotes its source and every statistic is recomputed, and why the rules lean on things like design and sample size, which leave little room for hindsight. Next, a person will check a random sample of records, and I'll publish the error rate.
+
+Then there's access. Only 57 of the 123 papers the test needs have a free, legal copy. The repo never holds a paper, just numbers, short quotes and a fingerprint of the file, so anyone with their own copy can check a record against it. But a library built from whatever happens to be free will be lopsided, so every question should say what share of the relevant papers it has actually been able to read.
+
+A few things are left out on purpose. The scores are for claims and never for people. Funding is recorded, but it doesn't count towards a score until a test shows how much it should. And "should" claims, like the scheduling advice, are scored only on the evidence underneath them, because the "should" itself is a question of values.
 
 ## Why I'm putting this out
 
-I suppose I keep coming back to the building block idea. Something was shown once, maybe in the 70s, maybe on not that many people, and a surprising amount has been built on it since. I'd like there to be somewhere you can look at it and see how strong it really was, and what depends on it now.
+A lot of what we take as known was shown once, maybe in the 70s, maybe on not that many people, and a surprising amount has been built on it since. I'd like there to be somewhere you can go and see how strong it really was, and what depends on it now.
 
-If you think any of it is wrong, please open an issue.
+But I want more than that, and I should say so plainly. I believe everything we've found out, in every field, should be written down in one consistent shape, with its evidence attached and its connections drawn. Right now what we know is spread across millions of papers written as prose, each in its own words, and nobody can hold more than a corner of it. Put it all in one place, in one form, and it becomes something you can reason over as a whole.
+
+That's what AI is missing too. Today's models learned about the world by reading that prose, so they took in its confidence along with its facts, and they can't tell a finding that's been tested a hundred times from one that rests on 72 students. What they have is a very good impression of what's known. Give them the structure underneath, every finding with what it rests on and how strong that is, and they'd have the real thing to reason over.
+
+It's also where I expect new discoveries to come from. In 1986 Don Swanson noticed that one set of papers tied fish oil to changes in the blood, and a completely separate set tied those same changes to Raynaud's syndrome. No paper cited both (Swanson, 1986). He joined them by hand, and a trial later backed the link (DiGiacomo et al., 1989). There must be thousands of links like that sitting between fields right now, each waiting for someone who happens to read both sides. With every finding in one place, a model could read both sides of everything and go looking for them on purpose.
+
+Eight papers on ego depletion is a very small start on a very large thing, and it's meant to be. This is a proof of concept. It shows the whole thing can be built and run end to end, but building it properly takes what I don't have: access to the papers behind paywalls, and researchers in every field to check the work. The people best placed to do it are the ones who already read everything, the labs training the models and the publishers and indexes that hold the papers. I'm putting this out to make the case to them. If that's you, take the idea and run with it. Everything here is open, and I'd gladly help build it.
+
+In the meantime, where I'd most like help is in matching measures across papers and in collecting the data listed in [docs/data.md](docs/data.md). And if you think any of this is wrong, please open an issue and tell me.
 
 ---
 
-What's built, how to run it, the full results and every design choice are in [docs/proof-of-concept.md](docs/proof-of-concept.md). The code is MIT licensed; the records, rules and writing are CC BY 4.0, and quoted passages keep their authors' own licence ([details](docs/proof-of-concept.md#licences)).
+My answers to the objections so far are in [docs/objections.md](docs/objections.md), and every source cited here is in [docs/references.md](docs/references.md). I read most of them only as far as the abstract, which is exactly the habit this essay complains about; the references say which.
+
+What's built, how to run it, the full results and the design choices are in [docs/proof-of-concept.md](docs/proof-of-concept.md). The code is MIT licensed; the records, rules and writing are CC BY 4.0, and quoted passages keep their authors' own licence ([details](docs/proof-of-concept.md#licences)).

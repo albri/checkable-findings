@@ -1,13 +1,13 @@
 # Standards used
 
-This proof of concept for checkable science invents as little as it can. Where
+This proof of concept invents as little as it can. Where
 an existing standard already names something, the records use that standard's
 idea, and often its words. This page lists each standard, the fields that
 follow it, and what isn't done yet.
 
 The records stay in YAML, which is easy for a person to read and correct. The
 standards come in at three points: the field names, the export
-(`cfx export`), and the identifiers that tie a record to the wider
+(`checkable export`), and the identifiers that tie a record to the wider
 world.
 
 ## The four objects
@@ -49,7 +49,7 @@ outcome.
 Each part keeps the source's own words (`as_written`) beside a shared concept
 (`concept`). A conclusion's `scope` uses the same four parts, as concepts, so
 the checker can say when a conclusion reaches beyond what its evidence
-measured. A question in `questions/` fixes a PICO, and `cfx lineup`
+measured. A question in `questions/` fixes a PICO, and `checkable lineup`
 pools the findings that match it.
 
 ## SKOS: shared concepts and how they relate
@@ -74,15 +74,17 @@ question when its concepts are the same as, or narrower than, the question's.
 
 ## W3C Web Annotation: where the words came from
 
-Every finding, conclusion, sample and quoted link carries a receipt. Its quote
-follows the Web Annotation **TextQuoteSelector**:
+Every finding, conclusion, sample and quoted link carries a receipt. A
+sample's `experimental_unit` can carry one of its own, so the words for its n
+and the words for how it was housed are both kept. Each quote follows the Web
+Annotation **TextQuoteSelector**:
 
 | Web Annotation | Field |
 | --- | --- |
 | `exact` | `receipt.quote.exact` |
 | `prefix`, `suffix` | `receipt.quote.prefix`, `receipt.quote.suffix` (optional, to pin down a quote that appears twice) |
 
-`cfx check` looks for every quote in the source's text, word for word.
+`checkable check` looks for every quote in the source's text, word for word.
 The `where` list (section, table and cell, figure, file) is a readable
 pointer, not a selector: it says where a person should look.
 
@@ -97,7 +99,7 @@ pointer, not a selector: it says where a person should look.
 | `prov:used` | the run's `data`: each dataset with the sha256 of the file read |
 
 Whether a person has checked a record (`checked_by_person`) has no PROV term;
-it is exported as `cfx:checkedByPerson`.
+it is exported as `cf:checkedByPerson`.
 
 ## DCAT and schema.org Dataset: datasets
 
@@ -124,13 +126,13 @@ GRADE is how medicine rates a body of evidence. It starts from the study design
 and moves down for five reasons. Every step the rules take is filed under one
 of those five, and `REPORT.md` and `confidence.yaml` show them that way:
 
-| GRADE reason | Steps filed under it (rules v0) |
+| GRADE reason | Steps filed under it |
 | --- | --- |
 | Risk of bias | not preregistered; a p-value that doesn't recompute and changes the conclusion; risk-of-bias judgements; for a link found in data, a failed placebo or a tool warning |
-| Inconsistency | for a link found in data, pointing different ways in the early and late halves |
-| Indirectness | conclusions reaching beyond their evidence (flagged, not scored, in v0) |
-| Imprecision | too few people or places, or too wide an interval |
-| Publication bias | not assessed in v0 |
+| Inconsistency | for a link found in data, pointing different ways in the early and late halves; for a question's pooled findings, I² above 50% |
+| Indirectness | a route whose evidence is known to be narrower than its conclusion (where the vocabulary can't tell, a flag) |
+| Imprecision | too few people, animals, groups or places, or too wide an interval; animals whose housing isn't reported |
+| Publication bias | for a question's pooled findings, papers chosen by hand rather than by a systematic search |
 
 A retraction is its own step: it sets a finding to the floor.
 
@@ -174,7 +176,7 @@ design:
 
 Judgements are RoB 2's `low`, `some_concerns` and `high`, and ROBINS-I's
 `low`, `moderate`, `serious` and `critical`, plus `no_information` for either.
-Each can carry a reason and the source's words. Under rules v0 the worst domain
+Each can carry a reason and the source's words. Under the rules the worst domain
 costs one step (`high` or `serious` 0.10, `critical` 0.20). "Selection of the
 reported result" is skipped when the finding already lost 0.10 for not being
 preregistered, so the same worry isn't counted twice. No record has these
@@ -185,16 +187,17 @@ about: `preregistered` (true, false or "unclear"), `deviations` from the
 registered plan, and `analyses_tried` (how many comparisons were looked at
 before this one was reported).
 
-## CONSORT and PRISMA: reporting checklists
+## CONSORT, PRISMA and ARRIVE: reporting checklists
 
-CONSORT (for trials) and PRISMA (for systematic reviews) list what a report
-should say. They aren't run as checklists yet. The items that matter most for
+CONSORT (for trials), PRISMA (for systematic reviews) and ARRIVE 2.0 (for
+animal research) list what a report should say. They aren't run as checklists yet. The items that matter most for
 trust are fields, and a missing one shows up in the "Not known" list:
 
 | Checklist item | Field |
 | --- | --- |
 | Trial or review registration | source `preregistration`; finding `design.preregistered` and `deviations` |
-| Sample size | the sample's `n` |
+| Sample size | the sample's `n`, and `experimental_unit` when the treatment went to groups (ARRIVE 2.0's experimental unit; the clusters of CONSORT's extension for cluster trials) |
+| Species, and how the animals were housed (ARRIVE 2.0) | the sample's `species`; its `experimental_unit`, with a quote of its own, says whether the animals were treated one by one or in shared tanks, pens or cages |
 | Randomisation, blinding, missing data | `design.risk_of_bias` domains |
 | Funding | source-level `declared.funding`: funded, none or not stated, with funders (and their ROR ids) and grants |
 | Competing interests | `declared.conflicts`: none declared, declared or not stated |
@@ -202,9 +205,9 @@ trust are fields, and a missing one shows up in the "Not known" list:
 | Risk of bias in included studies (PRISMA) | the included studies' own records, joined by links with `as_coded` |
 
 Funding and conflicts of interest are recorded as facts, with the source's
-words. Rules v0 doesn't count them (`declared: {}` in the rule file). Whether
-they should, and by how much, is for a later rule set to test against
-outcomes, not to assume.
+words. The rules don't count them (`declared: {}` in the rule file). Whether
+they should, and by how much, is for a test against outcomes to say, not to
+assume.
 
 ## Nanopublications: the export
 
@@ -213,7 +216,7 @@ published and cited on its own: one assertion, with where it came from and who
 recorded it, in separate named graphs.
 
 ```bash
-uv run cfx export                 # writes export/nanopubs/<id>.jsonld
+uv run checkable export                 # writes export/nanopubs/<id>.jsonld
 ```
 
 Each finding and each conclusion becomes one JSON-LD file:
@@ -246,7 +249,7 @@ automatic yet; a person or model fills them in from the publisher's page.
 A retraction, correction or expression of concern is a source of its own,
 `kind: notice`, with `notice: {type, about}`. It needs a DOI. Its effect comes
 through a link from the notice: `retracts`, `corrects` or `raises_concern`.
-Under rules v0, a retraction sets every finding of the retracted source (or the
+Under the rules, a retraction sets every finding of the retracted source (or the
 one finding it names) to 0.02, and everything resting on them is recomputed.
 Corrections and expressions of concern are recorded but move nothing yet.
 

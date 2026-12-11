@@ -1,4 +1,4 @@
-# Written by `cfx draw`. Don't edit by hand. No replication outcome is in this file.
+# Written by `checkable draw`. Don't edit by hand. No replication outcome is in this file.
 release:
   database: FORRT Replication Database (FReD)
   version: 2026.11.2

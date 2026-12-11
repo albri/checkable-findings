@@ -1,4 +1,4 @@
-# The question the corpus is being grown around. `cfx lineup` pools the
+# The question the corpus is being grown around. `checkable lineup` pools the
 # results that estimate it and says why it leaves the others out.
 id: depletion-persistence
 asks: Does exerting self-control lower persistence afterwards?

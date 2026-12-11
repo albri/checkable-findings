@@ -35,6 +35,8 @@ P1-072,W064,browniannuzzi2016,fe00591,,Framing the policy differently does not s
 P1-135,W064,browniannuzzi2016,fe00590,,Framing the policy differently does not significantly affect support for basic income policies,0.26,etasq,234,,not readable,not in this copy: n = 234 appears nowhere; perhaps a replication reported only in the supplement
 P1-074,W065,yeshurun2003,fe05260,1,Transient spatial attention degrades temporal resolution,"F(1, 17) = 8.01",test statistic,18,yeshurun2003.f1,extracted,
 P1-076,W067,laugeson2008,fe02729,,in comparison with the control group the treatment group significantly improved tincreased frequency of hosted get-togethers,"F(1, 31) = 9.42",test statistic,33,laugeson2008.f1,extracted,
+P1-077,W068,tullis2011,fe04833,1,Performance on the item level was greater for self-paced subjects,t(159) = 4.25,test statistic,148,tullis2011.f2,extracted,
+P1-087,W068,tullis2011,fe04832,1,Self-paced subjects revealed significantly higher performance,t(73) = 2.20,test statistic,148,tullis2011.f1,extracted,
 P1-079,W070,zhao2015,fe05389,1a,Congruency significantly affects performance in the aligned condition across line task,1.27,d,22,zhao2015.f1,extracted,
 P1-081,W072,tully2015,fe04061,5,The consideration of financial constraints shifts consumers’ preferences toward material goods rather than experiences. (I.e. Inducing financial scarcity will lead individuals to prefer purchasing material goods over experiences.,"F(1, 375) = 10.02",test statistic,377,tully2015.f1,extracted,
 P1-085,W075,wiseheart2014,fe05213,1,This interaction effect investigates how block type (switch vs. non-switch) and language status interact to affect global switch costs (global switch cost condition),0.07,etasq,68,wiseheart2014.f1,extracted,

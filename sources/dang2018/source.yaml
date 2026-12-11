@@ -1,5 +1,5 @@
 # Layer 0: a pointer to the paper as published, never the paper itself.
-# `cfx fetch dang2018` downloads these files into .cache/ and
+# `checkable fetch dang2018` downloads these files into .cache/ and
 # checks each fingerprint. A different fingerprint means a different version.
 id: dang2018
 kind: systematic_review

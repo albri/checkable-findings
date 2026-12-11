@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from checkable_findings import fred
+from checkable_findings import cli, fred
 
 
 @pytest.mark.parametrize(("value", "kind", "r"), [
@@ -99,7 +99,7 @@ def test_the_sample_csv_has_each_readable_case_and_its_replication_year():
              {"case": "P1-004", "fred_effect_uid": "fe3", "finding": "c2012.f1", "status": "extracted"}]
     out, problems = fred.sample_rows(rows, cases)
     assert out == [{"case": "P1-001", "effect_uid": "fe1", "finding": "a2010.f1", "replication_year": "2016",
-                    "replication": "", "original_n": "50", "original_p": repr(fred.p_from_r(0.3, 50))}]
+                    "replication": "", "original_n": "50", "original_p": f"{fred.p_from_r(0.3, 50):.12g}"}]
     assert problems == ["P1-002: no replication year for fe2", "P1-004: FReD gives no p for the original of fe3"]
 
 
@@ -108,5 +108,46 @@ def test_the_sample_carries_the_p_the_draw_judged_significance_by():
     row = _row(es_value_o="t(48) = 2.5", es_type_o="test statistic")
     case = {"case": "P1-001", "fred_effect_uid": "fe0001", "finding": "a2010.f1", "status": "extracted"}
     (out,), _ = fred.sample_rows([row], [case])
-    assert float(out["original_p"]) == fred.original_p(row) == pytest.approx(0.0159, abs=1e-4)
+    assert float(out["original_p"]) == pytest.approx(fred.original_p(row), rel=1e-11)
+    assert fred.original_p(row) == pytest.approx(0.0159, abs=1e-4)
     assert fred.original_significant(row) is True
+
+
+def test_the_sample_p_is_rounded_so_the_file_regenerates_byte_for_byte():
+    """repr() of a float worked out through the incomplete beta can differ in its last digits between machines;
+    12 significant figures doesn't."""
+    case = {"case": "P1-001", "fred_effect_uid": "fe0001", "finding": "a2010.f1", "status": "extracted"}
+    (out,), _ = fred.sample_rows([_row(es_value_o="t(48) = 2.5", es_type_o="test statistic")], [case])
+    digits = out["original_p"].lstrip("0.").split("e")[0].replace(".", "")
+    assert len(digits) <= 12
+
+
+def test_the_readable_findings_are_compared_with_the_rest_of_the_draw():
+    rows = [_row(effect_uid=f"fe{i}", n_o=str(n), year_o=str(y)) for i, (n, y) in
+            enumerate([(40, 2005), (60, 2008), (200, 2012), (300, 2014)])]
+    out = {m["measure"]: m for m in fred.readable_against_rest(rows, [r["effect_uid"] for r in rows], {"fe2", "fe3"})}
+    assert (out["n"]["readable_median"], out["n"]["rest_median"], out["n"]["chance_above"]) == (250, 50, 1.0)
+    assert (out["year"]["readable"], out["year"]["rest"], out["year"]["chance_above"]) == (2, 2, 1.0)
+    assert out["p"]["chance_above"] == 0.0  # larger samples, same effect: smaller p
+
+
+def test_cases_says_none_for_a_side_with_no_findings(tmp_path: Path, capsys):
+    """Every drawn finding readable: the rest of the draw is empty, so it has no median and no comparison."""
+    path = tmp_path / "fred.csv"
+    rows = [_row(effect_uid=f"fe{i}", n_o=str(n), year_o="2010") for i, n in enumerate((40, 60))]
+    with open(path, "w", encoding="utf-8", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=fred.COLUMNS)
+        w.writeheader()
+        w.writerows(rows)
+    cases = tmp_path / "cases.csv"
+    with open(cases, "w", encoding="utf-8", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=["case", "fred_effect_uid", "finding", "status"])
+        w.writeheader()
+        w.writerows({"case": f"P1-00{i}", "fred_effect_uid": f"fe{i}", "finding": f"a201{i}.f1", "status": "extracted"}
+                    for i in range(2))
+    draw = tmp_path / "sample.yaml"
+    draw.write_text("findings:\n  - {effect_uid: fe0}\n  - {effect_uid: fe1}\n", encoding="utf-8")
+    out = tmp_path / "sample.csv"
+    assert cli.main(["cases", "--fred", str(path), "--cases", str(cases), "--out", str(out), "--draw", str(draw)]) == 0
+    printed = capsys.readouterr().out
+    assert "n: readable 50 (2), the rest none (0); chance higher none" in printed

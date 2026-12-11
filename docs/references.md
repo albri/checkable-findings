@@ -1,0 +1,123 @@
+# References
+
+Every source cited in the essay, [objections.md](objections.md),
+[data.md](data.md) and [RULES.md](../RULES.md), grouped by how it was checked:
+the authors, title, journal and DOI against a publisher's, library's or index's
+page, and the numbers used against the abstract. Unless an entry says
+otherwise, the source was read only as far as its abstract, which is not the
+same as reading the paper.
+
+The eight papers in the proof of concept aren't listed here. Each has its own
+file under [sources/](../sources/), with a DOI and a fingerprint of the copy
+that was read in full.
+
+## Checked against the paper, its abstract or its publisher's page
+
+- Altmejd, A., Dreber, A., Forsell, E., Huber, J., Imai, T., Johannesson, M.,
+  Kirchler, M., Nave, G., & Camerer, C. (2019). Predicting the replicability
+  of social science lab experiments. *PLOS ONE*, 14(12), e0225826.
+  https://doi.org/10.1371/journal.pone.0225826
+- Ashokkumar, A., Hewitt, L., Ghezae, I., & Willer, R. (2026). Large language
+  models can predict the results of social science experiments. *Nature*,
+  656, 115–122.
+- Bartoš, F., & Schimmack, U. (2022). Z-curve 2.0: Estimating replication
+  rates and discovery rates. *Meta-Psychology*, 6.
+  https://doi.org/10.15626/MP.2021.2720
+- Border, R., and others (2019). No support for historical candidate gene or
+  candidate gene-by-interaction hypotheses for major depression across
+  multiple large samples. *American Journal of Psychiatry*.
+  https://doi.org/10.1176/appi.ajp.2018.18070881
+- Chen, H., Teplitskiy, M., & Jurgens, D. (2025). The noisy path from source to
+  citation: measuring how scholars engage with past research. In *Proceedings
+  of the 63rd Annual Meeting of the Association for Computational Linguistics
+  (Volume 1: Long Papers)*, 31786–31802.
+  https://doi.org/10.18653/v1/2025.acl-long.1534 (Also arXiv 2502.20581.)
+- Clark, C. J., Connor, P., & Isch, C. (2023). Failing to replicate predicts
+  citation declines in psychology. *Proceedings of the National Academy of
+  Sciences*, 120(29), e2304862120. https://doi.org/10.1073/pnas.2304862120
+- Duncan, L. E., & Keller, M. C. (2011). A critical review of the first 10
+  years of candidate gene-by-environment interaction research in psychiatry.
+  *American Journal of Psychiatry*, 168(10), 1041–1049.
+  https://doi.org/10.1176/appi.ajp.2011.11020191
+- Franco, A., Malhotra, N., & Simonovits, G. (2014). Publication bias in the
+  social sciences: unlocking the file drawer. *Science*, 345(6203),
+  1502–1505. https://doi.org/10.1126/science.1255484
+- Gordon, M., Viganola, D., Dreber, A., Johannesson, M., & Pfeiffer, T.
+  (2021). Predicting replicability: analysis of survey and prediction market
+  data from large-scale forecasting projects. *PLOS ONE*, 16(4), e0248780.
+  https://doi.org/10.1371/journal.pone.0248780
+- Hagger, M. S., Wood, C., Stiff, C., & Chatzisarantis, N. L. D. (2010). Ego
+  depletion and the strength model of self-control: a meta-analysis.
+  *Psychological Bulletin*, 136(4), 495–525.
+  https://doi.org/10.1037/a0019486
+- Hagger, M. S., Chatzisarantis, N. L. D., and others (2016). A multilab
+  preregistered replication of the ego-depletion effect. *Perspectives on
+  Psychological Science*, 11(4), 546–573.
+  https://doi.org/10.1177/1745691616652873
+- Hsiao, T.-K., & Schneider, J. (2021). Continued use of retracted papers:
+  temporal trends in citations and (lack of) awareness of retractions shown
+  in citation contexts in biomedicine. *Quantitative Science Studies*, 2(4),
+  1144–1169. https://doi.org/10.1162/qss_a_00155
+- Iorio, A., and others (2015). Use of GRADE for assessment of evidence about
+  prognosis: rating confidence in estimates of event rates in broad categories
+  of patients. *BMJ*, 350, h870. https://doi.org/10.1136/bmj.h870 (The
+  precedent for rule change 7 in RULES.md.)
+- Jergas, H., & Baethge, C. (2015). Quotation accuracy in medical journal
+  articles: a systematic review and meta-analysis. *PeerJ*, 3, e1364.
+  https://doi.org/10.7717/peerj.1364
+- Pei, J., & Jurgens, D. (2021). Measuring sentence-level and aspect-level
+  (un)certainty in science communications. In *Proceedings of the 2021
+  Conference on Empirical Methods in Natural Language Processing*,
+  9959–10011. https://doi.org/10.18653/v1/2021.emnlp-main.784 (The count of
+  findings is from the abstract. What it found about journalists was read on
+  the University of Michigan School of Information's news page.)
+- Scheel, A. M., Schijen, M. R. M. J., & Lakens, D. (2021). An excess of
+  positive results: comparing the standard psychology literature with
+  Registered Reports. *Advances in Methods and Practices in Psychological
+  Science*, 4(2). https://doi.org/10.1177/25152459211007467
+- Schmucker, C., Schell, L. K., Portalupi, S., and others, for the OPEN
+  consortium (2014). Extent of non-publication in cohorts of studies approved
+  by research ethics committees or included in trial registries. *PLoS ONE*,
+  9(12), e114023. https://doi.org/10.1371/journal.pone.0114023
+- Serra-Garcia, M., & Gneezy, U. (2021). Nonreplicable publications are cited
+  more than replicable ones. *Science Advances*, 7(21), eabd1705.
+  https://doi.org/10.1126/sciadv.abd1705
+- Spadaro, G., Tiddi, I., Columbus, S., Jin, S., ten Teije, A., & Balliet, D.
+  (2022). The Cooperation Databank: machine-readable science accelerates
+  research synthesis. *Perspectives on Psychological Science*, 17(5),
+  1472–1489. https://doi.org/10.1177/17456916211053319
+- Sumner, P., and others (2014). The association between exaggeration in health
+  related science news and academic press releases: retrospective
+  observational study. *BMJ*, 349, g7015. https://doi.org/10.1136/bmj.g7015
+- Swanson, D. R. (1986). Fish oil, Raynaud's syndrome, and undiscovered public
+  knowledge. *Perspectives in Biology and Medicine*, 30(1), 7–18.
+  https://doi.org/10.1353/pbm.1986.0087
+- Turner, E. H., Matthews, A. M., Linardatos, E., Tell, R. A., & Rosenthal, R.
+  (2008). Selective publication of antidepressant trials and its influence on
+  apparent efficacy. *New England Journal of Medicine*, 358(3), 252–260.
+  https://doi.org/10.1056/NEJMsa065779
+- Xu, C., and others, for the VITALITY Collaborative Research Network (2025).
+  Investigating the impact of trial retractions on the healthcare evidence
+  ecosystem (VITALITY Study I): retrospective cohort study. *BMJ*, 389,
+  e082068. https://doi.org/10.1136/bmj-2024-082068
+
+## Checked against an organisation's own page
+
+- **Law citators.** LexisNexis's history of Shepard's Citations, first
+  published by Frank Shepard in 1873.
+- **Tagged company accounts.** The US Securities and Exchange Commission's
+  notes on XBRL: required since 2009, with custom tags allowed where the
+  standard list has none that fits.
+- **The Retraction Watch database.** Crossref's documentation: acquired and
+  opened in September 2023, as a CSV and through the Crossref API.
+- **OpenAlex.** Its own documentation: the data is free, and since February
+  2026 the API needs a free key.
+
+## Checked only through another source
+
+- **MYCIN's certainty factors.** Shortliffe, E. H., & Buchanan, B. G. (1975),
+  as described in Heckerman's later account of the certainty-factor model and
+  in Buchanan and Shortliffe's 1984 book. The original paper wasn't read.
+- **The trial that supported Swanson's link.** DiGiacomo and colleagues
+  (1989), as reported in later papers on literature-based discovery. The
+  trial itself wasn't read.

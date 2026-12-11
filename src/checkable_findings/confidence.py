@@ -1,25 +1,25 @@
-"""The judgement layer: confidence under a named rule set.
+"""The judgement layer: confidence under the rulebook (rules/rules.yaml; RULES.md explains it).
 
-Rules (version 0, see RULES.md):
-1. A finding's base confidence comes from how it was produced: start by
-   design, then step down. Each step is filed under one of GRADE's five
-   reasons for marking evidence down: risk of bias, inconsistency,
-   indirectness, imprecision and publication bias.
+1. A finding's base confidence comes from how it was produced: a starting
+   value for its design (judged against the question it answers), then steps
+   down. Each step is filed under one of GRADE's five reasons for marking
+   evidence down: risk of bias, inconsistency, indirectness, imprecision and
+   publication bias. A meta-analysis, or a sample that counts trials or papers
+   rather than people, is judged by its interval, not its n.
 2. A chain is as strong as its weakest link: a route takes the lowest of its
-   premises and its own step.
-3. Independent routes add up: c = 1 - prod(1 - c_route). Routes that share a
-   sample, lab or dataset count once (the strongest of them).
+   premises and its own step, and steps down when its evidence is known to be
+   narrower than the conclusion (indirectness).
+3. Independent routes add up: c = 1 - prod(1 - c_route), but together they
+   raise a conclusion at most one step above its strongest route. Routes that
+   share a sample, lab or dataset count once (the strongest of them). The
+   pooled findings that answer a question count as one more route, or as a
+   contradiction.
 4. Failures propagate: a contradicting finding multiplies the base by
-   (1 - its own base); a retraction sets the base near zero. Everything
-   downstream is then recomputed.
+   (1 - its own confidence after its own contradictions); a retraction sets
+   the base near zero. Everything downstream is then recomputed.
 
-Rules v1 add six things, each switched on by its own key in the rule file
-(so v0's numbers never move): a meta-analysis judged by its interval, not its
-count of effects; Hedges' g intervals judged too; indirectness scored per
-route; a limit on how far routes add up; question-level evidence, where
-the pooled findings that answer a question support or contradict the
-conclusions that say they answer it; and a contradicting finding counted at its
-confidence after its own contradictions, so a rebuttal helps what it defends.
+Each of these is switched on by its own key in the rule file, so a rule file
+of someone's own can leave any of them out.
 
 Every number also says what it couldn't take into account (its coverage):
 premises not read yet, and things about the evidence nobody has recorded.
@@ -72,6 +72,11 @@ ROB_DOMAINS = {
 DECLARED = ("funding", "conflicts", "data", "code")
 
 
+def rules_label(rules: dict) -> str:
+    """How output names the rules it used: "the Checkable Findings rules of 2026-12-11"."""
+    return f"the {rules['name']} rules of {rules['dated']}"
+
+
 @dataclass
 class Step:
     reason: str
@@ -88,7 +93,7 @@ class FindingJudgement:
     final: float = 0.0
     flags: list[str] = field(default_factory=list)
     coverage: list[str] = field(default_factory=list)  # what wasn't known
-    # contradicting findings that count below their starting confidence (v1), and where they started
+    # contradicting findings that count below their starting confidence, and where they started
     contradictors_started_at: dict[str, float] = field(default_factory=dict)
 
 
@@ -158,6 +163,101 @@ class Judgement:
     questions: dict[str, QuestionJudgement] = field(default_factory=dict)
 
 
+def _singular(unit: str) -> str:
+    """'studies' -> 'study', 'meta-analyses' -> 'meta-analysis', 'papers' -> 'paper', so either form matches."""
+    word = unit.strip().lower()
+    if word.endswith("yses"):
+        return word[:-2] + "is"
+    if word.endswith("ies"):
+        return word[:-3] + "y"
+    if word.endswith("s") and not word.endswith("ss"):
+        return word[:-1]
+    return word
+
+
+def judged_by_interval(imprecise: dict, unit: str | None) -> bool:
+    """A sample of research (studies, papers, trials, effects) is judged by its interval, not by how many."""
+    return bool(unit) and _singular(unit) in {_singular(u) for u in imprecise.get("by_interval_for", ())}
+
+
+def sample_size(imprecise: dict, n: int | None, unit: str | None,
+                experimental_unit: dict | None) -> tuple[int | None, str | None]:
+    """The n the imprecision rule judges, and what it counts (None when the record doesn't say).
+
+    n counts the experimental units: the things that each got the treatment independently. Usually
+    that is what the sample counts (people, when it doesn't say), but when the treatment went to
+    groups (fish in tanks, pupils in classrooms) the sample records the groups, and they are counted."""
+    if experimental_unit and imprecise.get("n_counts") == "experimental_units":
+        return experimental_unit["n"], experimental_unit["unit"]
+    return n, unit
+
+
+def starting_value(rules: dict, kind: str, question: str = "causal") -> tuple[float, str]:
+    """Where a design starts, and the words for it. A design is judged against the question: counting how
+    often or how much is what an observational study is for, so it needn't start below an experiment
+    (GRADE does this for prognosis)."""
+    start, words = rules["start_by_design"][kind], DESIGN_WORDS[kind]
+    fitted = rules.get("start_by_question", {}).get(question, {})
+    if kind in fitted:
+        start, words = fitted[kind], f"{words}, the design for a {question} question"
+    return start, words
+
+
+@dataclass(frozen=True)
+class Imprecision:
+    """What the imprecision rule makes of a sample.
+
+    how: one_case (a case report; its start allows for it), worst_case (animals whose housing isn't reported),
+    unjudged (research judged by an interval that isn't there), unknown_n (no n to judge), too_few, too_wide,
+    or precise. step: how much comes off (0 or more). n and unit: what was counted."""
+    how: str
+    step: float
+    n: int | None
+    unit: str | None
+    level: str | None = None
+
+
+def imprecision(imprecise: dict, kind: str, sample: dict, n: int | None, width: float | None = None,
+                panel: bool = False) -> Imprecision:
+    """The imprecision rule for one sample (a corpus sample, or anything with the same unit, species and
+    experimental_unit fields), its total n and its interval's width when there is one."""
+    # A meta-analysis's n counts studies or effects, and a sample of trials, papers or replications
+    # is research too: only the interval says how precise it is.
+    by_interval = (kind == "meta_analysis" and imprecise.get("pooled_by_interval", False)) or judged_by_interval(
+        imprecise, sample.get("unit"))
+    # Otherwise n counts the experimental units: people or animals treated one by one, or the tanks,
+    # plots or classrooms the treatment went to.
+    n, unit = sample_size(imprecise, n, sample.get("unit"), sample.get("experimental_unit"))
+    animals = bool(sample.get("species"))
+    if unit is None and not by_interval:
+        unit = "animals" if animals else "places" if panel else "people"
+    # A case report is one case, and its starting value already allows for that.
+    if kind in imprecise.get("not_for", ()):
+        return Imprecision("one_case", 0.0, n, unit)
+    # Animals often share a tank, pen or cage, and then they aren't independent. A sample of animals that
+    # doesn't say how they were kept could rest on a handful of tanks, so its imprecision is read as the
+    # worst case: never better than reporting a few tanks. It replaces the step its n would get. Research
+    # judged by its interval has no n of animals to replace.
+    worst = imprecise.get("housing_not_reported")
+    if worst and animals and not sample.get("experimental_unit") and not by_interval:
+        return Imprecision("worst_case", imprecise[worst]["step"], n, unit, worst)
+    if by_interval and width is None:
+        return Imprecision("unjudged", 0.0, n, unit)
+    if n is None and not by_interval:
+        return Imprecision("unknown_n", 0.0, n, unit)
+    for level in ("very_small", "small"):
+        rule = imprecise[level]
+        if not by_interval and n < rule["n_below"]:
+            return Imprecision("too_few", rule["step"], n, unit, level)
+        if width is not None and width > rule["interval_wider_than"]:
+            return Imprecision("too_wide", rule["step"], n, unit, level)
+    return Imprecision("precise", 0.0, n, unit)
+
+
+def _size(n: int, unit: str | None) -> str:
+    return f"{n} {unit}" if unit else f"n = {n}"
+
+
 def _total_n(corpus: Corpus, finding: dict) -> int:
     groups = finding.get("groups") or {}
     return sum(g["n"] for g in groups.values()) if groups else corpus.samples[finding["sample"]]["n"]
@@ -188,29 +288,29 @@ def _base(corpus: Corpus, rules: dict, finding: dict, check_results: list[CheckR
     kind, prereg = design["kind"], design["preregistered"]
     if kind not in rules["start_by_design"]:
         raise ValueError(f"rules {rules['name']} give no starting value for {kind} ({fid})")
-    start = rules["start_by_design"][kind]
-    steps = [Step(DESIGN_WORDS[kind], start, "start")]
+    start, words = starting_value(rules, kind, design.get("question", "causal"))
+    steps = [Step(words, start, "start")]
     flags: list[str] = []
     imprecise = rules["imprecision"]
-    n, width = _total_n(corpus, finding), _interval_width(finding, imprecise.get("measures", ("cohens_d",)))
-    # v1: a meta-analysis's n counts effects, so only its interval says how precise it is.
-    by_interval = kind == "meta_analysis" and imprecise.get("pooled_by_interval", False)
-    unit = "effects" if by_interval else "places" if finding.get("panel") else "people"
-    unjudged = by_interval and width is None
-    if unjudged:
-        steps.append(Step(f"{n} {unit} but no interval, so precision isn't judged", 0.0, "imprecision"))
-    for level in ("very_small", "small") if not unjudged else ():
-        rule = imprecise[level]
-        too_few = n < rule["n_below"] and not by_interval
-        too_wide = width is not None and width > rule["interval_wider_than"]
-        if too_few or too_wide:
-            why = f"{n} {unit}" if too_few else f"95% interval {width:.2f} wide"
-            steps.append(Step(f"imprecise ({why})", -rule["step"], "imprecision"))
-            break
-    else:
-        if not unjudged:
-            steps.append(Step(f"{n} {unit}" + (f", interval {width:.2f} wide" if width else "") + ": precise enough",
-                              0.0, "imprecision"))
+    width = _interval_width(finding, imprecise.get("measures", ("cohens_d",)))
+    got = imprecision(imprecise, kind, corpus.samples[finding["sample"]], _total_n(corpus, finding), width,
+                      panel=bool(finding.get("panel")))
+    size = _size(got.n, got.unit)
+    if got.how == "one_case":
+        steps.append(Step("one case, which the starting value already allows for", 0.0, "imprecision"))
+    elif got.how == "worst_case":
+        steps.append(Step(f"housing not reported, so read as the worst case: a {got.level.replace('_', ' ')} sample "
+                          f"({size})", -got.step, "imprecision"))
+        flags.append("Housing not reported: the source doesn't say whether the animals were treated one by one or "
+                     "shared tanks, pens or cages, so n may count animals that weren't treated independently.")
+    elif got.how == "unjudged":
+        steps.append(Step(f"{size} but no interval, so precision isn't judged", 0.0, "imprecision"))
+    elif got.how in ("too_few", "too_wide"):
+        why = size if got.how == "too_few" else f"95% interval {width:.2f} wide"
+        steps.append(Step(f"imprecise ({why})", -got.step, "imprecision"))
+    else:  # precise (a finding always has an n, so never unknown_n)
+        steps.append(Step(size + (f", interval {width:.2f} wide" if width else "") + ": precise enough",
+                          0.0, "imprecision"))
     if prereg is True:
         steps.append(Step("preregistered", 0.0, "risk_of_bias"))
     else:
@@ -235,7 +335,7 @@ def _base(corpus: Corpus, rules: dict, finding: dict, check_results: list[CheckR
     if finding.get("authors_caveat"):
         flags.append(f"The authors themselves doubt it: {finding['authors_caveat']}")
     coverage = _coverage(corpus, finding)
-    if unjudged:
+    if got.how == "unjudged":
         coverage.insert(0, "imprecision: no interval to judge it by")
     return FindingJudgement(fid, steps, base, flags=flags, coverage=coverage)
 
@@ -686,7 +786,7 @@ def _explain_question(q: QuestionJudgement, pad: str, title: str | None) -> list
     lo, hi = q.interval
     lines = [f"{pad}{title}: the question it answers, \"{q.asks}\"" if title else f"{pad}question: \"{q.asks}\""]
     lines.append(f"{pad}  {q.k} findings pool to d = {q.d:+.2f} [{lo:+.2f}, {hi:+.2f}]: {_STANCE[q.shows]} "
-                 f"(`cfx lineup --question {q.id}`)")
+                 f"(`checkable lineup --question {q.id}`)")
     parts = [f"{q.steps[0].reason} {q.steps[0].change:.2f}"]
     parts += [st.reason if st.change == 0 else f"{st.reason} {st.change:+.2f}" for st in q.steps[1:]]
     lines.append(f"{pad}  certainty {q.certainty:.2f}: " + "; ".join(parts))
@@ -707,7 +807,7 @@ def explain(
     lines = []
     if depth == 0:
         lines.append(f"{cid}: {corpus.conclusions[cid]['says']}")
-        lines.append(f"Confidence {_n(j.confidence)} under rules {judgement.rules['name']}")
+        lines.append(f"Confidence {_n(j.confidence)} under {rules_label(judgement.rules)}")
         lines.append("")
     many = len(j.routes) > 1
     for route in j.routes:

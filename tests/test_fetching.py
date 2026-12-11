@@ -1,5 +1,5 @@
 """Where sources may come from: robots.txt, a publisher's credential for scripts, Wayback captures, who fetched
-a file, and papers that have no DOI (decided 10 December 2026)."""
+a file, and papers that have no DOI."""
 
 from __future__ import annotations
 

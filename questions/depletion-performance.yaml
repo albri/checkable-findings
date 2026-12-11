@@ -1,7 +1,7 @@
 # The broader question most ego-depletion papers answer, and the one their
 # general conclusions are about: not persistence alone, but any later task that
-# needs self-control. `cfx lineup --question depletion-performance`
-# pools the findings that estimate it; rules v1 set it against conclusions that
+# needs self-control. `checkable lineup --question depletion-performance`
+# pools the findings that estimate it; the rules set it against conclusions that
 # say they answer it.
 id: depletion-performance
 asks: Does exerting self-control lower performance on a later task that needs self-control?

@@ -1,9 +1,9 @@
-# What changes when carter2013 enters the corpus (rules v1)
+# What changes when carter2013 enters the corpus, under the Checkable Findings rules of 2026-12-11
 
-Written by `cfx enters`. Don't edit by hand.
+Written by `checkable enters`. Don't edit by hand.
 
 ```text
-Read by lurquin2016.c2, but that number doesn't move: something at least as strong already holds it up (`cfx why` shows the chain).
+Read by lurquin2016.c2, but that number doesn't move: something at least as strong already holds it up (`checkable why` shows the chain).
 
 Conclusions
   carter2014.c1: 0.80 → 0.70 (-0.10)  Once small-study effects such as publication bias are corrected for, the published tests of ego depletion in Hagger et al.'s meta-analysis show no effect distinguishable from zero.

@@ -1,4 +1,4 @@
-rules: v0
+rules: Checkable Findings
 as_of: null
 findings:
   linkfinder-r2-us-county.f1:

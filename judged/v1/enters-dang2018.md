@@ -1,7 +1,0 @@
-# What changes when dang2018 enters the corpus (rules v1)
-
-Written by `cfx enters`. Don't edit by hand.
-
-```text
-Nothing else changes: no other source's numbers depend on it yet.
-```

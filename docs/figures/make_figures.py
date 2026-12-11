@@ -490,7 +490,7 @@ def record_kinds(font: Font) -> Sketch:
         seed=23,
         title="The four kinds of record",
         desc=(
-            "A SOURCE (a paper, dataset, trial registration, retraction...) holds FINDINGS and CONCLUSIONS. "
+            "A SOURCE (a paper, dataset, trial registration or retraction notice) holds FINDINGS and CONCLUSIONS. "
             "A FINDING is what was measured, on whom, how big, how precise, plus the exact words it came from. "
             "A CONCLUSION is what the authors say it means, and about who. Arrows are LINK records: "
             "a finding supports a conclusion; a conclusion assumes another paper's conclusion; "
@@ -508,7 +508,7 @@ def record_kinds(font: Font) -> Sketch:
         s.spans(x + 18, y + 32, [(kind, stroke)], 19)
         s.para(x + 18, y + 60, body, w - 36, 18)
 
-    container(20, 30, 380, 440, "a paper, dataset, trial registration, retraction…")
+    container(20, 30, 380, 440, "a paper, dataset, trial registration or retraction notice")
     card(
         45,
         135,
@@ -554,21 +554,22 @@ def scoring_rules(font: Font) -> Sketch:
     s = Sketch(
         font,
         880,
-        330,
+        370,
         seed=37,
         title="How scores combine",
         desc=(
             "Left: a chain is only as strong as its weakest link. Links scored 0.90, 0.12 and 0.80 "
             "give 0.12. Right: two separate chains are harder to break than one. Chain A 0.12, "
-            "chain B 0.50. Both fail: 0.88 x 0.50 = 0.44, so at least one holds: 1 - 0.44 = 0.56."
+            "chain B 0.50. A breaks: 1 - 0.12 = 0.88. B breaks: 1 - 0.50 = 0.50. "
+            "Both break: 0.88 x 0.50 = 0.44. So at least one holds: 1 - 0.44 = 0.56."
         ),
     )
-    s.line(445, 36, 445, 300, stroke=GREY, sw=1.4, dash="6 7")
+    s.line(445, 36, 445, 345, stroke=GREY, sw=1.4, dash="6 7")
 
     s.para(
         30, 52, "a chain is only as strong as its weakest link", 390, 20, max_lines=2
     )
-    y = 185
+    y = 200
     for cx, label in [(82, "0.90"), (258, "0.80")]:
         s.ellipse(cx, y, 104, 62, sw=2.6)
         s.spans(cx, y + 7, [(label, INK)], 20, "middle")
@@ -596,10 +597,11 @@ def scoring_rules(font: Font) -> Sketch:
     s.arrow(start, 195, 748, 176, bend=6)
     s.ellipse(790, 166, 76, 56, stroke=GREEN, sw=1.8)
     s.spans(790, 173, [("0.56", GREEN)], 20, "middle")
-    s.spans(475, 262, [("both fail:  0.88 × 0.50 = 0.44", INK)], 19)
-    s.spans(
-        475, 294, [("so at least one holds:  1 − 0.44 = ", INK), ("0.56", GREEN)], 19
-    )
+    for row, text in enumerate(
+        ["A breaks:  1 − 0.12 = 0.88", "B breaks:  1 − 0.50 = 0.50", "both break:  0.88 × 0.50 = 0.44"]
+    ):
+        s.spans(475, 258 + row * 28, [(text, INK)], 19)
+    s.spans(475, 342, [("at least one holds:  1 − 0.44 = ", INK), ("0.56", GREEN)], 19)
     return s
 
 
@@ -611,11 +613,11 @@ def replication_cascade(font: Font) -> Sketch:
         seed=41,
         title="A failed replication flows down to everything built on it",
         desc=(
-            "A big preregistered replication contradicts 'self-control is a limited resource', "
+            "A big preregistered replication, scored 0.80, contradicts 'self-control is a limited resource', "
             "which drops from 0.60 to 0.12. Built on it: 'restraint cuts later effort' 0.60 to 0.12, "
             "and on that 'schedule hard decisions early' 0.60 to 0.12. Also built on it: "
             "'glucose restores self-control' 0.60 to 0.12, and on that 'fatigue lowers diligence', "
-            "which is also built on separate field data, so it only drops from 0.80 to 0.56."
+            "which is also built on separate field data scored 0.50, so it only drops from 0.70 to 0.56."
         ),
     )
 
@@ -629,10 +631,11 @@ def replication_cascade(font: Font) -> Sketch:
         after_color=RED,
         fill=RED_FILL,
         stroke=INK,
+        score=None,
     ):
         lines = s.wrap(text, w - 36, 19)
         last = y + 31 + (len(lines) - 1) * 24.7
-        bottom = last + (31 if before else 0) + 18
+        bottom = last + (31 if before or score else 0) + 18
         s.rect(x, y, w, bottom - y, stroke=stroke, fill=fill)
         s.para(x + 18, y + 31, text, w - 36, 19)
         if before:
@@ -642,9 +645,11 @@ def replication_cascade(font: Font) -> Sketch:
                 [(before + " ", GREY), (ARROW, INK), (" " + after, after_color)],
                 19,
             )
+        if score:
+            s.spans(x + 18, last + 31, [(score, stroke)], 19)
         return bottom
 
-    node(20, 40, 230, "a big preregistered replication", fill=BLUE_FILL, stroke=BLUE)
+    node(20, 40, 230, "a big preregistered replication", fill=BLUE_FILL, stroke=BLUE, score="0.80")
     root_bottom = node(
         385, 40, 300, "self-control is a limited resource", "0.60", "0.12"
     )
@@ -655,7 +660,7 @@ def replication_cascade(font: Font) -> Sketch:
     left_bottom = node(110, l2, 270, "restraint cuts later effort", "0.60", "0.12")
     right_bottom = node(450, l2, 270, "glucose restores self-control", "0.60", "0.12")
     field_bottom = node(
-        745, l2, 120, "separate field data", fill=GREEN_FILL, stroke=GREEN
+        745, l2, 120, "separate field data", fill=GREEN_FILL, stroke=GREEN, score="0.50"
     )
     s.arrow(490, root_bottom + 4, 262, l2 - 5)
     s.arrow(570, root_bottom + 4, 582, l2 - 5)
@@ -667,7 +672,7 @@ def replication_cascade(font: Font) -> Sketch:
         l3,
         270,
         "fatigue lowers diligence",
-        "0.80",
+        "0.70",
         "0.56",
         after_color=ORANGE,
         fill=YELLOW_FILL,

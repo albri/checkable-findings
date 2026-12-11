@@ -53,18 +53,18 @@ Write `sources/<id>/source.yaml`.
     poppler). PDF text layers often drop "=", "<", "η" and minus signs, so read
     every test value off the page image, and quote the words around symbols.
 - **The fingerprint.** Download the file with the User-Agent
-  `cfx/0.1 (+https://github.com/albri/checkable-findings)`, take its sha256,
+  `checkable-findings/0.1 (+https://github.com/albri/checkable-findings)`, take its sha256,
   and write that and today's date into the file entry. Some pages differ on
   every download (a session token, a tracking id) though their text doesn't. For those, add `fingerprint: text`
   and take the sha256 of the converted text instead. Then run:
 
   ```bash
-  uv run cfx fetch <id>
+  uv run checkable fetch <id>
   ```
 
   It downloads the file again, confirms the fingerprint, and writes
   `.cache/sources/<id>/text.txt`. Quotes are checked against that text.
-- **What a script may fetch.** `cfx fetch` reads the site's robots.txt
+- **What a script may fetch.** `checkable fetch` reads the site's robots.txt
   first and stops if it says no. A robots.txt it can't read (403, an error, no
   answer) counts as a no; only a missing one (404 or 410) sets no rules. Never
   get around a no or a bot check. Two ways are left:
@@ -79,7 +79,7 @@ Write `sources/<id>/source.yaml`.
   `https://web.archive.org/web/20210701000000id_/https://...`, never the
   undated `/web/<url>` form, which moves to the newest capture. Add
   `archived: {original_url, captured}`.
-- **Who fetched it:** `retrieved_by` is `script` (`cfx fetch`), `agent`
+- **Who fetched it:** `retrieved_by` is `script` (`checkable fetch`), `agent`
   (a model working for the project) or `person`. The project's own agents may
   fetch items routed to people, under the same rules; record `retrieved_by:
   agent`.
@@ -102,7 +102,28 @@ file). Write down what it says, with its words, and judge nothing:
   shared concept in `concept`.
 - Give a `lab` label, so studies from the same lab or project count once.
   Multi-site projects use the project's name (`many-labs-3`).
-- For a meta-analysis, `n` is the number of effects pooled.
+- When `n` doesn't count people, say what it counts in `unit`, in the
+  plural: `fish`, `mice`, `plots`, `trials`, `papers`. For a meta-analysis,
+  `n` is the number of studies or effects pooled; say which in `unit`.
+- When the treatment went to groups rather than to each one (fish in tanks
+  with the CO2 set per tank, pupils in classrooms, fields in plots), give the
+  groups as `experimental_unit`, counted across the sample, with a quote of
+  its own. The rules judge the sample's size by these, not by `n`.
+  ```yaml
+  experimental_unit:
+    unit: tanks
+    n: 4
+    receipt: {quote: {exact: "duplicate tanks"}}
+  ```
+  The experimental unit is the level at which the treatment was set
+  independently. When the CO2 is set per sump or header tank and several
+  aquaria draw from it, it is the sump, not each aquarium.
+- For non-human animals, give the `species` by its scientific name (a list
+  if there are several), and always say how they were housed in
+  `experimental_unit`. Animals each treated on their own are recorded that
+  way too: `{unit: fish, n: 24}`, with the quote that says so. If the source
+  doesn't say, leave `experimental_unit` out: the rules then flag "housing
+  not reported" and judge the sample as if it were very small.
 - When a source analyses two of its samples together, give the pooled analysis
   its own sample with `combines: [<id>, <id>]`. A subgroup or subset gets
   `part_of: <id>`. Never file a pooled finding under one of its parts: the
@@ -177,7 +198,7 @@ plain sentence in `says`.
   `stance: no_reliable_effect` for "may not be real", "not reliable" or "may be
   zero". Only for a general answer, not one about the source's own studies, and
   not for claims about something else (that published studies overstate an
-  effect, say). Under rules v1, the pooled findings that answer the question
+  effect, say). Under the rules, the pooled findings that answer the question
   support or contradict it.
 
 **Links.** Each link is a sentence: `<from> <role> <to>`.
@@ -211,7 +232,7 @@ plain sentence in `says`.
 ## 4. Check it
 
 ```bash
-uv run cfx check --all
+uv run checkable check --all
 ```
 
 - **Your files should cause no problems**, and every quote should be found.
@@ -225,7 +246,7 @@ uv run cfx check --all
 ## 5. Have a person review it
 
 ```bash
-uv run cfx review <id> --by <initials>
+uv run checkable review <id> --by <initials>
 ```
 
 ## Records in the first format
@@ -234,7 +255,7 @@ Records written before the four-object format (with `study:`, `results:`,
 `claims:`, `figures:` and `dependencies:`) are refused with a pointer to:
 
 ```bash
-uv run cfx upgrade
+uv run checkable upgrade
 ```
 
 It rewrites them in place, keeping comments, and changes no check or number.

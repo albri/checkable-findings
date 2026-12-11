@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://raw.githubusercontent.com/albri/checkable-findings/main/schema/rules.schema.json",
-  "title": "Rule set (layer 3)",
-  "description": "The numbers the judgement layer uses. Rule sets are named and dated, and several can sit side by side.",
+  "title": "Rule file (layer 3)",
+  "description": "The numbers the judgement layer uses: the rulebook (rules/rules.yaml), or a rule file of someone's own, named and dated.",
   "type": "object",
   "required": [
     "name",
@@ -29,6 +29,18 @@
         "type": "number",
         "minimum": 0,
         "maximum": 1
+      }
+    },
+    "start_by_question": {
+      "description": "Starting values that replace start_by_design for a finding whose design.question is the key. Only the designs listed are replaced.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
       }
     },
     "imprecision": {
@@ -79,11 +91,11 @@
           "additionalProperties": false
         },
         "pooled_by_interval": {
-          "description": "A meta-analysis's n counts effects, not people, so judge its imprecision by its interval alone (v1). Without an interval, imprecision isn't judged and the finding says so.",
+          "description": "A meta-analysis's n counts studies or effects, not people, so judge its imprecision by its interval alone. Without an interval, imprecision isn't judged and the finding says so.",
           "type": "boolean"
         },
         "measures": {
-          "description": "Effect sizes whose 95% interval is judged for imprecision. v0 judges Cohen's d only; v1 adds Hedges' g.",
+          "description": "Effect sizes whose 95% interval is judged for imprecision (Cohen's d if left out).",
           "type": "array",
           "items": {
             "enum": [
@@ -92,6 +104,36 @@
             ]
           },
           "uniqueItems": true
+        },
+        "n_counts": {
+          "description": "What n counts. experimental_units: the units that each got the treatment independently, so a sample's experimental_unit (tanks, plots, classrooms) is counted when it gives one. as_counted (or left out): whatever the sample counts.",
+          "enum": [
+            "experimental_units",
+            "as_counted"
+          ]
+        },
+        "by_interval_for": {
+          "description": "Units that are themselves research (studies, papers, trials, effects). A sample counting them is judged by its interval alone, like a meta-analysis. Singular or plural both match.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "not_for": {
+          "description": "Designs that get no imprecision step, because their starting value already allows for it (a case report is one case).",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "housing_not_reported": {
+          "description": "For a sample of animals (one with a species) that gives no experimental_unit: the imprecision step its n is read as, the worst case, in place of the step its n would get.",
+          "enum": [
+            "small",
+            "very_small"
+          ]
         }
       },
       "additionalProperties": false
@@ -225,11 +267,11 @@
       }
     },
     "replication_not_held": {
-      "description": "Whether a replication that didn't hold counts as a contradiction (it always does in v0).",
+      "description": "Whether a replication that didn't hold counts as a contradiction (it does when left out).",
       "type": "boolean"
     },
     "indirectness": {
-      "description": "GRADE indirectness for a conclusion (v1): a route whose evidence is narrower than the conclusion's scope steps down, once for one dimension (population, intervention, exposure or outcome), more for two or more. Without this key, scope is only flagged.",
+      "description": "GRADE indirectness for a conclusion: a route whose evidence is narrower than the conclusion's scope steps down, once for one dimension (population, intervention, exposure or outcome), more for two or more. Without this key, scope is only flagged.",
       "type": "object",
       "required": [
         "one",
@@ -248,16 +290,19 @@
       "additionalProperties": false
     },
     "contradicting_findings_count_at": {
-      "description": "Which confidence a contradicting finding counts at: 'start', its starting confidence (v0's rule, and the default), or 'current', after its own contradictions (v1). Findings that contradict each other in a loop count at their starting confidence either way.",
-      "enum": ["start", "current"]
+      "description": "Which confidence a contradicting finding counts at: 'start', its starting confidence (the default when left out), or 'current', after its own contradictions. Findings that contradict each other in a loop count at their starting confidence either way.",
+      "enum": [
+        "start",
+        "current"
+      ]
     },
     "routes_add_up_to": {
-      "description": "How far independent routes together can raise a conclusion above its strongest route (v1). Without this key they add up without limit.",
+      "description": "How far independent routes together can raise a conclusion above its strongest route. Without this key they add up without limit.",
       "type": "number",
       "minimum": 0
     },
     "questions": {
-      "description": "Question-level evidence (v1): the findings that answer a question are pooled (`cfx lineup`), the pool gets a certainty the GRADE way, and a conclusion that says it answers the question is supported or contradicted by it. Without this key, questions move no number.",
+      "description": "Question-level evidence: the findings that answer a question are pooled (`checkable lineup`), the pool gets a certainty the GRADE way, and a conclusion that says it answers the question is supported or contradicted by it. Without this key, questions move no number.",
       "type": "object",
       "required": [
         "not_preregistered_share",
