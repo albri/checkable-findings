@@ -146,7 +146,7 @@ A few things are left out on purpose. The scores are for claims and never for pe
 
 ## Why I'm putting this out
 
-I keep coming back to the 72 students. So much of what we take as known was shown once, maybe in the 70s, maybe on not that many people, and a surprising amount has been built on it since. I'd like there to be somewhere you can go and see how strong it really was, and what depends on it now.
+A lot of what we take as known was shown once, maybe in the 70s, maybe on not that many people, and a surprising amount has been built on it since. I'd like there to be somewhere you can go and see how strong it really was, and what depends on it now.
 
 But I want more than that, and I should say so plainly. I believe everything we've found out, in every field, should be written down in one consistent shape, with its evidence attached and its connections drawn. Right now what we know is spread across millions of papers written as prose, each in its own words, and nobody can hold more than a corner of it. Put it all in one place, in one form, and it becomes something you can reason over as a whole.
 
