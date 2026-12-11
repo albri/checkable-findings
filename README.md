@@ -175,7 +175,7 @@ As far as I can tell, what's missing is the join: findings with their real depen
 
 ## What I can't engineer away
 
-So far I've found a free, legal copy of fewer than half the papers the replication test needs: 56 of 123. The repo never holds a paper, only numbers, short quotes and a fingerprint of the file, so anyone with their own copy can check a record against it. But a library built only from what's free to read will be lopsided, and I don't have an answer to that beyond saying, for each question, how much of its literature is in.
+So far I've found a free, legal copy of fewer than half the papers the replication test needs: 57 of 123. The repo never holds a paper, only numbers, short quotes and a fingerprint of the file, so anyone with their own copy can check a record against it. But a library built only from what's free to read will be lopsided, and I don't have an answer to that beyond saying, for each question, how much of its literature is in.
 
 I originally thought of this for the humanities, but that's where evidence is hardest to pin down, because it's archival and textual, not numbers. So I've started with quantitative findings, where it's possible to check whether the idea works at all, and I'd like to come back to the humanities once it does.
 

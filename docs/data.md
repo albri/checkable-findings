@@ -51,7 +51,7 @@ al. (2023) as the evidence that some correction does happen.
 | Data | What it would show | Where | Status |
 | --- | --- | --- | --- |
 | The 150 sampled findings | Whether the rules' scores rank findings better than chance, sample size or p-value | FReD 2026.11.2, drawn 10 December 2026. 61 readable so far | Freeze once the rules are settled |
-| The 67 papers not yet found | A bigger, less lopsided sample | `validation/not-found.csv` | Open for anyone to find |
+| The 66 papers not yet found | A bigger, less lopsided sample | `validation/not-found.csv` | Open for anyone to find |
 | The 717 eligible findings not drawn | A locked test set and a training set for fitted rules | Same FReD release (867 eligible, 150 drawn) | Lock a test draw before fitting anything |
 | A model built on sample size and effect size | A baseline to beat | Altmejd et al. (2019): 70% correct in cross-validation, 71% out of sample; data and code on OSF (checked) | Not collected |
 | Forecasts by researchers | A second baseline | Gordon et al. (2021): prediction markets called 73% of 103 replications; the data is in an R package (checked; package name to confirm) | Not collected |

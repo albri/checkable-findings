@@ -309,6 +309,9 @@ and are tested only there.
    123 papers. Alex's agents then collected 25 more, each checked the same
    way, which makes 56 papers and 66 of the 150 findings. The other 67 papers
    (84 findings) are listed for people to find in `validation/not-found.csv`.
+   On 11 December a second sweep found one more (W068, an author manuscript
+   on PubMed Central), which makes 57 papers and 68 findings, with 66 papers
+   (82 findings) still listed.
    Alex's own agents may fetch those too, under the same robots.txt and
    licence rules, with `collected_by` saying so (decided by Alex, 10 December
    2026). Under 100 readable findings means reporting that, not topping up from a

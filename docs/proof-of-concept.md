@@ -367,7 +367,12 @@ then collected 25 more papers, each checked the same way. That makes 56 of the
   published version
 
 That is 34 short of the 100 the plan needs. `validation/not-found.csv` lists the
-67 papers still missing. The copies are kept out of the repository.
+67 papers still missing. The copies are kept out of the repository. A second
+sweep on 11 December tried routes the first hadn't (Semantic Scholar and OSF
+preprints) and found one more: Tullis and Benjamin (2011), an author
+manuscript on PubMed Central. That makes 57 papers and 68 findings, with 66
+papers still missing. Google Scholar wasn't used, because its robots.txt bars
+automated searching.
 
 **Extracting the originals (10 December 2026).** The 56 papers are in
 `validation/corpus/`, a corpus of its own so the ego-depletion numbers above
