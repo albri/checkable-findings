@@ -50,7 +50,7 @@ al. (2023) as the evidence that some correction does happen.
 
 | Data | What it would show | Where | Status |
 | --- | --- | --- | --- |
-| The 150 sampled findings | Whether version 0's scores rank findings better than chance, sample size or p-value | FReD 2026.11.2, drawn 10 December 2026. 61 readable so far | Freeze due 17 December 2026 |
+| The 150 sampled findings | Whether the rules' scores rank findings better than chance, sample size or p-value | FReD 2026.11.2, drawn 10 December 2026. 61 readable so far | Freeze once the rules are settled |
 | The 67 papers not yet found | A bigger, less lopsided sample | `validation/not-found.csv` | Open for anyone to find |
 | The 717 eligible findings not drawn | A locked test set and a training set for fitted rules | Same FReD release (867 eligible, 150 drawn) | Lock a test draw before fitting anything |
 | A model built on sample size and effect size | A baseline to beat | Altmejd et al. (2019): 70% correct in cross-validation, 71% out of sample; data and code on OSF (checked) | Not collected |
@@ -128,8 +128,8 @@ failures teaches the rules that everything fails.
 
 ## What to collect first
 
-1. **Finish the frozen test.** Nothing new to collect. Pull request 1 adds the
-   two comparison rankings.
+1. **Finish the replication test.** Nothing new to collect. Settle the rules,
+   freeze them, then run it. Pull request 1 added the two comparison rankings.
 2. **Lock a test draw from the 717.** Before any rule is fitted, draw a test
    set from the eligible findings that weren't sampled, record its fingerprint,
    and don't open its outcomes. Then draw a training set from what's left.

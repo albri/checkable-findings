@@ -9,21 +9,21 @@ here, or an answer doesn't hold, please open an issue.
 | 1 | Science isn't maths | Answered by claiming less |
 | 2 | The numbers are hand-picked | Partly answered; fitting not started |
 | 3 | The combining rules are 1970s certainty factors | Conceded |
-| 4 | The scores ignore how strong the original evidence was | Conceded for version 0 |
+| 4 | The scores ignore how strong the original evidence was | Conceded |
 | 5 | The replication test is too small and skips the new part | Conceded; a second test is planned |
 | 6 | A claim that cites a failed study can still be true | Answered in the rules; untested |
 | 7 | Many published findings are the lucky few | First look done; test planned |
 | 8 | It only knows what's been recorded, and most papers can't be read | Open |
 | 9 | Matching measures across papers is the real problem | Open; a way to score it is proposed |
 | 10 | The extracting model will misread papers, and has read about the replications | Partly answered |
-| 11 | The rules will be overfitted to famous failures | Answered by the freeze |
+| 11 | The rules will be overfitted to famous failures | Answered: rules are fixed before any outcome is read |
 | 12 | A model can already read the papers | Open; testable |
 | 13 | This has been tried and stayed small | Partly answered |
 | 14 | Join everything up and you'll find things that aren't there | Answered by method |
 | 15 | Scores will be used to judge people, or gamed | Answered by design |
 | 16 | Is it legal to publish records from papers that aren't open? | Current practice stated; not legal advice |
 | 17 | The essay cites sources it hasn't held to its own rules | Done as a register; records still to make |
-| 18 | The rules were changed after seeing what they did to the essay's own sources | Conceded; version 0 untouched |
+| 18 | The rules were changed after seeing what they did to the essay's own sources | Conceded; each change has its own reason |
 
 ## 1. Science isn't maths
 
@@ -45,8 +45,7 @@ their own rules.
 **Answer.** I do, for now, and that's a weakness. Three things limit the
 damage:
 
-- The rules are a published file, versioned, and rerunnable on the same
-  records.
+- The rules are a published file, rerunnable on the same records.
 - The order of conclusions barely depends on the exact values. Across 1,000
   rule sets with every step moved by up to half and every starting value by
   up to 0.10, the rank correlation with the published order is typically
@@ -70,11 +69,11 @@ evidence. That approach was dropped.*
 
 **Answer.** Conceded. It has the same hidden assumption, that routes are
 independent, and that's what took one conclusion to 0.97 from three moderate
-sources. Version 1 counts routes that share studies once and caps how far
+sources. The rules now count routes that share studies once and cap how far
 routes can add. Where findings measure the same thing, pooling them by
 precision replaces the arithmetic and needs no hand-set number. The sensitivity
-check points the same way: changing the shape of the rules (version 0 to
-version 1) reorders 16 of 161 pairs of conclusions, more than changing every
+check points the same way: changing the shape of the rules, with the fixes
+above, reorders 16 of 161 pairs of conclusions, more than changing every
 value by half does. A proper probability model over the same records is where
 this should end up.
 
@@ -84,17 +83,17 @@ test set: of the findings it gives 0.7, about 70% hold.
 ## 4. The scores ignore how strong the original evidence was
 
 *The original p-value and effect size are among the best cheap predictors of
-replication. Version 0 doesn't look at either.*
+replication. The rules don't look at either.*
 
-**Answer.** True of version 0. It looks at design, sample size,
+**Answer.** True. The rules look at design, sample size,
 preregistration and whether a reported p-value recomputes. Sample size carries
 only a little of what the p-value knows: across the 150 sampled originals the
 rank correlation between the two is about −0.25, and among the 61 readable so
 far it's about −0.06 (`scripts/survivorship_check.py` prints the first).
-Version 0 is frozen as written, so the test will show the cost. A later version
-adds evidence strength, fitted and not guessed.
+The first test runs the rules as they are, so it will show the cost. Evidence
+strength gets added when the rules are fitted, not guessed.
 
-**What would settle it.** The frozen test reports version 0 beside p-value
+**What would settle it.** The test reports the rules' ranking beside p-value
 alone, on the same findings.
 
 ## 5. The replication test is too small and skips the new part
@@ -187,8 +186,8 @@ reviewers' inclusion decisions, on reviews the grouping wasn't tuned on.
 **Answer.** Every record quotes its source and the statistics are recomputed.
 A person reviews a sample before the freeze, and the error rate is published.
 Where a meta-analysis has already coded the same effect sizes by hand, the two
-can be compared without anyone reading the paper again. On hindsight: version
-0 uses design, sample size and preregistration, which leave little room for a
+can be compared without anyone reading the paper again. On hindsight: the
+rules use design, sample size and preregistration, which leave little room for a
 model's memory of how things turned out, and results are reported separately
 for replications published after the model's training cut-off. In the current
 sample there are none.
@@ -271,7 +270,7 @@ to its rules: `essay/claims.yaml` lists every claim taken from elsewhere and
 `scripts/essay_audit.py` scores them.
 
 The first pass, on 11 December 2026, found three things. The idea the essay
-opens with rested on one traced case, which version 0 put at the floor. One
+opens with rested on one traced case, which the rules put at the floor. One
 number (a 14% fall in citations) was being used to say correction is small
 when its authors read it as science correcting itself. And four sources that
 looked separate stood on the same 2015 replication project. The essay was
@@ -290,24 +289,24 @@ with quotes checked against a copy of the paper.
 
 ## 18. The rules were changed after seeing what they did to the essay's own sources
 
-*Version 0 scored the essay's evidence around 0.50. Then three rules changed
-and it scored 0.70.*
+*An earlier draft of the rules scored the essay's evidence around 0.50. Then
+three rules changed and it scored 0.70.*
 
 **Answer.** That's what happened, and it's the kind of change to distrust. The
-three changes are in version 1 only ([RULES.md](../RULES.md), changes 7 to 9).
+three changes are written down in [RULES.md](../RULES.md).
 Each has a reason that doesn't depend on the essay: observing is the right
 design for asking how often something happens, and GRADE starts observational
 evidence high for questions of prognosis for that reason (Iorio et al., 2015);
 74 trials aren't 74 people; and a case report was being marked down twice for
-being one case. Version 0 is untouched, no existing number moved, and the
-frozen test uses version 0. The audit prints both.
+being one case. None of them came from the replication test, whose outcomes
+nobody has looked at.
 
-It also shows what version 1 can't do yet. Most of the essay's sources now
+It also shows what the rules can't do yet. Most of the essay's sources now
 score exactly 0.70, because design no longer separates them and nothing
 records what would: who was sampled, and how well the thing was measured.
 
 **What would settle it.** The same test as for any rule: whether findings
-scored higher under version 1 hold up more often, on findings it wasn't
+the rules score higher hold up more often, on findings they weren't
 written around.
 
 Sources are in [references.md](references.md).
