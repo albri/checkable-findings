@@ -44,7 +44,13 @@ Plenty of fields depend on work that nobody has time to recheck, and several hav
 
 Mathematicians working in Lean, with its shared library Mathlib, write proofs in which each theorem names exactly what it uses and a program checks every step, so a result can be built on without anyone checking it again. Software has dependency lists and security advisories: when a flaw turns up in one library, every project that uses it is told. Lawyers have had citators since 1873, so before relying on a case they can look up whether it has since been overruled. In company accounts every figure traces back to a source document, and US filings tag each number with a shared concept, so a number in one filing can be matched with the same kind of number in another. And medicine has GRADE, a published way of rating how far to trust a body of evidence, with the reasons written down.
 
-Science has bits of all of these, but nothing that connects a finding to everything built on it. And science has a problem the others mostly don't. A proof is either checked or it isn't, but a finding is only ever more or less supported, because it was measured on one particular group of people and the next group might be different. So a finding can't just be marked right or wrong. It needs a degree of trust, and that's what the scores further down are.
+## What science already has
+
+Bits of all of these, and I've borrowed wherever I could. statcheck recomputes p-values from published statistics. scite sorts citations into ones that support a finding and ones that contrast with it. DARPA's SCORE programme scored thousands of social science claims and checked them against replications. The closest thing to this project is the Cooperation Databank, which did by hand for one field what I'm trying to do for any: 2,636 studies and 13,959 effects, in a form a machine can analyse (Spadaro et al., 2022). Wherever a standard already existed I've used it ([docs/standards.md](docs/standards.md)), so many of the choices you might argue with aren't really mine.
+
+What none of them does is put the pieces together: record what each finding is built on, let a failure lower everything that depends on it, and check the scores against what actually replicated.
+
+Science also has a problem the other fields mostly don't. A proof is either checked or it isn't, but a finding is only ever more or less supported, because it was measured on one particular group of people and the next group might be different. So a finding can't just be marked right or wrong. It needs a degree of trust, and that's what the scores further down are.
 
 ## The idea
 
@@ -86,7 +92,7 @@ On its own, a record is just a tidier version of the paper. It gets useful once 
 
 This is the hard part, and it comes down to words. If I decide that "willpower" in one paper and "ego strength" in another are the same thing and I'm wrong, everything downstream goes wrong with me, and nobody would notice. So each record keeps the paper's own wording (`as_written`) beside the shared concept it's been mapped to (`concept`), and every mapping says why.
 
-I ran into this first with a tool I've been building that looks for links between public datasets. Two datasets would often measure exactly the same thing under completely different names: one labels places by county name, another by a five-digit FIPS code, and nothing tells you they're the same places. Papers have the same problem, and more rides on getting it right.
+I ran into this first with a tool I've been building that looks for unexpected links between public datasets. Two datasets would often measure exactly the same thing under completely different names: one labels places by county name, another by a five-digit FIPS code, and nothing tells you they're the same places. Papers have the same problem, and more rides on getting it right.
 
 ### 3. A reading: how much to trust each one
 
@@ -137,12 +143,6 @@ Even a good model will misread the odd paper, and the model doing the reading ma
 Then there's access. Only 57 of the 123 papers the test needs have a free, legal copy. The repo never holds a paper, just numbers, short quotes and a fingerprint of the file, so anyone with their own copy can check a record against it. But a library built from whatever happens to be free will be lopsided, so every question should say what share of the relevant papers it has actually been able to read.
 
 A few things are left out on purpose. The scores are for claims and never for people. Funding is recorded, but it doesn't count towards a score until a test shows how much it should. And "should" claims, like the scheduling advice, are scored only on the evidence underneath them, because the "should" itself is a question of values.
-
-## What already exists
-
-Quite a lot, and I've borrowed wherever I could. statcheck recomputes p-values from published statistics. scite sorts citations into ones that support a finding and ones that contrast with it. DARPA's SCORE programme scored thousands of social science claims and checked them against replications, and GRADE rates medical evidence by hand. The closest thing to this project is the Cooperation Databank, which did by hand for one field what I'm trying to do for any: 2,636 studies and 13,959 effects, in a form a machine can analyse (Spadaro et al., 2022).
-
-What none of them does is put the pieces together: record what each finding is built on, let a failure lower everything that depends on it, and check the scores against what actually replicated. Wherever a standard already existed I've used it ([docs/standards.md](docs/standards.md)), so many of the choices you might argue with aren't really mine.
 
 ## Why I'm putting this out
 
