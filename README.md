@@ -60,7 +60,7 @@ It comes in three layers.
 
 Read a source and write down what it says, the same way every time. There are four kinds of record:
 
-![A SOURCE (a paper, dataset, trial registration, retraction...) holds FINDINGS and CONCLUSIONS. A FINDING is what was measured, on whom, how big, how precise, plus the exact words it came from. A CONCLUSION is what the authors say it means, and about who. Every arrow is a LINK record: a finding supports a conclusion; a conclusion assumes another paper's conclusion; a finding from a replication contradicts a finding; a source mentions another source, which is what most citations are.](docs/figures/record-kinds.svg)
+![A SOURCE (a paper, dataset, trial registration or retraction notice) holds FINDINGS and CONCLUSIONS. A FINDING is what was measured, on whom, how big, how precise, plus the exact words it came from. A CONCLUSION is what the authors say it means, and about who. Every arrow is a LINK record: a finding supports a conclusion; a conclusion assumes another paper's conclusion; a finding from a replication contradicts a finding; a source mentions another source, which is what most citations are.](docs/figures/record-kinds.svg)
 
 A real finding from the repo, trimmed:
 
@@ -98,13 +98,13 @@ The third layer turns the records into a score between 0 and 1. It's the part I'
 
 Each finding starts from how it was done. A randomised experiment starts at 0.80. An observational study trying to show a cause starts at 0.60, and one that only counts something starts at 0.80, because observing is the right way to count. Then 0.10 comes off for fewer than 100 people, and another 0.10 for not being preregistered. So Paper A, with 72 students and no preregistration, starts at 0.60. [RULES.md](RULES.md) has the rest. A conclusion rests on chains of evidence, and scores combine along them by two rules:
 
-![Two rules. A chain is only as strong as its weakest link: links scored 0.90, 0.12 and 0.80 give 0.12. Two separate chains are harder to break than one: with chain A at 0.12 and chain B at 0.50, both fail with 0.88 × 0.50 = 0.44, so at least one holds with 1 − 0.44 = 0.56.](docs/figures/scoring-rules.svg)
+![Two rules. A chain is only as strong as its weakest link: links scored 0.90, 0.12 and 0.80 give 0.12. Two separate chains are harder to break than one: chain A at 0.12 breaks with 1 − 0.12 = 0.88, chain B at 0.50 with 1 − 0.50 = 0.50, both with 0.88 × 0.50 = 0.44, so at least one holds: 1 − 0.44 = 0.56.](docs/figures/scoring-rules.svg)
 
 Separate chains can lift a conclusion at most 0.10 above its strongest one, so a pile of weak evidence never adds up to strong evidence. And a failed replication lowers whatever it contradicts, and everything built on it is worked out again. On a small, made-up web of conclusions, where each arrow points to a conclusion built on the one before:
 
-![A big preregistered replication contradicts "self-control is a limited resource", which drops from 0.60 to 0.12. Built on it, "restraint cuts later effort" drops from 0.60 to 0.12, and on that, "schedule hard decisions early" drops from 0.60 to 0.12. Also built on it, "glucose restores self-control" drops from 0.60 to 0.12, and on that, "fatigue lowers diligence", which is also built on separate field data, drops only from 0.70 to 0.56.](docs/figures/replication-cascade.svg)
+![A big preregistered replication, scored 0.80, contradicts "self-control is a limited resource", which drops from 0.60 to 0.12. Built on it, "restraint cuts later effort" drops from 0.60 to 0.12, and on that, "schedule hard decisions early" drops from 0.60 to 0.12. Also built on it, "glucose restores self-control" drops from 0.60 to 0.12, and on that, "fatigue lowers diligence", which is also built on separate field data scored 0.50, drops only from 0.70 to 0.56.](docs/figures/replication-cascade.svg)
 
-Those are the numbers the code prints. The scheduling advice is two steps from the replication and never mentions it, but it drops just as far. "Fatigue lowers diligence" drops less, because one of its two chains never depended on the theory.
+Those are the numbers the code prints. The scheduling advice is two steps from the replication and never mentions it, but it drops just as far. "Fatigue lowers diligence" drops less, because one of its two chains never depended on the theory: it's the two-chain sum from above, 0.12 and 0.50 giving 0.56.
 
 The scoring is simple on purpose. It never asks whether a claim sounds plausible, only what the recorded evidence adds up to, and every reason is shown. The numbers are mine, set by hand, so I tested how much they matter: under 1,000 variations of the rules, with every step moved by up to half, the order of the conclusions barely changed. They're scores, not probabilities, and the point of the test below is to replace my values with ones fitted to what actually replicated.
 
