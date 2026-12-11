@@ -73,7 +73,7 @@ sources. The rules now count routes that share studies once and cap how far
 routes can add. Where findings measure the same thing, pooling them by
 precision replaces the arithmetic and needs no hand-set number. The sensitivity
 check points the same way: changing the shape of the rules, with the fixes
-above, reorders 16 of 161 pairs of conclusions, more than changing every
+above, reorders 16 of 156 pairs of conclusions, more than changing every
 value by half does. A proper probability model over the same records is where
 this should end up.
 

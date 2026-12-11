@@ -615,7 +615,7 @@ def replication_cascade(font: Font) -> Sketch:
             "which drops from 0.60 to 0.12. Built on it: 'restraint cuts later effort' 0.60 to 0.12, "
             "and on that 'schedule hard decisions early' 0.60 to 0.12. Also built on it: "
             "'glucose restores self-control' 0.60 to 0.12, and on that 'fatigue lowers diligence', "
-            "which is also built on separate field data, so it only drops from 0.80 to 0.56."
+            "which is also built on separate field data, so it only drops from 0.70 to 0.56."
         ),
     )
 
@@ -667,7 +667,7 @@ def replication_cascade(font: Font) -> Sketch:
         l3,
         270,
         "fatigue lowers diligence",
-        "0.80",
+        "0.70",
         "0.56",
         after_color=ORANGE,
         fill=YELLOW_FILL,

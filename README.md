@@ -2,7 +2,7 @@
 
 _The thinking behind the Checkable Findings Exchange (CFX), and a small working version of it. December 2026._
 
-I want everything we know written down in one shape, with an honest account of how far each piece can be trusted. I think AI needs that before it can see the world through a truthful lens, and it doesn't exist yet.
+I want everything we know written down in one shape, with an honest account of how far each piece can be trusted. Nothing like that exists yet, and I think AI needs it before it can see the world through a truthful lens.
 
 This repo is a small, working start: a record format, a checker, scoring rules, and eight real papers on one question worked through end to end. It's also an argument, so it starts with what I believe and can't prove yet, and I've tried to be straight about where it's weak.
 
@@ -103,15 +103,17 @@ The hardest part is the words. Deciding that "willpower" in one paper and "ego s
 
 The third layer turns the records into a score between 0 and 1. It's the part I'd most expect someone else to do differently, so it's kept apart: the rules are one published file, the records don't depend on them, and anyone can write their own rules and run them on the same records, the way different analysts read the same company accounts.
 
-Each finding starts with a score based on how it was done: 0.80 for a randomised experiment, 0.60 for an observational study that's trying to show a cause, then 0.10 off for fewer than 100 people and 0.10 off for not being preregistered ([RULES.md](RULES.md) has the rest). So a small experiment like Paper A, with 72 students and no preregistration, starts at 0.60. Then there are two rules for how scores combine:
+Each finding starts with a score based on how it was done and what it's trying to show. A randomised experiment starts at 0.80, and so does an observational study that only counts something. An observational study that's trying to show a cause starts at 0.60. Then 0.10 comes off for fewer than 100 people, and another 0.10 for not being preregistered ([RULES.md](RULES.md) has the rest). So a small experiment like Paper A, with 72 students and no preregistration, starts at 0.60. Then there are two rules for how scores combine:
 
 ![Two rules. A chain is only as strong as its weakest link: links scored 0.90, 0.12 and 0.80 give 0.12. Two separate chains are harder to break than one: with chain A at 0.12 and chain B at 0.50, both fail with 0.88 × 0.50 = 0.44, so at least one holds with 1 − 0.44 = 0.56.](docs/figures/scoring-rules.svg)
 
+Separate chains only add up so far, though. Together they can lift a conclusion at most 0.10 above its strongest chain, so a pile of weak evidence never adds up to strong evidence.
+
 And a failed replication lowers whatever it contradicts. A large preregistered replication takes a 0.60 finding down to 0.12, and everything built on it is worked out again. On a small, made-up web of conclusions, where each arrow points to a conclusion built on the one before:
 
-![A big preregistered replication contradicts "self-control is a limited resource", which drops from 0.60 to 0.12. Built on it, "restraint cuts later effort" drops from 0.60 to 0.12, and on that, "schedule hard decisions early" drops from 0.60 to 0.12. Also built on it, "glucose restores self-control" drops from 0.60 to 0.12, and on that, "fatigue lowers diligence", which is also built on separate field data, drops only from 0.80 to 0.56.](docs/figures/replication-cascade.svg)
+![A big preregistered replication contradicts "self-control is a limited resource", which drops from 0.60 to 0.12. Built on it, "restraint cuts later effort" drops from 0.60 to 0.12, and on that, "schedule hard decisions early" drops from 0.60 to 0.12. Also built on it, "glucose restores self-control" drops from 0.60 to 0.12, and on that, "fatigue lowers diligence", which is also built on separate field data, drops only from 0.70 to 0.56.](docs/figures/replication-cascade.svg)
 
-Those are the numbers the code prints for this example. The advice about scheduling decisions is two steps away from the replication and never mentions it, but it drops just as far. The fatigue one drops less, because one of its two chains never depended on the theory.
+Those are the numbers the code prints for this example. The advice about scheduling decisions is two steps away from the replication and never mentions it, but it drops just as far. The fatigue one drops less, because one of its two chains never depended on the theory. (It starts at 0.70, not higher, because of that limit on adding chains up.)
 
 The scoring is deliberately simple. It never asks whether a claim sounds plausible, only what the recorded evidence adds up to. That might be wrong, because surprising results do replicate less often, but I'd rather test whether plausibility should count than build it in from the start.
 
@@ -119,7 +121,7 @@ A few things about this layer I'd rather say myself:
 
 - **The numbers are hand-set.** I checked how much that matters by re-scoring the eight papers under 1,000 other versions of the rules, with every step moved by up to half. The order of the conclusions barely changed. How the rules are built matters much more than the exact values (`scripts/sensitivity_sweep.py`).
 - **The arithmetic is old.** It's close to how MYCIN, a 1970s medical expert system, combined evidence (Shortliffe and Buchanan, 1975), and that was dropped because it assumed separate pieces of evidence really were separate. Where findings measure the same thing, pooling them needs no hand-set numbers at all.
-- **They're scores, not probabilities.** The arithmetic borrows from probability, but nothing has checked that a 0.6 comes true six times in ten. That's what the test below is for, and after that the values should be fitted to real outcomes, not chosen by me.
+- **They're scores, not probabilities.** The arithmetic borrows from probability, but nothing has checked that a 0.6 comes true six times in ten. The test below asks the simpler question first: do higher scores go with findings that hold up? After that, the values should be fitted to real outcomes, not chosen by me.
 
 ### This page, by its own rules
 
@@ -135,7 +137,7 @@ The eight papers all ask one question: does using self-control on one task make 
 
 - All 165 quotes were found word for word in the published papers, and 118 number checks passed. Six didn't. Four are small and change nothing. The other two are bars in one chart that sit almost exactly a point above the paper's own table, so the chart is probably wrong.
 - Pooling the five findings that actually measure persistence gives d = 0.09, somewhere between −0.05 and 0.23: no effect, or a small one. I picked these eight papers myself, so this is a demo of the pooling, not a verdict on ego depletion.
-- One reanalysis shows the links doing something a citation can't. Vadillo et al. (2018) set a null result from 20 labs against one review's estimate. When their paper goes in, confidence in that estimate drops from 0.50 to 0.15, without anyone touching the review's record. It drops because the link between them is written down.
+- One reanalysis shows the links doing something a citation can't. Vadillo et al. (2018) set a null result from 20 labs against one review's estimate. When their paper goes in, confidence in that estimate drops from 0.70 to 0.21, without anyone touching the review's record. It drops because the link between them is written down.
 
 And one thing is plainly wrong. Evidence only flows along links somebody wrote down. The largest study in the corpus, preregistered and run in 36 labs, doesn't change a single conclusion, because it doesn't say it supports or contradicts any of the other papers, and the older ones obviously can't cite it.
 
