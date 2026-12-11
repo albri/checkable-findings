@@ -10,7 +10,7 @@ Say a small study of 72 students finds that self-control seems to run out the mo
 
 Nobody does anything wrong here. Each author summarises the one before a little more confidently, which is just what people do. But the evidence underneath never changes, and by Paper C you can't see the 72 students any more.
 
-I want every research finding written down in a way that keeps the 72 students in view: what was measured, on whom, how precisely, and what has been built on it since. This repo is my first go at that. It has a format for writing findings down, a program that checks them, rules for scoring them, and eight real papers worked through from start to finish.
+I want every research finding written down in a way that keeps the 72 students in view: what was measured, on whom, how precisely, and what has been built on it since. This repo is my first go at that, a proof of concept. It has a format for writing findings down, a program that checks them, rules for scoring them, and eight real papers worked through from start to finish.
 
 ## A citation is a loose promise
 
@@ -156,7 +156,9 @@ It's also where I expect new discoveries to come from. In 1986 Don Swanson notic
 
 I came at this from the humanities, where evidence lives in archives and texts and is hardest of all to pin down. I started with numbers because that's where you can find out whether the idea works, and if it does, I want to take it back to the humanities, and eventually to everything we know.
 
-Eight papers on ego depletion is a very small start on a very large thing. Where I'd most like help right now is in matching measures across papers and in collecting the data listed in [docs/data.md](docs/data.md). And if you think any of this is wrong, please open an issue and tell me.
+Eight papers on ego depletion is a very small start on a very large thing, and it's meant to be. This is a proof of concept. It shows the whole thing can be built and run end to end, but building it properly takes what I don't have: access to the papers behind paywalls, and researchers in every field to check the work. The people best placed to do it are the ones who already read everything, the labs training the models and the publishers and indexes that hold the papers. I'm putting this out to make the case to them. If that's you, take the idea and run with it. Everything here is open, and I'd gladly help build it.
+
+In the meantime, where I'd most like help is in matching measures across papers and in collecting the data listed in [docs/data.md](docs/data.md). And if you think any of this is wrong, please open an issue and tell me.
 
 ---
 
