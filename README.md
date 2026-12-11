@@ -34,7 +34,9 @@ Models read well now, and they'll keep getting better, but they can only read wh
 
 There's also about to be a great deal more prose. Writing has become cheap and checking hasn't, so if checking stays a manual job it will fall further behind every year.
 
-That missing connection is what I want to fix. Anyone reading a claim, person or model, should be able to see what it rests on and how strong that was, without having to go on how sure the writing sounds.
+It doesn't have to stay manual, because the same models make the fix affordable. Until recently, writing papers down in this much detail meant experts doing it by hand, so it only ever happened one field at a time. For the replication test here, a model read 57 papers in two days and wrote up 192 findings from them, and every one of its 494 quotes was found word for word in the papers.
+
+So the connection nobody wrote down is what I want to fix. Anyone reading a claim, person or model, should be able to see what it rests on and how strong that was, without having to go on how sure the writing sounds.
 
 ## Other fields got here first
 
