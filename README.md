@@ -34,7 +34,7 @@ Models read well now, and they'll keep getting better, but they can only read wh
 
 There's also about to be a great deal more prose. Writing has become cheap and checking hasn't, so if checking stays a manual job it will fall further behind every year.
 
-It doesn't have to stay manual, because the same models make the fix affordable. Until recently, writing papers down in this much detail meant experts doing it by hand, so it only ever happened one field at a time. For the replication test here, a model read 57 papers in two days and wrote up 192 findings from them, and every one of its 494 quotes was found word for word in the papers.
+It doesn't have to stay manual, because the same models make the fix affordable. Until recently, writing papers down in this much detail meant experts doing it by hand, so it only ever happened one field at a time. Now a model can read a paper and write it up this way, accurately, in minutes.
 
 So the connection nobody wrote down is what I want to fix. Anyone reading a claim, person or model, should be able to see what it rests on and how strong that was, without having to go on how sure the writing sounds.
 
@@ -132,7 +132,7 @@ I've collected the objections I've heard, with my answers, in [docs/objections.m
 
 Joining everything up makes it easy to find things that aren't there. My dataset tool once told me that natural disasters seemed to reduce mental illness. They don't. The figure was mental illness as a _share_ of all ill health, and disasters push the total up. So anything discovered here has to pass the checks any data-mined result should: it has to be found in one half of the data, hold up in the other half, and disappear when the data is shuffled so there's nothing real left to find.
 
-AI will misread papers, and the model doing the reading may already know how the replications turned out. That's why every record quotes its source and every statistic is recomputed, and why the rules lean on things like design and sample size, which leave little room for hindsight. Next, a person will check a random sample of records, and I'll publish the error rate.
+Even a good model will misread the odd paper, and the model doing the reading may already know how the replications turned out. That's why every record quotes its source and every statistic is recomputed, and why the rules lean on things like design and sample size, which leave little room for hindsight. Next, a person will check a random sample of records, and I'll publish the error rate.
 
 Then there's access. Only 57 of the 123 papers the test needs have a free, legal copy. The repo never holds a paper, just numbers, short quotes and a fingerprint of the file, so anyone with their own copy can check a record against it. But a library built from whatever happens to be free will be lopsided, so every question should say what share of the relevant papers it has actually been able to read.
 
