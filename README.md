@@ -2,7 +2,7 @@
 
 _Why every research finding should carry its evidence with it, and a small working version of the idea. December 2026._
 
-You've probably heard this advice: make your hardest decisions early in the day, because willpower runs out as you use it. It sounds like settled science. Advice like that can rest on surprisingly little, and how it gets there is worth a look, because it's about to matter a lot more.
+You've probably heard this advice: make your hardest decisions early in the day, because willpower runs out as you use it. It sounds like settled science. Advice like that can rest on surprisingly little, and that's about to matter a lot more.
 
 Say a small study of 72 students finds that self-control seems to run out the more you use it. Other papers build on it, and the pattern looks something like this (the papers are made up):
 
@@ -14,17 +14,17 @@ I want every research finding written down in a way that keeps the 72 students i
 
 ## A citation is a loose promise
 
-The chain is made up, but the pattern isn't. When researchers checked citations in medical journals against the papers being cited, about a quarter got the source wrong in some way, and one in eight weren't supported by it at all (Jergas and Baethge, 2015). A third of university press releases made stronger causal claims than the paper behind them, and the news followed the press release, not the paper (Sumner et al., 2014). Not everyone inflates (journalists tend to tone certainty down; Pei and Jurgens, 2021), but nothing in a citation records how strong the original was, so nothing stops it.
+Those three papers are made up, but this happens in real ones, and it's been measured. When researchers checked citations in medical journals against the papers being cited, about a quarter got the source wrong in some way, and one in eight weren't supported by it at all (Jergas and Baethge, 2015). A third of university press releases made stronger causal claims than the paper behind them, and the news followed the press release, not the paper (Sumner et al., 2014). Not everyone inflates (journalists tend to tone certainty down; Pei and Jurgens, 2021), but nothing in a citation records how strong the original was, so nothing stops it.
 
-That's the real problem. A citation says "this is backed up by that" and nothing more. It doesn't say which sentence depends on which result, or how strong that result was in the first place.
+The problem is how little a citation carries. It says "this is backed up by that" and nothing more. It doesn't say which sentence depends on which result, or how strong that result was in the first place.
 
-It doesn't work in reverse either. When a finding fails, the papers built on it mostly don't find out. Of more than 13,000 passages citing a paper after it was retracted, about one in twenty mention the retraction (Hsiao and Schneider, 2021). In three big replication projects, the findings that failed had been cited more than the ones that held up (Serra-Garcia and Gneezy, 2021). Across 228 papers, a failed replication went with a 14% fall in citations to the original over fourteen years, which its authors read as science correcting itself (Clark, Connor and Isch, 2023). I'd call that slow.
+And when a finding fails, the papers built on it mostly don't find out. Of more than 13,000 passages citing a paper after it was retracted, about one in twenty mention the retraction (Hsiao and Schneider, 2021). In three big replication projects, the findings that failed had been cited more than the ones that held up (Serra-Garcia and Gneezy, 2021). Across 228 papers, a failed replication went with a 14% fall in citations to the original over fourteen years, which its authors read as science correcting itself (Clark, Connor and Isch, 2023). I'd call that slow.
 
-The 72 students are loosely based on a real case. Ego depletion, the idea that self-control gets used up, was one of psychology's best-known findings. A 2010 review pooled 198 published tests and found a medium-to-large effect (Hagger et al., 2010). In 2016 a preregistered replication (one whose method and analysis were made public before any data came in) ran across 23 labs and 2,141 people and found almost nothing (Hagger et al., 2016). That one is famous, so most people in the field know. What interests me is the thousands of smaller findings that never got their replication, or got one that nothing built on them ever noticed.
+The 72 students are loosely based on a real case. Ego depletion, the idea that self-control gets used up, was one of psychology's best-known findings. A 2010 review pooled 198 published tests and found a medium-to-large effect (Hagger et al., 2010). In 2016 a preregistered replication (one whose method and analysis were made public before any data came in) ran across 23 labs and 2,141 people and found almost nothing (Hagger et al., 2016). That one is famous, so most people in the field know it failed. What interests me is the thousands of smaller findings that never got their replication, or got one that nothing built on them ever noticed.
 
 And some findings were lucky to begin with. If a hundred teams test an idea that isn't true, a few will get a result by chance, and those are the ones that get published. You only see this where every study that was run is on record. Of 74 antidepressant trials registered with the US regulator, the published papers made 94% look positive; the regulator's own reviews put it at 51% (Turner et al., 2008). And 96% of ordinary psychology papers report support for their main hypothesis, against 44% of Registered Reports, where the journal agrees to publish before the results are in (Scheel et al., 2021).
 
-So a finding can be weaker than it looks in three ways a citation hides. It may have been lucky. It sounded surer every time it was repeated. And when it failed, nothing built on it found out.
+So a finding can be weaker than it looks in three ways a citation hides. It may have been lucky. It may have sounded surer each time it was repeated. And if it failed, nothing built on it found out.
 
 ## Why it matters more now
 
@@ -34,11 +34,11 @@ Models are good readers now. That doesn't help, because the trouble was never th
 
 And there's about to be far more prose. Writing is cheap now and checking isn't. If checking stays manual, it falls further behind every year.
 
-So the thing to fix is the join. A model, or a person, should be able to see what a claim rests on and how strong that was, without having to trust how sure the writing sounds.
+So the thing to fix is that missing connection. A model, or a person, should be able to see what a claim rests on and how strong that was, without having to trust how sure the writing sounds.
 
 ## Other fields solved this long ago
 
-Fields that depend on long chains of trust have each built a piece of it:
+Fields where people build on work they can't recheck themselves have each built part of the answer:
 
 | Field | What they built | The piece it matches here |
 | --- | --- | --- |
@@ -48,11 +48,11 @@ Fields that depend on long chains of trust have each built a piece of it:
 | Company accounts | Every figure traces to a source document, and US filings tag each number with a shared concept | The paper's own words next to a shared concept |
 | Medicine | GRADE: published reasons for trusting a body of evidence more or less | Confidence that comes with its reasons |
 
-Science has pieces of these, but not the join. It's harder here, too. A proof is either checked or it isn't, but a finding is only ever more or less supported: it was measured on someone, somewhere, at some point.
+Science has some of these pieces, but nothing that connects a finding to everything built on it. It's harder here, too. A proof is either checked or it isn't, but a finding is only ever more or less supported: it was measured on someone, somewhere, at some point.
 
 ## The idea
 
-Write every finding down in the same shape: what was measured, on whom, how precisely, the exact words it came from, and what's been built on it. Then how much to trust something comes from the evidence instead of from how sure the writing sounds, and when something near the bottom fails, everything above it drops too.
+Write every finding down in the same shape: what was measured, on whom, how precisely, the exact words it came from, and what's been built on it. Then how much to trust something comes from the evidence instead of from how sure the writing sounds, and when a finding fails, everything built on it drops too.
 
 It comes in three layers.
 
@@ -80,13 +80,13 @@ A real finding from the repo, trimmed:
     quote: {exact: "t(198) = 1.46, p = .146, d = 0.22"}
 ```
 
-The quote is checked word for word against the published paper, and the numbers are checked against each other. This one gets flagged: t = 1.46 with 100 people in each group gives d = 0.21, not 0.22. (d is the size of a difference in units of how much people vary; 0.2 is small, 0.5 medium.) It changes nothing, but it's exactly the kind of thing nobody checks by hand, and a machine checks every time.
+The receipt is the exact quote, checked word for word against the published paper, and the numbers are checked against each other. This one gets flagged: t = 1.46 with 100 people in each group gives d = 0.21, not 0.22. (d is the size of a difference in units of how much people vary; 0.2 is small, 0.5 medium.) It changes nothing, but it's exactly the kind of thing nobody checks by hand, and a machine checks every time.
 
 That part needs nobody's judgement: the words are in the paper and the numbers agree. The rest of a record, like what kind of study it was, is judgement, and it's recorded as such.
 
 ### 2. Links, and which findings measure the same thing
 
-A record on its own is just a tidier paper. The value is in the joins: which finding supports which conclusion, which conclusion assumes another paper's, which findings contradict each other. When several findings measure the same thing, they can also be pooled, the way a meta-analysis (a study of studies) does it.
+A record on its own is just a tidier paper. The value is in the links between records: which finding supports which conclusion, which conclusion assumes another paper's, which findings contradict each other. When several findings measure the same thing, they can also be pooled, the way a meta-analysis (a study of studies) does it.
 
 This is where it gets hard, because it comes down to words. Deciding that "willpower" in one paper and "ego strength" in another are the same thing is where the whole idea could quietly go wrong. So each record keeps the paper's own wording (`as_written`) next to the shared concept it's mapped to (`concept`), and every mapping carries its reason.
 
@@ -96,7 +96,7 @@ I came to this from a tool I've been building that looks for links between publi
 
 The third layer turns the records into a score between 0 and 1. It's the part I'd most expect others to do differently, so it's kept apart: the rules are one published file, and anyone can run their own over the same records, the way different analysts read the same company accounts.
 
-Each finding starts from how it was done. A randomised experiment starts at 0.80. An observational study trying to show a cause starts at 0.60, and one that only counts something starts at 0.80, because observing is the right way to count. Then 0.10 comes off for fewer than 100 people, and another 0.10 for not being preregistered. So Paper A, with 72 students and no preregistration, starts at 0.60. [RULES.md](RULES.md) has the rest. Then scores combine by two rules:
+Each finding starts from how it was done. A randomised experiment starts at 0.80. An observational study trying to show a cause starts at 0.60, and one that only counts something starts at 0.80, because observing is the right way to count. Then 0.10 comes off for fewer than 100 people, and another 0.10 for not being preregistered. So Paper A, with 72 students and no preregistration, starts at 0.60. [RULES.md](RULES.md) has the rest. A conclusion rests on chains of evidence, and scores combine along them by two rules:
 
 ![Two rules. A chain is only as strong as its weakest link: links scored 0.90, 0.12 and 0.80 give 0.12. Two separate chains are harder to break than one: with chain A at 0.12 and chain B at 0.50, both fail with 0.88 × 0.50 = 0.44, so at least one holds with 1 − 0.44 = 0.56.](docs/figures/scoring-rules.svg)
 
@@ -124,7 +124,7 @@ But that fix only works because someone decided, by hand, which findings answer 
 
 The idea makes three claims, and each can be tested against something already known. [docs/data.md](docs/data.md) lists the data each one needs.
 
-**Low scores should pick out findings that later fail.** FReD is a database that pairs psychology findings with attempts to replicate them. The test takes findings from it at random, records each one only from what was published before its replication, and fixes the rules before anyone looks at how the replications went. To pass, the rules have to rank the findings that held above the ones that failed, better than chance and better than ranking them by sample size alone or by p-value alone. The first run is a pilot on 63 findings whose scores come down mostly to sample size, so that's a high bar. It's also the first time the rules meet findings they weren't shaped around: I tuned them on cases whose outcomes I knew. [The plan](validation/PLAN.md) is written down before any result, the freeze's fingerprint goes on OSF so its date can't be changed, and the result goes here whichever way it comes out.
+**Low scores should pick out findings that later fail.** FReD is a database that pairs psychology findings with attempts to replicate them. The test takes findings from it at random, records each one only from what was published before its replication, and fixes the rules before anyone looks at how the replications went. To pass, the rules have to rank the findings that held above the ones that failed, better than chance and better than ranking them by sample size alone or by p-value alone. The first run is a pilot on 63 findings whose scores come down mostly to sample size, so that's a high bar. It's also the first time the rules meet findings they weren't shaped around: I tuned them on cases whose outcomes I knew. [The plan](validation/PLAN.md) is written down before any result. When the rules are fixed, a fingerprint of them goes on the Open Science Framework, where its date can't be changed, and the result goes here whichever way it comes out.
 
 **A failure should matter in proportion to what it was holding up.** Medicine is the cleanest place to test this, because a meta-analysis names every trial it rests on. When one study re-ran 3,902 meta-analyses without their retracted trials, about one in five changed direction or crossed the line for statistical significance, and the ones resting on fewer trials changed most (Xu et al., 2025). The question is whether the records alone can pick out which fifth.
 
@@ -146,7 +146,7 @@ Some things are left out on purpose. The scores are for claims, never people. Fu
 
 Quite a lot, and I've borrowed wherever I could. statcheck recomputes p-values from published statistics, scite sorts citations into ones that support or contrast, DARPA's SCORE programme scored thousands of social science claims and checked them against replications, and GRADE rates medical evidence by hand. The closest is the Cooperation Databank, which did by hand for one field what this tries to do for any: 2,636 studies and 13,959 effects in a form a machine can analyse (Spadaro et al., 2022).
 
-What's missing is the join: findings with their real dependencies, confidence that comes from the evidence and flows along them, and the whole thing tested against what replications found. Where a standard already exists I've used it ([docs/standards.md](docs/standards.md)), so anyone who disagrees with a choice is arguing with a standard they already know, not with my schema.
+What's missing is putting it all together: findings with their real dependencies, confidence that comes from the evidence and flows along them, and the whole thing tested against what replications found. Where a standard already exists I've used it ([docs/standards.md](docs/standards.md)), so anyone who disagrees with a choice is arguing with a standard they already know, not with my schema.
 
 ## Why I'm putting this out
 
