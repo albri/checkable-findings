@@ -1,7 +1,7 @@
 [project]
 name = "checkable-findings"
 version = "0.1.0"
-description = "The Checkable Findings Exchange (CFX), a proof of concept: findings with receipts, and confidence that travels."
+description = "Checkable Findings, a proof of concept: findings with receipts, and confidence that travels."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
@@ -13,7 +13,7 @@ dependencies = [
 ]
 
 [project.scripts]
-cfx = "checkable_findings.cli:main"
+checkable = "checkable_findings.cli:main"
 
 [dependency-groups]
 dev = ["pytest>=8", "scipy>=1.11"]

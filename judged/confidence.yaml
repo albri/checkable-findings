@@ -1,4 +1,4 @@
-rules: cfx
+rules: Checkable Findings
 as_of: null
 findings:
   boat2020.f1:

@@ -302,7 +302,7 @@
       "minimum": 0
     },
     "questions": {
-      "description": "Question-level evidence: the findings that answer a question are pooled (`cfx lineup`), the pool gets a certainty the GRADE way, and a conclusion that says it answers the question is supported or contradicted by it. Without this key, questions move no number.",
+      "description": "Question-level evidence: the findings that answer a question are pooled (`checkable lineup`), the pool gets a certainty the GRADE way, and a conclusion that says it answers the question is supported or contradicted by it. Without this key, questions move no number.",
       "type": "object",
       "required": [
         "not_preregistered_share",

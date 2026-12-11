@@ -207,7 +207,7 @@ def test_the_published_judgements_are_what_the_code_gives_now(tmp_path, corpus):
     assert cli.main(["--root", str(root), "confidence", "--write"]) == 0
     for name in ("confidence.yaml", "REPORT.md"):
         assert (root / "judged" / name).read_bytes() == (published / name).read_bytes(), (
-            f"{corpus}/judged/{name} is out of date: run `cfx confidence --write`")
+            f"{corpus}/judged/{name} is out of date: run `checkable confidence --write`")
 
 
 @pytest.mark.parametrize("command", [["confidence"], ["why", "hart2007.c1"]])

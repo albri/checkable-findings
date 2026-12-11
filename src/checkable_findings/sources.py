@@ -36,7 +36,7 @@ import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from pathlib import Path
 
-USER_AGENT = "cfx/0.1 (+https://github.com/albri/checkable-findings)"
+USER_AGENT = "checkable-findings/0.1 (+https://github.com/albri/checkable-findings)"
 BLOCKS = {"p", "title", "label", "caption", "list-item", "disp-quote", "tr", "td", "th", "article-title", "abstract"}
 
 

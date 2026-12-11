@@ -54,7 +54,7 @@ def test_a_source_that_is_read_but_moves_nothing():
     corpus = load(ROOT)
     assert links.readers(corpus, "carter2013") == ["lurquin2016.c2"]
     moved, conclusions, pooled = links.enters(ROOT, "carter2013")
-    lines = links.describe_enters("carter2013", "the cfx rules of 2026-12-11", moved, conclusions, pooled, links.readers(corpus, "carter2013"))
+    lines = links.describe_enters("carter2013", "the Checkable Findings rules of 2026-12-11", moved, conclusions, pooled, links.readers(corpus, "carter2013"))
     assert lines[2].startswith("Read by lurquin2016.c2, but that number doesn't move")
     assert "Line-ups" in lines  # Carter 2013's finding does line up for the broader question
 
@@ -95,7 +95,7 @@ links:
 def test_a_source_nothing_depends_on():
     moved, conclusions, pooled = links.enters(TOY, "studyr2017")
     assert moved == conclusions == pooled == []
-    lines = links.describe_enters("studyr2017", "the cfx rules of 2026-12-11", moved, conclusions, pooled)
+    lines = links.describe_enters("studyr2017", "the Checkable Findings rules of 2026-12-11", moved, conclusions, pooled)
     assert "Nothing else changes" in lines[-1]
 
 

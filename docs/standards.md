@@ -1,13 +1,13 @@
 # Standards used
 
-This proof of concept for checkable science invents as little as it can. Where
+This proof of concept invents as little as it can. Where
 an existing standard already names something, the records use that standard's
 idea, and often its words. This page lists each standard, the fields that
 follow it, and what isn't done yet.
 
 The records stay in YAML, which is easy for a person to read and correct. The
 standards come in at three points: the field names, the export
-(`cfx export`), and the identifiers that tie a record to the wider
+(`checkable export`), and the identifiers that tie a record to the wider
 world.
 
 ## The four objects
@@ -49,7 +49,7 @@ outcome.
 Each part keeps the source's own words (`as_written`) beside a shared concept
 (`concept`). A conclusion's `scope` uses the same four parts, as concepts, so
 the checker can say when a conclusion reaches beyond what its evidence
-measured. A question in `questions/` fixes a PICO, and `cfx lineup`
+measured. A question in `questions/` fixes a PICO, and `checkable lineup`
 pools the findings that match it.
 
 ## SKOS: shared concepts and how they relate
@@ -84,7 +84,7 @@ Annotation **TextQuoteSelector**:
 | `exact` | `receipt.quote.exact` |
 | `prefix`, `suffix` | `receipt.quote.prefix`, `receipt.quote.suffix` (optional, to pin down a quote that appears twice) |
 
-`cfx check` looks for every quote in the source's text, word for word.
+`checkable check` looks for every quote in the source's text, word for word.
 The `where` list (section, table and cell, figure, file) is a readable
 pointer, not a selector: it says where a person should look.
 
@@ -99,7 +99,7 @@ pointer, not a selector: it says where a person should look.
 | `prov:used` | the run's `data`: each dataset with the sha256 of the file read |
 
 Whether a person has checked a record (`checked_by_person`) has no PROV term;
-it is exported as `cfx:checkedByPerson`.
+it is exported as `cf:checkedByPerson`.
 
 ## DCAT and schema.org Dataset: datasets
 
@@ -216,7 +216,7 @@ published and cited on its own: one assertion, with where it came from and who
 recorded it, in separate named graphs.
 
 ```bash
-uv run cfx export                 # writes export/nanopubs/<id>.jsonld
+uv run checkable export                 # writes export/nanopubs/<id>.jsonld
 ```
 
 Each finding and each conclusion becomes one JSON-LD file:

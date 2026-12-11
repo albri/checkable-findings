@@ -143,7 +143,7 @@
           ]
         },
         "retrieved_by": {
-          "description": "Who downloaded it: `script` (cfx fetch or another program), `agent` (an AI agent working for a person, which may fetch items a brief routed to people) or `person` (in a browser).",
+          "description": "Who downloaded it: `script` (`checkable fetch` or another program), `agent` (an AI agent working for a person, which may fetch items a brief routed to people) or `person` (in a browser).",
           "enum": [
             "script",
             "agent",

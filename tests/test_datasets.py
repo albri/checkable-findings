@@ -197,7 +197,7 @@ def test_a_receipt_needs_a_quote_or_a_run(validators):
 
 def test_fetch_explains_datasets(capsys):
     assert cli.main(["--root", str(EXAMPLE), "fetch", "fema-nfip-claims-us-county"]) == 0
-    assert "cfx doesn't download datasets" in capsys.readouterr().out
+    assert "Checkable Findings doesn't download datasets" in capsys.readouterr().out
 
 
 # --- the gaps linkfinder listed ----------------------------------------------------

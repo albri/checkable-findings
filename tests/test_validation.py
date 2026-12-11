@@ -57,7 +57,7 @@ def test_predictions_use_only_what_came_before(root):
 
 def test_predict_refuses_a_sample_without_the_comparisons(root):
     """Otherwise the gap would first show up at scoring, once the outcomes are known."""
-    with pytest.raises(ValueError, match="cfx cases"):
+    with pytest.raises(ValueError, match="checkable cases"):
         validation.predict(root, [{**SAMPLE[0], "original_p": ""}])
 
 
@@ -73,7 +73,7 @@ def test_scoring_is_refused_before_a_freeze(root):
 
 
 def test_a_freeze_needs_the_sample(root):
-    with pytest.raises(ValueError, match="cfx cases"):
+    with pytest.raises(ValueError, match="checkable cases"):
         validation.write_freeze(root, "AB")
 
 
@@ -284,7 +284,7 @@ def test_commands(root, capsys):
     predictions = root / "validation" / "predictions.csv"
     validation.write_csv(sample, [{k: v for k, v in SAMPLE[0].items() if k != "original_n"}])
     assert cli.main(["--root", str(root), "predict", "--sample", str(sample), "--out", str(predictions)]) == 1
-    assert "cfx cases" in capsys.readouterr().err
+    assert "checkable cases" in capsys.readouterr().err
     validation.write_csv(sample, SAMPLE)
     assert cli.main(["--root", str(root), "predict", "--sample", str(sample), "--out", str(predictions)]) == 0
     outcomes = root / "validation" / "outcomes.csv"

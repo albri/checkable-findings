@@ -73,7 +73,7 @@ DECLARED = ("funding", "conflicts", "data", "code")
 
 
 def rules_label(rules: dict) -> str:
-    """How output names the rules it used: "the cfx rules of 2026-12-11"."""
+    """How output names the rules it used: "the Checkable Findings rules of 2026-12-11"."""
     return f"the {rules['name']} rules of {rules['dated']}"
 
 
@@ -786,7 +786,7 @@ def _explain_question(q: QuestionJudgement, pad: str, title: str | None) -> list
     lo, hi = q.interval
     lines = [f"{pad}{title}: the question it answers, \"{q.asks}\"" if title else f"{pad}question: \"{q.asks}\""]
     lines.append(f"{pad}  {q.k} findings pool to d = {q.d:+.2f} [{lo:+.2f}, {hi:+.2f}]: {_STANCE[q.shows]} "
-                 f"(`cfx lineup --question {q.id}`)")
+                 f"(`checkable lineup --question {q.id}`)")
     parts = [f"{q.steps[0].reason} {q.steps[0].change:.2f}"]
     parts += [st.reason if st.change == 0 else f"{st.reason} {st.change:+.2f}" for st in q.steps[1:]]
     lines.append(f"{pad}  certainty {q.certainty:.2f}: " + "; ".join(parts))

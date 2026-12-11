@@ -5,7 +5,7 @@ The order matters, and this module enforces it:
 1. **Freeze.** Record fingerprints of the rulebook, the code that applies it and
    scores it, the plan, the corpus the predictions come from and the sample,
    with a date and who agreed. Only a person can do this
-   (`cfx freeze --confirm --by NAME`).
+   (`checkable freeze --confirm --by NAME`).
 2. **Predict.** For each sampled case (an original finding and its
    replication), load the literature as it stood the year before the
    replication, without it, and record the original finding's confidence.
@@ -46,7 +46,7 @@ SAMPLE = Path("validation") / "sample.csv"
 # What a corpus's fingerprint covers: everything a prediction is made from. Folders and files that
 # aren't there are skipped; anything under a dot-folder (.cache/, the private copies) never counts.
 CORPUS_PARTS = ("sources", "extracted", "vocab", "questions", "reviews", "cases.csv", "review.csv")
-# The original's n and p from FReD, which `cfx cases` writes into the sample: the two rankings PLAN.md compares the
+# The original's n and p from FReD, which `checkable cases` writes into the sample: the two rankings PLAN.md compares the
 # rules with. `predict` copies them beside each confidence, so all three are written down before any outcome is.
 COMPARISONS = ("original_n", "original_p")
 # Recalibration's logistic fit is held this little towards zero, so it always converges.
@@ -120,12 +120,12 @@ def write_freeze(root: Path | str, by: str) -> Path:
         raise ValueError(f"{FREEZE.as_posix()} already exists. A freeze is never redone; a changed method is a new test "
                          "on a fresh draw.")
     if not (Path(root) / SAMPLE).exists():
-        raise ValueError(f"{SAMPLE.as_posix()} is missing, so there is no sample to freeze. Run `cfx cases` first.")
+        raise ValueError(f"{SAMPLE.as_posix()} is missing, so there is no sample to freeze. Run `checkable cases` first.")
     record = {**fingerprints(root), "frozen": date.today().isoformat(), "frozen_by": by,
               "statement": ("These rules, this code, this plan, this corpus and this sample were fixed before any "
                             "replication outcome in the sample was looked at.")}
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text("# Written by `cfx freeze --confirm`. Never edit; a changed method is a new test.\n"
+    path.write_text("# Written by `checkable freeze --confirm`. Never edit; a changed method is a new test.\n"
                     + yaml.safe_dump(record, sort_keys=False, allow_unicode=True, width=100), encoding="utf-8")
     return path
 
@@ -140,7 +140,7 @@ def check_freeze(root: Path | str) -> list[str]:
     record = read_freeze(root)
     if record is None:
         return [(f"the test isn't frozen (no {FREEZE.as_posix()}). A person must run "
-                 "`cfx freeze --confirm --by NAME` first.")]
+                 "`checkable freeze --confirm --by NAME` first.")]
     now = fingerprints(root)
     problems = []
     if record["rules_sha256"] != now["rules_sha256"]:
@@ -182,7 +182,7 @@ def predict(root: Path | str, sample: list[dict]) -> list[dict]:
     if missing:
         # Refused here rather than at scoring, so the gap can't first show up once outcomes exist.
         raise ValueError(f"{len(missing)} sample row{'s' if len(missing) != 1 else ''} lack the original's n or p "
-                         f"({', '.join(missing[:5])}). Rerun `cfx cases --fred <fred.csv>`, then predict.")
+                         f"({', '.join(missing[:5])}). Rerun `checkable cases --fred <fred.csv>`, then predict.")
     rules = load_rules(root)
     rules_sha, corpus_sha = _sha(rules_path(root)), corpus_fingerprint(root)
     out = []
@@ -412,7 +412,7 @@ def score(root: Path | str, predictions: list[dict], outcomes: list[dict], seed:
     lacking = [row["case"] for row in used if not all(row.get(c) for c in COMPARISONS)]
     if lacking:
         raise ValueError(f"criterion 2 can't be judged: {len(lacking)} predictions lack the original's n or p "
-                         f"({', '.join(lacking[:5])}). They should have come from `cfx cases`, through `cfx predict`.")
+                         f"({', '.join(lacking[:5])}). They should have come from `checkable cases`, through `checkable predict`.")
     p = [float(row["confidence"]) for row in used]
     y = [1 if by_case[row["case"]]["outcome"] == "success" else 0 for row in used]
     papers = [source_of(row["finding"]) for row in used]

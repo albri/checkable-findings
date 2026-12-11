@@ -1,6 +1,6 @@
-# Confidence under the cfx rules of 2026-12-11
+# Confidence under the Checkable Findings rules of 2026-12-11
 
-Written by `cfx confidence`. Don't edit by hand.
+Written by `checkable confidence`. Don't edit by hand.
 
 Each finding's steps are filed under GRADE's reasons for marking evidence down (risk of bias, inconsistency, indirectness, imprecision, publication bias). Each number also says what it couldn't take into account.
 
@@ -125,7 +125,7 @@ Each finding's steps are filed under GRADE's reasons for marking evidence down (
 
 ```text
 boat2020.c1: A 4-minute self-control task (incongruent Stroop) made people give up a wall-sit sooner than a 4-minute congruent Stroop task did.
-Confidence 0.50 under the cfx rules of 2026-12-11
+Confidence 0.50 under the Checkable Findings rules of 2026-12-11
 
 it rests on (step 1.00, default for assumes and supports):
   supports finding boat2020.f2 "Wall-sit time after a 4-minute incongruent vs a 4-minute congruent Stroop task": 0.50
@@ -140,7 +140,7 @@ it rests on (step 1.00, default for assumes and supports):
 
 ```text
 boat2020.c2: The longer people spent on the self-control task, the sooner they gave up the wall-sit afterwards.
-Confidence 0.50 under the cfx rules of 2026-12-11
+Confidence 0.50 under the Checkable Findings rules of 2026-12-11
 
 it rests on (step 1.00, default for supports):
   supports finding boat2020.f1 "Wall-sit time differed across the four first-task conditions": 0.50
@@ -158,7 +158,7 @@ it rests on (step 1.00, default for supports):
 
 ```text
 boat2020.c3: More pain and less motivation early in the wall-sit, after self-control exertion, may explain why people gave up sooner.
-Confidence 0.30 under the cfx rules of 2026-12-11
+Confidence 0.30 under the Checkable Findings rules of 2026-12-11
 
 it rests on (step 1.00, default for supports):
   supports finding boat2020.f9 "Pain 30 s into the wall-sit differed across conditions": 0.50
@@ -191,7 +191,7 @@ it rests on (step 1.00, default for supports):
 
 ```text
 carter2013.c1: For people who swished a control drink (unsweetened or sucralose-sweetened), doing two self-control tasks first did not lower their later working memory performance.
-Confidence 0.60 under the cfx rules of 2026-12-11
+Confidence 0.60 under the Checkable Findings rules of 2026-12-11
 
 it rests on (step 1.00, default for assumes and supports):
   supports finding carter2013.f1 "Working memory after two high-effort vs two low-effort tasks, unsweetened drink": 0.60
@@ -211,7 +211,7 @@ it rests on (step 1.00, default for assumes and supports):
 
 ```text
 carter2013.c2: After two self-control tasks, swishing a sucrose drink was followed by better working memory than after two easier tasks, which the authors treat as an exploratory finding.
-Confidence 0.60 under the cfx rules of 2026-12-11
+Confidence 0.60 under the Checkable Findings rules of 2026-12-11
 
 it rests on (step 1.00, default for supports):
   supports finding carter2013.f3 "Working memory after two high-effort vs two low-effort tasks, sucrose drink": 0.60
@@ -227,7 +227,7 @@ it rests on (step 1.00, default for supports):
 
 ```text
 carter2013.c3: The depletion effect, as tested by the sequential task paradigm, may not be robust, or may be much smaller than previously reported.
-Confidence 0.70 under the cfx rules of 2026-12-11
+Confidence 0.70 under the Checkable Findings rules of 2026-12-11
 
 route 'this-study' (step 1.00, default for supports):
   supports conclusion carter2013.c1 "For people who swished a control drink (unsweetened or sucralose-sweetened), doing two self-control tasks first did not lower their later working memory performance.": 0.60
@@ -274,7 +274,7 @@ route 'carter2014' (step 1.00, default for supports):
         note: The paper doesn't say whether this analysis was planned; counted as not preregistered.
       = lowest of step and premises: min(1.00, 0.70, 0.70, 0.70, 0.70) = 0.70
     route 'question depletion-performance': the question it answers, "Does exerting self-control lower performance on a later task that needs self-control?"
-      9 findings pool to d = +0.01 [-0.10, +0.12]: no reliable effect (`cfx lineup --question depletion-performance`)
+      9 findings pool to d = +0.01 [-0.10, +0.12]: no reliable effect (`checkable lineup --question depletion-performance`)
       certainty 0.50: 9 findings pooled, the weakest design a randomised experiment 0.80; 58% of the weight not preregistered -0.10; I² = 48%; 70% of the weight lines up only through a mapping held below 1 -0.10; pooled interval -0.10 to +0.12 rules out an effect of 0.2 either way; papers chosen by hand, not by a systematic search -0.10
     the routes share samples, labs or datasets, so they count once: the strongest, 0.70
   = lowest of step and premises: min(1.00, 0.70) = 0.70
@@ -282,7 +282,7 @@ route 'carter2013b' (step 1.00, default for supports):
   supports source carter2013b "Carter and McCullough (2013)": unknown
     not in the corpus yet, so it can't be counted
 route 'question depletion-performance': the question it answers, "Does exerting self-control lower performance on a later task that needs self-control?"
-  9 findings pool to d = +0.01 [-0.10, +0.12]: no reliable effect (`cfx lineup --question depletion-performance`)
+  9 findings pool to d = +0.01 [-0.10, +0.12]: no reliable effect (`checkable lineup --question depletion-performance`)
   certainty 0.50: 9 findings pooled, the weakest design a randomised experiment 0.80; 58% of the weight not preregistered -0.10; I² = 48%; 70% of the weight lines up only through a mapping held below 1 -0.10; pooled interval -0.10 to +0.12 rules out an effect of 0.2 either way; papers chosen by hand, not by a systematic search -0.10
 the routes share samples, labs or datasets, so they count once: the strongest, 0.70
 
@@ -293,7 +293,7 @@ Coverage: not read yet: Carter and McCullough (2013) [carter2013b].
 
 ```text
 carter2014.c1: Once small-study effects such as publication bias are corrected for, the published tests of ego depletion in Hagger et al.'s meta-analysis show no effect distinguishable from zero.
-Confidence 0.70 under the cfx rules of 2026-12-11
+Confidence 0.70 under the Checkable Findings rules of 2026-12-11
 
 route 'main' (step 1.00, default for assumes and supports):
   supports finding carter2014.f1 "Depletion effect corrected for small-study effects (PET), all 198 tests": 0.70
@@ -321,7 +321,7 @@ route 'subsamples' (step 1.00, default for supports):
     note: The paper doesn't say whether this analysis was planned; counted as not preregistered.
   = lowest of step and premises: min(1.00, 0.70, 0.70, 0.70, 0.70) = 0.70
 route 'question depletion-performance': the question it answers, "Does exerting self-control lower performance on a later task that needs self-control?"
-  9 findings pool to d = +0.01 [-0.10, +0.12]: no reliable effect (`cfx lineup --question depletion-performance`)
+  9 findings pool to d = +0.01 [-0.10, +0.12]: no reliable effect (`checkable lineup --question depletion-performance`)
   certainty 0.50: 9 findings pooled, the weakest design a randomised experiment 0.80; 58% of the weight not preregistered -0.10; I² = 48%; 70% of the weight lines up only through a mapping held below 1 -0.10; pooled interval -0.10 to +0.12 rules out an effect of 0.2 either way; papers chosen by hand, not by a systematic search -0.10
 the routes share samples, labs or datasets, so they count once: the strongest, 0.70
 
@@ -332,7 +332,7 @@ Coverage: not read yet: Hagger et al. (2010) [hagger2010]; not read yet: Stanley
 
 ```text
 carter2014.c2: The published studies overstate the depletion effect, most likely because of publication bias.
-Confidence 0.70 under the cfx rules of 2026-12-11
+Confidence 0.70 under the Checkable Findings rules of 2026-12-11
 
 it rests on (step 1.00, default for assumes and supports):
   supports finding carter2014.f5 "Smaller studies report bigger depletion effects (funnel plot asymmetry), all 198 tests": 0.70
@@ -358,7 +358,7 @@ Coverage: not read yet: Hagger et al. (2010) [hagger2010].
 
 ```text
 dang2018.c1: Exerting self-control lowers performance on a later self-control task by a small to medium amount, even after trim-and-fill correction for small-study bias, though these analyses are not strong enough for a firm conclusion that the effect exists.
-Confidence 0.35 under the cfx rules of 2026-12-11
+Confidence 0.35 under the Checkable Findings rules of 2026-12-11
 
 it rests on (step 1.00, default for supports):
   supports finding dang2018.f1 "Using self-control first worsens later self-control, across 142 effects": 0.70
@@ -371,7 +371,7 @@ it rests on (step 1.00, default for supports):
   = lowest of step and premises: min(1.00, 0.70, 0.70) = 0.70
 it says the effect is real, but the findings that answer the question show no reliable effect:
   question: "Does exerting self-control lower performance on a later task that needs self-control?"
-    9 findings pool to d = +0.01 [-0.10, +0.12]: no reliable effect (`cfx lineup --question depletion-performance`)
+    9 findings pool to d = +0.01 [-0.10, +0.12]: no reliable effect (`checkable lineup --question depletion-performance`)
     certainty 0.50: 9 findings pooled, the weakest design a randomised experiment 0.80; 58% of the weight not preregistered -0.10; I² = 48%; 70% of the weight lines up only through a mapping held below 1 -0.10; pooled interval -0.10 to +0.12 rules out an effect of 0.2 either way; papers chosen by hand, not by a systematic search -0.10
   × (1 − 0.50)
 = 0.35
@@ -380,7 +380,7 @@ it says the effect is real, but the findings that answer the question show no re
 
 ```text
 dang2018.c2: Watching a video while ignoring words on screen (the attention video task) does not reliably deplete self-control.
-Confidence 0.70 under the cfx rules of 2026-12-11
+Confidence 0.70 under the Checkable Findings rules of 2026-12-11
 
 it rests on (step 1.00, default for supports):
   supports finding dang2018.f5 "Attention video's effect is no longer significant after trim-and-fill correction": 0.70
@@ -392,7 +392,7 @@ it rests on (step 1.00, default for supports):
 
 ```text
 lurquin2016.c1: People told to ignore on-screen words did no worse on a later working memory task than people who watched normally, even allowing for moderators.
-Confidence 0.80 under the cfx rules of 2026-12-11
+Confidence 0.80 under the Checkable Findings rules of 2026-12-11
 
 it rests on (step 1.00, default for assumes and supports):
   supports finding lurquin2016.f1 "Working memory after ignoring words vs watching normally": 0.80
@@ -421,7 +421,7 @@ Coverage: not read yet: The working memory task (OSPAN) is a fair measure of sel
 
 ```text
 lurquin2016.c2: Ego depletion may not be a reliable effect.
-Confidence 0.80 under the cfx rules of 2026-12-11
+Confidence 0.80 under the Checkable Findings rules of 2026-12-11
 
 route 'this-study' (step 1.00, default for supports):
   supports conclusion lurquin2016.c1 "People told to ignore on-screen words did no worse on a later working memory task than people who watched normally, even allowing for moderators.": 0.80
@@ -517,7 +517,7 @@ route 'carter2014' (step 1.00, default for supports):
         note: The paper doesn't say whether this analysis was planned; counted as not preregistered.
       = lowest of step and premises: min(1.00, 0.70, 0.70, 0.70, 0.70) = 0.70
     route 'question depletion-performance': the question it answers, "Does exerting self-control lower performance on a later task that needs self-control?"
-      9 findings pool to d = +0.01 [-0.10, +0.12]: no reliable effect (`cfx lineup --question depletion-performance`)
+      9 findings pool to d = +0.01 [-0.10, +0.12]: no reliable effect (`checkable lineup --question depletion-performance`)
       certainty 0.50: 9 findings pooled, the weakest design a randomised experiment 0.80; 58% of the weight not preregistered -0.10; I² = 48%; 70% of the weight lines up only through a mapping held below 1 -0.10; pooled interval -0.10 to +0.12 rules out an effect of 0.2 either way; papers chosen by hand, not by a systematic search -0.10
     the routes share samples, labs or datasets, so they count once: the strongest, 0.70
   = lowest of step and premises: min(1.00, 0.70) = 0.70
@@ -525,7 +525,7 @@ route 'carter2015' (step 1.00, default for supports):
   supports source carter2015 "Carter et al. (2015)": unknown
     not in the corpus yet, so it can't be counted
 route 'question depletion-performance': the question it answers, "Does exerting self-control lower performance on a later task that needs self-control?"
-  9 findings pool to d = +0.01 [-0.10, +0.12]: no reliable effect (`cfx lineup --question depletion-performance`)
+  9 findings pool to d = +0.01 [-0.10, +0.12]: no reliable effect (`checkable lineup --question depletion-performance`)
   certainty 0.50: 9 findings pooled, the weakest design a randomised experiment 0.80; 58% of the weight not preregistered -0.10; I² = 48%; 70% of the weight lines up only through a mapping held below 1 -0.10; pooled interval -0.10 to +0.12 rules out an effect of 0.2 either way; papers chosen by hand, not by a systematic search -0.10
 the routes share samples, labs or datasets, so they count once: the strongest, 0.80
 
@@ -536,7 +536,7 @@ Coverage: not read yet: Carter et al. (2015) [carter2015].
 
 ```text
 lurquin2016.c3: Many people told to ignore the words didn't fully, and many in the comparison group tried to ignore them anyway, which blurs the line between the two conditions.
-Confidence 0.50 under the cfx rules of 2026-12-11
+Confidence 0.50 under the Checkable Findings rules of 2026-12-11
 
 it rests on (step 1.00, default for supports):
   supports finding lurquin2016.f14 "Memory for the on-screen words, by condition": 0.80
@@ -556,7 +556,7 @@ it rests on (step 1.00, default for supports):
 
 ```text
 lurquin2016.c4: The working memory task (OSPAN) is a fair measure of self-control.
-Confidence unknown under the cfx rules of 2026-12-11
+Confidence unknown under the Checkable Findings rules of 2026-12-11
 
 route 'schmeichel2007' (step 1.00, default for supports):
   supports source schmeichel2007 "Schmeichel (2007)": unknown
@@ -574,7 +574,7 @@ Coverage: not read yet: Schmeichel (2007) [schmeichel2007]; not read yet: Healey
 
 ```text
 vadillo2018.c1: In more than 2000 Many Labs 3 participants, doing a short Stroop task before unsolvable anagrams did not make people give up on the anagrams any sooner.
-Confidence 0.70 under the cfx rules of 2026-12-11
+Confidence 0.70 under the Checkable Findings rules of 2026-12-11
 
 it rests on (step 1.00, default for supports):
   supports finding vadillo2018.f1 "Persistence on unsolvable anagrams after a short Stroop task vs before it": 0.70
@@ -590,7 +590,7 @@ it rests on (step 1.00, default for supports):
 
 ```text
 vadillo2018.c2: Ego depletion may not be a real effect.
-Confidence 0.70 under the cfx rules of 2026-12-11
+Confidence 0.70 under the Checkable Findings rules of 2026-12-11
 
 route 'this-study' (step 1.00, default for supports):
   supports conclusion vadillo2018.c1 "In more than 2000 Many Labs 3 participants, doing a short Stroop task before unsolvable anagrams did not make people give up on the anagrams any sooner.": 0.70
@@ -632,7 +632,7 @@ route 'carter2015' (step 1.00, default for supports):
   supports source carter2015 "Carter et al. (2015)": unknown
     not in the corpus yet, so it can't be counted
 route 'question depletion-performance': the question it answers, "Does exerting self-control lower performance on a later task that needs self-control?"
-  9 findings pool to d = +0.01 [-0.10, +0.12]: no reliable effect (`cfx lineup --question depletion-performance`)
+  9 findings pool to d = +0.01 [-0.10, +0.12]: no reliable effect (`checkable lineup --question depletion-performance`)
   certainty 0.50: 9 findings pooled, the weakest design a randomised experiment 0.80; 58% of the weight not preregistered -0.10; I² = 48%; 70% of the weight lines up only through a mapping held below 1 -0.10; pooled interval -0.10 to +0.12 rules out an effect of 0.2 either way; papers chosen by hand, not by a systematic search -0.10
 the routes share samples, labs or datasets, so they count once: the strongest, 0.70
 
@@ -643,7 +643,7 @@ Coverage: not read yet: Hagger et al. (2016) [hagger2016]; not read yet: Carter 
 
 ```text
 vadillo2018.c3: Persistence on impossible anagrams or puzzles may not be a sensitive measure of ego depletion.
-Confidence 0.70 under the cfx rules of 2026-12-11
+Confidence 0.70 under the Checkable Findings rules of 2026-12-11
 
 route 'this-study' (step 1.00, default for supports):
   supports finding vadillo2018.f4 "Doing the anagrams later in the session lowered persistence slightly": 0.70
@@ -663,14 +663,14 @@ Coverage: not read yet: Carter et al. (2015) [carter2015].
 
 ```text
 vohs2021.c1: In the preregistered tests, using self-control on a first task did not worsen self-control on a later task, so ego depletion is not as reliable or robust as previously assumed.
-Confidence 0.80 under the cfx rules of 2026-12-11
+Confidence 0.80 under the Checkable Findings rules of 2026-12-11
 
 route 'main' (step 1.00, default for supports):
   supports finding vohs2021.f1 "Across 36 labs, a depleting first task barely changed later self-control performance": 0.80
     base 0.80: randomised experiment 0.80; 2461 people, interval 0.16 wide: precise enough; preregistered
   = lowest of step and premises: min(1.00, 0.80) = 0.80
 route 'question depletion-performance': the question it answers, "Does exerting self-control lower performance on a later task that needs self-control?"
-  9 findings pool to d = +0.01 [-0.10, +0.12]: no reliable effect (`cfx lineup --question depletion-performance`)
+  9 findings pool to d = +0.01 [-0.10, +0.12]: no reliable effect (`checkable lineup --question depletion-performance`)
   certainty 0.50: 9 findings pooled, the weakest design a randomised experiment 0.80; 58% of the weight not preregistered -0.10; I² = 48%; 70% of the weight lines up only through a mapping held below 1 -0.10; pooled interval -0.10 to +0.12 rules out an effect of 0.2 either way; papers chosen by hand, not by a systematic search -0.10
 the routes share samples, labs or datasets, so they count once: the strongest, 0.80
 
@@ -679,7 +679,7 @@ Note: Some routes share a sample, lab or dataset, so they count once.
 
 ```text
 vohs2021.c2: Taken with two other multilab tests, the ego depletion effect is likely small, and may be zero.
-Confidence 0.80 under the cfx rules of 2026-12-11
+Confidence 0.80 under the Checkable Findings rules of 2026-12-11
 
 route 'this-study' (step 1.00, default for supports):
   supports finding vohs2021.f1 "Across 36 labs, a depleting first task barely changed later self-control performance": 0.80
@@ -692,7 +692,7 @@ route 'dang2021' (step 1.00, default for supports):
   supports source dang2021 "Dang et al. (2021)": unknown
     not in the corpus yet, so it can't be counted
 route 'question depletion-performance': the question it answers, "Does exerting self-control lower performance on a later task that needs self-control?"
-  9 findings pool to d = +0.01 [-0.10, +0.12]: no reliable effect (`cfx lineup --question depletion-performance`)
+  9 findings pool to d = +0.01 [-0.10, +0.12]: no reliable effect (`checkable lineup --question depletion-performance`)
   certainty 0.50: 9 findings pooled, the weakest design a randomised experiment 0.80; 58% of the weight not preregistered -0.10; I² = 48%; 70% of the weight lines up only through a mapping held below 1 -0.10; pooled interval -0.10 to +0.12 rules out an effect of 0.2 either way; papers chosen by hand, not by a systematic search -0.10
 the routes share samples, labs or datasets, so they count once: the strongest, 0.80
 
@@ -703,7 +703,7 @@ Coverage: not read yet: Hagger et al. (2016) [hagger2016]; not read yet: Dang et
 
 ```text
 xu2014.c1: In four studies, a hard letter-crossing task did not lower later handgrip persistence or Stroop performance compared with an easy version, in community adults or young adults.
-Confidence 0.50 under the cfx rules of 2026-12-11
+Confidence 0.50 under the Checkable Findings rules of 2026-12-11
 
 it rests on (step 1.00, default for supports):
   supports finding xu2014.f1 "Handgrip persistence after the hard vs easy letter-crossing task, community adults": 0.60
@@ -732,7 +732,7 @@ Flag (scope: outcome): The conclusion is about how well someone does on a later 
 
 ```text
 xu2014.c2: Depletion may have more limited effects than published studies imply, perhaps partly because of publication bias.
-Confidence 0.79 under the cfx rules of 2026-12-11
+Confidence 0.79 under the Checkable Findings rules of 2026-12-11
 
 route 'this-study' (step 1.00, default for supports):
   supports conclusion xu2014.c1 "In four studies, a hard letter-crossing task did not lower later handgrip persistence or Stroop performance compared with an easy version, in community adults or young adults.": 0.50

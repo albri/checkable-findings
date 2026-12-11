@@ -85,7 +85,7 @@ def old_root(tmp_path):
 
 def test_the_old_shape_is_refused_with_a_pointer(old_root):
     problems = load(old_root).problems
-    assert any("run `cfx upgrade`" in p for p in problems)
+    assert any("run `checkable upgrade`" in p for p in problems)
 
 
 def test_upgrade_moves_everything_to_four_objects(old_root):
@@ -151,13 +151,13 @@ def test_nanopublications(tmp_path):
     [head] = graphs["sub:Head"]
     assert head["@type"] == "np:Nanopublication" and head["np:hasAssertion"] == {"@id": "sub:assertion"}
     [finding] = graphs["sub:assertion"]
-    assert finding["@type"] == "cfx:Finding" and finding["cfx:estimate"]["cfx:valueAsPrinted"] == "0.78"
+    assert finding["@type"] == "cf:Finding" and finding["cf:estimate"]["cf:valueAsPrinted"] == "0.78"
     [prov] = graphs["sub:provenance"]
     assert prov["oa:hasTarget"]["oa:hasSelector"] == {"@type": "oa:TextQuoteSelector", "oa:exact": "gave up sooner"}
     conclusion = json.loads((tmp_path / "studyr2017.c1.jsonld").read_text())
     [node] = next(g["@graph"] for g in conclusion["@graph"] if g["@id"] == "sub:assertion")
-    assert node["cfx:supportedBy"] == [{"@id": "item:studyr2017.f1"}]
-    assert node["cfx:assumes"] == [{"@id": "item:studyp2014.c1"}]
+    assert node["cf:supportedBy"] == [{"@id": "item:studyr2017.f1"}]
+    assert node["cf:assumes"] == [{"@id": "item:studyp2014.c1"}]
 
 
 def test_a_page_that_changes_on_every_download_is_fingerprinted_by_its_text(tmp_path):

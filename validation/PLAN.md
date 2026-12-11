@@ -3,7 +3,7 @@
 Status: **written before any prediction was made or any outcome read.** This
 run is a pilot; a larger confirmatory draw follows (see "What happens
 afterwards"). The plan is frozen when Alex Bristow says the method is settled,
-by running `cfx freeze --confirm --by "Alex Bristow"`. That writes
+by running `checkable freeze --confirm --by "Alex Bristow"`. That writes
 `validation/freeze.yaml`, which records the date and fingerprints the
 rulebook, the code that applies and scores it, this file, the corpus the
 predictions come from (`validation/corpus/`) and the sample
@@ -11,7 +11,7 @@ predictions come from (`validation/corpus/`) and the sample
 controls, so its sha256 is also posted on OSF when it's written, which gives
 the freeze a date nobody can change afterwards. While that record exists and still matches, none of
 them can change without starting again on a fresh draw. Until it exists,
-`cfx score` refuses to run, and nobody reads a replication outcome.
+`checkable score` refuses to run, and nobody reads a replication outcome.
 
 ## The question
 
@@ -110,7 +110,7 @@ write.csv(outcomes, "validation/outcomes.csv", row.names = FALSE)
    FReD lists, so its numbers can be checked against the paper's words;
    `validation/corpus/cases.csv` gives each case's status and reason.
 
-**How the draw was done (10 December 2026).** `cfx draw` drew from FReD
+**How the draw was done (10 December 2026).** `checkable draw` drew from FReD
 2026.11.2 (Zenodo record 24475962). `validation/sample.yaml` records the file's
 sha256, the counts at each step and the 150 findings.
 
@@ -135,7 +135,7 @@ sha256, the counts at each step and the 150 findings.
 
 **The readable findings against the rest of the draw.** Only findings whose
 original could be read are scored, and free copies are commoner for some
-papers than others. So `cfx cases` compares the readable findings with the
+papers than others. So `checkable cases` compares the readable findings with the
 rest of the draw on what FReD records of the original: its n, its p (worked out
 as the draw did) and its year. No outcome column is read. On 11 December 2026,
 with 63 findings readable and 87 not:
@@ -149,7 +149,7 @@ with 63 findings readable and 87 not:
 The readable findings are much the same size, a little less significant, and
 newer: free copies are commoner for recent papers. If newer findings replicate
 differently, the pilot's result may not carry over to the whole draw.
-`cfx cases` reruns the comparison on the final set before the freeze, and it is
+`checkable cases` reruns the comparison on the final set before the freeze, and it is
 reported with the scores.
 
 ## What is predicted
@@ -159,7 +159,7 @@ reported with the scores.
 - **Its prediction is the finding's confidence under the frozen rules**, after
   contradictions. The literature is taken as of the year before the
   replication was published (`--as-of`), with the replication itself left out.
-- `cfx predict` writes these predictions to a file, and stamps each one with
+- `checkable predict` writes these predictions to a file, and stamps each one with
   the fingerprints of the rules and the corpus it used. It never reads
   outcomes.
 
@@ -177,7 +177,7 @@ reported with the scores.
 
 ## How it is scored
 
-All of these are computed by `cfx score`, which refuses to run unless the
+All of these are computed by `checkable score`, which refuses to run unless the
 freeze record still matches, every prediction was made under the frozen rules
 from the frozen corpus, and the predictions cover exactly the frozen sample.
 Every interval is a 95% bootstrap interval from 2,000 resamples (seed 1) that
@@ -205,8 +205,8 @@ doesn't treat them as ones.
   bound, such as p < .001, and 2 are blank, so it can't rank them.
 
 Both come from the original study's columns, which the draw already reads, so
-no replication column is opened for them. `cfx cases` writes them into
-`validation/sample.csv`, and `cfx predict` copies them beside each confidence,
+no replication column is opened for them. `checkable cases` writes them into
+`validation/sample.csv`, and `checkable predict` copies them beside each confidence,
 so all three rankings are written down before any outcome is read. Each is
 scored by its AUC on the same cases, and the gap between the rules' AUC and
 each comparison's gets its own interval.
@@ -220,7 +220,7 @@ The rules pass the pilot only if **both** of these hold:
    cases. Equal is not above.
 
 Anything else is a fail, reported the same way, with the same table.
-`cfx score` prints both criteria and the verdict. The code that decides is in
+`checkable score` prints both criteria and the verdict. The code that decides is in
 `validation.py`, which the freeze pins.
 
 Whether the rules add to each comparison beyond chance is reported too, from
@@ -319,7 +319,7 @@ and are tested only there.
    2026). Under 100 readable findings means reporting that, not topping up from a
    second draw (see "The draw" above).*
 2. Extract the original papers into the corpus, then review them
-   (`cfx review`). *Extracted 10 December 2026, into
+   (`checkable review`). *Extracted 10 December 2026, into
    `validation/corpus/` (its own corpus). W068 (`tullis2011`) arrived on
    11 December and was extracted the same way and blind; both its cases are
    readable. 63 of the 68 findings collected are readable;
@@ -327,7 +327,7 @@ and are tested only there.
    none.*
 
    **Review by a person.** Alex Bristow reviews 18 cases before the freeze
-   (`cfx --root validation/corpus review <source> --by AB`), listed in
+   (`checkable --root validation/corpus review <source> --by AB`), listed in
    `validation/corpus/review.csv`:
    - the 8 cases that are uncertain matches or not readable: P1-014, P1-016,
      P1-025, P1-072, P1-135, P1-136, P1-142, P1-145;
@@ -338,14 +338,14 @@ and are tested only there.
    Cases extracted from originals that arrive before the freeze join the
    review if they are uncertain or not readable. The random ten aren't
    redrawn.
-3. `cfx cases --fred .cache/fred/2026.11.2/fred.csv` writes
+3. `checkable cases --fred .cache/fred/2026.11.2/fred.csv` writes
    `validation/sample.csv`: each readable case's finding, its replication's
    year (FReD's `year_r`, read only to date the prediction), and the original's
    n and p for the comparisons. It also prints the readable findings against
    the rest. Rerun it after the last extraction.
 4. **Freeze**, when Alex says the method is settled:
-   `cfx freeze --confirm --by "Alex Bristow"`.
-5. `cfx --root validation/corpus predict --sample validation/sample.csv --out validation/predictions.csv`
+   `checkable freeze --confirm --by "Alex Bristow"`.
+5. `checkable --root validation/corpus predict --sample validation/sample.csv --out validation/predictions.csv`
 6. Only now compute the outcomes, with the R commands under "Where the
    outcomes come from", into `validation/outcomes.csv`.
-7. `cfx score --outcomes validation/outcomes.csv`
+7. `checkable score --outcomes validation/outcomes.csv`

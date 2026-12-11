@@ -1,24 +1,25 @@
 """Check what scientific conclusions stand on.
 
-  cfx fetch <source>       download a source's files and confirm their fingerprints
-  cfx check                recompute what sources report; write judged/checks.yaml
-  cfx confidence           confidence under the rulebook; write judged/
-  cfx why <conclusion>     the chain that sets one conclusion's confidence
-  cfx lineup               pool findings that estimate the same thing (random effects)
-  cfx links [<source>]     links between sources, and which of them count
-  cfx enters <source>      what changes when one source enters the corpus
-  cfx review <source>      a person confirms or corrects each extracted card
-  cfx upgrade              move records in the first shape to findings, conclusions and links
-  cfx export               write each finding and conclusion as a nanopublication (JSON-LD)
-  cfx draw                 draw the validation sample from FReD (no outcomes read)
-  cfx freeze               show (or, with --confirm, record) the fingerprints that fix the replication test
-  cfx predict              confidence for sampled findings, as of the year before each replication
-  cfx score                compare predictions with replication outcomes (only after a freeze)
+  checkable fetch <source>       download a source's files and confirm their fingerprints
+  checkable check                recompute what sources report; write judged/checks.yaml
+  checkable confidence           confidence under the rulebook; write judged/
+  checkable why <conclusion>     the chain that sets one conclusion's confidence
+  checkable lineup               pool findings that estimate the same thing (random effects)
+  checkable links [<source>]     links between sources, and which of them count
+  checkable enters <source>      what changes when one source enters the corpus
+  checkable review <source>      a person confirms or corrects each extracted card
+  checkable upgrade              move records in the first shape to findings, conclusions and links
+  checkable export               write each finding and conclusion as a nanopublication (JSON-LD)
+  checkable draw                 draw the validation sample from FReD (no outcomes read)
+  checkable freeze               show (or, with --confirm, record) the fingerprints that fix the replication test
+  checkable predict              confidence for sampled findings, as of the year before each replication
+  checkable score                compare predictions with replication outcomes (only after a freeze)
 """
 
 from __future__ import annotations
 
 import argparse
+import re
 import sys
 from collections import Counter
 from pathlib import Path
@@ -73,7 +74,7 @@ def cmd_fetch(args) -> int:
         print(f"No valid sources/{args.paper}/source.yaml", file=sys.stderr)
         return 1
     if source["kind"] == "dataset":
-        print(f"{args.paper} is a dataset. cfx doesn't download datasets: the tool that built the file does "
+        print(f"{args.paper} is a dataset. Checkable Findings doesn't download datasets: the tool that built the file does "
               f"(see each file's script). To confirm a copy is the same file, compare `shasum -a 256 FILE` with "
               f"the sha256 in sources/{args.paper}/source.yaml.")
         return 0
@@ -101,7 +102,7 @@ def cmd_check(args) -> int:
         if available:
             print(f"  quotes: {found} of {total} found in {source}'s text")
         else:
-            print(f"  quotes: not checked for {source} (run `cfx fetch {source}` first)")
+            print(f"  quotes: not checked for {source} (run `checkable fetch {source}` first)")
     print()
     for r in check_results:
         if r.status == "ok" and not args.all:
@@ -123,9 +124,9 @@ def cmd_check(args) -> int:
 
 
 def _judged_folder(args, rules: dict) -> Path:
-    """Where --write puts confidence: judged/ for the rulebook, judged/<name>/ for a rule file of someone's own."""
+    """Where --write puts confidence: judged/ for the rulebook, judged/<name>/ (as a slug) for a rule file of someone's own."""
     folder = Path(args.root) / "judged"
-    return folder if is_rulebook(args.root, args.rules) else folder / rules["name"]
+    return folder if is_rulebook(args.root, args.rules) else folder / re.sub(r"[^a-z0-9]+", "-", rules["name"].lower()).strip("-")
 
 
 def _judge(args) -> tuple[Corpus, confidence.Judgement, list[checks.CheckResult]] | None:
@@ -145,7 +146,7 @@ def _report(corpus: Corpus, judgement: confidence.Judgement, check_results: list
     lines = [
         f"# Confidence under {confidence.rules_label(rules)}",
         "",
-        "Written by `cfx confidence`. Don't edit by hand." + (f" Literature as of {as_of}." if as_of else ""),
+        "Written by `checkable confidence`. Don't edit by hand." + (f" Literature as of {as_of}." if as_of else ""),
         "",
         ("Each finding's steps are filed under GRADE's reasons for marking evidence down (risk of bias, "
          "inconsistency, indirectness, imprecision, publication bias). Each number also says what it couldn't take "
@@ -293,7 +294,7 @@ def cmd_enters(args) -> int:
     if args.write:
         out = _judged_folder(args, rules) / f"enters-{args.source}.md"
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text("# " + lines[0] + "\n\nWritten by `cfx enters`. Don't edit by hand.\n\n```text\n"
+        out.write_text("# " + lines[0] + "\n\nWritten by `checkable enters`. Don't edit by hand.\n\n```text\n"
                        + "\n".join(lines[2:]) + "\n```\n", encoding="utf-8")
         print(f"\nWrote {out.relative_to(args.root)}")
     return 0
@@ -328,7 +329,7 @@ def cmd_upgrade(args) -> int:
     for path in changed:
         print(f"  {path}")
     if not args.dry_run:
-        print("Run `cfx check` to confirm the result.")
+        print("Run `checkable check` to confirm the result.")
     return 0
 
 
@@ -445,7 +446,7 @@ def cmd_draw(args) -> int:
     print(yaml.safe_dump(payload["draw"]["counts"], sort_keys=False, width=100))
     if args.write:
         out = Path(args.root) / "validation" / "sample.yaml"
-        out.write_text("# Written by `cfx draw`. Don't edit by hand. No replication outcome is in this file.\n"
+        out.write_text("# Written by `checkable draw`. Don't edit by hand. No replication outcome is in this file.\n"
                        + yaml.safe_dump(payload, sort_keys=False, allow_unicode=True, width=110), encoding="utf-8")
         print(f"Wrote {len(drawn)} findings to {out}")
     return 0
@@ -511,7 +512,7 @@ def cmd_score(args) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(prog="cfx", description=__doc__,
+    parser = argparse.ArgumentParser(prog="checkable", description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--root", default=".", help="the corpus folder (default: here)")
     sub = parser.add_subparsers(dest="command", required=True)

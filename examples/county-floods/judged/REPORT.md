@@ -1,6 +1,6 @@
-# Confidence under the cfx rules of 2026-12-11
+# Confidence under the Checkable Findings rules of 2026-12-11
 
-Written by `cfx confidence`. Don't edit by hand.
+Written by `checkable confidence`. Don't edit by hand.
 
 Each finding's steps are filed under GRADE's reasons for marking evidence down (risk of bias, inconsistency, indirectness, imprecision, publication bias). Each number also says what it couldn't take into account.
 
@@ -20,7 +20,7 @@ Each finding's steps are filed under GRADE's reasons for marking evidence down (
 
 ```text
 linkfinder-r2-us-county.c1: In US counties, months when a county's Wikipedia article gets more views than usual tend to be months with more flood insurance claims than usual.
-Confidence 0.30 under the cfx rules of 2026-12-11
+Confidence 0.30 under the Checkable Findings rules of 2026-12-11
 
 it rests on (step 1.00, default for supports):
   supports finding linkfinder-r2-us-county.f1 "County pageviews and flood claims rise together in the same month": 0.30

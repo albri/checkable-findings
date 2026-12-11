@@ -27,7 +27,7 @@ CONTEXT = {
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
     "skos": "http://www.w3.org/2004/02/skos/core#",
     "xsd": "http://www.w3.org/2001/XMLSchema#",
-    "cfx": BASE + "terms#",
+    "cf": BASE + "terms#",
     "item": BASE + "item/",
     "concept": BASE + "concept/",
 }
@@ -55,41 +55,41 @@ def _concept(corpus: Corpus, concept_id: str) -> dict:
 
 
 def _finding(corpus: Corpus, finding: dict) -> list[dict]:
-    node: dict = {"@id": "item:" + finding["id"], "@type": "cfx:Finding", "rdfs:label": finding["label"]}
+    node: dict = {"@id": "item:" + finding["id"], "@type": "cf:Finding", "rdfs:label": finding["label"]}
     for part, words in finding["estimand"].items():  # PICO
-        entry: dict = {"cfx:asWritten": words["as_written"]}
+        entry: dict = {"cf:asWritten": words["as_written"]}
         if words.get("concept"):
-            entry["cfx:concept"] = _concept(corpus, words["concept"])
-        node["cfx:" + part] = entry
+            entry["cf:concept"] = _concept(corpus, words["concept"])
+        node["cf:" + part] = entry
     sample = corpus.samples[finding["sample"]]
-    node["cfx:sampleSize"] = {"@value": sample["n"], "@type": "xsd:integer"}
-    node["cfx:design"] = finding["design"]["kind"]
-    node["cfx:preregistered"] = str(finding["design"]["preregistered"]).lower()
+    node["cf:sampleSize"] = {"@value": sample["n"], "@type": "xsd:integer"}
+    node["cf:design"] = finding["design"]["kind"]
+    node["cf:preregistered"] = str(finding["design"]["preregistered"]).lower()
     est = finding.get("estimate")
     if est:
-        estimate = {"cfx:measure": est["measure"], "cfx:valueAsPrinted": est["value"]}
+        estimate = {"cf:measure": est["measure"], "cf:valueAsPrinted": est["value"]}
         if "interval" in est:
-            estimate["cfx:intervalAsPrinted"] = " to ".join(est["interval"])
+            estimate["cf:intervalAsPrinted"] = " to ".join(est["interval"])
         if "direction" in est:
-            estimate["cfx:direction"] = est["direction"]
-        node["cfx:estimate"] = estimate
+            estimate["cf:direction"] = est["direction"]
+        node["cf:estimate"] = estimate
     test = finding.get("test")
     if test and test.get("kind") != "none":
-        node["cfx:test"] = {"cfx:kind": test["kind"], "cfx:pAsPrinted": test["p"],
-                           **({"cfx:statisticAsPrinted": test["statistic"]} if "statistic" in test else {})}
+        node["cf:test"] = {"cf:kind": test["kind"], "cf:pAsPrinted": test["p"],
+                           **({"cf:statisticAsPrinted": test["statistic"]} if "statistic" in test else {})}
     return [node]
 
 
 def _conclusion(corpus: Corpus, conclusion: dict) -> list[dict]:
-    node: dict = {"@id": "item:" + conclusion["id"], "@type": "cfx:Conclusion", "rdfs:label": conclusion["says"]}
+    node: dict = {"@id": "item:" + conclusion["id"], "@type": "cf:Conclusion", "rdfs:label": conclusion["says"]}
     if conclusion.get("hedged"):
-        node["cfx:hedged"] = True
+        node["cf:hedged"] = True
     for part, concept_id in (conclusion.get("scope") or {}).items():
-        node["cfx:scope" + part.capitalize()] = _concept(corpus, concept_id)
+        node["cf:scope" + part.capitalize()] = _concept(corpus, concept_id)
     premises = [p for p in corpus.premises(conclusion["id"]) if p.role in PREMISE_ROLES]
     for p in premises:
         target = "item:" + p.id if "." in p.id else _source_iri(corpus, p.id)
-        node.setdefault("cfx:" + ("supportedBy" if p.role == "supports" else p.role), []).append(_ref(target))
+        node.setdefault("cf:" + ("supportedBy" if p.role == "supports" else p.role), []).append(_ref(target))
     return [node]
 
 
@@ -106,9 +106,9 @@ def _provenance(corpus: Corpus, item: dict) -> list[dict]:
         run = receipt["run"]
         node["prov:wasGeneratedBy"] = {
             "@type": "prov:Activity", "rdfs:label": run["command"],
-            "prov:used": [{"@id": BASE + "source/" + d["source"], **({"cfx:sha256": d["sha256"]} if d.get("sha256") else {})}
+            "prov:used": [{"@id": BASE + "source/" + d["source"], **({"cf:sha256": d["sha256"]} if d.get("sha256") else {})}
                           for d in run["data"]]}
-    node["cfx:checkedByPerson"] = bool(receipt.get("checked_by_person", data["extracted"]["checked_by_person"]))
+    node["cf:checkedByPerson"] = bool(receipt.get("checked_by_person", data["extracted"]["checked_by_person"]))
     return [node]
 
 

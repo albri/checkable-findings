@@ -2,7 +2,7 @@
 # one and what it does to the corpus. It can still change until the replication
 # test is frozen (validation/PLAN.md); after that, a change means a new file and
 # a new test.
-name: cfx
+name: Checkable Findings
 dated: 2026-12-11
 
 # 1. A finding's confidence starts from how it was produced...
@@ -132,7 +132,7 @@ indirectness:
 routes_add_up_to: 0.10
 
 # Question-level evidence. The findings that answer a question are pooled
-# (`cfx lineup`) and the pool gets a certainty the GRADE way: it starts where
+# (`checkable lineup`) and the pool gets a certainty the GRADE way: it starts where
 # its findings' design starts, then steps down for each of GRADE's reasons. A
 # conclusion that says it answers the question (`answers:`) is then supported
 # by the pool when they agree, as one more route, or contradicted by it when

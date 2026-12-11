@@ -1,6 +1,6 @@
-# Checkable science
+# Checkable Findings
 
-_The thinking behind the Checkable Findings Exchange (CFX), and a small working version of it. December 2026._
+_Why every research finding should carry its evidence with it, and a small working version of the idea. December 2026._
 
 You've probably heard this advice: make your hardest decisions early in the day, because willpower runs out as you use it. It sounds like settled science. Advice like that can rest on surprisingly little, and how it gets there is worth a look, because it's about to matter a lot more.
 

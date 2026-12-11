@@ -1,1 +1,1 @@
-"""The Checkable Findings Exchange (CFX): check what scientific claims stand on."""
+"""Checkable Findings: check what scientific claims stand on."""

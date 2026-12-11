@@ -68,13 +68,13 @@ def test_confidence_for_lurquin2016(corpus, check_results):
     assert len(waiting) == 2  # the two contradictions wait for Schmeichel (2007) and Healey et al. (2011)
 
 
-@pytest.mark.skipif(not (CACHE / "text.txt").exists(), reason="run `cfx fetch lurquin2016` first")
+@pytest.mark.skipif(not (CACHE / "text.txt").exists(), reason="run `checkable fetch lurquin2016` first")
 def test_every_quote_is_in_the_source(corpus):
     found, total, available = checks.check_quotes(corpus, "lurquin2016")
     assert available and found == total and total > 30
 
 
-@pytest.mark.skipif(not (CACHE / "figure-4.png").exists(), reason="run `cfx fetch lurquin2016` first")
+@pytest.mark.skipif(not (CACHE / "figure-4.png").exists(), reason="run `checkable fetch lurquin2016` first")
 def test_figure_rows_can_be_measured_again(corpus):
     for chart in corpus.charts():
         measured = chart.chart["measured"]

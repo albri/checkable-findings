@@ -57,11 +57,11 @@ link in this format.
 Run it yourself:
 
 ```bash
-uv run cfx --root examples/county-floods check --all
+uv run checkable --root examples/county-floods check --all
 ```
 
 ```bash
-uv run cfx --root examples/county-floods why linkfinder-r2-us-county.c1
+uv run checkable --root examples/county-floods why linkfinder-r2-us-county.c1
 ```
 
 The check redoes the link's arithmetic. It confirms:
@@ -98,7 +98,7 @@ repository's folder. An export doesn't need its own rules: the repository's
 are used.
 
 ```bash
-uv run cfx --root /path/to/export check --all
+uv run checkable --root /path/to/export check --all
 ```
 
 ## Fields only data needs

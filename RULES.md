@@ -10,8 +10,8 @@ change; after it, a change means a new test on a fresh sample.
 To try rules of your own, copy the file, change it, and pass it in:
 
 ```bash
-uv run cfx confidence --rules my-rules.yaml
-uv run cfx why lurquin2016.c2 --rules my-rules.yaml
+uv run checkable confidence --rules my-rules.yaml
+uv run checkable why lurquin2016.c2 --rules my-rules.yaml
 ```
 
 Each rule below has its own key in the file, so a copy can also leave any of
@@ -224,7 +224,7 @@ and 0.50, which would add up to 0.80; it comes to 0.70.
 
 ## 4. The findings that answer a question count for or against what's said about it
 
-A question in `questions/` fixes what is being estimated, and `cfx lineup`
+A question in `questions/` fixes what is being estimated, and `checkable lineup`
 pools the findings that estimate it. The pool gets a certainty, the way GRADE
 rates a body of evidence:
 
@@ -297,7 +297,7 @@ doesn't depend on the order the files are read in. No corpus here has a loop.
 
 ## What they do to the ego-depletion corpus
 
-`judged/REPORT.md` has every number, and `uv run cfx why <id>` the chain behind
+`judged/REPORT.md` has every number, and `uv run checkable why <id>` the chain behind
 one. A few that show the rules at work:
 
 | Conclusion or finding | Confidence | Why |
