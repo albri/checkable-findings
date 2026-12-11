@@ -28,11 +28,11 @@ So a finding can be weaker than it looks in three ways a citation hides. It may 
 
 ## Why it matters more now
 
-This used to be a problem for specialists. Now the first reader of research is often a model. In 2024 about four in five researchers at the Max Planck and Fraunhofer societies were using AI tools in their work (Chugunova et al., 2026), and about a quarter of researchers already use them to find research (Springer Nature, 2025). That share only goes one way.
+This used to be a problem for specialists. Now the first reader of research is usually a model. Researchers ask one to find the papers, summarise them and draft the next one, and the rest of us ask one what the science says.
 
-Models aren't bad readers. GPT-4 predicted the results of 70 survey experiments about as well as human forecasters did (Ashokkumar et al., 2026). The trouble is what they're given to read. A model meets research as prose, and prose carries the confidence of whoever wrote it last. Corrections don't reach it either: asked about 217 retracted or questioned papers, thirty times each, ChatGPT (4o-mini) never once mentioned the retraction or the problem (Thelwall et al., 2025). That's what I'd expect. The correction is a separate document, and nothing joins it to the claim.
+Models are good readers now. That doesn't help, because the trouble was never the reading. It's what there is to read. A model meets research as prose, and prose carries the confidence of whoever wrote it last. It can't see the 72 students unless someone wrote them down next to the claim. Corrections don't travel either. A retraction is a separate document, and nothing joins it to the papers built on the retracted one, so their sentences read exactly as they did before. A better model reads all of this more fluently, but it can't read a connection nobody wrote down.
 
-And the volume is about to jump. Writing is cheap now and checking isn't: by late 2024, up to 22% of computer science papers showed signs of text revised by a language model (Liang et al., 2025). If checking stays manual, it falls further behind every year.
+And there's about to be far more prose. Writing is cheap now and checking isn't. If checking stays manual, it falls further behind every year.
 
 So the thing to fix is the join. A model, or a person, should be able to see what a claim rests on and how strong that was, without having to trust how sure the writing sounds.
 

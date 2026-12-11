@@ -128,9 +128,9 @@ comparison of readable and unreadable papers on what FReD records about both.
 
 Reading isn't checking, and it doesn't add up. A record is a reading that has
 been checked once and can be reused by every later reader, person or model.
-Whether that matters is testable, and it could come out against me: GPT-4
-predicted the results of 70 preregistered survey experiments about as well as
-human forecasters, from descriptions alone (Ashokkumar et al., 2026).
+Whether that matters is testable, and it could come out against me: models
+already predict the results of preregistered survey experiments about as well
+as human forecasters, from descriptions alone (Ashokkumar et al., 2026).
 
 **What would settle it.** Give a model the same findings as prose and as
 records, and see which predicts replication better.

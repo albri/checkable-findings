@@ -65,9 +65,6 @@ that was read in full.
 - Jergas, H., & Baethge, C. (2015). Quotation accuracy in medical journal
   articles: a systematic review and meta-analysis. *PeerJ*, 3, e1364.
   https://doi.org/10.7717/peerj.1364
-- Liang, W., Zhang, Y., Wu, Z., Lepp, H., and others (2025). Quantifying large
-  language model usage in scientific papers. *Nature Human Behaviour*.
-  https://doi.org/10.1038/s41562-025-02273-8
 - Pei, J., & Jurgens, D. (2021). Measuring sentence-level and aspect-level
   (un)certainty in science communications. In *Proceedings of the 2021
   Conference on Empirical Methods in Natural Language Processing*,
@@ -95,10 +92,6 @@ that was read in full.
 - Swanson, D. R. (1986). Fish oil, Raynaud's syndrome, and undiscovered public
   knowledge. *Perspectives in Biology and Medicine*, 30(1), 7–18.
   https://doi.org/10.1353/pbm.1986.0087
-- Thelwall, M., Lehtisaari, M., Katsirea, I., Holmberg, K., & Zheng, E.-T.
-  (2025). Does ChatGPT ignore article retractions and other reliability
-  concerns? *Learned Publishing*, 38(4), e2018.
-  https://doi.org/10.1002/leap.2018
 - Turner, E. H., Matthews, A. M., Linardatos, E., Tell, R. A., & Rosenthal, R.
   (2008). Selective publication of antidepressant trials and its influence on
   apparent efficacy. *New England Journal of Medicine*, 358(3), 252–260.
@@ -110,17 +103,6 @@ that was read in full.
 
 ## Checked against an organisation's own page
 
-- **Researchers' use of AI.** Chugunova, M., Harhoff, D., Hölzle, K., Kaschub,
-  V., Malagimani, S., Morgalla, U., & Rose, R. (2026). Who uses AI in
-  research, and for what? Large-scale survey evidence from Germany. *Research
-  Policy*, 55(2), 105381. https://doi.org/10.1016/j.respol.2025.105381. The
-  numbers were read on the Max Planck Institute for Innovation and
-  Competition's page about the study and in its press notice, not in the
-  paper. The survey asked about AI tools in general, not only chatbots.
-- **Finding research with AI.** Springer Nature (December 2025). *Researchers'
-  use of AI for content discovery and submission decisions*, a short report
-  on the publisher's own survey of 3,825 researchers. Read in the report,
-  from a copy on a university library's site.
 - **Law citators.** LexisNexis's history of Shepard's Citations, first
   published by Frank Shepard in 1873.
 - **Tagged company accounts.** The US Securities and Exchange Commission's
