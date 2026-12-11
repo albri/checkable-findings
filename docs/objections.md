@@ -92,8 +92,8 @@ replication. The rules don't look at either.*
 **Answer.** True. The rules look at design, sample size,
 preregistration and whether a reported p-value recomputes. Sample size carries
 only a little of what the p-value knows: across the 150 sampled originals the
-rank correlation between the two is about −0.25, and among the 61 readable so
-far it's about −0.06 (`scripts/survivorship_check.py` prints the first).
+rank correlation between the two is about −0.25, and among the 63 readable so
+far it's about −0.07 (`scripts/survivorship_check.py` prints the first).
 The first test runs the rules as they are, so it will show the cost. Evidence
 strength gets added when the rules are fitted, not guessed.
 
@@ -162,7 +162,7 @@ al., 2021) and candidate-gene studies (Duncan and Keller, 2011).
 *A half-built library can flatter a conclusion whose contradiction isn't in
 yet. And fewer than half the papers were legally readable.*
 
-**Answer.** Both true: 56 of the 123 papers behind the replication test could
+**Answer.** Both true: 57 of the 123 papers behind the replication test could
 be read. Every number lists what it couldn't take into account. Beyond that,
 each question should be measured against a roster, the included-studies list
 of a systematic review, and report how much of it is in. Work should start
