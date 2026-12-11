@@ -46,10 +46,11 @@ moves nothing.
 
 I went for simple and visible on purpose, so that every step can be seen and
 argued with. Changing the structure of the rules moves the results more than
-changing their values does (one structural change reorders 16 of 156 pairs of
-conclusions, more than moving every value by half), so that's where a better
-version should spend its effort: a proper probability model over the same
-records.
+changing their values does. The structural fixes between my first draft of the
+rules and this one reordered 16 of 156 pairs of conclusions, more than moving
+every value by half (`scripts/sensitivity_sweep.py --against` compares any two
+rule files). So that's where a better version should spend its effort: a proper
+probability model over the same records.
 
 The test is whether a model's numbers behave like probabilities on a test set:
 of the findings it gives 0.7, about 70% should hold.
