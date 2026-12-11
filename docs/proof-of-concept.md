@@ -168,8 +168,8 @@ Each finding gets a confidence between 0 and 1. It starts from how the finding
 was produced (a randomised experiment starts higher than an observational
 study) and steps down for the reasons medicine uses to rate evidence: risk of
 bias (for example, no plan written down in advance), inconsistency,
-indirectness, imprecision (too few people) and publication bias. Every step is
-shown with its reason.
+indirectness, imprecision (too few people, or other independent units) and
+publication bias. Every step is shown with its reason.
 
 A conclusion's confidence comes from what it rests on. A chain is only as
 strong as its weakest link, separate lines of support add up, and when a

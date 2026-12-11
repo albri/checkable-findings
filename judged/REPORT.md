@@ -55,22 +55,22 @@ Each finding's steps are filed under GRADE's reasons for marking evidence down (
 | carter2013.f4 | Overall, two high-effort tasks were followed by better working memory, not worse | 0.70 | 0.70 | starting point: randomised experiment 0.80<br>risk of bias: unclear if preregistered -0.10<br>imprecision: 235 people: precise enough | risk of bias: not assessed; preregistration: not stated; funding: not recorded; conflicts: not recorded; data: not recorded; code: not recorded; analyses tried: not known; publication bias: not assessed under these rules |
 | carter2013.f5 | The effect of effort depended on which drink people swished | 0.70 | 0.70 | starting point: randomised experiment 0.80<br>risk of bias: unclear if preregistered -0.10<br>imprecision: 235 people: precise enough | risk of bias: not assessed; preregistration: not stated; funding: not recorded; conflicts: not recorded; data: not recorded; code: not recorded; analyses tried: not known; publication bias: not assessed under these rules |
 | carter2013.f6 | People in the high-effort condition found the essay much harder | 0.70 | 0.70 | starting point: randomised experiment 0.80<br>risk of bias: unclear if preregistered -0.10<br>imprecision: 235 people: precise enough | risk of bias: not assessed; preregistration: not stated; funding: not recorded; conflicts: not recorded; data: not recorded; code: not recorded; analyses tried: not known; publication bias: not assessed under these rules |
-| carter2014.f1 | Depletion effect corrected for small-study effects (PET), all 198 tests | 0.70 | 0.70 | starting point: meta-analysis 0.80<br>risk of bias: unclear if preregistered -0.10<br>imprecision: 198 effects, interval 0.25 wide: precise enough | risk of bias: not assessed; preregistration: not stated; funding: not recorded; conflicts: not recorded; data: not recorded; code: not recorded; analyses tried: not known; publication bias: not assessed under these rules |
-| carter2014.f2 | Depletion effect corrected for small-study effects (PEESE), all 198 tests | 0.70 | 0.70 | starting point: meta-analysis 0.80<br>risk of bias: unclear if preregistered -0.10<br>imprecision: 198 effects, interval 0.14 wide: precise enough | risk of bias: not assessed; preregistration: not stated; funding: not recorded; conflicts: not recorded; data: not recorded; code: not recorded; analyses tried: not known; publication bias: not assessed under these rules |
-| carter2014.f3 | Depletion effect after trim and fill, all 198 tests | 0.70 | 0.70 | starting point: meta-analysis 0.80<br>risk of bias: unclear if preregistered -0.10<br>imprecision: 198 effects, interval 0.12 wide: precise enough | risk of bias: not assessed; preregistration: not stated; funding: not recorded; conflicts: not recorded; data: not recorded; code: not recorded; analyses tried: not known; publication bias: not assessed under these rules |
-| carter2014.f4 | Depletion effect before any correction (random effects), all 198 tests | 0.70 | 0.70 | starting point: meta-analysis 0.80<br>risk of bias: unclear if preregistered -0.10<br>imprecision: 198 effects, interval 0.11 wide: precise enough | risk of bias: not assessed; preregistration: not stated; funding: not recorded; conflicts: not recorded; data: not recorded; code: not recorded; analyses tried: not known; publication bias: not assessed under these rules |
-| carter2014.f5 | Smaller studies report bigger depletion effects (funnel plot asymmetry), all 198 tests | 0.70 | 0.70 | starting point: meta-analysis 0.80<br>risk of bias: unclear if preregistered -0.10<br>imprecision: 198 effects but no interval, so precision isn't judged | imprecision: no interval to judge it by; risk of bias: not assessed; preregistration: not stated; funding: not recorded; conflicts: not recorded; data: not recorded; code: not recorded; analyses tried: not known; publication bias: not assessed under these rules |
-| carter2014.f6 | More significant results than the studies' power allows, all 198 tests | 0.70 | 0.70 | starting point: meta-analysis 0.80<br>risk of bias: unclear if preregistered -0.10<br>imprecision: 198 effects but no interval, so precision isn't judged | imprecision: no interval to judge it by; risk of bias: not assessed; preregistration: not stated; funding: not recorded; conflicts: not recorded; data: not recorded; code: not recorded; analyses tried: not known; publication bias: not assessed under these rules |
-| carter2014.f7 | Depletion effect corrected for small-study effects (PET), "controlling impulses" subsample | 0.70 | 0.70 | starting point: meta-analysis 0.80<br>risk of bias: unclear if preregistered -0.10<br>imprecision: 104 effects, interval 0.52 wide: precise enough | risk of bias: not assessed; preregistration: not stated; funding: not recorded; conflicts: not recorded; data: not recorded; code: not recorded; analyses tried: not known; publication bias: not assessed under these rules |
-| carter2014.f8 | Depletion effect corrected for small-study effects (PET), "cognitive processing" subsample | 0.70 | 0.70 | starting point: meta-analysis 0.80<br>risk of bias: unclear if preregistered -0.10<br>imprecision: 47 effects, interval 0.74 wide: precise enough | risk of bias: not assessed; preregistration: not stated; funding: not recorded; conflicts: not recorded; data: not recorded; code: not recorded; analyses tried: not known; publication bias: not assessed under these rules |
-| carter2014.f9 | Depletion effect corrected for small-study effects (PET), "choice and volition" subsample | 0.70 | 0.70 | starting point: meta-analysis 0.80<br>risk of bias: unclear if preregistered -0.10<br>imprecision: 8 effects, interval 0.41 wide: precise enough | risk of bias: not assessed; preregistration: not stated; funding: not recorded; conflicts: not recorded; data: not recorded; code: not recorded; analyses tried: not known; publication bias: not assessed under these rules |
-| carter2014.f10 | Depletion effect corrected for small-study effects (PET), "social processing" subsample | 0.70 | 0.70 | starting point: meta-analysis 0.80<br>risk of bias: unclear if preregistered -0.10<br>imprecision: 33 effects, interval 0.57 wide: precise enough | risk of bias: not assessed; preregistration: not stated; funding: not recorded; conflicts: not recorded; data: not recorded; code: not recorded; analyses tried: not known; publication bias: not assessed under these rules |
-| dang2018.f1 | Using self-control first worsens later self-control, across 142 effects | 0.70 | 0.70 | starting point: meta-analysis 0.80<br>risk of bias: unclear if preregistered -0.10<br>imprecision: 142 effects, interval 0.14 wide: precise enough | risk of bias: not assessed; preregistration: not stated; funding: not recorded; conflicts: not recorded; data: not recorded; code: not recorded; analyses tried: not known; publication bias: not assessed under these rules |
-| dang2018.f2 | The overall effect shrinks but stays after trim-and-fill correction | 0.70 | 0.70 | starting point: meta-analysis 0.80<br>risk of bias: unclear if preregistered -0.10<br>imprecision: 142 effects, interval 0.16 wide: precise enough | risk of bias: not assessed; preregistration: not stated; funding: not recorded; conflicts: not recorded; data: not recorded; code: not recorded; analyses tried: not known; publication bias: not assessed under these rules |
-| dang2018.f3 | A larger effect when only the three 'reliable' depleting tasks are pooled | 0.70 | 0.70 | starting point: meta-analysis 0.80<br>risk of bias: unclear if preregistered -0.10<br>imprecision: 39 effects, interval 0.19 wide: precise enough | risk of bias: not assessed; preregistration: not stated; funding: not recorded; conflicts: not recorded; data: not recorded; code: not recorded; analyses tried: not known; publication bias: not assessed under these rules |
-| dang2018.f4 | Attention video as the depleting task, before correction | 0.70 | 0.70 | starting point: meta-analysis 0.80<br>risk of bias: unclear if preregistered -0.10<br>imprecision: 28 effects, interval 0.25 wide: precise enough | risk of bias: not assessed; preregistration: not stated; funding: not recorded; conflicts: not recorded; data: not recorded; code: not recorded; analyses tried: not known; publication bias: not assessed under these rules |
-| dang2018.f5 | Attention video's effect is no longer significant after trim-and-fill correction | 0.70 | 0.70 | starting point: meta-analysis 0.80<br>risk of bias: unclear if preregistered -0.10<br>imprecision: 28 effects, interval 0.30 wide: precise enough | risk of bias: not assessed; preregistration: not stated; funding: not recorded; conflicts: not recorded; data: not recorded; code: not recorded; analyses tried: not known; publication bias: not assessed under these rules |
-| dang2018.f6 | Stroop as the depleting task | 0.70 | 0.21 | starting point: meta-analysis 0.80<br>risk of bias: unclear if preregistered -0.10<br>inconsistency: contradicted by vadillo2018.f1 (× (1 − 0.70))<br>imprecision: 6 effects, interval 0.51 wide: precise enough | risk of bias: not assessed; preregistration: not stated; funding: not recorded; conflicts: not recorded; data: not recorded; code: not recorded; analyses tried: not known; publication bias: not assessed under these rules |
+| carter2014.f1 | Depletion effect corrected for small-study effects (PET), all 198 tests | 0.70 | 0.70 | starting point: meta-analysis 0.80<br>risk of bias: unclear if preregistered -0.10<br>imprecision: n = 198, interval 0.25 wide: precise enough | risk of bias: not assessed; preregistration: not stated; funding: not recorded; conflicts: not recorded; data: not recorded; code: not recorded; analyses tried: not known; publication bias: not assessed under these rules |
+| carter2014.f2 | Depletion effect corrected for small-study effects (PEESE), all 198 tests | 0.70 | 0.70 | starting point: meta-analysis 0.80<br>risk of bias: unclear if preregistered -0.10<br>imprecision: n = 198, interval 0.14 wide: precise enough | risk of bias: not assessed; preregistration: not stated; funding: not recorded; conflicts: not recorded; data: not recorded; code: not recorded; analyses tried: not known; publication bias: not assessed under these rules |
+| carter2014.f3 | Depletion effect after trim and fill, all 198 tests | 0.70 | 0.70 | starting point: meta-analysis 0.80<br>risk of bias: unclear if preregistered -0.10<br>imprecision: n = 198, interval 0.12 wide: precise enough | risk of bias: not assessed; preregistration: not stated; funding: not recorded; conflicts: not recorded; data: not recorded; code: not recorded; analyses tried: not known; publication bias: not assessed under these rules |
+| carter2014.f4 | Depletion effect before any correction (random effects), all 198 tests | 0.70 | 0.70 | starting point: meta-analysis 0.80<br>risk of bias: unclear if preregistered -0.10<br>imprecision: n = 198, interval 0.11 wide: precise enough | risk of bias: not assessed; preregistration: not stated; funding: not recorded; conflicts: not recorded; data: not recorded; code: not recorded; analyses tried: not known; publication bias: not assessed under these rules |
+| carter2014.f5 | Smaller studies report bigger depletion effects (funnel plot asymmetry), all 198 tests | 0.70 | 0.70 | starting point: meta-analysis 0.80<br>risk of bias: unclear if preregistered -0.10<br>imprecision: n = 198 but no interval, so precision isn't judged | imprecision: no interval to judge it by; risk of bias: not assessed; preregistration: not stated; funding: not recorded; conflicts: not recorded; data: not recorded; code: not recorded; analyses tried: not known; publication bias: not assessed under these rules |
+| carter2014.f6 | More significant results than the studies' power allows, all 198 tests | 0.70 | 0.70 | starting point: meta-analysis 0.80<br>risk of bias: unclear if preregistered -0.10<br>imprecision: n = 198 but no interval, so precision isn't judged | imprecision: no interval to judge it by; risk of bias: not assessed; preregistration: not stated; funding: not recorded; conflicts: not recorded; data: not recorded; code: not recorded; analyses tried: not known; publication bias: not assessed under these rules |
+| carter2014.f7 | Depletion effect corrected for small-study effects (PET), "controlling impulses" subsample | 0.70 | 0.70 | starting point: meta-analysis 0.80<br>risk of bias: unclear if preregistered -0.10<br>imprecision: n = 104, interval 0.52 wide: precise enough | risk of bias: not assessed; preregistration: not stated; funding: not recorded; conflicts: not recorded; data: not recorded; code: not recorded; analyses tried: not known; publication bias: not assessed under these rules |
+| carter2014.f8 | Depletion effect corrected for small-study effects (PET), "cognitive processing" subsample | 0.70 | 0.70 | starting point: meta-analysis 0.80<br>risk of bias: unclear if preregistered -0.10<br>imprecision: n = 47, interval 0.74 wide: precise enough | risk of bias: not assessed; preregistration: not stated; funding: not recorded; conflicts: not recorded; data: not recorded; code: not recorded; analyses tried: not known; publication bias: not assessed under these rules |
+| carter2014.f9 | Depletion effect corrected for small-study effects (PET), "choice and volition" subsample | 0.70 | 0.70 | starting point: meta-analysis 0.80<br>risk of bias: unclear if preregistered -0.10<br>imprecision: n = 8, interval 0.41 wide: precise enough | risk of bias: not assessed; preregistration: not stated; funding: not recorded; conflicts: not recorded; data: not recorded; code: not recorded; analyses tried: not known; publication bias: not assessed under these rules |
+| carter2014.f10 | Depletion effect corrected for small-study effects (PET), "social processing" subsample | 0.70 | 0.70 | starting point: meta-analysis 0.80<br>risk of bias: unclear if preregistered -0.10<br>imprecision: n = 33, interval 0.57 wide: precise enough | risk of bias: not assessed; preregistration: not stated; funding: not recorded; conflicts: not recorded; data: not recorded; code: not recorded; analyses tried: not known; publication bias: not assessed under these rules |
+| dang2018.f1 | Using self-control first worsens later self-control, across 142 effects | 0.70 | 0.70 | starting point: meta-analysis 0.80<br>risk of bias: unclear if preregistered -0.10<br>imprecision: n = 142, interval 0.14 wide: precise enough | risk of bias: not assessed; preregistration: not stated; funding: not recorded; conflicts: not recorded; data: not recorded; code: not recorded; analyses tried: not known; publication bias: not assessed under these rules |
+| dang2018.f2 | The overall effect shrinks but stays after trim-and-fill correction | 0.70 | 0.70 | starting point: meta-analysis 0.80<br>risk of bias: unclear if preregistered -0.10<br>imprecision: n = 142, interval 0.16 wide: precise enough | risk of bias: not assessed; preregistration: not stated; funding: not recorded; conflicts: not recorded; data: not recorded; code: not recorded; analyses tried: not known; publication bias: not assessed under these rules |
+| dang2018.f3 | A larger effect when only the three 'reliable' depleting tasks are pooled | 0.70 | 0.70 | starting point: meta-analysis 0.80<br>risk of bias: unclear if preregistered -0.10<br>imprecision: n = 39, interval 0.19 wide: precise enough | risk of bias: not assessed; preregistration: not stated; funding: not recorded; conflicts: not recorded; data: not recorded; code: not recorded; analyses tried: not known; publication bias: not assessed under these rules |
+| dang2018.f4 | Attention video as the depleting task, before correction | 0.70 | 0.70 | starting point: meta-analysis 0.80<br>risk of bias: unclear if preregistered -0.10<br>imprecision: n = 28, interval 0.25 wide: precise enough | risk of bias: not assessed; preregistration: not stated; funding: not recorded; conflicts: not recorded; data: not recorded; code: not recorded; analyses tried: not known; publication bias: not assessed under these rules |
+| dang2018.f5 | Attention video's effect is no longer significant after trim-and-fill correction | 0.70 | 0.70 | starting point: meta-analysis 0.80<br>risk of bias: unclear if preregistered -0.10<br>imprecision: n = 28, interval 0.30 wide: precise enough | risk of bias: not assessed; preregistration: not stated; funding: not recorded; conflicts: not recorded; data: not recorded; code: not recorded; analyses tried: not known; publication bias: not assessed under these rules |
+| dang2018.f6 | Stroop as the depleting task | 0.70 | 0.21 | starting point: meta-analysis 0.80<br>risk of bias: unclear if preregistered -0.10<br>inconsistency: contradicted by vadillo2018.f1 (× (1 − 0.70))<br>imprecision: n = 6, interval 0.51 wide: precise enough | risk of bias: not assessed; preregistration: not stated; funding: not recorded; conflicts: not recorded; data: not recorded; code: not recorded; analyses tried: not known; publication bias: not assessed under these rules |
 | lurquin2016.f1 | Working memory after ignoring words vs watching normally | 0.80 | 0.80 | starting point: randomised experiment 0.80<br>risk of bias: preregistered<br>imprecision: 200 people, interval 0.56 wide: precise enough | risk of bias: not assessed; funding: not recorded; conflicts: not recorded; data: not recorded; code: not recorded; analyses tried: not known; publication bias: not assessed under these rules |
 | lurquin2016.f2 | Harder trials (more words to hold) lower working memory scores | 0.80 | 0.80 | starting point: randomised experiment 0.80<br>risk of bias: preregistered<br>imprecision: 200 people: precise enough | risk of bias: not assessed; funding: not recorded; conflicts: not recorded; data: not recorded; code: not recorded; analyses tried: not known; publication bias: not assessed under these rules |
 | lurquin2016.f3 | Scores fall steadily as trials get harder | 0.80 | 0.80 | starting point: randomised experiment 0.80<br>risk of bias: preregistered<br>imprecision: 200 people: precise enough | risk of bias: not assessed; funding: not recorded; conflicts: not recorded; data: not recorded; code: not recorded; analyses tried: not known; publication bias: not assessed under these rules |
@@ -250,7 +250,7 @@ route 'carter2014' (step 1.00, default for supports):
   supports conclusion carter2014.c1 "Once small-study effects such as publication bias are corrected for, the published tests of ego depletion in Hagger et al.'s meta-analysis show no effect distinguishable from zero.": 0.70
     route 'main' (step 1.00, default for assumes and supports):
       supports finding carter2014.f1 "Depletion effect corrected for small-study effects (PET), all 198 tests": 0.70
-        base 0.70: meta-analysis 0.80; 198 effects, interval 0.25 wide: precise enough; unclear if preregistered -0.10
+        base 0.70: meta-analysis 0.80; n = 198, interval 0.25 wide: precise enough; unclear if preregistered -0.10
         note: The paper doesn't say whether this analysis was planned; counted as not preregistered.
         note: The authors themselves doubt it: "The claim that the depletion effect is indistinguishable from zero is dependent on the validity of PET-PEESE, which, although promising, is still a relatively new method."
       assumes source hagger2010 "Hagger et al. (2010)": unknown
@@ -260,17 +260,17 @@ route 'carter2014' (step 1.00, default for supports):
       = lowest of step and premises: min(1.00, 0.70) = 0.70
     route 'subsamples' (step 1.00, default for supports):
       supports finding carter2014.f7 "Depletion effect corrected for small-study effects (PET), "controlling impulses" subsample": 0.70
-        base 0.70: meta-analysis 0.80; 104 effects, interval 0.52 wide: precise enough; unclear if preregistered -0.10
+        base 0.70: meta-analysis 0.80; n = 104, interval 0.52 wide: precise enough; unclear if preregistered -0.10
         note: The paper doesn't say whether this analysis was planned; counted as not preregistered.
       supports finding carter2014.f8 "Depletion effect corrected for small-study effects (PET), "cognitive processing" subsample": 0.70
-        base 0.70: meta-analysis 0.80; 47 effects, interval 0.74 wide: precise enough; unclear if preregistered -0.10
+        base 0.70: meta-analysis 0.80; n = 47, interval 0.74 wide: precise enough; unclear if preregistered -0.10
         note: The paper doesn't say whether this analysis was planned; counted as not preregistered.
       supports finding carter2014.f9 "Depletion effect corrected for small-study effects (PET), "choice and volition" subsample": 0.70
-        base 0.70: meta-analysis 0.80; 8 effects, interval 0.41 wide: precise enough; unclear if preregistered -0.10
+        base 0.70: meta-analysis 0.80; n = 8, interval 0.41 wide: precise enough; unclear if preregistered -0.10
         note: The paper doesn't say whether this analysis was planned; counted as not preregistered.
         note: The authors themselves doubt it: Fewer than 10 experiments, so the authors say its PET-PEESE results should be treated with caution.
       supports finding carter2014.f10 "Depletion effect corrected for small-study effects (PET), "social processing" subsample": 0.70
-        base 0.70: meta-analysis 0.80; 33 effects, interval 0.57 wide: precise enough; unclear if preregistered -0.10
+        base 0.70: meta-analysis 0.80; n = 33, interval 0.57 wide: precise enough; unclear if preregistered -0.10
         note: The paper doesn't say whether this analysis was planned; counted as not preregistered.
       = lowest of step and premises: min(1.00, 0.70, 0.70, 0.70, 0.70) = 0.70
     route 'question depletion-performance': the question it answers, "Does exerting self-control lower performance on a later task that needs self-control?"
@@ -297,7 +297,7 @@ Confidence 0.70 under the cfx rules of 2026-12-11
 
 route 'main' (step 1.00, default for assumes and supports):
   supports finding carter2014.f1 "Depletion effect corrected for small-study effects (PET), all 198 tests": 0.70
-    base 0.70: meta-analysis 0.80; 198 effects, interval 0.25 wide: precise enough; unclear if preregistered -0.10
+    base 0.70: meta-analysis 0.80; n = 198, interval 0.25 wide: precise enough; unclear if preregistered -0.10
     note: The paper doesn't say whether this analysis was planned; counted as not preregistered.
     note: The authors themselves doubt it: "The claim that the depletion effect is indistinguishable from zero is dependent on the validity of PET-PEESE, which, although promising, is still a relatively new method."
   assumes source hagger2010 "Hagger et al. (2010)": unknown
@@ -307,17 +307,17 @@ route 'main' (step 1.00, default for assumes and supports):
   = lowest of step and premises: min(1.00, 0.70) = 0.70
 route 'subsamples' (step 1.00, default for supports):
   supports finding carter2014.f7 "Depletion effect corrected for small-study effects (PET), "controlling impulses" subsample": 0.70
-    base 0.70: meta-analysis 0.80; 104 effects, interval 0.52 wide: precise enough; unclear if preregistered -0.10
+    base 0.70: meta-analysis 0.80; n = 104, interval 0.52 wide: precise enough; unclear if preregistered -0.10
     note: The paper doesn't say whether this analysis was planned; counted as not preregistered.
   supports finding carter2014.f8 "Depletion effect corrected for small-study effects (PET), "cognitive processing" subsample": 0.70
-    base 0.70: meta-analysis 0.80; 47 effects, interval 0.74 wide: precise enough; unclear if preregistered -0.10
+    base 0.70: meta-analysis 0.80; n = 47, interval 0.74 wide: precise enough; unclear if preregistered -0.10
     note: The paper doesn't say whether this analysis was planned; counted as not preregistered.
   supports finding carter2014.f9 "Depletion effect corrected for small-study effects (PET), "choice and volition" subsample": 0.70
-    base 0.70: meta-analysis 0.80; 8 effects, interval 0.41 wide: precise enough; unclear if preregistered -0.10
+    base 0.70: meta-analysis 0.80; n = 8, interval 0.41 wide: precise enough; unclear if preregistered -0.10
     note: The paper doesn't say whether this analysis was planned; counted as not preregistered.
     note: The authors themselves doubt it: Fewer than 10 experiments, so the authors say its PET-PEESE results should be treated with caution.
   supports finding carter2014.f10 "Depletion effect corrected for small-study effects (PET), "social processing" subsample": 0.70
-    base 0.70: meta-analysis 0.80; 33 effects, interval 0.57 wide: precise enough; unclear if preregistered -0.10
+    base 0.70: meta-analysis 0.80; n = 33, interval 0.57 wide: precise enough; unclear if preregistered -0.10
     note: The paper doesn't say whether this analysis was planned; counted as not preregistered.
   = lowest of step and premises: min(1.00, 0.70, 0.70, 0.70, 0.70) = 0.70
 route 'question depletion-performance': the question it answers, "Does exerting self-control lower performance on a later task that needs self-control?"
@@ -336,17 +336,17 @@ Confidence 0.70 under the cfx rules of 2026-12-11
 
 it rests on (step 1.00, default for assumes and supports):
   supports finding carter2014.f5 "Smaller studies report bigger depletion effects (funnel plot asymmetry), all 198 tests": 0.70
-    base 0.70: meta-analysis 0.80; 198 effects but no interval, so precision isn't judged; unclear if preregistered -0.10
+    base 0.70: meta-analysis 0.80; n = 198 but no interval, so precision isn't judged; unclear if preregistered -0.10
     note: The paper doesn't say whether this analysis was planned; counted as not preregistered.
   supports finding carter2014.f6 "More significant results than the studies' power allows, all 198 tests": 0.70
-    base 0.70: meta-analysis 0.80; 198 effects but no interval, so precision isn't judged; unclear if preregistered -0.10
+    base 0.70: meta-analysis 0.80; n = 198 but no interval, so precision isn't judged; unclear if preregistered -0.10
     note: The paper doesn't say whether this analysis was planned; counted as not preregistered.
   supports finding carter2014.f3 "Depletion effect after trim and fill, all 198 tests": 0.70
-    base 0.70: meta-analysis 0.80; 198 effects, interval 0.12 wide: precise enough; unclear if preregistered -0.10
+    base 0.70: meta-analysis 0.80; n = 198, interval 0.12 wide: precise enough; unclear if preregistered -0.10
     note: The paper doesn't say whether this analysis was planned; counted as not preregistered.
     note: The authors themselves doubt it: The authors note that trim and fill tends to under-correct for publication bias.
   supports finding carter2014.f4 "Depletion effect before any correction (random effects), all 198 tests": 0.70
-    base 0.70: meta-analysis 0.80; 198 effects, interval 0.11 wide: precise enough; unclear if preregistered -0.10
+    base 0.70: meta-analysis 0.80; n = 198, interval 0.11 wide: precise enough; unclear if preregistered -0.10
     note: The paper doesn't say whether this analysis was planned; counted as not preregistered.
   assumes source hagger2010 "Hagger et al. (2010)": unknown
     not in the corpus yet, so it can't be counted
@@ -362,10 +362,10 @@ Confidence 0.35 under the cfx rules of 2026-12-11
 
 it rests on (step 1.00, default for supports):
   supports finding dang2018.f1 "Using self-control first worsens later self-control, across 142 effects": 0.70
-    base 0.70: meta-analysis 0.80; 142 effects, interval 0.14 wide: precise enough; unclear if preregistered -0.10
+    base 0.70: meta-analysis 0.80; n = 142, interval 0.14 wide: precise enough; unclear if preregistered -0.10
     note: The paper doesn't say whether this analysis was planned; counted as not preregistered.
   supports finding dang2018.f2 "The overall effect shrinks but stays after trim-and-fill correction": 0.70
-    base 0.70: meta-analysis 0.80; 142 effects, interval 0.16 wide: precise enough; unclear if preregistered -0.10
+    base 0.70: meta-analysis 0.80; n = 142, interval 0.16 wide: precise enough; unclear if preregistered -0.10
     note: The paper doesn't say whether this analysis was planned; counted as not preregistered.
     note: The authors themselves doubt it: Some researchers question trim and fill as a bias correction, so the author says it might be inadequate to draw strong conclusions from these analyses.
   = lowest of step and premises: min(1.00, 0.70, 0.70) = 0.70
@@ -384,7 +384,7 @@ Confidence 0.70 under the cfx rules of 2026-12-11
 
 it rests on (step 1.00, default for supports):
   supports finding dang2018.f5 "Attention video's effect is no longer significant after trim-and-fill correction": 0.70
-    base 0.70: meta-analysis 0.80; 28 effects, interval 0.30 wide: precise enough; unclear if preregistered -0.10
+    base 0.70: meta-analysis 0.80; n = 28, interval 0.30 wide: precise enough; unclear if preregistered -0.10
     note: The paper doesn't say whether this analysis was planned; counted as not preregistered.
   = lowest of step and premises: min(1.00, 0.70) = 0.70
 
@@ -493,7 +493,7 @@ route 'carter2014' (step 1.00, default for supports):
   supports conclusion carter2014.c1 "Once small-study effects such as publication bias are corrected for, the published tests of ego depletion in Hagger et al.'s meta-analysis show no effect distinguishable from zero.": 0.70
     route 'main' (step 1.00, default for assumes and supports):
       supports finding carter2014.f1 "Depletion effect corrected for small-study effects (PET), all 198 tests": 0.70
-        base 0.70: meta-analysis 0.80; 198 effects, interval 0.25 wide: precise enough; unclear if preregistered -0.10
+        base 0.70: meta-analysis 0.80; n = 198, interval 0.25 wide: precise enough; unclear if preregistered -0.10
         note: The paper doesn't say whether this analysis was planned; counted as not preregistered.
         note: The authors themselves doubt it: "The claim that the depletion effect is indistinguishable from zero is dependent on the validity of PET-PEESE, which, although promising, is still a relatively new method."
       assumes source hagger2010 "Hagger et al. (2010)": unknown
@@ -503,17 +503,17 @@ route 'carter2014' (step 1.00, default for supports):
       = lowest of step and premises: min(1.00, 0.70) = 0.70
     route 'subsamples' (step 1.00, default for supports):
       supports finding carter2014.f7 "Depletion effect corrected for small-study effects (PET), "controlling impulses" subsample": 0.70
-        base 0.70: meta-analysis 0.80; 104 effects, interval 0.52 wide: precise enough; unclear if preregistered -0.10
+        base 0.70: meta-analysis 0.80; n = 104, interval 0.52 wide: precise enough; unclear if preregistered -0.10
         note: The paper doesn't say whether this analysis was planned; counted as not preregistered.
       supports finding carter2014.f8 "Depletion effect corrected for small-study effects (PET), "cognitive processing" subsample": 0.70
-        base 0.70: meta-analysis 0.80; 47 effects, interval 0.74 wide: precise enough; unclear if preregistered -0.10
+        base 0.70: meta-analysis 0.80; n = 47, interval 0.74 wide: precise enough; unclear if preregistered -0.10
         note: The paper doesn't say whether this analysis was planned; counted as not preregistered.
       supports finding carter2014.f9 "Depletion effect corrected for small-study effects (PET), "choice and volition" subsample": 0.70
-        base 0.70: meta-analysis 0.80; 8 effects, interval 0.41 wide: precise enough; unclear if preregistered -0.10
+        base 0.70: meta-analysis 0.80; n = 8, interval 0.41 wide: precise enough; unclear if preregistered -0.10
         note: The paper doesn't say whether this analysis was planned; counted as not preregistered.
         note: The authors themselves doubt it: Fewer than 10 experiments, so the authors say its PET-PEESE results should be treated with caution.
       supports finding carter2014.f10 "Depletion effect corrected for small-study effects (PET), "social processing" subsample": 0.70
-        base 0.70: meta-analysis 0.80; 33 effects, interval 0.57 wide: precise enough; unclear if preregistered -0.10
+        base 0.70: meta-analysis 0.80; n = 33, interval 0.57 wide: precise enough; unclear if preregistered -0.10
         note: The paper doesn't say whether this analysis was planned; counted as not preregistered.
       = lowest of step and premises: min(1.00, 0.70, 0.70, 0.70, 0.70) = 0.70
     route 'question depletion-performance': the question it answers, "Does exerting self-control lower performance on a later task that needs self-control?"
@@ -612,17 +612,17 @@ route 'carter2014' (step 1.00, default for supports):
   supports conclusion carter2014.c2 "The published studies overstate the depletion effect, most likely because of publication bias.": 0.70
     it rests on (step 1.00, default for assumes and supports):
       supports finding carter2014.f5 "Smaller studies report bigger depletion effects (funnel plot asymmetry), all 198 tests": 0.70
-        base 0.70: meta-analysis 0.80; 198 effects but no interval, so precision isn't judged; unclear if preregistered -0.10
+        base 0.70: meta-analysis 0.80; n = 198 but no interval, so precision isn't judged; unclear if preregistered -0.10
         note: The paper doesn't say whether this analysis was planned; counted as not preregistered.
       supports finding carter2014.f6 "More significant results than the studies' power allows, all 198 tests": 0.70
-        base 0.70: meta-analysis 0.80; 198 effects but no interval, so precision isn't judged; unclear if preregistered -0.10
+        base 0.70: meta-analysis 0.80; n = 198 but no interval, so precision isn't judged; unclear if preregistered -0.10
         note: The paper doesn't say whether this analysis was planned; counted as not preregistered.
       supports finding carter2014.f3 "Depletion effect after trim and fill, all 198 tests": 0.70
-        base 0.70: meta-analysis 0.80; 198 effects, interval 0.12 wide: precise enough; unclear if preregistered -0.10
+        base 0.70: meta-analysis 0.80; n = 198, interval 0.12 wide: precise enough; unclear if preregistered -0.10
         note: The paper doesn't say whether this analysis was planned; counted as not preregistered.
         note: The authors themselves doubt it: The authors note that trim and fill tends to under-correct for publication bias.
       supports finding carter2014.f4 "Depletion effect before any correction (random effects), all 198 tests": 0.70
-        base 0.70: meta-analysis 0.80; 198 effects, interval 0.11 wide: precise enough; unclear if preregistered -0.10
+        base 0.70: meta-analysis 0.80; n = 198, interval 0.11 wide: precise enough; unclear if preregistered -0.10
         note: The paper doesn't say whether this analysis was planned; counted as not preregistered.
       assumes source hagger2010 "Hagger et al. (2010)": unknown
         not in the corpus yet, so it can't be counted
@@ -763,17 +763,17 @@ route 'carter2014' (step 1.00, default for supports):
   supports conclusion carter2014.c2 "The published studies overstate the depletion effect, most likely because of publication bias.": 0.70
     it rests on (step 1.00, default for assumes and supports):
       supports finding carter2014.f5 "Smaller studies report bigger depletion effects (funnel plot asymmetry), all 198 tests": 0.70
-        base 0.70: meta-analysis 0.80; 198 effects but no interval, so precision isn't judged; unclear if preregistered -0.10
+        base 0.70: meta-analysis 0.80; n = 198 but no interval, so precision isn't judged; unclear if preregistered -0.10
         note: The paper doesn't say whether this analysis was planned; counted as not preregistered.
       supports finding carter2014.f6 "More significant results than the studies' power allows, all 198 tests": 0.70
-        base 0.70: meta-analysis 0.80; 198 effects but no interval, so precision isn't judged; unclear if preregistered -0.10
+        base 0.70: meta-analysis 0.80; n = 198 but no interval, so precision isn't judged; unclear if preregistered -0.10
         note: The paper doesn't say whether this analysis was planned; counted as not preregistered.
       supports finding carter2014.f3 "Depletion effect after trim and fill, all 198 tests": 0.70
-        base 0.70: meta-analysis 0.80; 198 effects, interval 0.12 wide: precise enough; unclear if preregistered -0.10
+        base 0.70: meta-analysis 0.80; n = 198, interval 0.12 wide: precise enough; unclear if preregistered -0.10
         note: The paper doesn't say whether this analysis was planned; counted as not preregistered.
         note: The authors themselves doubt it: The authors note that trim and fill tends to under-correct for publication bias.
       supports finding carter2014.f4 "Depletion effect before any correction (random effects), all 198 tests": 0.70
-        base 0.70: meta-analysis 0.80; 198 effects, interval 0.11 wide: precise enough; unclear if preregistered -0.10
+        base 0.70: meta-analysis 0.80; n = 198, interval 0.11 wide: precise enough; unclear if preregistered -0.10
         note: The paper doesn't say whether this analysis was planned; counted as not preregistered.
       assumes source hagger2010 "Hagger et al. (2010)": unknown
         not in the corpus yet, so it can't be counted

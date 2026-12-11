@@ -31,15 +31,24 @@ start_by_question:
 imprecision:
   small: {n_below: 100, interval_wider_than: 0.8, step: 0.10}
   very_small: {n_below: 50, interval_wider_than: 1.2, step: 0.20}
-  # A meta-analysis's n counts effects, not people, so it is judged by its
-  # interval alone.
+  # A meta-analysis's n counts studies or effects, not people, so it is
+  # judged by its interval alone.
   pooled_by_interval: true
   # The intervals judged: Cohen's d and Hedges' g, the same kind of number.
   measures: [cohens_d, hedges_g]
-  # n is a sample size only when it counts people. A sample of trials, papers
-  # or replications is judged by its interval alone, the way a meta-analysis
-  # is; with no interval, precision isn't judged and the finding says so.
-  people_only: true
+  # n counts the experimental units: the things that each got the treatment
+  # independently. That is people or animals when each was treated on its
+  # own, and the tanks, plots, classrooms or sites when the treatment went to
+  # the group, because what shares a tank or a classroom isn't independent.
+  # A sample records those groups in experimental_unit; without it, n is
+  # what the sample counts (people, if it doesn't say).
+  n_counts: experimental_units
+  # A sample of research is judged by its interval alone, the way a
+  # meta-analysis is: each study or paper carries its own uncertainty, and
+  # the thresholds above are for people and animals. With no interval,
+  # precision isn't judged and the finding says so.
+  by_interval_for: [studies, papers, articles, abstracts, trials, experiments, replications,
+                    meta-analyses, effects, findings, tests, follow-up projects]
   # A case report starts at 0.30 because it is one case, so it isn't marked
   # down again for having a small sample.
   not_for: [case_report]

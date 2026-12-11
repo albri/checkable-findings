@@ -102,7 +102,13 @@ file). Write down what it says, with its words, and judge nothing:
   shared concept in `concept`.
 - Give a `lab` label, so studies from the same lab or project count once.
   Multi-site projects use the project's name (`many-labs-3`).
-- For a meta-analysis, `n` is the number of effects pooled.
+- When `n` doesn't count people, say what it counts in `unit`, in the
+  plural: `fish`, `mice`, `plots`, `trials`, `papers`. For a meta-analysis,
+  `n` is the number of studies or effects pooled; say which in `unit`.
+- When the treatment went to groups rather than to each one (fish in tanks
+  with the CO2 set per tank, pupils in classrooms, fields in plots), give the
+  groups as `experimental_unit: {unit: tanks, n: 4}`, counted across the
+  sample. The rules judge the sample's size by these, not by `n`.
 - When a source analyses two of its samples together, give the pooled analysis
   its own sample with `combines: [<id>, <id>]`. A subgroup or subset gets
   `part_of: <id>`. Never file a pooled finding under one of its parts: the

@@ -91,7 +91,7 @@
           "additionalProperties": false
         },
         "pooled_by_interval": {
-          "description": "A meta-analysis's n counts effects, not people, so judge its imprecision by its interval alone. Without an interval, imprecision isn't judged and the finding says so.",
+          "description": "A meta-analysis's n counts studies or effects, not people, so judge its imprecision by its interval alone. Without an interval, imprecision isn't judged and the finding says so.",
           "type": "boolean"
         },
         "measures": {
@@ -105,9 +105,21 @@
           },
           "uniqueItems": true
         },
-        "people_only": {
-          "description": "n is a sample size only when it counts people. A sample with a unit (trials, papers) is judged by its interval alone, like a meta-analysis's effects.",
-          "type": "boolean"
+        "n_counts": {
+          "description": "What n counts. experimental_units: the units that each got the treatment independently, so a sample's experimental_unit (tanks, plots, classrooms) is counted when it gives one. as_counted (or left out): whatever the sample counts.",
+          "enum": [
+            "experimental_units",
+            "as_counted"
+          ]
+        },
+        "by_interval_for": {
+          "description": "Units that are themselves research (studies, papers, trials, effects). A sample counting them is judged by its interval alone, like a meta-analysis. Singular or plural both match.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
         },
         "not_for": {
           "description": "Designs that get no imprecision step, because their starting value already allows for it (a case report is one case).",

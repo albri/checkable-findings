@@ -51,16 +51,30 @@ a cause. A question left out is causal.
 
 Then step down:
 
-- **Too few people, or too wide an interval:** −0.10 under 100 people (or a 95%
-  interval for d or g wider than 0.8); −0.20 under 50 people (or wider than
-  1.2). Only one of these applies, because sample size and interval width
-  measure the same thing.
-  - **Only people count as a sample size.** A meta-analysis's n is a count of
-    effects, and some studies count trials, papers or replications (`unit` on
-    the sample). Those are judged by their interval alone. A study of 74 drug
-    trials isn't "74 people": 12,564 patients were in those trials. With no
-    interval recorded, precision isn't judged, and the finding lists that
-    among what isn't known.
+- **Too small a sample, or too wide an interval:** −0.10 under 100 (or a 95%
+  interval for d or g wider than 0.8); −0.20 under 50 (or wider than 1.2).
+  Only one of these applies, because sample size and interval width measure
+  the same thing.
+  - **The sample size counts what got the treatment independently.** That is
+    people, or animals, when each was treated on its own. When the treatment
+    went to a group, it is the groups: fish that share a tank share its water,
+    so a study of 2 tanks per treatment has 4 independent units, however many
+    fish were in them. The sample records them as `experimental_unit` (ARRIVE
+    2.0's term), for example `{unit: tanks, n: 4}`; tanks, plots, classrooms
+    and sites are all counted this way. Without it, n is what the sample counts:
+    people, unless `unit` says otherwise. The case that showed the need: in an
+    ocean-acidification test corpus, recording the fish as the unit raised 30
+    of 56 findings and lowered none, and Jutfelt et al.'s (2015) conclusion
+    that young cod behave normally at near-future CO2, resting on 2 tanks per
+    treatment, rose to 0.70.
+  - **A sample of research is judged by its interval alone.** A meta-analysis's
+    n is a count of studies or effects, and some studies count trials, papers
+    or replications (`unit` on the sample; the rule file lists which units
+    count as research). Each of those carries its own uncertainty, and the
+    thresholds are for people and animals. A study of 74 drug trials isn't
+    "74 people": 12,564 patients were in those trials. With no interval
+    recorded, precision isn't judged, and the finding lists that among what
+    isn't known.
   - **A case report isn't marked down again for being one case.** Its starting
     point already allows for that.
 - **Not preregistered:** −0.10. "Unclear" counts as not preregistered, and is
@@ -91,7 +105,7 @@ less, so the report can show them that way:
 | Risk of bias | not preregistered; a p-value that changes the conclusion; risk-of-bias judgements; for a link found in data, the placebo check and the tool's warnings |
 | Inconsistency | for a link found in data, the early and late halves; for a question's pooled findings, I² |
 | Indirectness | a route whose evidence is narrower than its conclusion (section 2) |
-| Imprecision | too few people or places, or too wide an interval |
+| Imprecision | too few people, animals, groups or places, or too wide an interval |
 | Publication bias | for a question's pooled findings, papers chosen by hand (section 4) |
 
 **Every finding also lists what isn't known about it**: risk of bias not

@@ -24,7 +24,7 @@ def judge(root: Path, rules: dict | None = None, **load_options) -> tuple:
 
 
 def without(*keys: str, root: Path = ROOT) -> dict:
-    """The rulebook with some rules left out ("imprecision.people_only" for a nested one)."""
+    """The rulebook with some rules left out ("imprecision.n_counts" for a nested one)."""
     rules = copy.deepcopy(load_rules(root))
     for key in keys:
         *path, last = key.split(".")
@@ -47,21 +47,21 @@ def test_a_meta_analysis_is_judged_by_its_interval_not_its_count_of_effects(real
     """Dang's three 'reliable' tasks: 39 effects, g = 0.42 (0.32 to 0.51). Counted as people, that's small."""
     dang = real.findings["dang2018.f3"]
     assert dang.base == pytest.approx(0.70)
-    assert "39 effects, interval 0.19 wide: precise enough" in confidence.describe_steps(dang)
+    assert "n = 39, interval 0.19 wide: precise enough" in confidence.describe_steps(dang)  # no unit recorded
     _, counted = judge(ROOT, without("imprecision.pooled_by_interval"))
     assert counted.findings["dang2018.f3"].base == pytest.approx(0.50)
     assert "imprecise (39 people)" in confidence.describe_steps(counted.findings["dang2018.f3"])
 
 
 def test_hedges_g_intervals_are_judged_too(real):
-    assert "142 effects, interval 0.14 wide" in confidence.describe_steps(real.findings["dang2018.f1"])
+    assert "n = 142, interval 0.14 wide" in confidence.describe_steps(real.findings["dang2018.f1"])
     _, d_only = judge(ROOT, without("imprecision.measures"))
-    assert "142 effects but no interval" in confidence.describe_steps(d_only.findings["dang2018.f1"])  # g isn't read
+    assert "n = 142 but no interval" in confidence.describe_steps(d_only.findings["dang2018.f1"])  # g isn't read
 
 
 def test_a_meta_analysis_without_an_interval_says_its_precision_is_not_judged(real):
     carter = real.findings["carter2014.f5"]  # funnel asymmetry: a slope, no interval for d
-    assert "198 effects but no interval, so precision isn't judged" in confidence.describe_steps(carter)
+    assert "n = 198 but no interval, so precision isn't judged" in confidence.describe_steps(carter)
     assert carter.coverage[0] == "imprecision: no interval to judge it by"
 
 
@@ -296,9 +296,71 @@ def test_a_sample_that_does_not_count_people_is_not_small_for_having_few(tmp_pat
     assert j.findings["studyr2017.f1"].base == pytest.approx(0.50)
     assert "74 trials but no interval, so precision isn't judged" in confidence.describe_steps(j.findings["studyr2017.f1"])
     assert j.findings["studyr2017.f1"].coverage[0] == "imprecision: no interval to judge it by"
-    _, as_people = judge(root, without("imprecision.people_only", root=root))
-    assert as_people.findings["studyr2017.f1"].base == pytest.approx(0.40)
-    assert "imprecise (74 people)" in confidence.describe_steps(as_people.findings["studyr2017.f1"])
+    _, counted = judge(root, without("imprecision.by_interval_for", root=root))
+    assert counted.findings["studyr2017.f1"].base == pytest.approx(0.40)
+    assert "imprecise (74 trials)" in confidence.describe_steps(counted.findings["studyr2017.f1"])
+
+
+@pytest.mark.parametrize("unit", ["studies", "study", "Meta-analyses", "follow-up projects"])
+def test_a_sample_of_studies_is_still_judged_by_its_interval(tmp_path, unit):
+    """Research counts as research in the singular or the plural, whatever the case."""
+    def studies(data):
+        data["samples"][0].update(n=12, unit=unit)
+
+    root = _toy_changed(tmp_path, "studyr2017", studies)
+    _, j = judge(root)
+    assert j.findings["studyr2017.f1"].base == pytest.approx(0.50)  # 0.60, not preregistered
+    assert f"12 {unit} but no interval, so precision isn't judged" in confidence.describe_steps(j.findings["studyr2017.f1"])
+
+
+@pytest.mark.parametrize("unit, n, base, step", [
+    ("fish", 40, 0.30, "imprecise (40 fish)"),
+    ("fish", 80, 0.40, "imprecise (80 fish)"),
+    ("fish", 120, 0.50, "120 fish: precise enough"),
+    ("people", 40, 0.30, "imprecise (40 people)"),
+])
+def test_animals_treated_one_by_one_are_counted_one_by_one(tmp_path, unit, n, base, step):
+    """Fish in tanks of their own, or people: what n counts got the treatment independently, so the
+    thresholds apply to it. Recording the unit used to skip the check altogether."""
+    def individuals(data):
+        data["samples"][0].update(n=n, unit=unit)
+
+    root = _toy_changed(tmp_path, "studyr2017", individuals)
+    _, j = judge(root)
+    assert j.findings["studyr2017.f1"].base == pytest.approx(base)
+    assert step in confidence.describe_steps(j.findings["studyr2017.f1"])
+
+
+def test_fish_that_share_a_tank_are_counted_as_tanks(tmp_path):
+    """120 fish in 2 tanks per CO2 level. The CO2 was set per tank and the fish in a tank share its water,
+    so 4 tanks are what's independent: a very small sample, however many fish."""
+    def tanks(data):
+        data["samples"][0].update(n=120, unit="fish", experimental_unit={"unit": "tanks", "n": 4})
+
+    root = _toy_changed(tmp_path, "studyr2017", tanks)
+    _, j = judge(root)
+    assert j.findings["studyr2017.f1"].base == pytest.approx(0.30)  # 0.60, 4 tanks -0.20, not preregistered -0.10
+    assert "imprecise (4 tanks)" in confidence.describe_steps(j.findings["studyr2017.f1"])
+    _, counted = judge(root, without("imprecision.n_counts", root=root))
+    assert counted.findings["studyr2017.f1"].base == pytest.approx(0.50)
+    assert "120 fish: precise enough" in confidence.describe_steps(counted.findings["studyr2017.f1"])
+
+
+def test_a_meta_analysis_says_what_its_n_counts_or_gives_it_bare(tmp_path):
+    """A review's n can be participants or studies. It is printed with the unit the record gives, and
+    never called effects when the record doesn't say so."""
+    def review(unit):
+        def change(data):
+            data["findings"][0]["design"]["kind"] = "meta_analysis"
+            data["samples"][0]["n"] = 2438
+            if unit:
+                data["samples"][0]["unit"] = unit
+        return change
+
+    for unit, words in (("participants", "2438 participants"), (None, "n = 2438")):
+        root = _toy_changed(tmp_path / (unit or "bare"), "studyr2017", review(unit))
+        _, j = judge(root)
+        assert f"{words} but no interval, so precision isn't judged" in confidence.describe_steps(j.findings["studyr2017.f1"])
 
 
 def test_a_case_report_is_not_marked_down_twice_for_being_one_case(tmp_path):

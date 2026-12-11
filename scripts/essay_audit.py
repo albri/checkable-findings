@@ -7,8 +7,9 @@ rulebook (or other rule files, to compare), and prints what the rules make of ea
     python scripts/essay_audit.py --rules rules/rules.yaml my-rules.yaml
 
 A source that reports a study is scored the way the rules score any finding: the starting value
-for its design and its kind of question, a step down for a small sample of people,
-a step down unless it was preregistered, never below the floor. A source that rests on another
+for its design and its kind of question, a step down for a small sample (of people, or of the
+units that were each treated on their own), a step down unless it was preregistered, never below
+the floor. A source that rests on another
 takes the lower of the two. A source known only through another source gets no score, because a
 record can't be made of something that wasn't read.
 
@@ -28,6 +29,8 @@ from pathlib import Path
 
 import yaml
 
+from checkable_findings.confidence import judged_by_interval, sample_size
+
 
 def own_score(src: dict, rules: dict) -> tuple[float | None, list[str]]:
     """(score, what to know about it). None when the rules have nothing to score."""
@@ -41,9 +44,10 @@ def own_score(src: dict, rules: dict) -> tuple[float | None, list[str]]:
     fitted = rules.get("start_by_question", {}).get(question, {})
     total = fitted.get(design, rules["start_by_design"][design])
     imprecise = rules["imprecision"]
-    n, unit = src.get("n"), src.get("unit", "people")
-    by_interval = (design == "meta_analysis" and imprecise.get("pooled_by_interval", False)) or (
-        imprecise.get("people_only", False) and unit != "people")
+    by_interval = (design == "meta_analysis" and imprecise.get("pooled_by_interval", False)) or judged_by_interval(
+        imprecise, src.get("unit"))
+    n, unit = sample_size(imprecise, src.get("n"), src.get("unit"), src.get("experimental_unit"))
+    unit = unit or "people"
     if design in imprecise.get("not_for", ()):
         pass
     elif by_interval:

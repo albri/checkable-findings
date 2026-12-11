@@ -557,7 +557,7 @@ findings:
     - reason: meta-analysis
       change: 0.8
       grade: start
-    - reason: '198 effects, interval 0.25 wide: precise enough'
+    - reason: 'n = 198, interval 0.25 wide: precise enough'
       change: 0.0
       grade: imprecision
     - reason: unclear if preregistered
@@ -585,7 +585,7 @@ findings:
     - reason: meta-analysis
       change: 0.8
       grade: start
-    - reason: '198 effects, interval 0.14 wide: precise enough'
+    - reason: 'n = 198, interval 0.14 wide: precise enough'
       change: 0.0
       grade: imprecision
     - reason: unclear if preregistered
@@ -612,7 +612,7 @@ findings:
     - reason: meta-analysis
       change: 0.8
       grade: start
-    - reason: '198 effects, interval 0.12 wide: precise enough'
+    - reason: 'n = 198, interval 0.12 wide: precise enough'
       change: 0.0
       grade: imprecision
     - reason: unclear if preregistered
@@ -639,7 +639,7 @@ findings:
     - reason: meta-analysis
       change: 0.8
       grade: start
-    - reason: '198 effects, interval 0.11 wide: precise enough'
+    - reason: 'n = 198, interval 0.11 wide: precise enough'
       change: 0.0
       grade: imprecision
     - reason: unclear if preregistered
@@ -664,7 +664,7 @@ findings:
     - reason: meta-analysis
       change: 0.8
       grade: start
-    - reason: 198 effects but no interval, so precision isn't judged
+    - reason: n = 198 but no interval, so precision isn't judged
       change: 0.0
       grade: imprecision
     - reason: unclear if preregistered
@@ -690,7 +690,7 @@ findings:
     - reason: meta-analysis
       change: 0.8
       grade: start
-    - reason: 198 effects but no interval, so precision isn't judged
+    - reason: n = 198 but no interval, so precision isn't judged
       change: 0.0
       grade: imprecision
     - reason: unclear if preregistered
@@ -716,7 +716,7 @@ findings:
     - reason: meta-analysis
       change: 0.8
       grade: start
-    - reason: '104 effects, interval 0.52 wide: precise enough'
+    - reason: 'n = 104, interval 0.52 wide: precise enough'
       change: 0.0
       grade: imprecision
     - reason: unclear if preregistered
@@ -741,7 +741,7 @@ findings:
     - reason: meta-analysis
       change: 0.8
       grade: start
-    - reason: '47 effects, interval 0.74 wide: precise enough'
+    - reason: 'n = 47, interval 0.74 wide: precise enough'
       change: 0.0
       grade: imprecision
     - reason: unclear if preregistered
@@ -766,7 +766,7 @@ findings:
     - reason: meta-analysis
       change: 0.8
       grade: start
-    - reason: '8 effects, interval 0.41 wide: precise enough'
+    - reason: 'n = 8, interval 0.41 wide: precise enough'
       change: 0.0
       grade: imprecision
     - reason: unclear if preregistered
@@ -793,7 +793,7 @@ findings:
     - reason: meta-analysis
       change: 0.8
       grade: start
-    - reason: '33 effects, interval 0.57 wide: precise enough'
+    - reason: 'n = 33, interval 0.57 wide: precise enough'
       change: 0.0
       grade: imprecision
     - reason: unclear if preregistered
@@ -818,7 +818,7 @@ findings:
     - reason: meta-analysis
       change: 0.8
       grade: start
-    - reason: '142 effects, interval 0.14 wide: precise enough'
+    - reason: 'n = 142, interval 0.14 wide: precise enough'
       change: 0.0
       grade: imprecision
     - reason: unclear if preregistered
@@ -843,7 +843,7 @@ findings:
     - reason: meta-analysis
       change: 0.8
       grade: start
-    - reason: '142 effects, interval 0.16 wide: precise enough'
+    - reason: 'n = 142, interval 0.16 wide: precise enough'
       change: 0.0
       grade: imprecision
     - reason: unclear if preregistered
@@ -870,7 +870,7 @@ findings:
     - reason: meta-analysis
       change: 0.8
       grade: start
-    - reason: '39 effects, interval 0.19 wide: precise enough'
+    - reason: 'n = 39, interval 0.19 wide: precise enough'
       change: 0.0
       grade: imprecision
     - reason: unclear if preregistered
@@ -898,7 +898,7 @@ findings:
     - reason: meta-analysis
       change: 0.8
       grade: start
-    - reason: '28 effects, interval 0.25 wide: precise enough'
+    - reason: 'n = 28, interval 0.25 wide: precise enough'
       change: 0.0
       grade: imprecision
     - reason: unclear if preregistered
@@ -923,7 +923,7 @@ findings:
     - reason: meta-analysis
       change: 0.8
       grade: start
-    - reason: '28 effects, interval 0.30 wide: precise enough'
+    - reason: 'n = 28, interval 0.30 wide: precise enough'
       change: 0.0
       grade: imprecision
     - reason: unclear if preregistered
@@ -948,7 +948,7 @@ findings:
     - reason: meta-analysis
       change: 0.8
       grade: start
-    - reason: '6 effects, interval 0.51 wide: precise enough'
+    - reason: 'n = 6, interval 0.51 wide: precise enough'
       change: 0.0
       grade: imprecision
     - reason: unclear if preregistered

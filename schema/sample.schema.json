@@ -19,9 +19,28 @@
       "minimum": 1
     },
     "unit": {
-      "description": "What n counts when it isn't people: trials, papers, replications. Left out when n counts people. The rules judge such a finding's precision by its interval, not by n.",
+      "description": "What n counts when it isn't people, in the plural: fish, mice, plots, trials, papers. Left out when n counts people. The rules judge a sample of research (studies, papers, trials) by its interval, not by n.",
       "type": "string",
       "minLength": 1
+    },
+    "experimental_unit": {
+      "description": "The units that each got the treatment independently, when they aren't what n counts: fish in 4 tanks, with the CO2 set per tank, is {unit: tanks, n: 4}. The rules judge the sample's size by these (ARRIVE 2.0's experimental unit; a cluster in CONSORT's extension for cluster trials).",
+      "type": "object",
+      "required": [
+        "unit",
+        "n"
+      ],
+      "properties": {
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "n": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "additionalProperties": false
     },
     "population": {
       "$ref": "common.schema.json#/$defs/as_written"

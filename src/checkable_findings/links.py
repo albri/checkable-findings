@@ -147,6 +147,9 @@ def enters(root: Path | str, source: str, rules: Path | str | None = None) -> tu
             why = [f"contradicted by {other} ({_counts_at(now, other, base)}): × (1 − {base:.2f})"
                    for other, base in now.contradicted_by if source_of(other) == source]
             why += _contradictors_moved(was, now, source)
+            # A notice in the entering source can retract the finding or its whole source.
+            why += [step.reason for step in now.steps
+                    if step.grade == "retraction" and step.reason not in {s.reason for s in was.steps}]
             findings.append(Change(fid, after_corpus.findings[fid]["label"], was.final, now.final, why))
 
     conclusions = []
@@ -221,6 +224,8 @@ def describe_enters(source: str, rules_label: str, findings: list[Change], concl
                     pooled: list[str], read_by: list[str] = ()) -> list[str]:
     lines = [f"What changes when {source} enters the corpus, under {rules_label}", ""]
     moved = {c.id for c in findings + conclusions}
+    # A reader can be a whole source (a notice retracts a paper): it moved if anything in it did.
+    moved |= {source_of(item) for item in moved}
     unmoved = [item for item in read_by if item not in moved]
     if not findings and not conclusions and not pooled:
         if not unmoved:

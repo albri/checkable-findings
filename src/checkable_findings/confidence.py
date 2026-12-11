@@ -163,6 +163,39 @@ class Judgement:
     questions: dict[str, QuestionJudgement] = field(default_factory=dict)
 
 
+def _singular(unit: str) -> str:
+    """'studies' -> 'study', 'meta-analyses' -> 'meta-analysis', 'papers' -> 'paper', so either form matches."""
+    word = unit.strip().lower()
+    if word.endswith("yses"):
+        return word[:-2] + "is"
+    if word.endswith("ies"):
+        return word[:-3] + "y"
+    if word.endswith("s") and not word.endswith("ss"):
+        return word[:-1]
+    return word
+
+
+def judged_by_interval(imprecise: dict, unit: str | None) -> bool:
+    """A sample of research (studies, papers, trials, effects) is judged by its interval, not by how many."""
+    return bool(unit) and _singular(unit) in {_singular(u) for u in imprecise.get("by_interval_for", ())}
+
+
+def sample_size(imprecise: dict, n: int | None, unit: str | None,
+                experimental_unit: dict | None) -> tuple[int | None, str | None]:
+    """The n the imprecision rule judges, and what it counts (None when the record doesn't say).
+
+    n counts the experimental units: the things that each got the treatment independently. Usually
+    that is what the sample counts (people, when it doesn't say), but when the treatment went to
+    groups (fish in tanks, pupils in classrooms) the sample records the groups, and they are counted."""
+    if experimental_unit and imprecise.get("n_counts") == "experimental_units":
+        return experimental_unit["n"], experimental_unit["unit"]
+    return n, unit
+
+
+def _size(n: int, unit: str | None) -> str:
+    return f"{n} {unit}" if unit else f"n = {n}"
+
+
 def _total_n(corpus: Corpus, finding: dict) -> int:
     groups = finding.get("groups") or {}
     return sum(g["n"] for g in groups.values()) if groups else corpus.samples[finding["sample"]]["n"]
@@ -203,33 +236,35 @@ def _base(corpus: Corpus, rules: dict, finding: dict, check_results: list[CheckR
     steps = [Step(words, start, "start")]
     flags: list[str] = []
     imprecise = rules["imprecision"]
-    n, width = _total_n(corpus, finding), _interval_width(finding, imprecise.get("measures", ("cohens_d",)))
-    # A meta-analysis's n counts effects, so only its interval says how precise it is.
-    by_interval = kind == "meta_analysis" and imprecise.get("pooled_by_interval", False)
-    unit = "effects" if by_interval else "places" if finding.get("panel") else "people"
-    # n is a sample size only when it counts people. Trials, papers or replications are judged
-    # by their interval, like a meta-analysis's effects.
-    counted = corpus.samples[finding["sample"]].get("unit") if imprecise.get("people_only", False) else None
-    if counted:
-        by_interval, unit = True, counted
+    sample = corpus.samples[finding["sample"]]
+    width = _interval_width(finding, imprecise.get("measures", ("cohens_d",)))
+    # A meta-analysis's n counts studies or effects, and a sample of trials, papers or replications
+    # is research too: only the interval says how precise it is.
+    by_interval = (kind == "meta_analysis" and imprecise.get("pooled_by_interval", False)) or judged_by_interval(
+        imprecise, sample.get("unit"))
+    # Otherwise n counts the experimental units: people or animals treated one by one, or the tanks,
+    # plots or classrooms the treatment went to.
+    n, unit = sample_size(imprecise, _total_n(corpus, finding), sample.get("unit"), sample.get("experimental_unit"))
+    if unit is None and not by_interval:
+        unit = "places" if finding.get("panel") else "people"
     # A case report is one case, and its starting value already allows for that.
     one_case = kind in imprecise.get("not_for", ())
     unjudged = by_interval and width is None and not one_case
     if one_case:
         steps.append(Step("one case, which the starting value already allows for", 0.0, "imprecision"))
     elif unjudged:
-        steps.append(Step(f"{n} {unit} but no interval, so precision isn't judged", 0.0, "imprecision"))
+        steps.append(Step(f"{_size(n, unit)} but no interval, so precision isn't judged", 0.0, "imprecision"))
     for level in ("very_small", "small") if not (unjudged or one_case) else ():
         rule = imprecise[level]
         too_few = n < rule["n_below"] and not by_interval
         too_wide = width is not None and width > rule["interval_wider_than"]
         if too_few or too_wide:
-            why = f"{n} {unit}" if too_few else f"95% interval {width:.2f} wide"
+            why = _size(n, unit) if too_few else f"95% interval {width:.2f} wide"
             steps.append(Step(f"imprecise ({why})", -rule["step"], "imprecision"))
             break
     else:
         if not (unjudged or one_case):
-            steps.append(Step(f"{n} {unit}" + (f", interval {width:.2f} wide" if width else "") + ": precise enough",
+            steps.append(Step(_size(n, unit) + (f", interval {width:.2f} wide" if width else "") + ": precise enough",
                               0.0, "imprecision"))
     if prereg is True:
         steps.append(Step("preregistered", 0.0, "risk_of_bias"))

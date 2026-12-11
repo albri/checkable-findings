@@ -67,6 +67,31 @@ def test_a_meta_analysis_entering_the_real_corpus():
     }
 
 
+def test_a_notice_that_retracts_a_whole_paper_says_what_fell_and_why(tmp_path):
+    """A notice links to the paper, not to its findings. The report used to say "Read by hart2007, but
+    that number doesn't move" while listing hart2007's finding falling to the floor."""
+    shutil.copytree(TOY, tmp_path, dirs_exist_ok=True)
+    (tmp_path / "extracted" / "rep2016.yaml").unlink()
+    (tmp_path / "extracted" / "hart2007n.yaml").write_text(
+        """source: hart2007n
+kind: notice
+year: 2016
+extracted: {by: test, date: 2026-12-11, checked_by_person: false}
+links:
+  - {id: hart2007n.l1, from: hart2007n, to: hart2007, role: retracts, receipt: {quote: {exact: "is retracted"}}}
+""",
+        encoding="utf-8",
+    )
+    moved, conclusions, pooled = links.enters(tmp_path, "hart2007n")
+    assert [(f.id, f.before, f.after, f.why) for f in moved] == [
+        ("hart2007.f1", pytest.approx(0.60), pytest.approx(0.02), ["retracted (hart2007n.l1)"])]
+    assert links.readers(load(tmp_path), "hart2007n") == ["hart2007"]
+    lines = links.describe_enters("hart2007n", "the rules", moved, conclusions, pooled,
+                                  links.readers(load(tmp_path), "hart2007n"))
+    assert not any(line.startswith("Read by") for line in lines)
+    assert "hart2007.c1: 0.60 → 0.02" in "\n".join(lines)
+
+
 def test_a_source_nothing_depends_on():
     moved, conclusions, pooled = links.enters(TOY, "studyr2017")
     assert moved == conclusions == pooled == []

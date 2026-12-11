@@ -129,7 +129,7 @@ of those five, and `REPORT.md` and `confidence.yaml` show them that way:
 | Risk of bias | not preregistered; a p-value that doesn't recompute and changes the conclusion; risk-of-bias judgements; for a link found in data, a failed placebo or a tool warning |
 | Inconsistency | for a link found in data, pointing different ways in the early and late halves; for a question's pooled findings, I² above 50% |
 | Indirectness | a route whose evidence is known to be narrower than its conclusion (where the vocabulary can't tell, a flag) |
-| Imprecision | too few people or places, or too wide an interval |
+| Imprecision | too few people, animals, groups or places, or too wide an interval |
 | Publication bias | for a question's pooled findings, papers chosen by hand rather than by a systematic search |
 
 A retraction is its own step: it sets a finding to the floor.
@@ -194,7 +194,7 @@ trust are fields, and a missing one shows up in the "Not known" list:
 | Checklist item | Field |
 | --- | --- |
 | Trial or review registration | source `preregistration`; finding `design.preregistered` and `deviations` |
-| Sample size | the sample's `n` |
+| Sample size | the sample's `n`, and `experimental_unit` when the treatment went to groups (ARRIVE 2.0's experimental unit; the clusters of CONSORT's extension for cluster trials) |
 | Randomisation, blinding, missing data | `design.risk_of_bias` domains |
 | Funding | source-level `declared.funding`: funded, none or not stated, with funders (and their ROR ids) and grants |
 | Competing interests | `declared.conflicts`: none declared, declared or not stated |
