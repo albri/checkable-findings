@@ -1,0 +1,214 @@
+# Layer 1: Tullis and Benjamin (2011), Journal of Memory and Language. The copy
+# is the NIH author manuscript on PubMed Central (© 2010 Elsevier Inc., no
+# licence stated), so only numbers and short quotes are kept. Extracted from the
+# original only, for the validation test (validation/PLAN.md). The HTML keeps
+# "=" and "<"; the subscript in d_a comes through as "da". Figures are images
+# and weren't read.
+source: tullis2011
+kind: paper
+year: 2011
+extracted:
+  by: claude-opus-5-5 (Anthropic), working by hand in a Claude Code session
+  date: 2026-12-11
+  checked_by_person: false
+  note: >-
+    FReD cases P1-087 (f1), P1-077 (f2). Both are Experiment 1 (FReD study 1).
+    f1 is the subject analysis, t(73) = 2.20; f2 is the item analysis,
+    t(159) = 4.25, run over the 160 words (each word's da computed from the
+    pooled responses of each group), so its df count words, not people. FReD's
+    n (148) is the Experiment 1 sample, as here. Subjects were run as yoked
+    pairs and footnote 1 says each pair is one unit of analysis, so the df of
+    f1, f3 and f4 count pairs (74, 78, 152); no test design is recorded for
+    them because the df check counts people. Conditions were assigned by order
+    of arrival, alternating within each computer room (self-paced first, then
+    the fixed-rate partner), not at random, so all findings are coded
+    quasi_experiment; f4's strategy groups were not assigned at all. No p is
+    printed for f1, f2 or f4: Experiment 1's Results open with "All statistics
+    reported here are significant at an α < .05 level", recorded as <.05 (for
+    f4, in the General Discussion, this is carried over). Group sizes aren't
+    printed for Experiment 1 (74 self-paced subjects follow from 35 reducers
+    plus 39 increasers). f3 (Experiment 2's replication) and f4 (the strategy
+    interaction across both experiments) are the extras the conclusions rest
+    on; f3's 156 people are the 78 self-paced subjects (printed) and their 78
+    fixed-rate partners, and f4's 304 add these to Experiment 1's 148. No
+    preregistration is mentioned.
+
+declared:
+  funding:
+    status: funded
+    funders: [{name: National Institutes of Health, grant: R01 AG026263}]
+    quote: "This research was funded in part by grant R01 AG026263 from the National Institutes of Health"
+
+samples:
+  - id: tullis2011.s1
+    n: 148
+    population: {as_written: "introductory-level psychology students from the University of Illinois, for course credit (Experiment 1)", concept: undergraduates}
+    place: US-IL
+    lab: benjamin-illinois
+    receipt:
+      quote: {exact: "One-hundred and forty eight introductory-level psychology students from the University of Illinois participated in exchange for course credit"}
+  - id: tullis2011.s2
+    n: 234
+    population: {as_written: "introductory-level psychology students from the University of Illinois, for course credit (Experiment 2)", concept: undergraduates}
+    place: US-IL
+    lab: benjamin-illinois
+    receipt:
+      quote: {exact: "Two hundred and thirty-four introductory-level psychology students from the University of Illinois participated in exchange for course credit"}
+  - id: tullis2011.s3
+    n: 156
+    population: {as_written: "the self-paced and fixed-rate subjects of Experiment 2 (78 each; the normative-allotment third of each triplet left out)", concept: undergraduates}
+    part_of: tullis2011.s2
+    place: US-IL
+    lab: benjamin-illinois
+    receipt:
+      quote: {exact: "Thirty out of 78 self-paced subjects exhibited a negative correlation between discriminability and self-paced study time"}
+  - id: tullis2011.s4
+    n: 304
+    population: {as_written: "self-paced subjects and their yoked fixed-rate controls from both experiments", concept: undergraduates}
+    combines: [tullis2011.s1, tullis2011.s3]
+    place: US-IL
+    lab: benjamin-illinois
+    receipt:
+      quote: {exact: "from the data combined across both experiments"}
+
+findings:
+  - id: tullis2011.f1
+    label: Self-paced learners recognise studied words better than yoked partners given the same total study time at a fixed rate (Experiment 1, by subjects)
+    sample: tullis2011.s1
+    estimand:
+      outcome: {as_written: "discrimination (da) between old and new words, from 1-4 recognition confidence ratings", concept: tullis2011-recognition-discriminability}
+      intervention: {as_written: "self-paced condition: each word studied for as long as the subject chose", concept: tullis2011-self-paced-study}
+      comparison: {as_written: "fixed-rate condition: the same words in the same order, each shown for the yoked partner's average time per word", concept: tullis2011-yoked-fixed-rate}
+      population: {as_written: "introductory-level psychology students", concept: undergraduates}
+    test: {kind: t, statistic: "2.20", df: [73], p: "<.05"}
+    estimate:
+      measure: mean_difference
+      value: "0.22"
+      direction: intervention_higher
+      worked_out: 1.73 minus 1.51, the printed mean da of self-paced subjects and their fixed-rate partners
+    design: {kind: quasi_experiment, preregistered: unclear}
+    also_reported: >-
+      Mean da self-paced 1.73 (SEM 0.07), fixed-rate 1.51 (SEM 0.07). A t over
+      74 yoked pairs (footnote 1: each pair is one unit of analysis); the
+      footnote marker sits between the df and the value, "t [73] 1 = 2.20". p
+      not printed (see note). Hits and false alarms (Table 1): self-paced 0.76
+      (SD 0.14) and 0.14 (0.10), fixed-rate 0.71 (0.15) and 0.16 (0.11). A
+      condition by allocation-strategy ANOVA showed only a main effect of
+      self-pacing, F(1,72) = 5.20.
+    where:
+      - {form: text, section: "Experiment 1 > Results"}
+      - {form: figure, figure: 1}
+    receipt:
+      quote: {exact: "Self-paced subjects revealed significantly higher performance than their paired controls"}
+
+  - id: tullis2011.f2
+    label: Words are better recognised by self-paced learners than by yoked fixed-rate learners (Experiment 1, by items)
+    sample: tullis2011.s1
+    estimand:
+      outcome: {as_written: "item discriminability: da for each word, from the combined responses of each group", concept: tullis2011-recognition-discriminability}
+      intervention: {as_written: "the entire group of self-paced subjects", concept: tullis2011-self-paced-study}
+      comparison: {as_written: "the entire group of control subjects", concept: tullis2011-yoked-fixed-rate}
+      population: {as_written: "introductory-level psychology students", concept: undergraduates}
+    test: {kind: t, statistic: "4.25", df: [159], p: "<.05"}
+    estimate:
+      measure: mean_difference
+      value: "0.15"
+      direction: intervention_higher
+      worked_out: 1.58 minus 1.43, the printed mean item da from self-paced and from control subjects
+    design: {kind: quasi_experiment, preregistered: unclear}
+    also_reported: >-
+      Mean item da 1.58 (SEM 0.06) from self-paced subjects, 1.43 (SEM 0.05)
+      from control subjects. A t across the 160 words (df 159), not across
+      people: each pair studied 80 words drawn at random from the 160, and all
+      160 were tested. Same 148 people as f1. p not printed (see note).
+    where:
+      - {form: text, section: "Experiment 1 > Results"}
+      - {form: figure, figure: 2}
+    receipt:
+      quote: {exact: "Item discriminability calculated from the self-paced subjects was significantly greater than that computed from the control subjects"}
+
+  - id: tullis2011.f3
+    label: Self-paced learners again outperform yoked fixed-rate learners with the same total study time (Experiment 2, by subjects)
+    sample: tullis2011.s3
+    estimand:
+      outcome: {as_written: "discriminability (da) on the recognition test", concept: tullis2011-recognition-discriminability}
+      intervention: {as_written: "self-paced condition", concept: tullis2011-self-paced-study}
+      comparison: {as_written: "fixed-rate (control) condition, given the same total study time as the self-paced subject", concept: tullis2011-yoked-fixed-rate}
+      population: {as_written: "introductory-level psychology students", concept: undergraduates}
+    test: {kind: t, statistic: "1.99", df: [77], p: "0.05"}
+    estimate:
+      measure: mean_difference
+      value: "0.21"
+      direction: intervention_higher
+      worked_out: 1.48 minus 1.27, the printed mean da of self-paced and fixed-rate subjects
+    design: {kind: quasi_experiment, preregistered: unclear}
+    also_reported: >-
+      Mean da self-paced 1.48, fixed-rate 1.27, with one SEM printed (0.11); a
+      post-hoc t over 78 triplets. One-way ANOVA across the three conditions,
+      F(2,75) = 11.16. Normative-allotment subjects (study time set by each
+      word's normative difficulty) scored lower, da 0.99, than self-paced
+      (t[77] = 4.41) and fixed-rate (t[77] = 2.76) subjects; that group's
+      time-variability parameter was lowered for half its subjects after its
+      poor performance became evident. Item analysis: self-paced 1.39 vs
+      fixed-rate 1.21, t[159] = 4.21. Hits and false alarms (Table 1):
+      self-paced 0.74 (SD 0.13) and 0.18 (0.14), fixed-rate 0.68 (0.14) and
+      0.20 (0.13).
+    where:
+      - {form: text, section: "Experiment 2 > Results"}
+      - {form: figure, figure: 1}
+    receipt:
+      quote: {exact: "Post-hoc comparisons revealed that self-paced subjects showed higher discriminability than the control group"}
+
+  - id: tullis2011.f4
+    label: The benefit of self-pacing depends on allocation strategy, and is larger for learners who give harder words more time (Experiments 1 and 2 combined)
+    sample: tullis2011.s4
+    estimand:
+      outcome: {as_written: "discriminability (da)", concept: tullis2011-recognition-discriminability}
+      intervention: {as_written: "self-pacing condition (self-paced or yoked) by allocation strategy: discrepancy reducers, whose study times correlated negatively with normative item discriminability", concept: tullis2011-discrepancy-reduction}
+      comparison: {as_written: "discrepancy increasers, whose study times correlated positively with it", concept: tullis2011-discrepancy-increase}
+      population: {as_written: "introductory-level psychology students", concept: undergraduates}
+    test: {kind: F, statistic: "9.30", df: [1, 150], p: "<.05"}
+    design: {kind: quasi_experiment, preregistered: unclear}
+    also_reported: >-
+      Condition by strategy interaction in a 2-way ANOVA over 152 yoked pairs;
+      main effect of self-pacing F(1,150) = 11.88. Self-paced reducers da 1.77
+      vs increasers 1.53, t(153) = 2.14; controls yoked to reducers 1.32 vs to
+      increasers 1.45, t(153) = 1.32, not different (df as printed). p not
+      printed (see note). Reducers were 35 of 74 self-pacers in Experiment 1
+      and 30 of 78 in Experiment 2. In Experiment 1 alone the interaction was
+      not significant; reducers beat their controls (t[34] = 2.41) and
+      increasers did not (t[38] = 0.75).
+    authors_caveat: >-
+      Strategy wasn't assigned: the authors call the reducers' benefit
+      "entirely correlational" and say intellectual or motivational variables
+      that go with the strategy, rather than the strategy itself, could produce
+      it.
+    where:
+      - {form: text, section: "General Discussion"}
+    receipt:
+      quote: {exact: "reveals both a benefit of self-pacing (F(1,150)=11.88) and an interaction between self-pacing condition and allocation strategy (F(1,150)=9.30)"}
+
+conclusions:
+  - id: tullis2011.c1
+    says: Learners who decide how long to study each word recognise more of the words later than learners given the same total study time spread evenly.
+    scope: {intervention: tullis2011-self-paced-study, outcome: tullis2011-recognition-discriminability, population: undergraduates}
+    where:
+      - {form: text, section: Abstract}
+      - {form: text, section: General Discussion}
+    receipt:
+      quote: {exact: "Learners with control of study-time allocation significantly outperformed subjects with no control, even when the total study time was equated between groups"}
+
+  - id: tullis2011.c2
+    says: Self-pacing helps only learners who give more time to the normatively harder words; those who favour easier words do no better than yoked controls.
+    scope: {intervention: tullis2011-discrepancy-reduction, outcome: tullis2011-recognition-discriminability, population: undergraduates}
+    where:
+      - {form: text, section: Abstract}
+      - {form: text, section: General Discussion}
+    receipt:
+      quote: {exact: "The advantage of self-pacing was apparent only in subjects who utilized a discrepancy reduction strategy"}
+
+links:
+  - {id: tullis2011.l1, from: tullis2011.f1, to: tullis2011.c1, role: supports}
+  - {id: tullis2011.l2, from: tullis2011.f2, to: tullis2011.c1, role: supports}
+  - {id: tullis2011.l3, from: tullis2011.f3, to: tullis2011.c1, role: supports}
+  - {id: tullis2011.l4, from: tullis2011.f4, to: tullis2011.c2, role: supports}

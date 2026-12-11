@@ -136,12 +136,12 @@ original could be read are scored, and free copies are commoner for some
 papers than others. So `cfx cases` compares the readable findings with the
 rest of the draw on what FReD records of the original: its n, its p (worked out
 as the draw did) and its year. No outcome column is read. On 11 December 2026,
-with 61 findings readable and 89 not:
+with 63 findings readable and 87 not:
 
-| | Readable (61) | The rest (89) | Chance a readable one is higher |
+| | Readable (63) | The rest (87) | Chance a readable one is higher |
 | --- | ---: | ---: | ---: |
-| n, median | 101 | 100 | 0.50 |
-| p, median | 0.0025 | 0.0017 | 0.59 |
+| n, median | 102 | 98 | 0.51 |
+| p, median | 0.0022 | 0.0017 | 0.58 |
 | Year, median | 2014 | 2008 | 0.69 |
 
 The readable findings are much the same size, a little less significant, and
@@ -168,8 +168,8 @@ reported with the scores.
 - One gap can't be closed: a language model may have read about a famous
   replication during training. To see how much that matters, the scores below
   are also reported separately for findings whose replication appeared after
-  the extracting model's training cut-off. (For the 61 findings readable on
-  10 December 2026 that subset is empty: the extracting model, Claude Opus 5.5,
+  the extracting model's training cut-off. (For the 63 findings readable on
+  11 December 2026 that subset is empty: the extracting model, Claude Opus 5.5,
   has a June 2026 cut-off, and the latest replication is from 2025. See "What
   we expect".)
 
@@ -263,33 +263,33 @@ the extraction recorded about the designs.
   starting value (0.80 for an experiment, 0.60 if correlational), minus 0.20
   under 50 people or 0.10 under 100, minus 0.10 when preregistration isn't
   stated, and minus 0.20 if a printed p doesn't recompute and changes the
-  conclusion. Of the 61 readable findings, 53 are coded as randomised
+  conclusion. Of the 63 readable findings, 53 are coded as randomised
   experiments. None has a p that fails to recompute, and none is contradicted
   by another finding in the corpus. So the predictions will sit on a few
   values, set almost entirely by n. Criterion 2, beating "sample size alone",
   may well fail: that ranking uses the same n, more finely.
 - **n is counted in people, which may rank well-powered designs backwards.**
-  At least 11 of the 61 compare conditions within the same people, and 19
+  At least 11 of the 63 compare conditions within the same people, and 19
   have fewer than 50 people. A within-person experiment with 15 people can be
   well powered, yet the rules mark it as the weakest evidence. If such designs
   replicate more often, the AUC could fall below 0.5 for a reason the rules
   can't see.
-- **Preregistration is rarely stated: 57 of the 61 don't say.** The
+- **Preregistration is rarely stated: 59 of the 63 don't say.** The
   preregistration step therefore barely separates findings.
-- **The training cut-off split will be empty.** Every replication of the 61
+- **The training cut-off split will be empty.** Every replication of the 63
   is dated before the extracting model's cut-off, so the scores can't be
   checked separately for findings the model couldn't have read about.
 - **The rules were revised after the draw, but not in ways that reach these
   findings.** Between 9 and 11 December the rules were changed after running
   them on other corpora ([RULES.md](../RULES.md) says how), with no outcome
-  from this sample read. On these 61 findings the revisions can change at most
+  from this sample read. On these 63 findings the revisions can change at most
   one number: one is a meta-analysis (pigott2013.f1), now judged by its
   interval rather than its count of effects. None is recorded as descriptive,
   counts something other than people, is a case report, or is contradicted.
 
 ## What happens afterwards
 
-The scores are published whatever they are. Sixty-one findings from 56 papers
+The scores are published whatever they are. Sixty-three findings from 54 papers
 can show whether the rules put findings in the right order at all, but not
 reliably whether they do better than sample size or p alone. So this run is a
 pilot. A **confirmatory draw** follows: a fresh FReD draw, never this sample,
@@ -318,9 +318,11 @@ and are tested only there.
    second draw (see "The draw" above).*
 2. Extract the original papers into the corpus, then review them
    (`cfx review`). *Extracted 10 December 2026, into
-   `validation/corpus/` (its own corpus). 61 of the 66 findings collected are
-   readable; `validation/corpus/cases.csv` gives each case's finding, or why
-   there is none.*
+   `validation/corpus/` (its own corpus). W068 (`tullis2011`) arrived on
+   11 December and was extracted the same way and blind; both its cases are
+   readable. 63 of the 68 findings collected are readable;
+   `validation/corpus/cases.csv` gives each case's finding, or why there is
+   none.*
 
    **Review by a person.** Alex Bristow reviews 18 cases before the freeze
    (`cfx --root validation/corpus review <source> --by AB`), listed in

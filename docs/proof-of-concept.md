@@ -374,24 +374,25 @@ manuscript on PubMed Central. That makes 57 papers and 68 findings, with 66
 papers still missing. Google Scholar wasn't used, because its robots.txt bars
 automated searching.
 
-**Extracting the originals (10 December 2026).** The 56 papers are in
+**Extracting the originals (10 and 11 December 2026).** The 57 papers are in
 `validation/corpus/`, a corpus of its own so the ego-depletion numbers above
 don't move. Claude Opus 5.5 extracted them from the originals alone, with no
-web access and nothing about any replication; no person has reviewed them yet.
-- 188 findings and 105 conclusions; all 483 quotes are found in the papers'
+web access and nothing about any replication (Tullis and Benjamin on
+11 December, the same way); no person has reviewed them yet.
+- 192 findings and 107 conclusions; all 494 quotes are found in the papers'
   text.
-- 61 of the 66 sampled findings are readable: the copy prints the result FReD
+- 63 of the 68 sampled findings are readable: the copy prints the result FReD
   lists. Three of those are uncertain matches. The other five aren't in the
   copy (a working paper without that study, numbers only in a supplement, or a
   FReD row attached to the wrong paper). `validation/corpus/cases.csv` says
   which finding is each case, or why there is none.
-- 52 of the 56 copies are PDFs, whose text layers often drop "=" and "<".
+- 52 of the 57 copies are PDFs, whose text layers often drop "=" and "<".
   Every test value was read off the page image.
-- Of the 61, 53 are coded randomised experiments, 57 don't say whether they
+- Of the 63, 53 are coded randomised experiments, 59 don't say whether they
   were preregistered, and 19 have fewer than 50 people. At least eleven
   compare conditions within the same people.
 
-So 39 more readable findings are needed to reach 100.
+So 37 more readable findings are needed to reach 100.
 
 ## What's next
 

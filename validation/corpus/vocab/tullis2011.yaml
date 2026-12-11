@@ -1,0 +1,11 @@
+concepts:
+  - id: tullis2011-self-paced-study
+    label: choosing how long to study each word in a list, moving on with a key press
+  - id: tullis2011-yoked-fixed-rate
+    label: studying the same words for the same total time as a self-paced partner, each word shown for an equal share
+  - id: tullis2011-recognition-discriminability
+    label: telling studied words from new ones at test, as a signal-detection measure (da) from confidence ratings
+  - id: tullis2011-discrepancy-reduction
+    label: giving more study time to the words that are normatively harder to remember
+  - id: tullis2011-discrepancy-increase
+    label: giving more study time to the words that are normatively easier to remember
