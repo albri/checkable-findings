@@ -1,25 +1,25 @@
-"""The judgement layer: confidence under a named rule set.
+"""The judgement layer: confidence under the rulebook (rules/rules.yaml; RULES.md explains it).
 
-Rules (version 0, see RULES.md):
-1. A finding's base confidence comes from how it was produced: start by
-   design, then step down. Each step is filed under one of GRADE's five
-   reasons for marking evidence down: risk of bias, inconsistency,
-   indirectness, imprecision and publication bias.
+1. A finding's base confidence comes from how it was produced: a starting
+   value for its design (judged against the question it answers), then steps
+   down. Each step is filed under one of GRADE's five reasons for marking
+   evidence down: risk of bias, inconsistency, indirectness, imprecision and
+   publication bias. A meta-analysis, or a sample that counts trials or papers
+   rather than people, is judged by its interval, not its n.
 2. A chain is as strong as its weakest link: a route takes the lowest of its
-   premises and its own step.
-3. Independent routes add up: c = 1 - prod(1 - c_route). Routes that share a
-   sample, lab or dataset count once (the strongest of them).
+   premises and its own step, and steps down when its evidence is known to be
+   narrower than the conclusion (indirectness).
+3. Independent routes add up: c = 1 - prod(1 - c_route), but together they
+   raise a conclusion at most one step above its strongest route. Routes that
+   share a sample, lab or dataset count once (the strongest of them). The
+   pooled findings that answer a question count as one more route, or as a
+   contradiction.
 4. Failures propagate: a contradicting finding multiplies the base by
-   (1 - its own base); a retraction sets the base near zero. Everything
-   downstream is then recomputed.
+   (1 - its own confidence after its own contradictions); a retraction sets
+   the base near zero. Everything downstream is then recomputed.
 
-Rules v1 add six things, each switched on by its own key in the rule file
-(so v0's numbers never move): a meta-analysis judged by its interval, not its
-count of effects; Hedges' g intervals judged too; indirectness scored per
-route; a limit on how far routes add up; question-level evidence, where
-the pooled findings that answer a question support or contradict the
-conclusions that say they answer it; and a contradicting finding counted at its
-confidence after its own contradictions, so a rebuttal helps what it defends.
+Each of these is switched on by its own key in the rule file, so a rule file
+of someone's own can leave any of them out.
 
 Every number also says what it couldn't take into account (its coverage):
 premises not read yet, and things about the evidence nobody has recorded.
@@ -72,6 +72,11 @@ ROB_DOMAINS = {
 DECLARED = ("funding", "conflicts", "data", "code")
 
 
+def rules_label(rules: dict) -> str:
+    """How output names the rules it used: "the cfx rules of 2026-12-11"."""
+    return f"the {rules['name']} rules of {rules['dated']}"
+
+
 @dataclass
 class Step:
     reason: str
@@ -88,7 +93,7 @@ class FindingJudgement:
     final: float = 0.0
     flags: list[str] = field(default_factory=list)
     coverage: list[str] = field(default_factory=list)  # what wasn't known
-    # contradicting findings that count below their starting confidence (v1), and where they started
+    # contradicting findings that count below their starting confidence, and where they started
     contradictors_started_at: dict[str, float] = field(default_factory=dict)
 
 
@@ -189,7 +194,7 @@ def _base(corpus: Corpus, rules: dict, finding: dict, check_results: list[CheckR
     if kind not in rules["start_by_design"]:
         raise ValueError(f"rules {rules['name']} give no starting value for {kind} ({fid})")
     start, words = rules["start_by_design"][kind], DESIGN_WORDS[kind]
-    # v1: a design is judged against the question. Counting how often or how much is what an
+    # A design is judged against the question. Counting how often or how much is what an
     # observational study is for, so it needn't start below an experiment (GRADE does this for prognosis).
     question = design.get("question", "causal")
     fitted = rules.get("start_by_question", {}).get(question, {})
@@ -199,15 +204,15 @@ def _base(corpus: Corpus, rules: dict, finding: dict, check_results: list[CheckR
     flags: list[str] = []
     imprecise = rules["imprecision"]
     n, width = _total_n(corpus, finding), _interval_width(finding, imprecise.get("measures", ("cohens_d",)))
-    # v1: a meta-analysis's n counts effects, so only its interval says how precise it is.
+    # A meta-analysis's n counts effects, so only its interval says how precise it is.
     by_interval = kind == "meta_analysis" and imprecise.get("pooled_by_interval", False)
     unit = "effects" if by_interval else "places" if finding.get("panel") else "people"
-    # v1: n is a sample size only when it counts people. Trials, papers or replications are judged
+    # n is a sample size only when it counts people. Trials, papers or replications are judged
     # by their interval, like a meta-analysis's effects.
     counted = corpus.samples[finding["sample"]].get("unit") if imprecise.get("people_only", False) else None
     if counted:
         by_interval, unit = True, counted
-    # v1: a case report is one case, and its starting value already allows for that.
+    # A case report is one case, and its starting value already allows for that.
     one_case = kind in imprecise.get("not_for", ())
     unjudged = by_interval and width is None and not one_case
     if one_case:
@@ -722,7 +727,7 @@ def explain(
     lines = []
     if depth == 0:
         lines.append(f"{cid}: {corpus.conclusions[cid]['says']}")
-        lines.append(f"Confidence {_n(j.confidence)} under rules {judgement.rules['name']}")
+        lines.append(f"Confidence {_n(j.confidence)} under {rules_label(judgement.rules)}")
         lines.append("")
     many = len(j.routes) > 1
     for route in j.routes:

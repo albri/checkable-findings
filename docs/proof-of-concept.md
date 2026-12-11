@@ -42,11 +42,11 @@ which other papers it leans on or goes against. Then it checked them:
 None of this changes the paper's conclusions. It's the kind of thing a careful
 reader might catch, done every time and written down.
 
-Confidence under the version 0 rules: the main finding (no effect) scores 0.80.
-The general conclusion scored 0.80 with one of its five supports read; with
-four read it scores 0.97 (see below for why that is probably too high). The
-conclusion that the working memory test measures self-control can't be scored
-until the papers it relies on are added.
+Confidence under the rules: the main finding (no effect) scores 0.80. So does
+the general conclusion, whether one of its five supports is read or four: they
+share studies, so they count once, at the strongest (see below for how that
+came about). The conclusion that the working memory test measures self-control
+can't be scored until the papers it relies on are added.
 
 ## What it found across eight papers on one question
 
@@ -89,46 +89,45 @@ either way. Its pool is `cfx lineup --question depletion-performance`.
 - *Vadillo et al. (2018)* reanalyse the 20-lab replication, which used the
   Stroop colour-naming task, and set their null result against Dang's estimate
   for Stroop studies: they had the power to detect even its low end. When
-  Vadillo enters, confidence in Dang's Stroop-only estimate falls from 0.50 to
-  0.15.
+  Vadillo enters, confidence in Dang's Stroop-only estimate falls from 0.70 to
+  0.21, and in Dang's general conclusion from 0.42 to 0.35.
 - *Vohs et al. (2021)*, the largest study, and the only preregistered one among
-  the five pooled, moves the pooled estimate and narrows its interval (from −0.18 to +0.32, to −0.05 to
-  +0.23). It moves no other number, because it doesn't say it supports or
-  contradicts any of the other papers, and the older papers can't cite it.
-- *Carter and McCullough (2014)*, the review, raises four conclusions in other
-  papers that rest on it, for example Xu et al.'s "depletion may have more
-  limited effects than published studies imply", from 0.50 to 0.85.
+  the five pooled, moves the pooled estimate and narrows its interval (from
+  −0.18 to +0.32, to −0.05 to +0.23). Through the pool it also lowers Dang's
+  general conclusion, which says the effect is real, from 0.49 to 0.35. It
+  moves no finding, because it doesn't say it supports or contradicts any of
+  the other papers, and the older papers can't cite it.
+- *Carter and McCullough (2014)*, the review, raises two conclusions in other
+  papers that rest on it: Xu et al.'s "depletion may have more limited effects
+  than published studies imply", from 0.30 to 0.79, and one of Carter and
+  McCullough's own from 2013, from 0.60 to 0.70. Two more read it but don't
+  move, because something at least as strong already holds them up.
 
-The results are in `judged/lineup/` and `judged/v0/enters-*.md` (`judged/v1/` for the rules below).
+The results are in `judged/lineup/` and `judged/enters-*.md`.
 
-**What this shows about the rules.** Two things look wrong, and are left for a
-person to decide rather than tuned here:
-- **Separate lines of support add up quickly.** Lurquin's general claim rests
-  on its own null study and on three small or bias-corrected sources. That
-  takes it to 0.97, while Dang's review, which says the opposite, sits at 0.70.
-  Nothing joins the two, because neither paper says it contradicts the other.
-- **Evidence flows only along stated links.** The largest study in the corpus
-  changes no conclusion. Two papers can measure the same thing and still never
-  affect each other's numbers; only the pooled estimate brings them together.
+**What these papers taught the rules.** A first draft of the rules got two
+things plainly wrong here, and the rules were changed before any test
+([RULES.md](../RULES.md) has each change and the case behind it):
+- **Separate lines of support added up too quickly.** Lurquin's general claim
+  rests on its own null study and on three small or bias-corrected sources.
+  Adding them up took it to 0.97, while Dang's review, which says the
+  opposite, sat at 0.70, and nothing joined the two. Now a route whose
+  evidence is known to be narrower than its conclusion steps down (GRADE's
+  indirectness), routes that share studies count once, and routes add up to at
+  most 0.10 above the strongest. A missing link in the vocabulary is only
+  flagged, and a conclusion that denies something isn't charged. Lurquin's
+  claim scores 0.80.
+- **Evidence flowed only along stated links.** The largest study in the corpus
+  changed no conclusion: two papers could measure the same thing and never
+  affect each other's numbers. Now the pooled findings that answer a question
+  get a certainty the GRADE way, and count for or against every conclusion
+  that says it answers that question. Here they pool to no reliable effect,
+  with certainty 0.50, so Dang's review scores 0.35 (0.70 × (1 − 0.50)), and
+  the 36-lab test moves it when it enters.
 
-**Rules v1 (proposed, not frozen).** A second rule set answers both, fixes
-three smaller problems the corpus turned up, and one that a test on four other
-fields turned up. [RULES.md](../RULES.md#version-1-proposed-10-december-2026)
-has each change and why. In short:
-
-- A route whose evidence is known to be narrower than its conclusion steps
-  down (GRADE's indirectness), and routes add up to at most 0.10 above the
-  strongest. A missing link in the vocabulary is only flagged, and a
-  conclusion that denies something isn't charged. Lurquin's general claim, a
-  denial, goes from 0.97 to 0.80: its routes share studies, so they count
-  once.
-- The pooled findings that answer a question get a certainty the GRADE way,
-  and count for or against every conclusion that says it answers that
-  question. They pool to no reliable effect, with certainty 0.50. Dang's review,
-  which says the effect is real, goes from 0.70 to 0.35, and the 36-lab test
-  now moves it when it enters (0.49 to 0.35).
+The same work turned up smaller changes:
 - A meta-analysis is judged by its interval, not by counting its effects as
-  people, so six review findings go from 0.50 to 0.70.
+  people, so seven review findings start at 0.70 rather than 0.50.
 - A contradicting finding counts at its confidence after its own
   contradictions, so a rebuttal helps what it defends. No number in this
   corpus moves. In a minimum-wage test corpus kept outside this repository,
@@ -141,9 +140,6 @@ has each change and why. In short:
   a sample that counts trials or papers isn't marked small by the thresholds
   for people, and a case report doesn't lose twice for being one case. No
   number in this corpus moves.
-
-Version 0 is unchanged and still the default; add `--rules v1` to `confidence`,
-`why` or `enters` to see version 1. Its outputs are in `judged/v1/`.
 
 ## What it records: four things
 
@@ -224,7 +220,7 @@ uv run cfx enters <source>        # what changes when one source enters the corp
 uv run cfx review <source>        # a person confirms or corrects each record
 uv run cfx export                 # each finding and conclusion as a nanopublication
 uv run cfx upgrade                # move records written in the first format to this one
-uv run cfx confidence --rules v1  # the same under the proposed version 1 rules (why and enters take --rules too)
+uv run cfx confidence --rules my-rules.yaml  # the same under a rule file of your own (why and enters take --rules too)
 uv run pytest
 ```
 
@@ -297,8 +293,8 @@ uv run cfx why studyr2017.c1 --root tests/fixtures/toy
 | `sources/` | Layer 0: one folder per source with its licence, file links and fingerprints. Papers are downloaded into `.cache/`, never committed; datasets aren't downloaded at all. |
 | `extracted/` | Layer 1: one YAML file per source, holding its samples, findings, conclusions and links. |
 | `vocab/` | Layer 2: concepts and how they relate, each relation with a confidence and a reason. |
-| `rules/`, `RULES.md` | Layer 3's rules, dated. |
-| `judged/` | Layer 3's output: `checks.yaml`; `v0/` with every confidence, a readable `REPORT.md` and what changes as each source enters; `v1/` the same under the proposed version 1 rules; `lineup/` with the pooled estimates. Written by the commands; don't edit by hand. |
+| `rules/`, `RULES.md` | Layer 3's rules (`rules/rules.yaml`), dated, and why each is there. |
+| `judged/` | Layer 3's output: `checks.yaml`; `confidence.yaml` with every confidence, a readable `REPORT.md`, and `enters-*.md`, what changes as each source enters; `lineup/` with the pooled estimates. Under a rule file of your own, confidence goes in `judged/<its name>/`. Written by the commands; don't edit by hand. |
 | `schema/` | JSON Schema for every kind of record. |
 | `extract/` | Tools for extraction; so far a bar-chart reader. |
 | `src/checkable_findings/` | The checker and the rules engine. |
@@ -340,8 +336,10 @@ uv run cfx why studyr2017.c1 --root tests/fixtures/toy
   they should count, and how much, is for the rules to test.
 - **Judged step strengths live in the rule file, not the extraction,** because
   they're judgement.
-- **Contradictions use the contradicting finding's starting confidence,** so
-  mutual contradictions can't loop.
+- **A contradicting finding counts at its confidence after its own
+  contradictions,** so a rebuttal helps what it defends. Findings that
+  contradict each other in a loop count at their starting confidence, so the
+  sums can't go round in circles.
 - **Receipts use a `date` field, not `on`:** YAML reads a bare `on` as "true".
 
 **The replication test's sample (drawn 10 December 2026).** `cfx draw`
@@ -399,10 +397,12 @@ Following the design doc's milestones:
    people. Eight are in. Nine contradictions are still waiting for the papers
    they point at, most often Hagger et al. (2010) and Schmeichel (2007).
 3. A clickable graph showing confidence before and after 2016.
-4. The real test: 100 to 200 findings from FReD, with confidence frozen before
-   each replication, compared with what the replication found. Version 0 is
-   the rule set to be frozen, once collection closes on 17 December 2026; the
-   plan says why, and what we expect, before any prediction.
+4. The real test: findings from FReD, with confidence fixed before any
+   replication is read, compared with what the replication found. The first
+   run is a pilot on the 150 findings already drawn; a larger confirmatory draw
+   follows. The rules, the code, the plan, the corpus and the sample are frozen
+   together when Alex says the method is settled. The plan says what we
+   expect, before any prediction.
 
 ## Funding and interests
 

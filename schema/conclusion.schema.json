@@ -18,7 +18,7 @@
       "type": "string"
     },
     "denies": {
-      "description": "True when the conclusion says something is not so: an effect is absent or unreliable, a claim is ruled out (\"did not\", \"no effect\", \"not a superconductor\"). A conclusion that answers a question with no_reliable_effect denies too. Under rules v1, a conclusion that denies isn't charged for indirectness, until the vocabulary can say which evidence is necessary for a claim.",
+      "description": "True when the conclusion says something is not so: an effect is absent or unreliable, a claim is ruled out (\"did not\", \"no effect\", \"not a superconductor\"). A conclusion that answers a question with no_reliable_effect denies too. Under the rules, a conclusion that denies isn't charged for indirectness, until the vocabulary can say which evidence is necessary for a claim.",
       "type": "boolean"
     },
     "hedged": {

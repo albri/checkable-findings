@@ -177,7 +177,7 @@ plain sentence in `says`.
   `stance: no_reliable_effect` for "may not be real", "not reliable" or "may be
   zero". Only for a general answer, not one about the source's own studies, and
   not for claims about something else (that published studies overstate an
-  effect, say). Under rules v1, the pooled findings that answer the question
+  effect, say). Under the rules, the pooled findings that answer the question
   support or contradict it.
 
 **Links.** Each link is a sentence: `<from> <role> <to>`.

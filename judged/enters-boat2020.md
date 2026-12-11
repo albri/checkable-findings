@@ -1,4 +1,4 @@
-# What changes when boat2020 enters the corpus (rules v0)
+# What changes when boat2020 enters the corpus, under the cfx rules of 2026-12-11
 
 Written by `cfx enters`. Don't edit by hand.
 

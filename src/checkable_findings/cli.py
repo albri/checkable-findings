@@ -2,7 +2,7 @@
 
   cfx fetch <source>       download a source's files and confirm their fingerprints
   cfx check                recompute what sources report; write judged/checks.yaml
-  cfx confidence           confidence under a rule set; write judged/<rules>/
+  cfx confidence           confidence under the rulebook; write judged/
   cfx why <conclusion>     the chain that sets one conclusion's confidence
   cfx lineup               pool findings that estimate the same thing (random effects)
   cfx links [<source>]     links between sources, and which of them count
@@ -11,7 +11,7 @@
   cfx upgrade              move records in the first shape to findings, conclusions and links
   cfx export               write each finding and conclusion as a nanopublication (JSON-LD)
   cfx draw                 draw the validation sample from FReD (no outcomes read)
-  cfx freeze               show (or, with --confirm, record) the fingerprints that fix a rule set
+  cfx freeze               show (or, with --confirm, record) the fingerprints that fix the replication test
   cfx predict              confidence for sampled findings, as of the year before each replication
   cfx score                compare predictions with replication outcomes (only after a freeze)
 """
@@ -36,7 +36,7 @@ from . import (
     upgrade,
     validation,
 )
-from .corpus import Corpus, load, load_rules
+from .corpus import Corpus, is_rulebook, load, load_rules
 
 STATUS_WORDS = {
     "decision_error": "changes a conclusion",
@@ -122,6 +122,12 @@ def cmd_check(args) -> int:
     return 1 if _fail_on_problems(corpus) else 0
 
 
+def _judged_folder(args, rules: dict) -> Path:
+    """Where --write puts confidence: judged/ for the rulebook, judged/<name>/ for a rule file of someone's own."""
+    folder = Path(args.root) / "judged"
+    return folder if is_rulebook(args.root, args.rules) else folder / rules["name"]
+
+
 def _judge(args) -> tuple[Corpus, confidence.Judgement, list[checks.CheckResult]]:
     corpus = _load(args)
     rules = load_rules(args.root, args.rules)
@@ -132,7 +138,7 @@ def _judge(args) -> tuple[Corpus, confidence.Judgement, list[checks.CheckResult]
 def _report(corpus: Corpus, judgement: confidence.Judgement, check_results: list[checks.CheckResult], as_of) -> str:
     rules = judgement.rules
     lines = [
-        f"# Confidence under rules {rules['name']} ({rules['dated']})",
+        f"# Confidence under {confidence.rules_label(rules)}",
         "",
         "Written by `cfx confidence`. Don't edit by hand." + (f" Literature as of {as_of}." if as_of else ""),
         "",
@@ -173,7 +179,7 @@ def cmd_confidence(args) -> int:
     corpus, judgement, check_results = _judge(args)
     if _fail_on_problems(corpus):
         return 1
-    print(f"Rules {judgement.rules['name']}" + (f", literature as of {args.as_of}" if args.as_of else ""))
+    print(f"Under {confidence.rules_label(judgement.rules)}" + (f", literature as of {args.as_of}" if args.as_of else ""))
     for cid in corpus.conclusions:
         j = judgement.conclusions[cid]
         conf = "unknown" if j.confidence is None else f"{j.confidence:.2f}"
@@ -181,7 +187,8 @@ def cmd_confidence(args) -> int:
     for line in judgement.pending:
         print(f"  waiting: {line}")
     if args.write:
-        folder = Path(args.root) / "judged" / (args.rules + (f"-as-of-{args.as_of}" if args.as_of else ""))
+        folder = _judged_folder(args, judgement.rules)
+        folder = folder / f"as-of-{args.as_of}" if args.as_of else folder
         folder.mkdir(parents=True, exist_ok=True)
         data = {
             "rules": judgement.rules["name"],
@@ -206,7 +213,7 @@ def cmd_confidence(args) -> int:
         (folder / "confidence.yaml").write_text(
             yaml.safe_dump(data, sort_keys=False, allow_unicode=True, width=100), encoding="utf-8")
         (folder / "REPORT.md").write_text(_report(corpus, judgement, check_results, args.as_of), encoding="utf-8")
-        print(f"Wrote {folder.relative_to(args.root)}/confidence.yaml and REPORT.md")
+        print(f"Wrote {(folder / 'confidence.yaml').relative_to(args.root)} and REPORT.md")
     return 0
 
 
@@ -264,14 +271,16 @@ def cmd_enters(args) -> int:
     if _fail_on_problems(corpus):
         return 1
     try:
+        rules = load_rules(args.root, args.rules)
         moved, conclusions, pooled = links.enters(args.root, args.source, args.rules)
-    except ValueError as error:
+    except (ValueError, FileNotFoundError) as error:
         print(error, file=sys.stderr)
         return 1
-    lines = links.describe_enters(args.source, args.rules, moved, conclusions, pooled, links.readers(corpus, args.source))
+    lines = links.describe_enters(args.source, confidence.rules_label(rules), moved, conclusions, pooled,
+                                  links.readers(corpus, args.source))
     print("\n".join(lines))
     if args.write:
-        out = Path(args.root) / "judged" / args.rules / f"enters-{args.source}.md"
+        out = _judged_folder(args, rules) / f"enters-{args.source}.md"
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text("# " + lines[0] + "\n\nWritten by `cfx enters`. Don't edit by hand.\n\n```text\n"
                        + "\n".join(lines[2:]) + "\n```\n", encoding="utf-8")
@@ -323,22 +332,22 @@ def cmd_export(args) -> int:
 
 
 def cmd_freeze(args) -> int:
-    path = validation.freeze_path(args.root, args.rules)
+    path = validation.freeze_path(args.root)
     if not args.confirm:
         if path.exists():
-            problems = validation.check_freeze(args.root, args.rules)
-            print(f"rules {args.rules} were frozen ({path.name}).")
+            problems = validation.check_freeze(args.root)
+            print(f"The test was frozen ({validation.FREEZE.as_posix()}).")
             print("Still matches." if not problems else "No longer matches: " + "; ".join(problems))
             return 0 if not problems else 1
-        print(f"Not frozen. Freezing rules {args.rules} would record:\n")
-        print(yaml.safe_dump(validation.proposed_freeze(args.root, args.rules), sort_keys=False, width=100))
+        print("Not frozen. Freezing the test would record:\n")
+        print(yaml.safe_dump(validation.proposed_freeze(args.root), sort_keys=False, width=100))
         print("Only a person should freeze. Read validation/PLAN.md first; then run this again with --confirm --by NAME.")
         return 0
     if not args.by:
         print("A freeze needs --by: the name or initials of the person agreeing to it.", file=sys.stderr)
         return 1
     try:
-        written = validation.write_freeze(args.root, args.rules, args.by)
+        written = validation.write_freeze(args.root, args.by)
     except ValueError as error:
         print(error, file=sys.stderr)
         return 1
@@ -350,11 +359,21 @@ def cmd_cases(args) -> int:
     from . import fred
 
     cases = validation.read_csv(args.cases)
-    rows, problems = fred.sample_rows(fred.read(args.fred), cases)
+    rows = fred.read(args.fred)
+    sample, problems = fred.sample_rows(rows, cases)
     for problem in problems:
         print(problem, file=sys.stderr)
-    validation.write_csv(args.out, rows)
-    print(f"Wrote {len(rows)} readable cases to {args.out}" + (f"; {len(problems)} without a year" if problems else ""))
+    validation.write_csv(args.out, sample)
+    print(f"Wrote {len(sample)} readable cases to {args.out}" + (f"; {len(problems)} without a year" if problems else ""))
+    draw = Path(args.draw)
+    if draw.exists():
+        drawn = [f["effect_uid"] for f in yaml.safe_load(draw.read_text(encoding="utf-8"))["findings"]]
+        readable = {row["effect_uid"] for row in sample}
+        print(f"\nThe {len(readable)} readable findings against the other {len(drawn) - len(readable)} drawn "
+              "(the original's own columns; medians, and the chance a readable one is higher):")
+        for m in fred.readable_against_rest(rows, drawn, readable):
+            print(f"  {m['measure']:>4}: readable {m['readable_median']:.4g} ({m['readable']}), "
+                  f"the rest {m['rest_median']:.4g} ({m['rest']}); chance higher {m['chance_above']:.2f}")
     return 1 if problems else 0
 
 
@@ -420,44 +439,59 @@ def cmd_draw(args) -> int:
 def cmd_predict(args) -> int:
     sample = validation.read_csv(args.sample)
     try:
-        rows = validation.predict(args.root, sample, args.rules)
+        rows = validation.predict(args.root, sample)
     except ValueError as error:
         print(error, file=sys.stderr)
         return 1
-    out = Path(args.out or Path(args.root) / "validation" / f"predictions-{args.rules}.csv")
+    out = Path(args.out)
     validation.write_csv(out, rows)
     missing = [r for r in rows if not r["confidence"]]
     print(f"Wrote {len(rows)} predictions to {out}" + (f"; {len(missing)} without a number (see note)" if missing else ""))
     return 0
 
 
+def _interval(interval: tuple[float, float], signed: bool = False) -> str:
+    fmt = "{:+.3f}" if signed else "{:.3f}"
+    return "not worked out" if interval[0] != interval[0] else f"{fmt.format(interval[0])} to {fmt.format(interval[1])}"
+
+
 def cmd_score(args) -> int:
-    predictions = validation.read_csv(args.predictions or Path(args.root) / "validation" / f"predictions-{args.rules}.csv")
+    predictions = validation.read_csv(args.predictions or Path(args.root) / "validation" / "predictions.csv")
     outcomes = validation.read_csv(args.outcomes)
     try:
-        s = validation.score(args.root, predictions, outcomes, args.rules, args.constant)
+        s = validation.score(args.root, predictions, outcomes)
     except (PermissionError, ValueError) as error:
         print(error, file=sys.stderr)
         return 1
-    lo, hi = s.brier_gain_interval
     print(f"{s.n} case{'s' if s.n != 1 else ''} from {s.papers} paper{'s' if s.papers != 1 else ''}; "
-          f"{s.base_rate:.0%} replicated.")
-    print(f"Brier {s.brier:.3f} against {s.brier_constant:.3f} for the constant {args.constant}: "
-          f"improvement {s.brier_constant - s.brier:+.3f} (95% interval {lo:+.3f} to {hi:+.3f}, resampling papers).")
-    print(f"AUC {s.auc:.3f}; log loss {s.log_loss:.3f}.")
-    print(f"AUC of the comparisons: the original's sample size alone {s.auc_sample_size:.3f}, "
-          f"its p-value alone {s.auc_p_value:.3f}.")
-    print("Calibration (band: mean confidence, share replicated, n):")
+          f"{s.base_rate:.0%} replicated. Intervals are 95%, resampling papers.")
+    print(f"\nMain test: AUC {s.auc:.3f} (interval {_interval(s.auc_interval)}).")
+    for label, value, gap in (("the original's sample size alone", s.auc_sample_size, s.gap_sample_size_interval),
+                              ("its p-value alone", s.auc_p_value, s.gap_p_value_interval)):
+        print(f"  Against {label}: AUC {value:.3f}; the rules minus it {s.auc - value:+.3f} "
+              f"(interval {_interval(gap, signed=True)}); the rules add to it: {validation.gap_verdict(gap)}.")
+    print("\nThe pass test (validation/PLAN.md): both must hold.")
+    print(f"  1. The AUC's interval lies above 0.5: {'yes' if s.discriminates else 'no'}")
+    print(f"  2. The AUC is above both comparisons: {'yes' if s.above_comparisons else 'no'}")
+    print(f"The rules {'pass' if s.passes else 'fail'} the pilot.")
+    print("\nSecondary outcomes:")
+    print(f"  Brier after recalibration, leaving out each paper in turn: {s.brier:.3f}, against {s.brier_base_rate:.3f} "
+          f"for the base rate worked out the same way: improvement {s.brier_base_rate - s.brier:+.3f} "
+          f"(interval {_interval(s.brier_gain_interval, signed=True)}).")
+    print(f"  Brier of the confidence read as a probability: {s.brier_raw:.3f}. "
+          f"Log loss after recalibration: {s.log_loss:.3f}.")
+    if s.shrinkage_n:
+        print(f"  Shrinkage: Spearman {s.shrinkage:+.3f} between confidence and the replication's effect over the "
+              f"original's, on {s.shrinkage_n} cases (interval {_interval(s.shrinkage_interval, signed=True)}).")
+    else:
+        print("  Shrinkage: not worked out (outcomes.csv has no es_o and es_r).")
+    print("  Calibration of the confidence as it stands (band: mean confidence, share replicated, n):")
     for band_lo, band_hi, mean_p, share, n in s.calibration:
-        print(f"  {band_lo:.1f}–{band_hi:.1f}: {mean_p:.2f}, {share:.2f}, {n}")
+        print(f"    {band_lo:.1f}–{band_hi:.1f}: {mean_p:.2f}, {share:.2f}, {n}")
     if s.dropped:
-        print(f"Not scored ({len(s.dropped)}):")
+        print(f"\nNot scored ({len(s.dropped)}):")
         for case, why in s.dropped:
             print(f"  {case}: {why}")
-    print("\nThe pass test (validation/PLAN.md): both must hold.")
-    print(f"  1. Brier beats the constant, with its interval above zero: {'yes' if s.brier_passes else 'no'}")
-    print(f"  2. AUC above 0.5 and above both comparisons: {'yes' if s.auc_passes else 'no'}")
-    print(f"Rules {args.rules} {'pass' if s.passes else 'fail'}.")
     return 0
 
 
@@ -483,11 +517,11 @@ def main(argv: list[str] | None = None) -> int:
         p = sub.add_parser(name, help=helptext)
         if name == "why":
             p.add_argument("conclusion")
-        p.add_argument("--rules", default="v0")
+        p.add_argument("--rules", help="a rule file of your own (default: the rulebook, rules/rules.yaml)")
         p.add_argument("--as-of", type=int, help="only sources published up to this year")
         p.add_argument("--leave-out", help="comma-separated source ids to leave out")
         if name == "confidence":
-            p.add_argument("--write", action="store_true", help="write judged/<rules>/")
+            p.add_argument("--write", action="store_true", help="write judged/ (judged/<name>/ for other rules)")
         p.set_defaults(run=run)
 
     p = sub.add_parser("lineup", help="pool findings that estimate the same thing (random effects)")
@@ -505,8 +539,8 @@ def main(argv: list[str] | None = None) -> int:
 
     p = sub.add_parser("enters", help="what changes when one source enters the corpus")
     p.add_argument("source")
-    p.add_argument("--rules", default="v0")
-    p.add_argument("--write", action="store_true", help="write judged/<rules>/enters-<source>.md")
+    p.add_argument("--rules", help="a rule file of your own (default: the rulebook, rules/rules.yaml)")
+    p.add_argument("--write", action="store_true", help="write judged/enters-<source>.md")
     p.set_defaults(run=cmd_enters)
 
     p = sub.add_parser("review", help="a person confirms or corrects each extracted card")
@@ -523,8 +557,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--out", help="default: export/nanopubs/")
     p.set_defaults(run=cmd_export)
 
-    p = sub.add_parser("freeze", help="show, or with --confirm record, the fingerprints that fix a rule set")
-    p.add_argument("--rules", default="v0")
+    p = sub.add_parser("freeze", help="show, or with --confirm record, the fingerprints that fix the replication test")
     p.add_argument("--confirm", action="store_true", help="record the freeze (a person's decision)")
     p.add_argument("--by", help="who agreed to the freeze")
     p.set_defaults(run=cmd_freeze)
@@ -534,6 +567,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--fred", required=True, help="the pinned release's fred.csv")
     p.add_argument("--cases", default="validation/corpus/cases.csv")
     p.add_argument("--out", default="validation/sample.csv")
+    p.add_argument("--draw", default="validation/sample.yaml", help="the draw, to compare the readable findings with")
     p.set_defaults(run=cmd_cases)
 
     p = sub.add_parser("draw", help="draw the validation sample from FReD, without reading replication outcomes")
@@ -548,15 +582,12 @@ def main(argv: list[str] | None = None) -> int:
 
     p = sub.add_parser("predict", help="confidence for sampled findings, as of the year before each replication")
     p.add_argument("--sample", required=True, help="CSV: case, finding, replication_year, replication")
-    p.add_argument("--rules", default="v0")
-    p.add_argument("--out", help="default: validation/predictions-<rules>.csv")
+    p.add_argument("--out", default="validation/predictions.csv")
     p.set_defaults(run=cmd_predict)
 
     p = sub.add_parser("score", help="compare predictions with replication outcomes (only after a freeze)")
-    p.add_argument("--outcomes", required=True, help="CSV: case, outcome (success or failure)")
-    p.add_argument("--predictions", help="default: validation/predictions-<rules>.csv")
-    p.add_argument("--rules", default="v0")
-    p.add_argument("--constant", type=float, default=0.36, help="the constant to beat (validation/PLAN.md)")
+    p.add_argument("--outcomes", required=True, help="CSV: case, outcome (success or failure), es_o, es_r")
+    p.add_argument("--predictions", help="default: validation/predictions.csv")
     p.set_defaults(run=cmd_score)
 
     for sp in sub.choices.values():

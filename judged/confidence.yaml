@@ -1,4 +1,4 @@
-rules: v0
+rules: cfx
 as_of: null
 findings:
   boat2020.f1:
@@ -557,7 +557,7 @@ findings:
     - reason: meta-analysis
       change: 0.8
       grade: start
-    - reason: '198 people, interval 0.25 wide: precise enough'
+    - reason: '198 effects, interval 0.25 wide: precise enough'
       change: 0.0
       grade: imprecision
     - reason: unclear if preregistered
@@ -585,7 +585,7 @@ findings:
     - reason: meta-analysis
       change: 0.8
       grade: start
-    - reason: '198 people, interval 0.14 wide: precise enough'
+    - reason: '198 effects, interval 0.14 wide: precise enough'
       change: 0.0
       grade: imprecision
     - reason: unclear if preregistered
@@ -612,7 +612,7 @@ findings:
     - reason: meta-analysis
       change: 0.8
       grade: start
-    - reason: '198 people, interval 0.12 wide: precise enough'
+    - reason: '198 effects, interval 0.12 wide: precise enough'
       change: 0.0
       grade: imprecision
     - reason: unclear if preregistered
@@ -639,7 +639,7 @@ findings:
     - reason: meta-analysis
       change: 0.8
       grade: start
-    - reason: '198 people, interval 0.11 wide: precise enough'
+    - reason: '198 effects, interval 0.11 wide: precise enough'
       change: 0.0
       grade: imprecision
     - reason: unclear if preregistered
@@ -664,7 +664,7 @@ findings:
     - reason: meta-analysis
       change: 0.8
       grade: start
-    - reason: '198 people: precise enough'
+    - reason: 198 effects but no interval, so precision isn't judged
       change: 0.0
       grade: imprecision
     - reason: unclear if preregistered
@@ -674,6 +674,7 @@ findings:
     flags:
     - The paper doesn't say whether this analysis was planned; counted as not preregistered.
     not_known:
+    - 'imprecision: no interval to judge it by'
     - 'risk of bias: not assessed'
     - 'preregistration: not stated'
     - 'funding: not recorded'
@@ -689,7 +690,7 @@ findings:
     - reason: meta-analysis
       change: 0.8
       grade: start
-    - reason: '198 people: precise enough'
+    - reason: 198 effects but no interval, so precision isn't judged
       change: 0.0
       grade: imprecision
     - reason: unclear if preregistered
@@ -699,6 +700,7 @@ findings:
     flags:
     - The paper doesn't say whether this analysis was planned; counted as not preregistered.
     not_known:
+    - 'imprecision: no interval to judge it by'
     - 'risk of bias: not assessed'
     - 'preregistration: not stated'
     - 'funding: not recorded'
@@ -714,7 +716,7 @@ findings:
     - reason: meta-analysis
       change: 0.8
       grade: start
-    - reason: '104 people, interval 0.52 wide: precise enough'
+    - reason: '104 effects, interval 0.52 wide: precise enough'
       change: 0.0
       grade: imprecision
     - reason: unclear if preregistered
@@ -733,14 +735,14 @@ findings:
     - 'analyses tried: not known'
     - 'publication bias: not assessed under these rules'
   carter2014.f8:
-    base: 0.5
-    final: 0.5
+    base: 0.7
+    final: 0.7
     steps:
     - reason: meta-analysis
       change: 0.8
       grade: start
-    - reason: imprecise (47 people)
-      change: -0.2
+    - reason: '47 effects, interval 0.74 wide: precise enough'
+      change: 0.0
       grade: imprecision
     - reason: unclear if preregistered
       change: -0.1
@@ -758,14 +760,14 @@ findings:
     - 'analyses tried: not known'
     - 'publication bias: not assessed under these rules'
   carter2014.f9:
-    base: 0.5
-    final: 0.5
+    base: 0.7
+    final: 0.7
     steps:
     - reason: meta-analysis
       change: 0.8
       grade: start
-    - reason: imprecise (8 people)
-      change: -0.2
+    - reason: '8 effects, interval 0.41 wide: precise enough'
+      change: 0.0
       grade: imprecision
     - reason: unclear if preregistered
       change: -0.1
@@ -785,14 +787,14 @@ findings:
     - 'analyses tried: not known'
     - 'publication bias: not assessed under these rules'
   carter2014.f10:
-    base: 0.5
-    final: 0.5
+    base: 0.7
+    final: 0.7
     steps:
     - reason: meta-analysis
       change: 0.8
       grade: start
-    - reason: imprecise (33 people)
-      change: -0.2
+    - reason: '33 effects, interval 0.57 wide: precise enough'
+      change: 0.0
       grade: imprecision
     - reason: unclear if preregistered
       change: -0.1
@@ -816,7 +818,7 @@ findings:
     - reason: meta-analysis
       change: 0.8
       grade: start
-    - reason: '142 people: precise enough'
+    - reason: '142 effects, interval 0.14 wide: precise enough'
       change: 0.0
       grade: imprecision
     - reason: unclear if preregistered
@@ -841,7 +843,7 @@ findings:
     - reason: meta-analysis
       change: 0.8
       grade: start
-    - reason: '142 people: precise enough'
+    - reason: '142 effects, interval 0.16 wide: precise enough'
       change: 0.0
       grade: imprecision
     - reason: unclear if preregistered
@@ -862,14 +864,14 @@ findings:
     - 'analyses tried: not known'
     - 'publication bias: not assessed under these rules'
   dang2018.f3:
-    base: 0.5
-    final: 0.5
+    base: 0.7
+    final: 0.7
     steps:
     - reason: meta-analysis
       change: 0.8
       grade: start
-    - reason: imprecise (39 people)
-      change: -0.2
+    - reason: '39 effects, interval 0.19 wide: precise enough'
+      change: 0.0
       grade: imprecision
     - reason: unclear if preregistered
       change: -0.1
@@ -890,14 +892,14 @@ findings:
     - 'analyses tried: not known'
     - 'publication bias: not assessed under these rules'
   dang2018.f4:
-    base: 0.5
-    final: 0.5
+    base: 0.7
+    final: 0.7
     steps:
     - reason: meta-analysis
       change: 0.8
       grade: start
-    - reason: imprecise (28 people)
-      change: -0.2
+    - reason: '28 effects, interval 0.25 wide: precise enough'
+      change: 0.0
       grade: imprecision
     - reason: unclear if preregistered
       change: -0.1
@@ -915,14 +917,14 @@ findings:
     - 'analyses tried: not known'
     - 'publication bias: not assessed under these rules'
   dang2018.f5:
-    base: 0.5
-    final: 0.5
+    base: 0.7
+    final: 0.7
     steps:
     - reason: meta-analysis
       change: 0.8
       grade: start
-    - reason: imprecise (28 people)
-      change: -0.2
+    - reason: '28 effects, interval 0.30 wide: precise enough'
+      change: 0.0
       grade: imprecision
     - reason: unclear if preregistered
       change: -0.1
@@ -940,14 +942,14 @@ findings:
     - 'analyses tried: not known'
     - 'publication bias: not assessed under these rules'
   dang2018.f6:
-    base: 0.5
-    final: 0.15
+    base: 0.7
+    final: 0.21
     steps:
     - reason: meta-analysis
       change: 0.8
       grade: start
-    - reason: imprecise (6 people)
-      change: -0.2
+    - reason: '6 effects, interval 0.51 wide: precise enough'
+      change: 0.0
       grade: imprecision
     - reason: unclear if preregistered
       change: -0.1
@@ -1940,6 +1942,10 @@ conclusions:
       value: null
       premises:
       - carter2013b
+    - name: question depletion-performance
+      step: 1.0
+      value: 0.5
+      premises: []
     flags:
     - 1 of 3 premises can't be read yet (papers not in the corpus, or conclusions with nothing under them);
       the number uses only what can be read.
@@ -1960,12 +1966,16 @@ conclusions:
       - stanley2013
     - name: subsamples
       step: 1.0
-      value: 0.5
+      value: 0.7
       premises:
       - carter2014.f7
       - carter2014.f8
       - carter2014.f9
       - carter2014.f10
+    - name: question depletion-performance
+      step: 1.0
+      value: 0.5
+      premises: []
     flags:
     - 2 of 7 premises can't be read yet (papers not in the corpus, or conclusions with nothing under them);
       the number uses only what can be read.
@@ -1993,7 +2003,7 @@ conclusions:
     not_read:
     - 'not read yet: Hagger et al. (2010) [hagger2010]'
   dang2018.c1:
-    confidence: 0.7
+    confidence: 0.35
     premises_read: 2
     premises: 2
     routes:
@@ -2006,13 +2016,13 @@ conclusions:
     flags: []
     not_read: []
   dang2018.c2:
-    confidence: 0.5
+    confidence: 0.7
     premises_read: 1
     premises: 1
     routes:
     - name: main
       step: 1.0
-      value: 0.5
+      value: 0.7
       premises:
       - dang2018.f5
     flags: []
@@ -2037,7 +2047,7 @@ conclusions:
     not_read:
     - 'not read yet: The working memory task (OSPAN) is a fair measure of self-control. [lurquin2016.c4]'
   lurquin2016.c2:
-    confidence: 0.97
+    confidence: 0.8
     premises_read: 4
     premises: 5
     routes:
@@ -2066,6 +2076,10 @@ conclusions:
       value: null
       premises:
       - carter2015
+    - name: question depletion-performance
+      step: 1.0
+      value: 0.5
+      premises: []
     flags:
     - 1 of 5 premises can't be read yet (papers not in the corpus, or conclusions with nothing under them);
       the number uses only what can be read.
@@ -2129,7 +2143,7 @@ conclusions:
     flags: []
     not_read: []
   vadillo2018.c2:
-    confidence: 0.91
+    confidence: 0.7
     premises_read: 2
     premises: 4
     routes:
@@ -2153,9 +2167,14 @@ conclusions:
       value: null
       premises:
       - carter2015
+    - name: question depletion-performance
+      step: 1.0
+      value: 0.5
+      premises: []
     flags:
     - 2 of 4 premises can't be read yet (papers not in the corpus, or conclusions with nothing under them);
       the number uses only what can be read.
+    - Some routes share a sample, lab or dataset, so they count once.
     not_read:
     - 'not read yet: Hagger et al. (2016) [hagger2016]'
     - 'not read yet: Carter et al. (2015) [carter2015]'
@@ -2190,7 +2209,12 @@ conclusions:
       value: 0.8
       premises:
       - vohs2021.f1
-    flags: []
+    - name: question depletion-performance
+      step: 1.0
+      value: 0.5
+      premises: []
+    flags:
+    - Some routes share a sample, lab or dataset, so they count once.
     not_read: []
   vohs2021.c2:
     confidence: 0.8
@@ -2212,9 +2236,14 @@ conclusions:
       value: null
       premises:
       - dang2021
+    - name: question depletion-performance
+      step: 1.0
+      value: 0.5
+      premises: []
     flags:
     - 2 of 3 premises can't be read yet (papers not in the corpus, or conclusions with nothing under them);
       the number uses only what can be read.
+    - Some routes share a sample, lab or dataset, so they count once.
     not_read:
     - 'not read yet: Hagger et al. (2016) [hagger2016]'
     - 'not read yet: Dang et al. (2021) [dang2021]'
@@ -2236,13 +2265,13 @@ conclusions:
     flags: []
     not_read: []
   xu2014.c2:
-    confidence: 0.85
+    confidence: 0.79
     premises_read: 2
     premises: 3
     routes:
     - name: this-study
       step: 1.0
-      value: 0.5
+      value: 0.3
       premises:
       - xu2014.c1
     - name: carter2014

@@ -256,5 +256,33 @@ def sample_rows(rows: list[dict], cases: list[dict]) -> tuple[list[dict], list[s
             continue
         out.append({"case": case["case"], "effect_uid": case["fred_effect_uid"], "finding": case["finding"],
                     "replication_year": str(int(year)), "replication": "", "original_n": row["n_o"],
-                    "original_p": repr(p)})
+                    "original_p": f"{p:.12g}"})  # 12 significant figures: the last bits differ between machines
     return out, problems
+
+
+def _median(values: list[float]) -> float:
+    ordered = sorted(values)
+    mid = len(ordered) // 2
+    return ordered[mid] if len(ordered) % 2 else (ordered[mid - 1] + ordered[mid]) / 2
+
+
+def readable_against_rest(rows: list[dict], drawn: list[str], readable: set[str]) -> list[dict]:
+    """How the drawn findings that could be read compare with the rest of the draw, on what FReD records of the
+    original: its n, its p (as the draw worked it out) and its year. For each: how many and the median on each side,
+    and the chance that a readable finding's value is above another drawn finding's (ties count half; 0.5 means no
+    difference). Original columns only; no outcome is read."""
+    by_uid = {row["effect_uid"]: row for row in rows}
+    measures = {"n": lambda r: number(r["n_o"]), "p": original_p, "year": lambda r: number(r["year_o"])}
+    out = []
+    for name, get in measures.items():
+        sides: dict[bool, list[float]] = {True: [], False: []}
+        for uid in drawn:
+            value = get(by_uid[uid]) if uid in by_uid else None
+            if value is not None:
+                sides[uid in readable].append(value)
+        ins, outs = sides[True], sides[False]
+        wins = sum(1.0 if a > b else 0.5 if a == b else 0.0 for a in ins for b in outs)
+        out.append({"measure": name, "readable": len(ins), "readable_median": _median(ins) if ins else None,
+                    "rest": len(outs), "rest_median": _median(outs) if outs else None,
+                    "chance_above": wins / (len(ins) * len(outs)) if ins and outs else None})
+    return out

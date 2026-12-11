@@ -11,7 +11,7 @@ TOY = Path(__file__).parent / "fixtures" / "toy"
 def judge(root=TOY, **load_args):
     corpus = load(root, **load_args)
     assert corpus.problems == []
-    rules = load_rules(root, "v0")
+    rules = load_rules(root)
     return corpus, confidence.judge(corpus, rules, checks.run(corpus))
 
 
@@ -25,7 +25,9 @@ def test_field_guide_before_the_replication():
     assert conf(j, "okafor2011.c1") == pytest.approx(0.60)
     assert conf(j, "studyp2014.c1") == pytest.approx(0.60)
     assert conf(j, "studyq2015.c1") == pytest.approx(0.60)
-    assert conf(j, "studyr2017.c1") == pytest.approx(0.80)
+    # Two separate routes, 0.60 and 0.50, would add up to 0.80; together they rise at most one step (0.10)
+    # above the stronger.
+    assert conf(j, "studyr2017.c1") == pytest.approx(0.70)
 
 
 def test_field_guide_after_the_replication():
@@ -142,7 +144,7 @@ def test_loops_are_refused(tmp_path):
     )
     corpus = load(tmp_path)
     with pytest.raises(ValueError, match="loop"):
-        confidence.judge(corpus, load_rules(tmp_path, "v0"), [])
+        confidence.judge(corpus, load_rules(tmp_path), [])
 
 
 def test_why_explains_the_numbers():
@@ -182,8 +184,8 @@ def test_risk_of_bias_and_declared_facts_follow_the_rules(tmp_path):
               "extracted: {by: test fixture, date: 2026-12-09, checked_by_person: false}\n"
               "declared:\n  funding: {status: funded, funders: [{name: A company}]}\n"
               "  conflicts: {status: declared, detail: the first author consults for A company}\n"), encoding="utf-8")
-    rules = tmp_path / "rules" / "v0.yaml"
-    rules.write_text(rules.read_text(encoding="utf-8") + "risk_of_bias: {high: 0.10}\ndeclared: {conflicts: {declared: 0.05}}\n",
+    rules = tmp_path / "rules" / "rules.yaml"
+    rules.write_text(rules.read_text(encoding="utf-8").replace("declared: {}\n", "declared: {conflicts: {declared: 0.05}}\n"),
                      encoding="utf-8")
     _, j = judge(tmp_path, leave_out={"rep2016"})
     steps = [(s.reason, s.change) for s in j.findings["hart2007.f1"].steps]

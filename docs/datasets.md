@@ -74,7 +74,7 @@ The check redoes the link's arithmetic. It confirms:
 It adds one note: the interval was worked out afterwards, not reported by the
 run.
 
-**Confidence comes out at 0.30 under rules v0.** It starts at 0.60, because
+**Confidence comes out at 0.30 under the rules.** It starts at 0.60, because
 this is observational data. Then:
 
 - −0.20 because 40 places is a small sample
@@ -260,10 +260,10 @@ says exactly what a dataset uses.
 
 ## Open questions
 
-- **Should 40 places count like 40 people?** Version 0 says yes: the test is
+- **Should 40 places count like 40 people?** The rules say yes: the test is
   across places, so places are the sample. But each place adds about 30
   months of data, and the placebo and halves checks already guard against
   some of what a small sample risks.
 - **Should a passed control add confidence, or only a failed one remove it?**
-  Version 0 does neither. It shows the control and flags a link that loses
+  The rules do neither. They show the control and flag a link that loses
   more than half its strength.

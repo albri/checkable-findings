@@ -51,7 +51,7 @@ def test_example_checks(corpus):
 
 
 def test_example_confidence(corpus):
-    rules = load_rules(EXAMPLE, "v0")  # the example has no rules/, so the repository's are used
+    rules = load_rules(EXAMPLE)  # the example has no rules/, so the repository's are used
     judgement = confidence.judge(corpus, rules, checks.run(corpus))
     result = judgement.findings[F1]
     assert result.base == pytest.approx(0.30)
@@ -82,7 +82,7 @@ def test_failed_panel_checks(corpus, change, check, status, step):
     result["panel"]["checks"].update(change)
     found = by_check(checks.check_panel(corpus, result), check)
     assert [f.status for f in found] == [status]
-    judgement = confidence.judge(corpus, load_rules(EXAMPLE, "v0"), [])
+    judgement = confidence.judge(corpus, load_rules(EXAMPLE), [])
     assert judgement.findings[F1].base == pytest.approx(0.30 + step)
 
 
@@ -90,9 +90,9 @@ def test_control_that_explains_most_of_the_link(corpus):
     result = corpus.findings[F1]
     result["panel"]["checks"]["control"]["r_after"] = 0.10
     assert by_check(checks.check_panel(corpus, result), "control")[0].status == "flag"
-    judgement = confidence.judge(corpus, load_rules(EXAMPLE, "v0"), [])
+    judgement = confidence.judge(corpus, load_rules(EXAMPLE), [])
     assert any("less than half the link" in flag for flag in judgement.findings[F1].flags)
-    assert judgement.findings[F1].base == pytest.approx(0.30)  # flagged, not scored, in v0
+    assert judgement.findings[F1].base == pytest.approx(0.30)  # flagged, not scored
 
 
 def test_held_out_places_must_match_the_sample(corpus):
@@ -204,7 +204,7 @@ def test_fetch_explains_datasets(capsys):
 
 
 def judge_r1(corpus):
-    return confidence.judge(corpus, load_rules(EXAMPLE, "v0"), [])
+    return confidence.judge(corpus, load_rules(EXAMPLE), [])
 
 
 def test_the_test_says_what_it_tests(corpus):

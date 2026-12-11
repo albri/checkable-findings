@@ -19,7 +19,7 @@
       "minimum": 1
     },
     "unit": {
-      "description": "What n counts when it isn't people: trials, papers, replications. Left out when n counts people. Rules v1 judge such a finding's precision by its interval, not by n.",
+      "description": "What n counts when it isn't people: trials, papers, replications. Left out when n counts people. The rules judge such a finding's precision by its interval, not by n.",
       "type": "string",
       "minLength": 1
     },

@@ -1,19 +1,20 @@
 """Hold the essay's own sources to the essay's own rules.
 
-Reads essay/claims.yaml (a register of every claim the README takes from somewhere else) and one
-or more rule files, and prints what the rules make of each claim.
+Reads essay/claims.yaml (a register of every claim the README takes from somewhere else) and the
+rulebook (or other rule files, to compare), and prints what the rules make of each claim.
 
-    python scripts/essay_audit.py --rules v0 v1
+    python scripts/essay_audit.py
+    python scripts/essay_audit.py --rules rules/rules.yaml my-rules.yaml
 
 A source that reports a study is scored the way the rules score any finding: the starting value
-for its design (and, in v1, for its kind of question), a step down for a small sample of people,
+for its design and its kind of question, a step down for a small sample of people,
 a step down unless it was preregistered, never below the floor. A source that rests on another
 takes the lower of the two. A source known only through another source gets no score, because a
 record can't be made of something that wasn't read.
 
 A claim with several sources is scored the way the rules score a conclusion with several routes.
 Sources that share an ancestor count once, at the strongest. Separate lines add up
-(1 - (1 - A) x (1 - B)), and in v1 they can raise the claim at most one step above the strongest.
+(1 - (1 - A) x (1 - B)), and together they can raise the claim at most one step above the strongest.
 Sources listed as pointing the other way are shown beside the claim and not scored into it.
 
 This is a register, not records: no quotes and no checker, and no intervals, so wherever the
@@ -129,7 +130,7 @@ def fmt(x: float | None) -> str:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--root", default=".")
-    ap.add_argument("--rules", nargs="+", default=["v0"])
+    ap.add_argument("--rules", nargs="+", default=["rules/rules.yaml"], help="rule files (default: the rulebook)")
     args = ap.parse_args()
     root = Path(args.root)
     register = yaml.safe_load((root / "essay" / "claims.yaml").read_text(encoding="utf-8"))
@@ -141,8 +142,8 @@ def main() -> int:
         print("not in the register: " + ", ".join(missing), file=sys.stderr)
         return 1
     audits = {}
-    for name in args.rules:
-        rules = yaml.safe_load((root / "rules" / f"{name}.yaml").read_text(encoding="utf-8"))
+    for path in args.rules:
+        rules = yaml.safe_load((root / path).read_text(encoding="utf-8"))
         audits[rules["name"]] = Audit(register, rules)
     names = list(audits)
     first = audits[names[0]]

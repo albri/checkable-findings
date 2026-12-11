@@ -10,7 +10,7 @@ source to another fall into three kinds:
 - the rest (retracts, corrects, raises_concern, mentions, replicates that held,
   and leaning links from things that aren't conclusions): shown, and a
   retraction sets the retracted findings near zero; the others never move a
-  number in v0.
+  number.
 """
 
 from __future__ import annotations
@@ -121,21 +121,21 @@ def _counts_at(judgement, other: str, value: float) -> str:
 
 
 def _contradictors_moved(was, now, source: str) -> list[str]:
-    """Contradictors from other sources that count for a different amount now: under rules v1, a rebuttal of a
-    contradicting finding reaches what that finding contradicts."""
+    """Contradictors from other sources that count for a different amount now: a rebuttal of a contradicting
+    finding reaches what that finding contradicts."""
     old = dict(was.contradicted_by)
     return [f"{other}, which contradicts it, went from {old[other]:.2f} to {value:.2f}"
             for other, value in now.contradicted_by
             if source_of(other) != source and other in old and abs(old[other] - value) > 1e-9]
 
 
-def enters(root: Path | str, source: str, rules_name: str = "v0") -> tuple[list[Change], list[Change], list[str]]:
+def enters(root: Path | str, source: str, rules: Path | str | None = None) -> tuple[list[Change], list[Change], list[str]]:
     """Confidence with and without one source: (findings that moved, conclusions that moved, line-up lines)."""
     after_corpus = load(root)
     if source not in after_corpus.extracted:
         raise ValueError(f"{source} isn't in the corpus")
     before_corpus = load(root, leave_out={source})
-    rules = load_rules(root, rules_name)
+    rules = load_rules(root, rules)
     before, after = _judge(before_corpus, rules), _judge(after_corpus, rules)
 
     findings = []
@@ -217,9 +217,9 @@ def _n(value: float | None) -> str:
     return "unknown" if value is None else f"{value:.2f}"
 
 
-def describe_enters(source: str, rules_name: str, findings: list[Change], conclusions: list[Change],
+def describe_enters(source: str, rules_label: str, findings: list[Change], conclusions: list[Change],
                     pooled: list[str], read_by: list[str] = ()) -> list[str]:
-    lines = [f"What changes when {source} enters the corpus (rules {rules_name})", ""]
+    lines = [f"What changes when {source} enters the corpus, under {rules_label}", ""]
     moved = {c.id for c in findings + conclusions}
     unmoved = [item for item in read_by if item not in moved]
     if not findings and not conclusions and not pooled:

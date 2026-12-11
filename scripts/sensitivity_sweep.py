@@ -3,7 +3,7 @@
 Draws many rule sets around a named one, re-judges the same records under each, and reports
 what holds: the ranking, the order of each pair, and how far a single number moves.
 
-    python sensitivity_sweep.py --root . --rules v0 --draws 1000
+    python scripts/sensitivity_sweep.py --root . --draws 1000
 
 What is varied, each independently per draw:
   - starting values by design: up to 0.10 either way, keeping the designs in the same order
@@ -96,7 +96,7 @@ def pct(v, q):
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--root", default=".", help="the corpus root (holds rules/, extracted/, sources/)")
-    ap.add_argument("--rules", default="v0")
+    ap.add_argument("--rules", help="a rule file (default: the corpus's rulebook)")
     ap.add_argument("--against", help="a second rule file, to compare a change of structure with")
     ap.add_argument("--draws", type=int, default=1000)
     ap.add_argument("--seed", type=int, default=11)
@@ -122,7 +122,7 @@ def main() -> int:
     base_con, base_fin = values(base)
     rng = random.Random(args.seed)
     runs = [values(perturb(base, rng)) for _ in range(args.draws)]
-    print(f"Rules {args.rules}: {args.draws} rule sets drawn around it (seed {args.seed}).")
+    print(f"Rules {base['name']}: {args.draws} rule sets drawn around them (seed {args.seed}).")
     for label, b, rs in (("Conclusions", base_con, [r[0] for r in runs]), ("Findings", base_fin, [r[1] for r in runs])):
         ids = sorted(b)
         rho = [spearman([b[i] for i in ids], [r[i] for i in ids]) for r in rs]
@@ -142,7 +142,7 @@ def main() -> int:
                 print(f"    {b[i]:.2f}  [{lo:.2f}, {hi:.2f}]  {i}  {corpus.conclusions[i]['says'][:64]}")
     if args.against:
         other_con, other_fin = values(load_rules(args.root, args.against))
-        print(f"\n{args.rules} against {args.against} (a change of structure, not of values):")
+        print(f"\n{base['name']} against {args.against} (a change of structure, not of values):")
         for label, a, b in (("conclusions", base_con, other_con), ("findings", base_fin, other_fin)):
             ids = sorted(set(a) & set(b))
             pairs = [(x, y) for x, y in itertools.combinations(ids, 2) if abs(a[x] - a[y]) > 1e-9]

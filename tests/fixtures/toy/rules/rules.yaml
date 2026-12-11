@@ -1,0 +1,135 @@
+# The repository's rulebook (rules/rules.yaml), with the judged step strengths
+# the field guide drew for this made-up literature under `steps:`.
+name: cfx
+dated: 2026-12-11
+
+# 1. A finding's confidence starts from how it was produced...
+start_by_design:
+  randomised_experiment: 0.80
+  meta_analysis: 0.80
+  quasi_experiment: 0.70
+  observational: 0.60
+  case_report: 0.30
+  # A link found in place-by-period data and tested on held-out places
+  # (linkfinder). Observational, so it starts where observational does.
+  panel_link: 0.60
+  # The same kind of link used as a forecast, scored on places it wasn't fitted on.
+  panel_forecast: 0.60
+
+# ...judged against the question it answers. The values above are for a claim
+# that one thing changes another. A finding recorded as descriptive (how often,
+# how much, how many) starts here instead, because observing is the right
+# design for that question. GRADE does the same for prognosis, where
+# observational evidence starts high (Iorio et al., 2015). Every step down
+# still applies.
+start_by_question:
+  descriptive:
+    observational: 0.80
+
+# Then it steps down. One imprecision step only (sample size and interval
+# width measure the same thing), the bigger of the two that applies.
+imprecision:
+  small: {n_below: 100, interval_wider_than: 0.8, step: 0.10}
+  very_small: {n_below: 50, interval_wider_than: 1.2, step: 0.20}
+  # A meta-analysis's n counts effects, not people, so it is judged by its
+  # interval alone.
+  pooled_by_interval: true
+  # The intervals judged: Cohen's d and Hedges' g, the same kind of number.
+  measures: [cohens_d, hedges_g]
+  # n is a sample size only when it counts people. A sample of trials, papers
+  # or replications is judged by its interval alone, the way a meta-analysis
+  # is; with no interval, precision isn't judged and the finding says so.
+  people_only: true
+  # A case report starts at 0.30 because it is one case, so it isn't marked
+  # down again for having a small sample.
+  not_for: [case_report]
+not_preregistered: 0.10
+decision_error: 0.20   # a reported p that doesn't recompute, on the other side of .05
+floor: 0.05
+retracted: 0.02
+
+# For panel links, a step down for each check that fails. A link that passes
+# both loses nothing here.
+panel_checks:
+  placebo_failed: 0.20     # not at least twice as strong as the shifted-periods placebo
+  halves_disagree: 0.20    # points different ways in the early and late halves
+  placebo_not_run: 0.10    # too few periods to run the placebo: half the cost of failing it
+  halves_not_run: 0.10
+  forecast_not_better: 0.20  # doesn't beat the baseline forecast in most places, reliably
+
+# Warning flags the tool raised about a pair. Only one costs anything: a side
+# made from the other side's source may have the link built in. The others are
+# shown beside the number.
+panel_flags:
+  made_from_other_side: 0.30
+
+# Risk of bias, by the worst domain judged (Cochrane RoB 2 for randomised
+# studies, ROBINS-I otherwise). One GRADE level is 0.10 here, the same size as
+# the other one-level steps; critical is two levels. Judgements not listed
+# cost nothing. The "selection of the reported result" domain is skipped when
+# the not-preregistered step already applies.
+risk_of_bias:
+  high: 0.10
+  serious: 0.10
+  critical: 0.20
+
+# What a source declares about itself (funding, conflicts of interest, data,
+# code) is recorded as fact and not counted. Whether it should be, and how
+# much, has to be tested first.
+declared: {}
+
+# A replication whose authors say the original didn't hold counts as a
+# contradiction of it.
+replication_not_held: true
+
+# A contradicting finding counts at its confidence after its own
+# contradictions, so a rebuttal of the contradictor helps what it defended.
+# Findings that contradict each other in a loop count at their starting
+# confidence, so nothing goes round in circles.
+contradicting_findings_count_at: current
+
+# 2 and 3. How strong each kind of step from premise to conclusion is, unless a
+# judged step below says otherwise.
+step_by_role:
+  supports: 1.0
+  assumes: 1.0
+  extends: 0.8
+  applies: 0.8
+
+steps:
+  studyp2014.c1:
+    main: {strength: 0.70, reason: "applies the theory to a new mechanism, glucose"}
+  studyq2015.c1:
+    main: {strength: 0.90, reason: a short step from a lab finding to a scheduling rule}
+  studyr2017.c1:
+    theory: {strength: 0.80, reason: "fatigue is close to, but not the same as, depletion"}
+
+# GRADE indirectness. A route whose evidence is known to be narrower than the
+# conclusion (undergraduates for "people", one task for "self-control") steps
+# down: one GRADE level for one dimension, two for two or more. Two cases cost
+# nothing and stay a flag:
+# - the vocabulary has no link between the two, so the gap isn't known;
+# - the conclusion denies something (`denies: true`, or an answer of
+#   no_reliable_effect), until the vocabulary can say which evidence is
+#   necessary for a claim.
+indirectness:
+  one: 0.10
+  two_or_more: 0.20
+
+# Independent routes add up, but together they can raise a conclusion at most
+# one GRADE level above its strongest route.
+routes_add_up_to: 0.10
+
+# Question-level evidence. The findings that answer a question are pooled
+# (`cfx lineup`) and the pool gets a certainty the GRADE way: it starts where
+# its findings' design starts, then steps down for each of GRADE's reasons. A
+# conclusion that says it answers the question (`answers:`) is then supported
+# by the pool when they agree, as one more route, or contradicted by it when
+# they don't, the way a contradicting finding is. This lets evidence count
+# when no paper cites the other.
+questions:
+  not_preregistered_share: {over: 0.5, step: 0.10}   # risk of bias
+  inconsistency: {i2_over: 0.5, step: 0.10}
+  imprecision: {wider_than: 0.8, wide_step: 0.20, smallest_effect: 0.2, crosses_step: 0.10}
+  indirect_share: {over: 0.5, step: 0.10}            # lined up only through a mapping held below 1
+  not_systematic: 0.10                                # publication bias: papers chosen by hand

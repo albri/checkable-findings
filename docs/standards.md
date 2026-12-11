@@ -124,13 +124,13 @@ GRADE is how medicine rates a body of evidence. It starts from the study design
 and moves down for five reasons. Every step the rules take is filed under one
 of those five, and `REPORT.md` and `confidence.yaml` show them that way:
 
-| GRADE reason | Steps filed under it (rules v0) |
+| GRADE reason | Steps filed under it |
 | --- | --- |
 | Risk of bias | not preregistered; a p-value that doesn't recompute and changes the conclusion; risk-of-bias judgements; for a link found in data, a failed placebo or a tool warning |
-| Inconsistency | for a link found in data, pointing different ways in the early and late halves |
-| Indirectness | conclusions reaching beyond their evidence (flagged, not scored, in v0) |
+| Inconsistency | for a link found in data, pointing different ways in the early and late halves; for a question's pooled findings, I² above 50% |
+| Indirectness | a route whose evidence is known to be narrower than its conclusion (where the vocabulary can't tell, a flag) |
 | Imprecision | too few people or places, or too wide an interval |
-| Publication bias | not assessed in v0 |
+| Publication bias | for a question's pooled findings, papers chosen by hand rather than by a systematic search |
 
 A retraction is its own step: it sets a finding to the floor.
 
@@ -174,7 +174,7 @@ design:
 
 Judgements are RoB 2's `low`, `some_concerns` and `high`, and ROBINS-I's
 `low`, `moderate`, `serious` and `critical`, plus `no_information` for either.
-Each can carry a reason and the source's words. Under rules v0 the worst domain
+Each can carry a reason and the source's words. Under the rules the worst domain
 costs one step (`high` or `serious` 0.10, `critical` 0.20). "Selection of the
 reported result" is skipped when the finding already lost 0.10 for not being
 preregistered, so the same worry isn't counted twice. No record has these
@@ -202,9 +202,9 @@ trust are fields, and a missing one shows up in the "Not known" list:
 | Risk of bias in included studies (PRISMA) | the included studies' own records, joined by links with `as_coded` |
 
 Funding and conflicts of interest are recorded as facts, with the source's
-words. Rules v0 doesn't count them (`declared: {}` in the rule file). Whether
-they should, and by how much, is for a later rule set to test against
-outcomes, not to assume.
+words. The rules don't count them (`declared: {}` in the rule file). Whether
+they should, and by how much, is for a test against outcomes to say, not to
+assume.
 
 ## Nanopublications: the export
 
@@ -246,7 +246,7 @@ automatic yet; a person or model fills them in from the publisher's page.
 A retraction, correction or expression of concern is a source of its own,
 `kind: notice`, with `notice: {type, about}`. It needs a DOI. Its effect comes
 through a link from the notice: `retracts`, `corrects` or `raises_concern`.
-Under rules v0, a retraction sets every finding of the retracted source (or the
+Under the rules, a retraction sets every finding of the retracted source (or the
 one finding it names) to 0.02, and everything resting on them is recomputed.
 Corrections and expressions of concern are recorded but move nothing yet.
 
