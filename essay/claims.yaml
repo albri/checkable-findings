@@ -1,0 +1,580 @@
+# The essay's own sources, held to the essay's own rules. Second pass, 11 December 2026.
+#
+# This is a register, not records. A record quotes the paper for every number and is checked
+# against a copy of it. This lists what each cited source is, how far it was read, and what it
+# rests on, so the rule file can be run over the essay itself (scripts/essay_audit.py). Each
+# entry should become a proper record under sources/ and extracted/.
+#
+# read            paper         the paper's own text
+#                 abstract      its abstract or its publisher's summary
+#                 organisation  the organisation's own page about its own product or rule
+#                 essay         taken from what the essay already said; not read again here
+#                 secondhand    only through another source
+#                 corpus        already a full record in this repo
+# design          a key of start_by_design in the rule file, for sources that report a study
+# question        descriptive (how often, how much, how many) or causal (one thing changes another).
+#                 Left out means causal. Read from the abstract, so each one is a judgement to check.
+# n, unit         how many of what the result is about. unit is "people" when it counts people.
+# peer_reviewed   false for a preprint or working paper. Recorded, not scored.
+# preregistered   true, false or unclear (unclear counts as not, the way the rules do it)
+# rests_on        other entries whose results this one takes as given
+# against (claims) sources that point the other way. Listed beside the claim, not scored into it.
+# use (claims)    evidence     the essay relies on the result being right
+#                 subject      the essay only says what the source reported
+#                 description  what something is, in its makers' words
+
+sources:
+  # ---- claims get stronger as they are passed on -----------------------------------------------
+  jergas2015:
+    cite: Jergas and Baethge (2015), PeerJ 3, e1364.
+    read: abstract
+    design: meta_analysis
+    question: descriptive
+    n: 28
+    unit: studies
+    unit_note: 7,171 references checked against what they cite
+    preregistered: unclear
+  chen2025:
+    cite: Chen, Teplitskiy and Jurgens (2025), Proceedings of ACL 2025, 31786–31802.
+    read: abstract
+    design: quasi_experiment
+    question: causal
+    n: 13000000
+    unit: sentence pairs
+    unit_note: citing sentence and the claim it cites; about 13 million
+    preregistered: unclear
+    note: A conference paper, also arXiv 2502.20581. The abstract gives no size for the effect.
+  small2019:
+    cite: Small, Boyack and Klavans (2019), Scientometrics 118(3), 1079–1092.
+    read: abstract
+    design: observational
+    question: descriptive
+    n: null
+    unit: papers
+    unit_note: papers with ten or more citing sentences in PubMed Central
+    preregistered: unclear
+    note: Its authors read falling hedging as results becoming accepted, not as distortion. The essay
+      says so.
+  sumner2014:
+    cite: Sumner et al. (2014), BMJ 349, g7015.
+    read: abstract
+    design: observational
+    question: descriptive
+    n: 462
+    unit: press releases
+    unit_note: with their papers and 668 news stories
+    preregistered: unclear
+  pei2021:
+    cite: Pei and Jurgens (2021), EMNLP.
+    read: organisation
+    design: observational
+    question: descriptive
+    n: 431000
+    unit: findings
+    preregistered: unclear
+    note: Read through the university's own news page about it. It found journalists tone certainty down.
+  greenberg2009:
+    cite: Greenberg (2009), BMJ. How citation distortions create unfounded authority.
+    read: essay
+    design: case_report
+    n: 1
+    unit: claims
+    unit_note: one claim, traced through the papers that cite it
+    preregistered: false
+    note: One claim followed in depth. The essay now uses it as an illustration, not as evidence.
+  # ---- failures aren't noticed -----------------------------------------------------------------
+  hsiao2021:
+    cite: Hsiao and Schneider (2021), Quantitative Science Studies.
+    read: abstract
+    design: observational
+    question: descriptive
+    n: 13252
+    unit: citing passages
+    unit_note: written after the cited paper was retracted
+    preregistered: unclear
+  vonhippel2022:
+    cite: von Hippel (2022), Perspectives on Psychological Science.
+    read: abstract
+    design: observational
+    question: descriptive
+    n: 98
+    unit: articles
+    preregistered: unclear
+    rests_on:
+    - osc2015
+    note: The essay uses its count of who cites the replication. Its estimate of the citation drop is
+      a causal claim.
+  serra-garcia2021:
+    cite: Serra-Garcia and Gneezy (2021), Science Advances 7(21), eabd1705.
+    read: abstract
+    design: observational
+    question: descriptive
+    n: null
+    unit: replications
+    preregistered: unclear
+    rests_on:
+    - osc2015
+    - camerer2016
+    - camerer2018
+    note: 'Sample size not confirmed. The three projects it uses replicated 100, 18 and 21 studies. The
+      essay uses its counts: which papers were cited more, and how many citations acknowledge the failure.'
+  ankel-peters2025:
+    cite: Ankel-Peters, Fiala and Neubauer (2025), Economic Inquiry 63(2), 463–485.
+    read: abstract
+    design: observational
+    question: causal
+    n: null
+    unit: replications
+    unit_note: published as comments in the American Economic Review, 2010 to 2020
+    preregistered: unclear
+    note: Number of comments not confirmed.
+  clark2023:
+    cite: Clark, Connor and Isch (2023), PNAS 120(29), e2304862120.
+    read: abstract
+    design: observational
+    question: causal
+    n: 228
+    unit: papers
+    preregistered: unclear
+    note: The authors read the 14% decline as a sign that science corrects itself. The essay now cites
+      it that way, as the evidence on the other side.
+  # ---- lucky findings --------------------------------------------------------------------------
+  franco2014:
+    cite: Franco, Malhotra and Simonovits (2014), Science 345(6203), 1502–1505.
+    read: abstract
+    design: observational
+    question: descriptive
+    n: 221
+    unit: studies
+    unit_note: every study run under one funding scheme, published or not
+    preregistered: unclear
+  schmucker2014:
+    cite: Schmucker et al. (2014), PLoS ONE 9(12), e114023.
+    read: abstract
+    design: meta_analysis
+    question: descriptive
+    n: 39
+    unit: follow-up projects
+    unit_note: 17 of studies approved by ethics committees, 22 of registered trials
+    preregistered: true
+    note: Its protocol was published the year before.
+  turner2008:
+    cite: Turner et al. (2008), New England Journal of Medicine 358(3), 252–260.
+    read: abstract
+    design: observational
+    question: descriptive
+    n: 74
+    unit: trials
+    unit_note: 12,564 patients in them
+    preregistered: unclear
+    rests_on:
+    - fda-reviews
+  scheel2021:
+    cite: Scheel, Schijen and Lakens (2021), AMPPS 4(2).
+    read: abstract
+    design: observational
+    question: descriptive
+    n: 223
+    unit: papers
+    unit_note: 71 Registered Reports, 152 ordinary
+    preregistered: unclear
+  # ---- ego depletion ---------------------------------------------------------------------------
+  hagger2010:
+    cite: Hagger, Wood, Stiff and Chatzisarantis (2010), Psychological Bulletin 136, 495–525.
+    read: essay
+    design: meta_analysis
+    n: 198
+    unit: tests
+    preregistered: false
+  hagger2016:
+    cite: Hagger et al. (2016), Perspectives on Psychological Science. Registered replication, 23 labs.
+    read: essay
+    design: randomised_experiment
+    n: 2141
+    unit: people
+    preregistered: true
+  vohs2021:
+    cite: Vohs et al. (2021), Psychological Science 32(10), 1566–1581. 36 labs.
+    read: corpus
+    design: randomised_experiment
+    n: 2461
+    unit: people
+    preregistered: true
+    note: n is the combined sample in extracted/vohs2021.yaml.
+  # ---- the replication projects several of these stand on, and other things taken as given -----
+  osc2015:
+    cite: Open Science Collaboration (2015), Science. Reproducibility Project, psychology.
+    read: essay
+    design: observational
+    question: descriptive
+    n: 100
+    unit: replications
+    preregistered: true
+    note: Preregistration from memory; to confirm.
+  camerer2016:
+    cite: Camerer et al. (2016), Science. Replications in experimental economics.
+    read: secondhand
+    design: observational
+    question: descriptive
+    n: 18
+    unit: replications
+    preregistered: true
+    note: Size as reported by Serra-Garcia and Gneezy. Preregistration from memory.
+  camerer2018:
+    cite: Camerer et al. (2018), Nature Human Behaviour. Replications of Nature and Science papers.
+    read: secondhand
+    design: observational
+    question: descriptive
+    n: 21
+    unit: replications
+    preregistered: true
+    note: Size as reported by Serra-Garcia and Gneezy. Preregistration from memory.
+  fda-reviews:
+    cite: US Food and Drug Administration reviews of 12 antidepressants.
+    read: secondhand
+    kind: regulator review
+    note: Primary documents. Not a study, so not scored.
+  retraction-watch:
+    cite: The Retraction Watch database (Crossref).
+    read: organisation
+    kind: dataset
+    note: A database, taken as it is. Not scored.
+  liang-method:
+    cite: The same group's earlier method for estimating how much text a language model changed.
+    read: secondhand
+    kind: method
+    note: Not read. The 22% depends on it.
+  # ---- the beliefs at the top ------------------------------------------------------------------
+  chugunova2026:
+    cite: Chugunova et al. (2026), Research Policy 55(2), 105381.
+    read: organisation
+    design: observational
+    question: descriptive
+    n: 6215
+    unit: people
+    unit_note: researchers at the Max Planck and Fraunhofer societies, June 2024
+    preregistered: unclear
+    note: Read through the institute's own page about its study.
+  springernature2025:
+    cite: Springer Nature (2025), Researchers' use of AI for content discovery and submission decisions.
+    read: organisation
+    design: observational
+    question: descriptive
+    n: 3804
+    unit: people
+    preregistered: unclear
+    note: A publisher's own survey of visitors to its sites and its panel.
+  ashokkumar2026:
+    cite: Ashokkumar, Hewitt, Ghezae and Willer (2026), Nature 656, 115–122.
+    read: abstract
+    design: observational
+    question: descriptive
+    n: 70
+    unit: experiments
+    unit_note: 469 effects, 119,330 participants
+    preregistered: unclear
+    note: The 70 experiments were preregistered. Whether this comparison was isn't known.
+  thelwall2025:
+    cite: Thelwall et al. (2025), Learned Publishing 38(4), e2018.
+    read: abstract
+    design: observational
+    question: descriptive
+    n: 217
+    unit: papers
+    unit_note: each assessed 30 times
+    preregistered: unclear
+    note: One model (ChatGPT 4o-mini).
+  labenbacher2026:
+    cite: Labenbacher et al. (2026), Journal of Medical Internet Research 28, e88766.
+    read: abstract
+    design: observational
+    question: descriptive
+    n: 9
+    unit: AI tools
+    unit_note: each asked about 15 retracted articles
+    preregistered: unclear
+  liang2025:
+    cite: Liang et al. (2025), Nature Human Behaviour.
+    read: abstract
+    design: observational
+    question: descriptive
+    n: 1000000
+    unit: papers
+    unit_note: over a million; exact figure to confirm
+    preregistered: unclear
+    rests_on:
+    - liang-method
+  kobak2025:
+    cite: Kobak et al. (2025), Science Advances 11(27).
+    read: abstract
+    design: observational
+    question: descriptive
+    n: 15100000
+    unit: abstracts
+    preregistered: unclear
+    note: 'A different method from Liang et al.: words that became suddenly common, with no detector.'
+  swanson1986:
+    cite: Swanson (1986), Perspectives in Biology and Medicine 30(1), 7–18.
+    read: abstract
+    kind: argument from two literatures
+    note: The essay says what he noticed. That he noticed it isn't a finding to score.
+  digiacomo1989:
+    cite: DiGiacomo et al. (1989), American Journal of Medicine.
+    read: secondhand
+    design: randomised_experiment
+    n: null
+    unit: people
+    preregistered: false
+    note: Not read, so not scored.
+  # ---- the tests and the bar -------------------------------------------------------------------
+  xu2025:
+    cite: Xu et al. (2025), BMJ 389, e082068. VITALITY Study I.
+    read: abstract
+    design: observational
+    question: descriptive
+    n: 3902
+    unit: meta-analyses
+    preregistered: true
+    rests_on:
+    - retraction-watch
+  duncan2011:
+    cite: Duncan and Keller (2011), American Journal of Psychiatry 168(10), 1041–1049.
+    read: abstract
+    design: observational
+    question: descriptive
+    n: 103
+    unit: studies
+    preregistered: unclear
+  altmejd2019:
+    cite: Altmejd et al. (2019), PLOS ONE 14(12), e0225826.
+    read: abstract
+    design: observational
+    question: descriptive
+    n: 131
+    unit: replications
+    preregistered: true
+    rests_on:
+    - osc2015
+    - camerer2016
+    - camerer2018
+    note: The out-of-sample test was preregistered. It also uses the Many Labs projects, not listed here.
+  gordon2021:
+    cite: Gordon et al. (2021), PLOS ONE 16(4), e0248780.
+    read: abstract
+    design: observational
+    question: descriptive
+    n: 103
+    unit: replications
+    preregistered: unclear
+    rests_on:
+    - osc2015
+    - camerer2016
+    - camerer2018
+    note: Also uses Many Labs 2, not listed here.
+  lundh2017:
+    cite: Lundh et al. (2017), Cochrane Database of Systematic Reviews.
+    read: essay
+    design: meta_analysis
+    question: descriptive
+    n: null
+    unit: studies
+    preregistered: true
+    note: A Cochrane review has a published protocol. Number of studies not confirmed.
+  # ---- descriptions: what something is, mostly in its makers' words ----------------------------
+  lexisnexis-shepards:
+    cite: LexisNexis, history of Shepard's Citations.
+    read: organisation
+    kind: history
+  sec-xbrl:
+    cite: US Securities and Exchange Commission, notes on XBRL.
+    read: organisation
+    kind: rule
+  shortliffe1975:
+    cite: Shortliffe and Buchanan (1975), the certainty-factor model in MYCIN.
+    read: secondhand
+    kind: history
+    note: Read only through later accounts of it.
+  iorio2015:
+    cite: Iorio et al. (2015), BMJ 350, h870. GRADE for evidence about prognosis.
+    read: abstract
+    kind: guidance
+    note: Read in the paper's summary points, on a university repository's page for it.
+  nuijten2016:
+    cite: Nuijten et al. (2016), statcheck.
+    read: essay
+    kind: description
+  spadaro2022:
+    cite: Spadaro et al. (2022), Perspectives on Psychological Science 17(5), 1472–1489.
+    read: paper
+    kind: description
+  bartos2022:
+    cite: Bartoš and Schimmack (2022), Meta-Psychology 6.
+    read: abstract
+    kind: method
+
+claims:
+  - id: hardening
+    says: Claims get stronger and less accurate as they are passed on.
+    sources:
+    - jergas2015
+    - chen2025
+    - small2019
+    - sumner2014
+    against:
+    - pei2021
+    use: evidence
+  - id: greenberg-case
+    says: Greenberg traced this pattern through the citations around one claim.
+    sources:
+    - greenberg2009
+    use: subject
+  - id: cited-more
+    says: Papers that failed to replicate had been cited more than the ones that replicated.
+    sources:
+    - serra-garcia2021
+    use: evidence
+  - id: not-noticed
+    says: When a paper is retracted or fails to replicate, later papers rarely say so.
+    sources:
+    - hsiao2021
+    - vonhippel2022
+    - serra-garcia2021
+    - ankel-peters2025
+    against:
+    - clark2023
+    use: evidence
+  - id: depletion-review
+    says: A 2010 review pooled 198 published tests and found a medium-to-large effect.
+    sources:
+    - hagger2010
+    use: subject
+  - id: depletion-replication
+    says: A preregistered replication across 23 labs and 2,141 people found almost nothing.
+    sources:
+    - hagger2016
+    use: evidence
+  - id: largest-study
+    says: The largest study in the corpus was preregistered and run in 36 labs.
+    sources:
+    - vohs2021
+    use: evidence
+  - id: lucky
+    says: Results that came out positive are far more likely to be written up and published.
+    sources:
+    - franco2014
+    - schmucker2014
+    - turner2008
+    - scheel2021
+    use: evidence
+  - id: ai-use
+    says: About four in five researchers at two large research societies used AI tools for work.
+    sources:
+    - chugunova2026
+    use: evidence
+  - id: ai-discovery
+    says: About a quarter of researchers find research content with AI tools.
+    sources:
+    - springernature2025
+    use: evidence
+  - id: model-predicts
+    says: GPT-4 predicted the results of 70 survey experiments about as well as pooled human forecasters.
+    sources:
+    - ashokkumar2026
+    use: evidence
+  - id: no-retraction-mention
+    says: AI tools mostly don't notice that a paper has been retracted.
+    sources:
+    - thelwall2025
+    - labenbacher2026
+    use: evidence
+  - id: model-written
+    says: A large and growing share of papers show signs of text revised by a language model.
+    sources:
+    - liang2025
+    - kobak2025
+    use: evidence
+  - id: swanson
+    says: Swanson joined two sets of papers that no paper cited together, and a trial later supported
+      the link.
+    sources:
+    - swanson1986
+    - digiacomo1989
+    use: evidence
+  - id: flat-guess
+    says: 36% replicated in the Open Science Collaboration's 2015 project.
+    sources:
+    - osc2015
+    use: evidence
+  - id: seventy-percent
+    says: Simple models and prediction markets each call about 70% of replications correctly.
+    sources:
+    - altmejd2019
+    - gordon2021
+    use: evidence
+  - id: retracted-trials
+    says: About one in five meta-analyses changed direction or significance without the retracted trials.
+    sources:
+    - xu2025
+    use: evidence
+  - id: candidate-genes
+    says: 96% of first reports were significant, against 27% of attempts to repeat them.
+    sources:
+    - duncan2011
+    use: evidence
+  - id: funding
+    says: Industry-sponsored studies report favourable results more often, and the usual checks don't
+      explain why.
+    sources:
+    - lundh2017
+    use: evidence
+  - id: lean
+    says: In Lean, each theorem names exactly what it uses and a program checks every step.
+    sources: []
+    use: description
+  - id: advisories
+    says: When a flaw is found in one library, every project that depends on it is told.
+    sources: []
+    use: description
+  - id: citators
+    says: Since 1873 a lawyer has been able to look up whether a case has been overruled.
+    sources:
+    - lexisnexis-shepards
+    use: description
+  - id: tagged-accounts
+    says: Since 2009 US filings tag each number with a shared concept, or a custom one.
+    sources:
+    - sec-xbrl
+    use: description
+  - id: grade
+    says: GRADE gives published reasons for trusting a body of evidence more or less.
+    sources: []
+    use: description
+  - id: grade-prognosis
+    says: For questions of prognosis, GRADE starts a body of observational evidence as high quality.
+    sources:
+    - iorio2015
+    use: description
+  - id: mycin
+    says: The scoring arithmetic is close to MYCIN's, which was dropped over the independence problem.
+    sources:
+    - shortliffe1975
+    use: description
+  - id: statcheck
+    says: statcheck has been recomputing p-values from published statistics since 2016.
+    sources:
+    - nuijten2016
+    use: description
+  - id: other-tools
+    says: scite, nanopublications, the Open Research Knowledge Graph, SCORE and FReD do parts of this.
+    sources: []
+    use: description
+  - id: cooperation-databank
+    says: The Cooperation Databank holds 2,636 studies and 13,959 effects in machine-readable form.
+    sources:
+    - spadaro2022
+    use: description
+  - id: z-curve
+    says: z-curve estimates, from significant results alone, how many tests were probably run.
+    sources:
+    - bartos2022
+    use: description

@@ -1,4 +1,4 @@
-# Confidence under rules v1 (2026-12-10)
+# Confidence under rules v1 (2026-12-11)
 
 Written by `cfx confidence`. Don't edit by hand.
 

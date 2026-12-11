@@ -31,6 +31,18 @@
         "maximum": 1
       }
     },
+    "start_by_question": {
+      "description": "Starting values that replace start_by_design for a finding whose design.question is the key (v1). Only the designs listed are replaced.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
     "imprecision": {
       "type": "object",
       "required": [
@@ -92,6 +104,17 @@
             ]
           },
           "uniqueItems": true
+        },
+        "people_only": {
+          "description": "n is a sample size only when it counts people. A sample with a unit (trials, papers) is judged by its interval alone, like a meta-analysis's effects (v1).",
+          "type": "boolean"
+        },
+        "not_for": {
+          "description": "Designs that get no imprecision step, because their starting value already allows for it (v1: a case report is one case).",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
         }
       },
       "additionalProperties": false
@@ -249,7 +272,10 @@
     },
     "contradicting_findings_count_at": {
       "description": "Which confidence a contradicting finding counts at: 'start', its starting confidence (v0's rule, and the default), or 'current', after its own contradictions (v1). Findings that contradict each other in a loop count at their starting confidence either way.",
-      "enum": ["start", "current"]
+      "enum": [
+        "start",
+        "current"
+      ]
     },
     "routes_add_up_to": {
       "description": "How far independent routes together can raise a conclusion above its strongest route (v1). Without this key they add up without limit.",

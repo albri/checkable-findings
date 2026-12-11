@@ -18,6 +18,11 @@
       "type": "integer",
       "minimum": 1
     },
+    "unit": {
+      "description": "What n counts when it isn't people: trials, papers, replications. Left out when n counts people. Rules v1 judge such a finding's precision by its interval, not by n.",
+      "type": "string",
+      "minLength": 1
+    },
     "population": {
       "$ref": "common.schema.json#/$defs/as_written"
     },

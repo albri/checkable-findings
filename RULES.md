@@ -162,9 +162,12 @@ below.)
 
 Running version 0 on eight ego-depletion papers showed five things wrong with
 it, and a test on four other fields (minimum wage, ocean acidification,
-ivermectin, LK-99) showed a sixth. Version 1 (`rules/v1.yaml`) keeps every
-version 0 number and adds six changes, one for each. Nothing is frozen and no
-replication outcome has been looked at. Version 0 stays as it was, so the two can be compared side by side:
+ivermectin, LK-99) showed a sixth. Running it over the README's own sources
+on 11 December 2026 showed three more (changes 7 to 9): those sources are
+mostly observational studies of papers and trials, and version 0 was written
+for experiments on people. Version 1
+(`rules/v1.yaml`) keeps every version 0 number and adds nine changes, one for
+each. Nothing is frozen and no replication outcome has been looked at. Version 0 stays as it was, so the two can be compared side by side:
 
 ```bash
 uv run cfx confidence --rules v1
@@ -177,7 +180,10 @@ not conclusions (see [validation/PLAN.md](validation/PLAN.md)). Changes 1
 and 2 change a finding's number. Change 6 can too, but only when a finding that
 contradicts another is itself contradicted, which no finding in the corpus is.
 Changes 3 to 5 are about conclusions, so freezing version 0 or version 1 makes
-little difference to the test, and a lot to what a reader sees.
+little difference to the test, and a lot to what a reader sees. Changes 7 to 9
+change a finding's number only when it is recorded as descriptive, counts
+something other than people, or is a case report. The frozen test uses version
+0, which has none of them.
 
 ### 1. A meta-analysis is judged by its interval, not its count of effects
 
@@ -290,6 +296,54 @@ are read in. Iterating round a loop to a fixed point would converge for two
 findings but can swing back and forth for longer loops, so it isn't used. No
 corpus here has a loop.
 
+### 7. A design is judged against the kind of question
+
+Version 0 starts an observational study at 0.60 and an experiment at 0.80,
+whatever is being asked. That is right when the claim is that one thing
+changes another, because only assigning the thing at random rules out the
+other explanations. It is wrong when the claim is how often, how much or how
+many. Nobody can randomise which trials get published or which papers get
+cited. Counting them is the design for that question.
+
+So a finding recorded as *descriptive* (`design.question: descriptive`) and
+observational starts at 0.80. Everything else still applies: the step for not
+being preregistered, imprecision, risk of bias. GRADE does the same thing for
+questions of prognosis, where a body of observational evidence starts as high
+quality (Iorio et al., 2015).
+
+A finding is descriptive only when the source reports a rate, a count, a share
+or a trend as that, and the conclusion built on it doesn't read it as a cause.
+An association offered as a reason is a causal claim and keeps the lower
+start. A question left out is causal, so no existing record changes.
+
+*Recorded:* `question` on the finding's design. *Not judged yet:* whether the
+things counted stand for the things the claim is about. A survey of one
+publisher's readers and a random sample of researchers start the same.
+
+### 8. Only people are counted as a sample size
+
+Version 0 takes 0.10 off for fewer than 100 people and 0.20 for fewer than 50.
+It applied the same thresholds to anything a sample counted. A study of 74
+drug trials was "74 people" and marked small, though 12,564 patients were in
+those trials; a study of 70 experiments was small though 119,330 people took
+part.
+
+In version 1 the thresholds apply only when the sample counts people. A sample
+with a `unit` (trials, papers, replications) is judged by the interval round
+its estimate, the way change 1 judges a meta-analysis. If no interval is
+recorded, precision isn't judged and the finding says so. That is lenient, on
+purpose: nine tools is few, and version 1 won't say so without an interval.
+It's listed under what isn't known, where version 0 would have guessed.
+
+*Recorded:* `unit` on the sample.
+
+### 9. A case report doesn't lose twice for being one case
+
+A case report starts at 0.30 because it is one case. Version 0 then took
+another 0.20 off for a sample under 50, which counts the same thing twice and
+put a carefully traced case at the floor. Version 1 takes no imprecision step
+from a case report. It still starts at 0.30.
+
 ### What version 1 does to the corpus
 
 | Conclusion | v0 | v1 | Why |
@@ -311,6 +365,11 @@ employees and undergraduates, so that is a flag, not a step. It goes from 0.60
 to 0.12, as in version 0. "Fatigue lowers diligence" starts at 0.70 instead of
 0.80, because its two routes (0.60 and 0.50) can add up only to 0.70; it still
 ends at 0.56. linkfinder's links and the county-floods example don't change.
+
+Changes 7 to 9 move no number in this corpus, the toy one or the four test
+fields: no finding is recorded as descriptive, no sample has a unit, and there
+is no case report. What they do to the README's own sources is in the README
+(`scripts/essay_audit.py --rules v1`).
 
 Change 6 moves no number in this corpus or the toy one: no finding that
 contradicts something is itself contradicted. Of the four test fields, it

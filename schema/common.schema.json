@@ -298,6 +298,13 @@
             "panel_forecast"
           ]
         },
+        "question": {
+          "description": "What kind of question the finding answers. \"descriptive\" is how often, how much or how many (a rate, a count, a share, a trend), reported as that and not offered as a cause. Anything else is \"causal\", which is also what a missing value means. Rules v1 start an observational study higher when the question is descriptive.",
+          "enum": [
+            "causal",
+            "descriptive"
+          ]
+        },
         "preregistered": {
           "description": "true only when this analysis was in a registration made before the data. \"unclear\" when the source doesn't say.",
           "enum": [

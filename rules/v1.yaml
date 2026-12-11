@@ -1,13 +1,15 @@
-# Rule set v1: v0 with six revisions, proposed on 2026-12-10 after running v0
-# on eight ego-depletion papers (the sixth after a test on four other fields:
-# minimum wage, ocean acidification, ivermectin and LK-99). Nothing has been
-# frozen and no replication
+# Rule set v1: v0 with nine revisions. Six were proposed on 2026-12-10 after
+# running v0 on eight ego-depletion papers (the sixth after a test on four
+# other fields: minimum wage, ocean acidification, ivermectin and LK-99).
+# Three more (7 to 9) were added on 2026-12-11 after running v0 over the
+# README's own sources, which are mostly observational studies of papers and
+# trials, not experiments on people. Nothing has been frozen and no replication
 # outcome has been looked at. Until a person freezes it (`cfx freeze
 # --rules v1 --confirm`), it can still be edited; after that, only a new file.
 # Every number v0 has is kept; the changes are the blocks marked "New in v1".
 # RULES.md explains each, with what it does to the corpus.
 name: v1
-dated: 2026-12-10
+dated: 2026-12-11
 
 # 1. A finding's base confidence comes from how it was produced: start by design...
 start_by_design:
@@ -22,6 +24,16 @@ start_by_design:
   # The same kind of link used as a forecast, scored on places it wasn't fitted on.
   panel_forecast: 0.60
 
+# New in v1 (7): a design is judged against the question. The values above are
+# for a claim that one thing changes another. A finding recorded as
+# descriptive (how often, how much, how many) starts here instead, because
+# observing is the design for that question. GRADE does the same for
+# prognosis: observational evidence starts high (Iorio et al., 2015).
+# Every step down still applies.
+start_by_question:
+  descriptive:
+    observational: 0.80
+
 # ...then step down. One imprecision step only (sample size and interval
 # width measure the same thing), the bigger of the two that applies.
 imprecision:
@@ -34,6 +46,15 @@ imprecision:
   # New in v1 (2): v0 judged the interval of Cohen's d only, and ignored the
   # interval of Hedges' g, the same kind of number.
   measures: [cohens_d, hedges_g]
+  # New in v1 (8): n is a sample size only when it counts people. v0 called a
+  # study of 74 trials "74 people" and marked it small, though 12,564 patients
+  # were in them. A sample with a unit is judged by its interval alone, the
+  # way change 1 judges a meta-analysis; with no interval, precision isn't
+  # judged and the finding says so.
+  people_only: true
+  # New in v1 (9): a case report starts at 0.30 because it is one case. v0 then
+  # took 0.20 more off for a sample under 50, which counted the same thing twice.
+  not_for: [case_report]
 not_preregistered: 0.10
 decision_error: 0.20   # a reported p that doesn't recompute, on the other side of .05
 floor: 0.05

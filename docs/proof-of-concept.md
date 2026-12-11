@@ -135,6 +135,12 @@ has each change and why. In short:
   Card and Krueger's conclusion goes from 0.24 to 0.38 once Card and Krueger's
   reply weakens the payroll finding that contradicts it. Findings that
   contradict each other in a loop still count at their starting confidence.
+- Three changes for evidence that isn't an experiment on people, added after
+  running the rules over the README's own sources: an observational study
+  starts as high as an experiment when the question is how often or how much,
+  a sample that counts trials or papers isn't marked small by the thresholds
+  for people, and a case report doesn't lose twice for being one case. No
+  number in this corpus moves.
 
 Version 0 is unchanged and still the default; add `--rules v1` to `confidence`,
 `why` or `enters` to see version 1. Its outputs are in `judged/v1/`.

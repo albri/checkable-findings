@@ -188,18 +188,33 @@ def _base(corpus: Corpus, rules: dict, finding: dict, check_results: list[CheckR
     kind, prereg = design["kind"], design["preregistered"]
     if kind not in rules["start_by_design"]:
         raise ValueError(f"rules {rules['name']} give no starting value for {kind} ({fid})")
-    start = rules["start_by_design"][kind]
-    steps = [Step(DESIGN_WORDS[kind], start, "start")]
+    start, words = rules["start_by_design"][kind], DESIGN_WORDS[kind]
+    # v1: a design is judged against the question. Counting how often or how much is what an
+    # observational study is for, so it needn't start below an experiment (GRADE does this for prognosis).
+    question = design.get("question", "causal")
+    fitted = rules.get("start_by_question", {}).get(question, {})
+    if kind in fitted:
+        start, words = fitted[kind], f"{words}, the design for a {question} question"
+    steps = [Step(words, start, "start")]
     flags: list[str] = []
     imprecise = rules["imprecision"]
     n, width = _total_n(corpus, finding), _interval_width(finding, imprecise.get("measures", ("cohens_d",)))
     # v1: a meta-analysis's n counts effects, so only its interval says how precise it is.
     by_interval = kind == "meta_analysis" and imprecise.get("pooled_by_interval", False)
     unit = "effects" if by_interval else "places" if finding.get("panel") else "people"
-    unjudged = by_interval and width is None
-    if unjudged:
+    # v1: n is a sample size only when it counts people. Trials, papers or replications are judged
+    # by their interval, like a meta-analysis's effects.
+    counted = corpus.samples[finding["sample"]].get("unit") if imprecise.get("people_only", False) else None
+    if counted:
+        by_interval, unit = True, counted
+    # v1: a case report is one case, and its starting value already allows for that.
+    one_case = kind in imprecise.get("not_for", ())
+    unjudged = by_interval and width is None and not one_case
+    if one_case:
+        steps.append(Step("one case, which the starting value already allows for", 0.0, "imprecision"))
+    elif unjudged:
         steps.append(Step(f"{n} {unit} but no interval, so precision isn't judged", 0.0, "imprecision"))
-    for level in ("very_small", "small") if not unjudged else ():
+    for level in ("very_small", "small") if not (unjudged or one_case) else ():
         rule = imprecise[level]
         too_few = n < rule["n_below"] and not by_interval
         too_wide = width is not None and width > rule["interval_wider_than"]
@@ -208,7 +223,7 @@ def _base(corpus: Corpus, rules: dict, finding: dict, check_results: list[CheckR
             steps.append(Step(f"imprecise ({why})", -rule["step"], "imprecision"))
             break
     else:
-        if not unjudged:
+        if not (unjudged or one_case):
             steps.append(Step(f"{n} {unit}" + (f", interval {width:.2f} wide" if width else "") + ": precise enough",
                               0.0, "imprecision"))
     if prereg is True:

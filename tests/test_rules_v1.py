@@ -1,4 +1,4 @@
-"""Rules v1: each of the six revisions, and that v0's numbers don't move."""
+"""Rules v1: each of the nine revisions, and that v0's numbers don't move."""
 
 from __future__ import annotations
 
@@ -231,6 +231,67 @@ def test_a_finding_outside_a_loop_still_counts_at_its_current_value(tmp_path):
     _, v1 = judge(root, "v1")
     assert v1.findings["rep2016.f1"].final == pytest.approx(0.80 * (1 - 0.60) * (1 - 0.50))
     assert v1.findings["hart2007.f1"].final == pytest.approx(0.60 * (1 - 0.80))
+
+
+# --- 7 to 9: evidence that isn't an experiment on people -------------------------------------------
+
+
+def _toy_changed(tmp_path: Path, source: str, change) -> Path:
+    """The toy literature with one extracted file changed."""
+    import yaml
+
+    shutil.copytree(TOY, tmp_path, dirs_exist_ok=True)
+    path = tmp_path / "extracted" / f"{source}.yaml"
+    data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    change(data)
+    path.write_text(yaml.safe_dump(data, sort_keys=False, allow_unicode=True), encoding="utf-8")
+    return tmp_path
+
+
+def test_an_observational_study_of_a_descriptive_question_starts_where_an_experiment_does(tmp_path):
+    """900 people, not preregistered. As a causal claim it is 0.60 - 0.10; as a count of how often, 0.80 - 0.10."""
+    def descriptive(data):
+        data["findings"][0]["design"]["question"] = "descriptive"
+
+    root = _toy_changed(tmp_path, "studyr2017", descriptive)
+    _, v0 = judge(root, "v0")
+    _, v1 = judge(root, "v1")
+    assert v0.findings["studyr2017.f1"].base == pytest.approx(0.50)  # v0 has no such rule
+    assert v1.findings["studyr2017.f1"].base == pytest.approx(0.70)
+    assert "the design for a descriptive question" in confidence.describe_steps(v1.findings["studyr2017.f1"])
+
+
+def test_a_question_left_out_is_causal(real):
+    _, toy = judge(TOY, "v1")
+    assert toy.findings["studyr2017.f1"].base == pytest.approx(0.50)
+
+
+def test_a_sample_that_does_not_count_people_is_not_small_for_having_few(tmp_path):
+    """74 trials. v0 reads that as 74 people and steps down; v1 says it has no interval to judge by."""
+    def trials(data):
+        data["samples"][0].update(n=74, unit="trials")
+        data["findings"][0].pop("groups", None)
+
+    root = _toy_changed(tmp_path, "studyr2017", trials)
+    _, v0 = judge(root, "v0")
+    _, v1 = judge(root, "v1")
+    assert v0.findings["studyr2017.f1"].base == pytest.approx(0.40)
+    assert "imprecise (74 people)" in confidence.describe_steps(v0.findings["studyr2017.f1"])
+    assert v1.findings["studyr2017.f1"].base == pytest.approx(0.50)
+    assert "74 trials but no interval, so precision isn't judged" in confidence.describe_steps(v1.findings["studyr2017.f1"])
+    assert v1.findings["studyr2017.f1"].coverage[0] == "imprecision: no interval to judge it by"
+
+
+def test_a_case_report_is_not_marked_down_twice_for_being_one_case(tmp_path):
+    def one_case(data):
+        data["findings"][0]["design"]["kind"] = "case_report"
+
+    root = _toy_changed(tmp_path, "hart2007", one_case)
+    _, v0 = judge(root, "v0")
+    _, v1 = judge(root, "v1")
+    assert v0.findings["hart2007.f1"].base == pytest.approx(0.10)  # 0.30, small sample, not preregistered
+    assert v1.findings["hart2007.f1"].base == pytest.approx(0.20)  # 0.30, not preregistered
+    assert "one case" in confidence.describe_steps(v1.findings["hart2007.f1"])
 
 
 # --- v0 stays as it was -----------------------------------------------------------------------------
