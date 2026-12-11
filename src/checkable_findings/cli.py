@@ -128,9 +128,14 @@ def _judged_folder(args, rules: dict) -> Path:
     return folder if is_rulebook(args.root, args.rules) else folder / rules["name"]
 
 
-def _judge(args) -> tuple[Corpus, confidence.Judgement, list[checks.CheckResult]]:
+def _judge(args) -> tuple[Corpus, confidence.Judgement, list[checks.CheckResult]] | None:
+    """The corpus judged under the rules --rules names; None, said why, when that rule file is missing or bad."""
+    try:
+        rules = load_rules(args.root, args.rules)
+    except (ValueError, FileNotFoundError) as error:
+        print(error, file=sys.stderr)
+        return None
     corpus = _load(args)
-    rules = load_rules(args.root, args.rules)
     check_results = checks.run(corpus)
     return corpus, confidence.judge(corpus, rules, check_results), check_results
 
@@ -176,7 +181,10 @@ def _report(corpus: Corpus, judgement: confidence.Judgement, check_results: list
 
 
 def cmd_confidence(args) -> int:
-    corpus, judgement, check_results = _judge(args)
+    judged = _judge(args)
+    if judged is None:
+        return 1
+    corpus, judgement, check_results = judged
     if _fail_on_problems(corpus):
         return 1
     print(f"Under {confidence.rules_label(judgement.rules)}" + (f", literature as of {args.as_of}" if args.as_of else ""))
@@ -218,7 +226,10 @@ def cmd_confidence(args) -> int:
 
 
 def cmd_why(args) -> int:
-    corpus, judgement, check_results = _judge(args)
+    judged = _judge(args)
+    if judged is None:
+        return 1
+    corpus, judgement, check_results = judged
     if _fail_on_problems(corpus):
         return 1
     if args.conclusion not in judgement.conclusions:
@@ -371,9 +382,13 @@ def cmd_cases(args) -> int:
         readable = {row["effect_uid"] for row in sample}
         print(f"\nThe {len(readable)} readable findings against the other {len(drawn) - len(readable)} drawn "
               "(the original's own columns; medians, and the chance a readable one is higher):")
+        def shown(x, spec):  # a side with no values has no median
+            return "none" if x is None else format(x, spec)
+
         for m in fred.readable_against_rest(rows, drawn, readable):
-            print(f"  {m['measure']:>4}: readable {m['readable_median']:.4g} ({m['readable']}), "
-                  f"the rest {m['rest_median']:.4g} ({m['rest']}); chance higher {m['chance_above']:.2f}")
+            print(f"  {m['measure']:>4}: readable {shown(m['readable_median'], '.4g')} ({m['readable']}), "
+                  f"the rest {shown(m['rest_median'], '.4g')} ({m['rest']}); "
+                  f"chance higher {shown(m['chance_above'], '.2f')}")
     return 1 if problems else 0
 
 

@@ -102,6 +102,20 @@ def test_a_freeze_pins_the_corpus_and_the_sample(root):
     assert "validation/sample.csv has changed since the freeze" in problems
 
 
+def test_a_freeze_pins_the_rulebook_predict_reads(root):
+    """A test corpus that carries its own rulebook is judged under it, so that is the file the freeze pins;
+    otherwise predictions made from it would never match the freeze."""
+    corpus = root / "validation" / "corpus"
+    shutil.copytree(TOY, corpus)
+    own = corpus / "rules" / "rules.yaml"
+    own.write_text(own.read_text(encoding="utf-8") + "\n# the test corpus's own copy\n", encoding="utf-8")
+    pinned = validation.fingerprints(root)
+    assert pinned["rules_file"] == "validation/corpus/rules/rules.yaml"
+    (row,) = validation.predict(corpus, SAMPLE)
+    assert row["rules_sha256"] == pinned["rules_sha256"]
+    assert row["corpus_sha256"] == pinned["corpus_sha256"]
+
+
 def test_the_corpus_fingerprint_skips_private_copies(root):
     before = validation.corpus_fingerprint(root)
     (root / "sources" / ".cache").mkdir(parents=True, exist_ok=True)

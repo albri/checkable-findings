@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from checkable_findings import fred
+from checkable_findings import cli, fred
 
 
 @pytest.mark.parametrize(("value", "kind", "r"), [
@@ -129,3 +129,25 @@ def test_the_readable_findings_are_compared_with_the_rest_of_the_draw():
     assert (out["n"]["readable_median"], out["n"]["rest_median"], out["n"]["chance_above"]) == (250, 50, 1.0)
     assert (out["year"]["readable"], out["year"]["rest"], out["year"]["chance_above"]) == (2, 2, 1.0)
     assert out["p"]["chance_above"] == 0.0  # larger samples, same effect: smaller p
+
+
+def test_cases_says_none_for_a_side_with_no_findings(tmp_path: Path, capsys):
+    """Every drawn finding readable: the rest of the draw is empty, so it has no median and no comparison."""
+    path = tmp_path / "fred.csv"
+    rows = [_row(effect_uid=f"fe{i}", n_o=str(n), year_o="2010") for i, n in enumerate((40, 60))]
+    with open(path, "w", encoding="utf-8", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=fred.COLUMNS)
+        w.writeheader()
+        w.writerows(rows)
+    cases = tmp_path / "cases.csv"
+    with open(cases, "w", encoding="utf-8", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=["case", "fred_effect_uid", "finding", "status"])
+        w.writeheader()
+        w.writerows({"case": f"P1-00{i}", "fred_effect_uid": f"fe{i}", "finding": f"a201{i}.f1", "status": "extracted"}
+                    for i in range(2))
+    draw = tmp_path / "sample.yaml"
+    draw.write_text("findings:\n  - {effect_uid: fe0}\n  - {effect_uid: fe1}\n", encoding="utf-8")
+    out = tmp_path / "sample.csv"
+    assert cli.main(["cases", "--fred", str(path), "--cases", str(cases), "--out", str(out), "--draw", str(draw)]) == 0
+    printed = capsys.readouterr().out
+    assert "n: readable 50 (2), the rest none (0); chance higher none" in printed

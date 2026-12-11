@@ -192,6 +192,68 @@ def sample_size(imprecise: dict, n: int | None, unit: str | None,
     return n, unit
 
 
+def starting_value(rules: dict, kind: str, question: str = "causal") -> tuple[float, str]:
+    """Where a design starts, and the words for it. A design is judged against the question: counting how
+    often or how much is what an observational study is for, so it needn't start below an experiment
+    (GRADE does this for prognosis)."""
+    start, words = rules["start_by_design"][kind], DESIGN_WORDS[kind]
+    fitted = rules.get("start_by_question", {}).get(question, {})
+    if kind in fitted:
+        start, words = fitted[kind], f"{words}, the design for a {question} question"
+    return start, words
+
+
+@dataclass(frozen=True)
+class Imprecision:
+    """What the imprecision rule makes of a sample.
+
+    how: one_case (a case report; its start allows for it), worst_case (animals whose housing isn't reported),
+    unjudged (research judged by an interval that isn't there), unknown_n (no n to judge), too_few, too_wide,
+    or precise. step: how much comes off (0 or more). n and unit: what was counted."""
+    how: str
+    step: float
+    n: int | None
+    unit: str | None
+    level: str | None = None
+
+
+def imprecision(imprecise: dict, kind: str, sample: dict, n: int | None, width: float | None = None,
+                panel: bool = False) -> Imprecision:
+    """The imprecision rule for one sample (a corpus sample, or anything with the same unit, species and
+    experimental_unit fields), its total n and its interval's width when there is one."""
+    # A meta-analysis's n counts studies or effects, and a sample of trials, papers or replications
+    # is research too: only the interval says how precise it is.
+    by_interval = (kind == "meta_analysis" and imprecise.get("pooled_by_interval", False)) or judged_by_interval(
+        imprecise, sample.get("unit"))
+    # Otherwise n counts the experimental units: people or animals treated one by one, or the tanks,
+    # plots or classrooms the treatment went to.
+    n, unit = sample_size(imprecise, n, sample.get("unit"), sample.get("experimental_unit"))
+    animals = bool(sample.get("species"))
+    if unit is None and not by_interval:
+        unit = "animals" if animals else "places" if panel else "people"
+    # A case report is one case, and its starting value already allows for that.
+    if kind in imprecise.get("not_for", ()):
+        return Imprecision("one_case", 0.0, n, unit)
+    # Animals often share a tank, pen or cage, and then they aren't independent. A sample of animals that
+    # doesn't say how they were kept could rest on a handful of tanks, so its imprecision is read as the
+    # worst case: never better than reporting a few tanks. It replaces the step its n would get. Research
+    # judged by its interval has no n of animals to replace.
+    worst = imprecise.get("housing_not_reported")
+    if worst and animals and not sample.get("experimental_unit") and not by_interval:
+        return Imprecision("worst_case", imprecise[worst]["step"], n, unit, worst)
+    if by_interval and width is None:
+        return Imprecision("unjudged", 0.0, n, unit)
+    if n is None and not by_interval:
+        return Imprecision("unknown_n", 0.0, n, unit)
+    for level in ("very_small", "small"):
+        rule = imprecise[level]
+        if not by_interval and n < rule["n_below"]:
+            return Imprecision("too_few", rule["step"], n, unit, level)
+        if width is not None and width > rule["interval_wider_than"]:
+            return Imprecision("too_wide", rule["step"], n, unit, level)
+    return Imprecision("precise", 0.0, n, unit)
+
+
 def _size(n: int, unit: str | None) -> str:
     return f"{n} {unit}" if unit else f"n = {n}"
 
@@ -226,57 +288,29 @@ def _base(corpus: Corpus, rules: dict, finding: dict, check_results: list[CheckR
     kind, prereg = design["kind"], design["preregistered"]
     if kind not in rules["start_by_design"]:
         raise ValueError(f"rules {rules['name']} give no starting value for {kind} ({fid})")
-    start, words = rules["start_by_design"][kind], DESIGN_WORDS[kind]
-    # A design is judged against the question. Counting how often or how much is what an
-    # observational study is for, so it needn't start below an experiment (GRADE does this for prognosis).
-    question = design.get("question", "causal")
-    fitted = rules.get("start_by_question", {}).get(question, {})
-    if kind in fitted:
-        start, words = fitted[kind], f"{words}, the design for a {question} question"
+    start, words = starting_value(rules, kind, design.get("question", "causal"))
     steps = [Step(words, start, "start")]
     flags: list[str] = []
     imprecise = rules["imprecision"]
-    sample = corpus.samples[finding["sample"]]
     width = _interval_width(finding, imprecise.get("measures", ("cohens_d",)))
-    # A meta-analysis's n counts studies or effects, and a sample of trials, papers or replications
-    # is research too: only the interval says how precise it is.
-    by_interval = (kind == "meta_analysis" and imprecise.get("pooled_by_interval", False)) or judged_by_interval(
-        imprecise, sample.get("unit"))
-    # Otherwise n counts the experimental units: people or animals treated one by one, or the tanks,
-    # plots or classrooms the treatment went to.
-    n, unit = sample_size(imprecise, _total_n(corpus, finding), sample.get("unit"), sample.get("experimental_unit"))
-    animals = bool(sample.get("species"))
-    if unit is None and not by_interval:
-        unit = "animals" if animals else "places" if finding.get("panel") else "people"
-    # A case report is one case, and its starting value already allows for that.
-    one_case = kind in imprecise.get("not_for", ())
-    # Animals often share a tank, pen or cage, and then they aren't independent. A sample of animals that
-    # doesn't say how they were kept could rest on a handful of tanks, so its imprecision is read as the
-    # worst case: never better than reporting a few tanks. It replaces the step its n would get.
-    worst = (imprecise.get("housing_not_reported") if animals and not sample.get("experimental_unit")
-             and not one_case else None)
-    unjudged = by_interval and width is None and not one_case and not worst
-    if one_case:
+    got = imprecision(imprecise, kind, corpus.samples[finding["sample"]], _total_n(corpus, finding), width,
+                      panel=bool(finding.get("panel")))
+    size = _size(got.n, got.unit)
+    if got.how == "one_case":
         steps.append(Step("one case, which the starting value already allows for", 0.0, "imprecision"))
-    elif worst:
-        steps.append(Step(f"housing not reported, so read as the worst case: a {worst.replace('_', ' ')} sample "
-                          f"({_size(n, unit)})", -imprecise[worst]["step"], "imprecision"))
+    elif got.how == "worst_case":
+        steps.append(Step(f"housing not reported, so read as the worst case: a {got.level.replace('_', ' ')} sample "
+                          f"({size})", -got.step, "imprecision"))
         flags.append("Housing not reported: the source doesn't say whether the animals were treated one by one or "
                      "shared tanks, pens or cages, so n may count animals that weren't treated independently.")
-    elif unjudged:
-        steps.append(Step(f"{_size(n, unit)} but no interval, so precision isn't judged", 0.0, "imprecision"))
-    for level in ("very_small", "small") if not (unjudged or one_case or worst) else ():
-        rule = imprecise[level]
-        too_few = n < rule["n_below"] and not by_interval
-        too_wide = width is not None and width > rule["interval_wider_than"]
-        if too_few or too_wide:
-            why = _size(n, unit) if too_few else f"95% interval {width:.2f} wide"
-            steps.append(Step(f"imprecise ({why})", -rule["step"], "imprecision"))
-            break
-    else:
-        if not (unjudged or one_case or worst):
-            steps.append(Step(_size(n, unit) + (f", interval {width:.2f} wide" if width else "") + ": precise enough",
-                              0.0, "imprecision"))
+    elif got.how == "unjudged":
+        steps.append(Step(f"{size} but no interval, so precision isn't judged", 0.0, "imprecision"))
+    elif got.how in ("too_few", "too_wide"):
+        why = size if got.how == "too_few" else f"95% interval {width:.2f} wide"
+        steps.append(Step(f"imprecise ({why})", -got.step, "imprecision"))
+    else:  # precise (a finding always has an n, so never unknown_n)
+        steps.append(Step(size + (f", interval {width:.2f} wide" if width else "") + ": precise enough",
+                          0.0, "imprecision"))
     if prereg is True:
         steps.append(Step("preregistered", 0.0, "risk_of_bias"))
     else:
@@ -301,7 +335,7 @@ def _base(corpus: Corpus, rules: dict, finding: dict, check_results: list[CheckR
     if finding.get("authors_caveat"):
         flags.append(f"The authors themselves doubt it: {finding['authors_caveat']}")
     coverage = _coverage(corpus, finding)
-    if unjudged:
+    if got.how == "unjudged":
         coverage.insert(0, "imprecision: no interval to judge it by")
     return FindingJudgement(fid, steps, base, flags=flags, coverage=coverage)
 

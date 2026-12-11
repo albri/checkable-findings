@@ -1,11 +1,13 @@
+import shutil
 from pathlib import Path
 
 import pytest
 
-from checkable_findings import checks, confidence
+from checkable_findings import checks, cli, confidence
 from checkable_findings.corpus import load, load_rules
 
 TOY = Path(__file__).parent / "fixtures" / "toy"
+REPO = Path(__file__).resolve().parents[1]
 
 
 def judge(root=TOY, **load_args):
@@ -192,3 +194,28 @@ def test_risk_of_bias_and_declared_facts_follow_the_rules(tmp_path):
     assert ("high risk of bias (randomisation)", -0.10) in steps  # reported_result is left to the preregistration step
     assert ("conflicts: declared", -0.05) in steps
     assert j.findings["hart2007.f1"].base == pytest.approx(0.80 - 0.10 - 0.10 - 0.10 - 0.05)
+
+
+@pytest.mark.parametrize("corpus", [".", "examples/county-floods"])
+def test_the_published_judgements_are_what_the_code_gives_now(tmp_path, corpus):
+    """judged/confidence.yaml and REPORT.md regenerate byte for byte from the records, so the numbers the essay
+    and the docs quote can't drift from the code. Neither needs the fetched texts (checks.yaml does, so it isn't
+    compared): this holds in a fresh clone."""
+    published = REPO / corpus / "judged"
+    root = tmp_path / "corpus"
+    shutil.copytree(REPO / corpus, root, ignore=shutil.ignore_patterns(".*", "__pycache__", "judged"))
+    assert cli.main(["--root", str(root), "confidence", "--write"]) == 0
+    for name in ("confidence.yaml", "REPORT.md"):
+        assert (root / "judged" / name).read_bytes() == (published / name).read_bytes(), (
+            f"{corpus}/judged/{name} is out of date: run `cfx confidence --write`")
+
+
+@pytest.mark.parametrize("command", [["confidence"], ["why", "hart2007.c1"]])
+def test_a_missing_or_broken_rule_file_is_reported_not_raised(tmp_path, capsys, command):
+    assert cli.main(["--root", str(TOY), *command, "--rules", str(tmp_path / "nope.yaml")]) == 1
+    assert "no rule file at" in capsys.readouterr().err
+    broken = tmp_path / "broken.yaml"
+    for text, said in (("name: broken\n", "broken.yaml"), ("name: [unclosed\n", "isn't readable YAML")):
+        broken.write_text(text, encoding="utf-8")
+        assert cli.main(["--root", str(TOY), *command, "--rules", str(broken)]) == 1
+        assert said in capsys.readouterr().err

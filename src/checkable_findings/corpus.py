@@ -330,7 +330,10 @@ def is_rulebook(root: Path | str, rules: Path | str | None) -> bool:
 
 def load_rules(root: Path | str, rules: Path | str | None = None) -> dict:
     path = rules_path(root, rules)
-    data = _read_yaml(path)
+    try:
+        data = _read_yaml(path)
+    except yaml.YAMLError as error:
+        raise ValueError(f"{path} isn't readable YAML: {error}") from error
     problems: list[str] = []
     if not _validate(_validators()["rules"], data, str(path), problems):
         raise ValueError("\n".join(problems))

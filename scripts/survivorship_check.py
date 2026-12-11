@@ -66,7 +66,9 @@ def main() -> int:
     if (root / "src").is_dir():
         sys.path.insert(0, str(root / "src"))
     import yaml
+
     from checkable_findings import fred
+    from checkable_findings.validation import spearman
 
     rows, rows3 = [], []
     for f in yaml.safe_load((root / args.sample).read_text(encoding="utf-8"))["findings"]:
@@ -93,22 +95,7 @@ def main() -> int:
         print(f"  {label:15s} {share:.0%}")
 
     # Does sample size already carry what the p-value knows? Rank correlation between the two.
-    def ranks(v):
-        order = sorted(range(len(v)), key=lambda i: v[i])
-        out, i = [0.0] * len(v), 0
-        while i < len(order):
-            k = i
-            while k + 1 < len(order) and v[order[k + 1]] == v[order[i]]:
-                k += 1
-            for m in range(i, k + 1):
-                out[order[m]] = (i + k) / 2
-            i = k + 1
-        return out
-    ns = ranks([n_ for _, _, n_ in rows3])
-    pr = ranks([p for _, p, _ in rows3])
-    mn, mp = sum(ns) / len(ns), sum(pr) / len(pr)
-    rho = sum((a - mn) * (b - mp) for a, b in zip(ns, pr)) / math.sqrt(
-        sum((a - mn) ** 2 for a in ns) * sum((b - mp) ** 2 for b in pr))
+    rho = spearman([n_ for _, _, n_ in rows3], [p for _, p, _ in rows3])
     print(f"\nRank correlation between sample size and p-value: {rho:+.2f}.")
 
     by_paper = collections.defaultdict(list)

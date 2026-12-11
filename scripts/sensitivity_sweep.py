@@ -7,6 +7,7 @@ what holds: the ranking, the order of each pair, and how far a single number mov
 
 What is varied, each independently per draw:
   - starting values by design: up to 0.10 either way, keeping the designs in the same order
+  - starting values by question (start_by_question): up to 0.10 either way
   - every step down (imprecision, not preregistered, decision error, risk of bias, panel
     checks and flags, indirectness, the question pool's steps, routes_add_up_to): x0.5 to x1.5
   - imprecision thresholds (n and interval width): x0.7 to x1.3
@@ -32,12 +33,17 @@ def scale(rng, x, lo=0.5, hi=1.5):
     return round(x * rng.uniform(lo, hi), 4)
 
 
-def perturb(base: dict, rng: random.Random) -> dict:
+def perturb(base: dict, rng: random.Random, question_rng: random.Random) -> dict:
+    """One rule set drawn around `base`. The starting values by question draw from their own stream, so a
+    corpus with no finding they apply to gets the same draws as it would without them."""
     r = copy.deepcopy(base)
     names = sorted(r["start_by_design"], key=lambda k: (r["start_by_design"][k], k))
     vals = sorted(min(0.95, max(0.10, r["start_by_design"][k] + rng.uniform(-0.10, 0.10))) for k in names)
     for k, v in zip(names, vals):
         r["start_by_design"][k] = round(v, 4)
+    for fitted in r.get("start_by_question", {}).values():
+        for k in sorted(fitted):
+            fitted[k] = round(min(0.95, max(0.10, fitted[k] + question_rng.uniform(-0.10, 0.10))), 4)
     imp = r["imprecision"]
     a, b = scale(rng, imp["small"]["step"]), scale(rng, imp["very_small"]["step"])
     imp["small"]["step"], imp["very_small"]["step"] = min(a, b), max(a, b)
@@ -68,26 +74,6 @@ def perturb(base: dict, rng: random.Random) -> dict:
     return r
 
 
-def ranks(v):
-    order = sorted(range(len(v)), key=lambda i: v[i])
-    out, i = [0.0] * len(v), 0
-    while i < len(order):
-        k = i
-        while k + 1 < len(order) and v[order[k + 1]] == v[order[i]]:
-            k += 1
-        for m in range(i, k + 1):
-            out[order[m]] = (i + k) / 2
-        i = k + 1
-    return out
-
-
-def spearman(a, b):
-    a, b = ranks(a), ranks(b)
-    ma, mb = statistics.fmean(a), statistics.fmean(b)
-    den = (sum((x - ma) ** 2 for x in a) * sum((y - mb) ** 2 for y in b)) ** 0.5
-    return float("nan") if den == 0 else sum((x - ma) * (y - mb) for x, y in zip(a, b)) / den
-
-
 def pct(v, q):
     v = sorted(v)
     return v[min(len(v) - 1, int(q * len(v)))]
@@ -106,6 +92,7 @@ def main() -> int:
         sys.path.insert(0, str(src))
     from checkable_findings import checks, confidence
     from checkable_findings.corpus import load, load_rules
+    from checkable_findings.validation import spearman
 
     corpus = load(args.root)
     if corpus.problems:
@@ -120,8 +107,8 @@ def main() -> int:
 
     base = load_rules(args.root, args.rules)
     base_con, base_fin = values(base)
-    rng = random.Random(args.seed)
-    runs = [values(perturb(base, rng)) for _ in range(args.draws)]
+    rng, question_rng = random.Random(args.seed), random.Random(f"{args.seed}:start_by_question")
+    runs = [values(perturb(base, rng, question_rng)) for _ in range(args.draws)]
     print(f"Rules {base['name']}: {args.draws} rule sets drawn around them (seed {args.seed}).")
     for label, b, rs in (("Conclusions", base_con, [r[0] for r in runs]), ("Findings", base_fin, [r[1] for r in runs])):
         ids = sorted(b)

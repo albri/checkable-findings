@@ -384,6 +384,22 @@ def test_samples_that_are_not_marked_as_animals_take_no_housing_step(tmp_path, f
     assert "housing" not in confidence.describe_steps(j.findings["studyr2017.f1"])
 
 
+@pytest.mark.parametrize("fields", [
+    {"n": 12, "unit": "studies", "species": COD},
+    {"n": 30, "unit": "trials", "species": [COD, "Pollachius virens"]},
+])
+def test_research_on_animals_is_judged_by_its_interval_and_takes_no_housing_step(tmp_path, fields):
+    """A sample of studies of fish has no n of fish for the worst case to replace: like any sample of research,
+    only its interval says how precise it is, and here there is none. 0.60 - 0.10 (not preregistered)."""
+    root = _toy_changed(tmp_path, "studyr2017", _sample(**fields))
+    _, j = judge(root)
+    finding = j.findings["studyr2017.f1"]
+    assert finding.base == pytest.approx(0.50)
+    assert "but no interval, so precision isn't judged" in confidence.describe_steps(finding)
+    assert "housing" not in confidence.describe_steps(finding)
+    assert not any("Housing" in flag for flag in finding.flags)
+
+
 def test_no_finding_in_the_corpus_or_the_toy_takes_a_housing_step(real):
     _, toy = judge(TOY)
     for judgement in (real, toy):

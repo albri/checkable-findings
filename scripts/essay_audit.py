@@ -29,41 +29,34 @@ from pathlib import Path
 
 import yaml
 
-from checkable_findings.confidence import judged_by_interval, sample_size
+from checkable_findings.confidence import imprecision, starting_value
+
+# What the rules' imprecision step says about a source, in the register's words (no note when precise).
+IMPRECISION_NOTES = {
+    "worst_case": "housing not reported, so read as the worst case",
+    "unjudged": "precision not judged: no interval recorded",
+    "unknown_n": "sample size not confirmed",
+}
 
 
 def own_score(src: dict, rules: dict) -> tuple[float | None, list[str]]:
-    """(score, what to know about it). None when the rules have nothing to score."""
+    """(score, what to know about it). None when the rules have nothing to score.
+
+    The start and the imprecision step are the ones `cfx confidence` uses (confidence.starting_value and
+    confidence.imprecision), with no interval, since the register records none."""
     if src.get("read") == "secondhand":
         return None, ["not read"]
     design = src.get("design")
     if not design:
         return None, [f"not a study ({src.get('kind', 'no design')})"]
     notes = []
-    question = src.get("question", "causal")
-    fitted = rules.get("start_by_question", {}).get(question, {})
-    total = fitted.get(design, rules["start_by_design"][design])
-    imprecise = rules["imprecision"]
-    by_interval = (design == "meta_analysis" and imprecise.get("pooled_by_interval", False)) or judged_by_interval(
-        imprecise, src.get("unit"))
-    n, unit = sample_size(imprecise, src.get("n"), src.get("unit"), src.get("experimental_unit"))
-    unit = unit or ("animals" if src.get("species") else "people")
-    worst = imprecise.get("housing_not_reported") if src.get("species") and not src.get("experimental_unit") else None
-    if design in imprecise.get("not_for", ()):
-        pass
-    elif worst:
-        total -= imprecise[worst]["step"]
-        notes.append("housing not reported, so read as the worst case")
-    elif by_interval:
-        notes.append("precision not judged: no interval recorded")
-    elif n is None:
-        notes.append("sample size not confirmed")
-    else:
-        for level in ("very_small", "small"):
-            if n < imprecise[level]["n_below"]:
-                total -= imprecise[level]["step"]
-                notes.append(f"small sample ({n} {unit})")
-                break
+    total, _ = starting_value(rules, design, src.get("question", "causal"))
+    got = imprecision(rules["imprecision"], design, src, src.get("n"))
+    total -= got.step
+    if got.how == "too_few":
+        notes.append(f"small sample ({got.n} {got.unit})")
+    elif got.how in IMPRECISION_NOTES:
+        notes.append(IMPRECISION_NOTES[got.how])
     if src.get("preregistered") is not True:
         total -= rules["not_preregistered"]
         if src.get("preregistered") == "unclear":
@@ -149,10 +142,13 @@ def main() -> int:
     if missing:
         print("not in the register: " + ", ".join(missing), file=sys.stderr)
         return 1
-    audits = {}
-    for path in args.rules:
-        rules = yaml.safe_load((root / path).read_text(encoding="utf-8"))
-        audits[rules["name"]] = Audit(register, rules)
+    loaded = [(path, yaml.safe_load((root / path).read_text(encoding="utf-8"))) for path in args.rules]
+    # Columns are labelled by the rules' names, or by their paths when two files share a name.
+    distinct = len({rules["name"] for _, rules in loaded}) == len(loaded)
+    audits = {(rules["name"] if distinct else path): Audit(register, rules) for path, rules in loaded}
+    if len(audits) < len(loaded):
+        print("the same rule file is named twice", file=sys.stderr)
+        return 1
     names = list(audits)
     first = audits[names[0]]
 

@@ -91,8 +91,10 @@ def corpus_fingerprint(corpus: Path | str) -> str:
 
 
 def fingerprints(root: Path | str) -> dict:
-    """What a freeze pins: the rulebook, the code, the plan, the corpus and the sample."""
-    rules, corpus, sample = rules_path(root), corpus_root(root), Path(root) / SAMPLE
+    """What a freeze pins: the rulebook, the code, the plan, the corpus and the sample. The rulebook is the one
+    predict reads: the corpus's own, if it carries one."""
+    corpus, sample = corpus_root(root), Path(root) / SAMPLE
+    rules = rules_path(corpus)
     return {
         "rules_file": _shown(rules, root),
         "rules_sha256": _sha(rules),
