@@ -54,7 +54,7 @@ The corpus now holds eight papers on one question: **does using
 self-control on one task make people give up sooner on the next?** They are
 two reviews that pool many studies (Carter and McCullough 2014, Dang 2018),
 four small experiments (Carter and McCullough 2013, Xu et al. 2014, Lurquin et
-al. 2016, Boat et al. 2020), a reanalysis of a 20-lab replication (Vadillo et
+al. 2016, Boat et al. 2020), a reanalysis of data from a 20-lab project (Vadillo et
 al. 2018) and a preregistered test run in 36 labs (Vohs et al. 2021). From
 them it recorded 74 findings and 21 conclusions.
 
@@ -85,8 +85,9 @@ d = +0.01, 95% interval −0.10 to +0.12, which rules out even a small effect
 either way. Its pool is `checkable lineup --question depletion-performance`.
 
 **When a replication enters** (`checkable enters`):
-- *Vadillo et al. (2018)* reanalyse the 20-lab replication, which used the
-  Stroop colour-naming task, and set their null result against Dang's estimate
+- *Vadillo et al. (2018)* reanalyse Many Labs 3, a 20-lab project whose random
+  task order put the Stroop colour-naming task before an unsolvable anagram for
+  some people and after it for others, and set their null result against Dang's estimate
   for Stroop studies: they had the power to detect even its low end. When
   Vadillo enters, confidence in Dang's Stroop-only estimate falls from 0.70 to
   0.21, and in Dang's general conclusion from 0.42 to 0.35.

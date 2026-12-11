@@ -1,7 +1,7 @@
 # References
 
-Every source cited in the essay, [objections.md](objections.md),
-[data.md](data.md) and [RULES.md](../RULES.md), grouped by how it was checked:
+Every source cited in the essay and [objections.md](objections.md), grouped by
+how it was checked:
 the authors, title, journal and DOI against a publisher's, library's or index's
 page, and the numbers used against the abstract. Unless an entry says
 otherwise, the source was read only as far as its abstract, which is not the
