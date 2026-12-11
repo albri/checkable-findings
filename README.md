@@ -10,7 +10,7 @@ Say a small study of 72 students finds that self-control seems to run out the mo
 
 Nobody does anything wrong here. Each author summarises the one before a little more confidently, which is just what people do. But the evidence underneath never changes, and by Paper C you can't see the 72 students any more.
 
-I want every research finding written down in a way that keeps the 72 students in view: what was measured, on whom, how precisely, and what has been built on it since. This repo is my first go at that, a proof of concept. It has a format for writing findings down, a program that checks them, rules for scoring them, and eight real papers worked through from start to finish.
+I want every research finding written down in a way that keeps the 72 students in view: what was measured, on whom, how precisely, and what has been built on it since. This repo is my first go at that, a proof of concept. It has a format for writing findings down, a program that checks them, rules for scoring them, and eight real papers worked through from start to finish. If you'd rather know why I'm doing this before how, [skip to the end](#why-im-putting-this-out).
 
 ## A citation is a loose promise
 
