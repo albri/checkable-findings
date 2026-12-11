@@ -24,7 +24,7 @@
       "minLength": 1
     },
     "experimental_unit": {
-      "description": "The units that each got the treatment independently, when they aren't what n counts: fish in 4 tanks, with the CO2 set per tank, is {unit: tanks, n: 4}. The rules judge the sample's size by these (ARRIVE 2.0's experimental unit; a cluster in CONSORT's extension for cluster trials).",
+      "description": "The units that each got the treatment independently: the level at which it was set. Fish in 4 tanks, with the CO2 set per tank, is {unit: tanks, n: 4}; aquaria fed from one sump are one unit, the sump. Animals each treated on their own say so: {unit: fish, n: 24}. The rules judge the sample's size by these (ARRIVE 2.0's experimental unit; a cluster in CONSORT's extension for cluster trials). The receipt quotes where the source says how they were housed or treated.",
       "type": "object",
       "required": [
         "unit",
@@ -38,12 +38,33 @@
         "n": {
           "type": "integer",
           "minimum": 1
+        },
+        "receipt": {
+          "$ref": "receipt.schema.json"
         }
       },
       "additionalProperties": false
     },
     "population": {
       "$ref": "common.schema.json#/$defs/as_written"
+    },
+    "species": {
+      "description": "For a sample of non-human animals: the species, by its scientific name as the source gives it (ARRIVE 2.0 asks for it). Giving it marks the sample as animals, which should then say how they were housed in experimental_unit.",
+      "oneOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      ]
     },
     "place": {
       "description": "ISO 3166 code (US-CO), or a list of them. Leave it out for a panel: its place scheme and n say where.",

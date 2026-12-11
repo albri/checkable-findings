@@ -67,6 +67,20 @@ Then step down:
     of 56 findings and lowered none, and Jutfelt et al.'s (2015) conclusion
     that young cod behave normally at near-future CO2, resting on 2 tanks per
     treatment, rose to 0.70.
+  - **The experimental unit is the level at which the treatment was set
+    independently.** When the CO2 is set per sump or header tank and several
+    aquaria draw from it, the sump is the unit, not each aquarium.
+  - **A study of animals has to say how they were housed, or lose 0.10.** A
+    sample of non-human animals names its `species`, and gives its
+    `experimental_unit`: the tanks, or the animals themselves when each was
+    treated on its own (`{unit: fish, n: 24}`). Without it, the record can't
+    show that n counts independent animals, so the finding loses 0.10, the
+    size of the other one-level steps, and is flagged "housing not reported".
+    Its precision is still judged on the animal n. The case: once tanks were
+    recorded in the ocean test corpus, the studies that didn't say how their
+    fish were kept scored above the ones that did. With this step, Duteil et
+    al. (2016), 270 fish, goes from 0.70 to 0.60. That is still above a study
+    of 4 tanks, which loses 0.20 for so few.
   - **A sample of research is judged by its interval alone.** A meta-analysis's
     n is a count of studies or effects, and some studies count trials, papers
     or replications (`unit` on the sample; the rule file lists which units
@@ -105,7 +119,7 @@ less, so the report can show them that way:
 | Risk of bias | not preregistered; a p-value that changes the conclusion; risk-of-bias judgements; for a link found in data, the placebo check and the tool's warnings |
 | Inconsistency | for a link found in data, the early and late halves; for a question's pooled findings, I² |
 | Indirectness | a route whose evidence is narrower than its conclusion (section 2) |
-| Imprecision | too few people, animals, groups or places, or too wide an interval |
+| Imprecision | too few people, animals, groups or places, or too wide an interval; animals whose housing isn't reported |
 | Publication bias | for a question's pooled findings, papers chosen by hand (section 4) |
 
 **Every finding also lists what isn't known about it**: risk of bias not

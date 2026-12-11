@@ -313,22 +313,96 @@ def test_a_sample_of_studies_is_still_judged_by_its_interval(tmp_path, unit):
     assert f"12 {unit} but no interval, so precision isn't judged" in confidence.describe_steps(j.findings["studyr2017.f1"])
 
 
-@pytest.mark.parametrize("unit, n, base, step", [
-    ("fish", 40, 0.30, "imprecise (40 fish)"),
-    ("fish", 80, 0.40, "imprecise (80 fish)"),
-    ("fish", 120, 0.50, "120 fish: precise enough"),
-    ("people", 40, 0.30, "imprecise (40 people)"),
-])
-def test_animals_treated_one_by_one_are_counted_one_by_one(tmp_path, unit, n, base, step):
-    """Fish in tanks of their own, or people: what n counts got the treatment independently, so the
-    thresholds apply to it. Recording the unit used to skip the check altogether."""
-    def individuals(data):
-        data["samples"][0].update(n=n, unit=unit)
+COD = "Gadus morhua"
 
-    root = _toy_changed(tmp_path, "studyr2017", individuals)
+
+def _sample(**fields):
+    def change(data):
+        data["samples"][0].update(fields)
+    return change
+
+
+@pytest.mark.parametrize("fields, base, step", [
+    ({"n": 40, "unit": "fish", "species": COD, "experimental_unit": {"unit": "fish", "n": 40}}, 0.30, "imprecise (40 fish)"),
+    ({"n": 80, "unit": "fish", "species": COD, "experimental_unit": {"unit": "fish", "n": 80}}, 0.40, "imprecise (80 fish)"),
+    ({"n": 120, "unit": "fish", "species": COD, "experimental_unit": {"unit": "fish", "n": 120}}, 0.50,
+     "120 fish: precise enough"),
+    ({"n": 40, "unit": "people"}, 0.30, "imprecise (40 people)"),
+])
+def test_what_was_treated_one_by_one_is_counted_one_by_one(tmp_path, fields, base, step):
+    """Fish each in a tank of its own, or people: what n counts got the treatment independently, so the
+    thresholds apply to it, and the fish lose nothing for housing because the record says how they were kept."""
+    root = _toy_changed(tmp_path, "studyr2017", _sample(**fields))
     _, j = judge(root)
     assert j.findings["studyr2017.f1"].base == pytest.approx(base)
     assert step in confidence.describe_steps(j.findings["studyr2017.f1"])
+    assert "housing" not in confidence.describe_steps(j.findings["studyr2017.f1"])
+
+
+@pytest.mark.parametrize("fields, size", [
+    ({"n": 120, "unit": "fish", "species": COD}, "120 fish"),
+    ({"n": 120, "species": [COD, "Pollachius virens"]}, "120 animals"),
+])
+def test_animals_whose_housing_is_not_reported_step_down_and_are_flagged(tmp_path, fields, size):
+    """Without an experimental unit the record can't show whether the fish shared tanks. Precision is
+    still judged on the fish, and the missing housing costs one level: 0.60 - 0.10 - 0.10."""
+    root = _toy_changed(tmp_path, "studyr2017", _sample(**fields))
+    _, j = judge(root)
+    finding = j.findings["studyr2017.f1"]
+    assert finding.base == pytest.approx(0.40)
+    assert f"{size}: precise enough" in confidence.describe_steps(finding)
+    assert "housing not reported -0.10" in confidence.describe_steps(finding)
+    assert any(flag.startswith("Housing not reported") for flag in finding.flags)
+    _, ignored = judge(root, without("housing_not_reported", root=root))
+    assert ignored.findings["studyr2017.f1"].base == pytest.approx(0.50)
+
+
+def test_animals_in_shared_tanks_are_judged_on_the_tanks_and_lose_nothing_for_housing(tmp_path):
+    root = _toy_changed(tmp_path, "studyr2017", _sample(
+        n=120, unit="fish", species=COD, experimental_unit={"unit": "tanks", "n": 4}))
+    _, j = judge(root)
+    finding = j.findings["studyr2017.f1"]
+    assert finding.base == pytest.approx(0.30)  # 0.60, 4 tanks -0.20, not preregistered -0.10
+    assert "imprecise (4 tanks)" in confidence.describe_steps(finding)
+    assert "housing" not in confidence.describe_steps(finding)
+    assert not any("Housing" in flag for flag in finding.flags)
+
+
+@pytest.mark.parametrize("fields, base", [
+    ({}, 0.50),                                 # 900 people, no unit
+    ({"n": 120, "unit": "people"}, 0.50),
+    ({"n": 12, "unit": "studies"}, 0.50),       # judged by its interval: there is none
+    ({"n": 120, "unit": "fish"}, 0.50),         # no species: not marked as animals
+])
+def test_samples_that_are_not_marked_as_animals_take_no_housing_step(tmp_path, fields, base):
+    root = _toy_changed(tmp_path, "studyr2017", _sample(**fields))
+    _, j = judge(root)
+    assert j.findings["studyr2017.f1"].base == pytest.approx(base)
+    assert "housing" not in confidence.describe_steps(j.findings["studyr2017.f1"])
+
+
+def test_no_finding_in_the_corpus_or_the_toy_takes_a_housing_step(real):
+    _, toy = judge(TOY)
+    for judgement in (real, toy):
+        assert not any("housing" in confidence.describe_steps(f) for f in judgement.findings.values())
+
+
+def test_the_experimental_unit_has_a_quote_of_its_own_and_it_is_checked(tmp_path):
+    """A sample keeps the quote for its n and, beside it, the one that says how the animals were kept."""
+    housing = {"unit": "tanks", "n": 4, "receipt": {"quote": {"exact": "two tanks per treatment"}}}
+    root = _toy_changed(tmp_path, "studyr2017", _sample(species=COD, experimental_unit=housing))
+    text = root / ".cache" / "sources" / "studyr2017" / "text.txt"
+    text.parent.mkdir(parents=True)
+    text.write_text("Staff at three firms. Fish were held in two tanks per\ntreatment. Then diligence fell. "
+                    "So fatigue lowers diligence.", encoding="utf-8")
+    corpus = load(root)
+    assert ("studyr2017.s1 experimental unit", "two tanks per treatment") in list(checks.receipts(corpus, "studyr2017"))
+    assert checks.check_quotes(corpus, "studyr2017") == (4, 4, True)
+    text.write_text("Staff at three firms. Then diligence fell. So fatigue lowers diligence.", encoding="utf-8")
+    corpus = load(root)
+    assert checks.check_quotes(corpus, "studyr2017") == (3, 4, True)
+    missing = "studyr2017.s1 experimental unit: quote not found in studyr2017's text: 'two tanks per treatment'"
+    assert corpus.problems == [missing]
 
 
 def test_fish_that_share_a_tank_are_counted_as_tanks(tmp_path):

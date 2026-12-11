@@ -74,8 +74,10 @@ question when its concepts are the same as, or narrower than, the question's.
 
 ## W3C Web Annotation: where the words came from
 
-Every finding, conclusion, sample and quoted link carries a receipt. Its quote
-follows the Web Annotation **TextQuoteSelector**:
+Every finding, conclusion, sample and quoted link carries a receipt. A
+sample's `experimental_unit` can carry one of its own, so the words for its n
+and the words for how it was housed are both kept. Each quote follows the Web
+Annotation **TextQuoteSelector**:
 
 | Web Annotation | Field |
 | --- | --- |
@@ -129,7 +131,7 @@ of those five, and `REPORT.md` and `confidence.yaml` show them that way:
 | Risk of bias | not preregistered; a p-value that doesn't recompute and changes the conclusion; risk-of-bias judgements; for a link found in data, a failed placebo or a tool warning |
 | Inconsistency | for a link found in data, pointing different ways in the early and late halves; for a question's pooled findings, I² above 50% |
 | Indirectness | a route whose evidence is known to be narrower than its conclusion (where the vocabulary can't tell, a flag) |
-| Imprecision | too few people, animals, groups or places, or too wide an interval |
+| Imprecision | too few people, animals, groups or places, or too wide an interval; animals whose housing isn't reported |
 | Publication bias | for a question's pooled findings, papers chosen by hand rather than by a systematic search |
 
 A retraction is its own step: it sets a finding to the floor.
@@ -185,16 +187,17 @@ about: `preregistered` (true, false or "unclear"), `deviations` from the
 registered plan, and `analyses_tried` (how many comparisons were looked at
 before this one was reported).
 
-## CONSORT and PRISMA: reporting checklists
+## CONSORT, PRISMA and ARRIVE: reporting checklists
 
-CONSORT (for trials) and PRISMA (for systematic reviews) list what a report
-should say. They aren't run as checklists yet. The items that matter most for
+CONSORT (for trials), PRISMA (for systematic reviews) and ARRIVE 2.0 (for
+animal research) list what a report should say. They aren't run as checklists yet. The items that matter most for
 trust are fields, and a missing one shows up in the "Not known" list:
 
 | Checklist item | Field |
 | --- | --- |
 | Trial or review registration | source `preregistration`; finding `design.preregistered` and `deviations` |
 | Sample size | the sample's `n`, and `experimental_unit` when the treatment went to groups (ARRIVE 2.0's experimental unit; the clusters of CONSORT's extension for cluster trials) |
+| Species, and how the animals were housed (ARRIVE 2.0) | the sample's `species`; its `experimental_unit`, with a quote of its own, says whether the animals were treated one by one or in shared tanks, pens or cages |
 | Randomisation, blinding, missing data | `design.risk_of_bias` domains |
 | Funding | source-level `declared.funding`: funded, none or not stated, with funders (and their ROR ids) and grants |
 | Competing interests | `declared.conflicts`: none declared, declared or not stated |

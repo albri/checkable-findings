@@ -55,6 +55,11 @@ imprecision:
   # down again for having a small sample.
   not_for: [case_report]
 not_preregistered: 0.10
+# A sample of animals (one that names its species) that doesn't say how they
+# were housed: whether each was treated on its own or shared a tank, pen or
+# cage. Its n may count animals that weren't independent, so it steps down
+# one level. Its precision is still judged on the animal n.
+housing_not_reported: 0.10
 decision_error: 0.20   # a reported p that doesn't recompute, on the other side of .05
 floor: 0.05
 retracted: 0.02

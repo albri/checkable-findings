@@ -107,8 +107,23 @@ file). Write down what it says, with its words, and judge nothing:
   `n` is the number of studies or effects pooled; say which in `unit`.
 - When the treatment went to groups rather than to each one (fish in tanks
   with the CO2 set per tank, pupils in classrooms, fields in plots), give the
-  groups as `experimental_unit: {unit: tanks, n: 4}`, counted across the
-  sample. The rules judge the sample's size by these, not by `n`.
+  groups as `experimental_unit`, counted across the sample, with a quote of
+  its own. The rules judge the sample's size by these, not by `n`.
+  ```yaml
+  experimental_unit:
+    unit: tanks
+    n: 4
+    receipt: {quote: {exact: "duplicate tanks"}}
+  ```
+  The experimental unit is the level at which the treatment was set
+  independently. When the CO2 is set per sump or header tank and several
+  aquaria draw from it, it is the sump, not each aquarium.
+- For non-human animals, give the `species` by its scientific name (a list
+  if there are several), and always say how they were housed in
+  `experimental_unit`. Animals each treated on their own are recorded that
+  way too: `{unit: fish, n: 24}`, with the quote that says so. If the source
+  doesn't say, leave `experimental_unit` out: the rules then flag "housing
+  not reported" and step down.
 - When a source analyses two of its samples together, give the pooled analysis
   its own sample with `combines: [<id>, <id>]`. A subgroup or subset gets
   `part_of: <id>`. Never file a pooled finding under one of its parts: the

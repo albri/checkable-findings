@@ -245,8 +245,9 @@ def _base(corpus: Corpus, rules: dict, finding: dict, check_results: list[CheckR
     # Otherwise n counts the experimental units: people or animals treated one by one, or the tanks,
     # plots or classrooms the treatment went to.
     n, unit = sample_size(imprecise, _total_n(corpus, finding), sample.get("unit"), sample.get("experimental_unit"))
+    animals = bool(sample.get("species"))
     if unit is None and not by_interval:
-        unit = "places" if finding.get("panel") else "people"
+        unit = "animals" if animals else "places" if finding.get("panel") else "people"
     # A case report is one case, and its starting value already allows for that.
     one_case = kind in imprecise.get("not_for", ())
     unjudged = by_interval and width is None and not one_case
@@ -266,6 +267,12 @@ def _base(corpus: Corpus, rules: dict, finding: dict, check_results: list[CheckR
         if not (unjudged or one_case):
             steps.append(Step(_size(n, unit) + (f", interval {width:.2f} wide" if width else "") + ": precise enough",
                               0.0, "imprecision"))
+    # Animals often share a tank, pen or cage, and then they aren't independent. A sample of animals that
+    # doesn't say how they were kept can't show that its n counts independent units.
+    if animals and not sample.get("experimental_unit") and rules.get("housing_not_reported"):
+        steps.append(Step("housing not reported", -rules["housing_not_reported"], "imprecision"))
+        flags.append("Housing not reported: the source doesn't say whether the animals were treated one by one or "
+                     "shared tanks, pens or cages, so n may count animals that weren't treated independently.")
     if prereg is True:
         steps.append(Step("preregistered", 0.0, "risk_of_bias"))
     else:

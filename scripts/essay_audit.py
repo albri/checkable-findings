@@ -47,7 +47,7 @@ def own_score(src: dict, rules: dict) -> tuple[float | None, list[str]]:
     by_interval = (design == "meta_analysis" and imprecise.get("pooled_by_interval", False)) or judged_by_interval(
         imprecise, src.get("unit"))
     n, unit = sample_size(imprecise, src.get("n"), src.get("unit"), src.get("experimental_unit"))
-    unit = unit or "people"
+    unit = unit or ("animals" if src.get("species") else "people")
     if design in imprecise.get("not_for", ()):
         pass
     elif by_interval:
@@ -60,6 +60,9 @@ def own_score(src: dict, rules: dict) -> tuple[float | None, list[str]]:
                 total -= imprecise[level]["step"]
                 notes.append(f"small sample ({n} {unit})")
                 break
+    if src.get("species") and not src.get("experimental_unit") and rules.get("housing_not_reported"):
+        total -= rules["housing_not_reported"]
+        notes.append("housing not reported")
     if src.get("preregistered") is not True:
         total -= rules["not_preregistered"]
         if src.get("preregistered") == "unclear":

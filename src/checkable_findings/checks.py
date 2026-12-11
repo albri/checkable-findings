@@ -603,6 +603,9 @@ def receipts(corpus: Corpus, source: str):
             quote = (item.get("receipt") or {}).get("quote")
             if quote:
                 yield item["id"], quote["exact"]
+            housing = ((item.get("experimental_unit") or {}).get("receipt") or {}).get("quote")
+            if housing:
+                yield f"{item['id']} experimental unit", housing["exact"]
             for entry in item.get("where", []):
                 chart = entry.get("chart")
                 if chart and entry["figure"] not in charts_seen and "quote" in chart["receipt"]:
