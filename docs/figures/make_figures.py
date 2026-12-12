@@ -9,6 +9,12 @@ The lettering is Virgil, Excalidraw's hand-drawn font by Ellinor Rapp
 (github.com/excalidraw/virgil, SIL Open Font License 1.1). Each letter is drawn
 as an outline, so the SVGs contain no font. Lines are wobbled the way rough.js
 does it, with fixed seeds, so a rerun gives identical files.
+
+card.svg is not in the README: it is the picture a link to the repository
+shows. GitHub takes that as a PNG, uploaded under Settings, Social preview, so
+after a change make the PNG again from the SVG and upload it:
+
+    resvg docs/figures/card.svg docs/figures/card.png
 """
 
 from __future__ import annotations
@@ -76,10 +82,18 @@ class Font:
 
 class Sketch:
     def __init__(
-        self, font: Font, w: int, h: int, seed: int, title: str, desc: str
+        self,
+        font: Font,
+        w: int,
+        h: int,
+        seed: int,
+        title: str,
+        desc: str,
+        corner: int = 12,
     ) -> None:
         self.f = font
         self.w, self.h = w, h
+        self.corner = corner
         self.rng = random.Random(seed)
         self.title, self.desc = title, desc
         self.body: list[str] = []
@@ -384,7 +398,7 @@ class Sketch:
             "<!-- Drawn by docs/figures/make_figures.py. Lettering: Virgil by Ellinor Rapp "
             "(Excalidraw), SIL OFL 1.1, as outlines. -->\n"
             "<defs>" + "".join(glyphs + self.defs) + "</defs>\n"
-            f'<rect width="{self.w}" height="{self.h}" rx="12" fill="{PAPER}"/>\n'
+            f'<rect width="{self.w}" height="{self.h}" rx="{self.corner}" fill="{PAPER}"/>\n'
             + "\n".join(self.body)
             + "\n</svg>\n"
         )
@@ -691,7 +705,87 @@ def replication_cascade(font: Font) -> Sketch:
     return s
 
 
+def card(font: Font) -> Sketch:
+    """The share card: the picture a link to the repository shows, 1200 by 630.
+
+    Its parts sit where the cards of my other projects put theirs (the name top
+    left, one line under it, one figure on the right, a caption and the address
+    along the bottom), so the cards line up where they are shown side by side.
+    The figure is a real record from the repo, lurquin2016.f1: its effect size,
+    and the quote the checker finds word for word in the paper.
+    """
+    s = Sketch(
+        font,
+        1200,
+        630,
+        seed=23,
+        title="Checkable Findings",
+        desc=(
+            "Checkable Findings. Every number points to the words it came from. "
+            "A finding, effect size d = 0.22, with an arrow from its number to "
+            "the paper's own words: 't(198) = 1.46, p = .146, d = 0.22'. "
+            "A proof of concept, on eight real papers. "
+            "github.com/albri/checkable-findings"
+        ),
+        corner=0,
+    )
+    left, right, foot = 74, 1128, 566
+    s.spans(left, 104, [("Checkable Findings", INK)], 34)
+    s.para(
+        left,
+        226,
+        "Every number points to the words it came from.",
+        520,
+        50,
+        lh=1.2,
+        max_lines=3,
+    )
+
+    # the figure's box runs from 640 to 1128 across and 92 to 476 down
+    box_x, box_w = 652, 464
+    number = "0.22"
+    find_y, find_h = 112, 112
+    s.begin(-0.5, box_x + box_w / 2, find_y + find_h / 2)
+    s.rect(box_x, find_y, box_w, find_h, fill=YELLOW_FILL)
+    s.spans(box_x + 20, find_y + 34, [("a finding", GREY)], 19)
+    lead = "effect size: d = "
+    base = find_y + 82
+    s.marker(
+        box_x + 20 + font.width(lead, 30), base, font.width(number, 30), 30, HIGHLIGHT
+    )
+    s.spans(box_x + 20, base, [(lead + number, INK)], 30)
+    s.end()
+    from_x = box_x + 20 + font.width(lead, 30) + font.width(number, 30) / 2
+
+    quote_y, quote_h = 336, 120
+    quote = "“t(198) = 1.46, p = .146, d = 0.22”"
+    found = "d = 0.22"
+    base = quote_y + 88
+    start = box_x + 20 + font.width(quote[: quote.index(found)], 24)
+    s.begin(0.4, box_x + box_w / 2, quote_y + quote_h / 2)
+    s.rect(box_x, quote_y, box_w, quote_h, fill=BLUE_FILL)
+    s.spans(box_x + 20, quote_y + 34, [("the paper, word for word", GREY)], 19)
+    s.marker(start, base, font.width(found, 24), 24, HIGHLIGHT)
+    s.spans(box_x + 20, base, [(quote, INK)], 24)
+    s.end()
+    to_x = start + font.width(found, 24) / 2
+
+    s.arrow(from_x, find_y + find_h + 12, to_x, quote_y - 10, bend=-14)
+    s.spans(
+        from_x - 26,
+        (find_y + find_h + quote_y) / 2 + 8,
+        [("its receipt", GREY)],
+        19,
+        "end",
+    )
+
+    s.spans(left, foot, [("A proof of concept, on eight real papers", GREY)], 21)
+    s.spans(right, foot, [("github.com/albri/checkable-findings", GREY)], 21, "end")
+    return s
+
+
 FIGURES = {
+    "card": card,
     "paper-chain": paper_chain,
     "record-kinds": record_kinds,
     "scoring-rules": scoring_rules,
